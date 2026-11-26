@@ -1,8 +1,6 @@
 # TODO
 
 ## Alta
-- Probar la 0.1.0 en el juego ([docs/COMPROBACIONES.md](docs/COMPROBACIONES.md)).
-- Licencia, proyecto de CurseForge y primera subida al repositorio.
 - Maqueta de la ventana aprobada.
 - Fase 1: núcleo, ventana con el estilo de Lorewake y generador de datos desde wowdata.
 - Fase 2: primera versión publicable en CurseForge que sustituya a Lorewake y Farm Advisor.

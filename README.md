@@ -2,7 +2,7 @@
 
 Addon para **World of Warcraft Forever** que reúne en una sola ventana lo necesario para subir de nivel y prepararse: qué hacer ahora, dónde conseguir lo que te falta, cómo subir tus profesiones, mazmorras y guía de tu clase. Sustituye a Lorewake y Farm Advisor. Español e inglés.
 
-> **Estado: en desarrollo (0.1.0).** El addon carga con sus comandos, el registro y el diagnóstico; todavía no tiene ventana. Aún no se ha probado en el juego. Lo previsto está en [TODO.md](TODO.md).
+> **Estado: en desarrollo (0.1.1).** El addon carga con sus comandos, el registro y el diagnóstico; todavía no tiene ventana. Probado en el juego. Lo previsto está en [TODO.md](TODO.md).
 
 ## Requisitos
 
@@ -42,10 +42,17 @@ La carpeta `AddOns\AllRounderDev` puede ser un enlace a este repositorio para co
 
 Notas de cada versión en `docs/notas/` y cola de publicación en [docs/PUBLICACIONES.md](docs/PUBLICACIONES.md).
 
-## Autoría
+## Créditos y licencia
 
-WarCrafted: creador y único mantenedor.
+**AllRounder** está desarrollado y mantenido por **WarCrafted**, su creador y único mantenedor.
+Copyright (C) 2026 WarCrafted.
 
-## Licencia
+Licencia [WNCL-TP-1.0](LICENSE): puedes usarlo, estudiarlo, modificarlo y compartirlo gratis con fines no comerciales. Venderlo o cualquier uso comercial requiere permiso por escrito. Solo cubre el material propio; los componentes de terceros conservan su licencia. Es una licencia propia, no una licencia open source aprobada por la OSI.
 
-Pendiente de decidir (paso 0.2 de la hoja de ruta). Mientras tanto, todos los derechos reservados.
+Las copias y los forks deben conservar esta atribución y enlazar a https://github.com/warcrafted-server/AllRounder.
+
+Datos de juego de World of Warcraft (c) Blizzard Entertainment; proyecto no afiliado.
+
+### Material de terceros
+
+Este proyecto no contiene material de terceros.

@@ -10,6 +10,9 @@ def generar():
     lineas = (ROOT / "AllRounder.toc").read_text(encoding="utf-8").splitlines()
     salida = []
     for linea in lineas:
+        # Sin identificador de CurseForge para que su aplicación no actualice encima del repositorio.
+        if linea.startswith("## X-Curse-Project-ID:"):
+            continue
         if linea.startswith("## Title:"):
             linea = "## Title: AllRounder (dev)"
         elif linea.startswith("## Version:"):

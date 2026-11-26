@@ -9,10 +9,13 @@
 | Resumen (Summary) | Everything you need while levelling in one window: what to do now, where to get items, professions, dungeons and class help. |
 | Categoría principal | Quests & Leveling |
 | Categorías adicionales | Professions, Tooltip, Map & Minimap |
-| Licencia | Custom License: WNCL-TP-1.0 (texto del archivo LICENSE) |
+| Project ID | 1833875 |
+| Licencia | Custom License: WNCL-TP-1.0 (se pega el texto de [LICENSE](../LICENSE)) |
 | Código fuente | https://github.com/warcrafted-server/AllRounder |
 | Incidencias | https://github.com/warcrafted-server/AllRounder/issues |
 | Icono | docs/img/logo.png (400×400) |
+
+La versión de juego no se elige al crear el proyecto: va con cada archivo y el empaquetador la toma de `## Interface` del TOC.
 
 ## Descripción (se pega en CurseForge)
 
