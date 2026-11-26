@@ -5,4 +5,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | Versión | Commit | Qué trae | Probada en el juego | Publicada |
 |---|---|---|---|---|
 | 0.1.0 | 28459a5 | Esqueleto: comandos, registro y diagnóstico | sí (2026-11-27) | no |
-| 0.1.1 | (commit de la licencia) | Licencia e identificador de CurseForge | no hace falta | no |
+| 0.1.1 | 7a9e0d0 | Licencia e identificador de CurseForge | no hace falta | no |
