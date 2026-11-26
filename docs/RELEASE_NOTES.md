@@ -1,5 +1,9 @@
 # English
 
+## 0.1.2 (2026-11-27)
+
+- Internal: fixed a test that failed on a clean checkout.
+
 ## 0.1.1 (2026-11-27)
 
 - Added the WNCL-TP-1.0 license and the CurseForge project identifier.
@@ -9,6 +13,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.1.2 (2026-11-27)
+
+- Interno: corregida una prueba que fallaba en una copia limpia.
 
 ## 0.1.1 (2026-11-27)
 

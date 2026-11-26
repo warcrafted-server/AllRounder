@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.1.2] - 2026-11-27
+
+### Corregido
+- Las pruebas fallaban en una copia limpia del repositorio.
+
 ## [0.1.1] - 2026-11-27
 
 ### Añadido
