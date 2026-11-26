@@ -1,0 +1,17 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
+
+## [Sin publicar]
+
+## [0.1.0] - 2026-11-26
+
+### Añadido
+- Esqueleto del addon: comandos /ar y /allrounder, registro a disco y diagnóstico.
+- Herramientas de empaquetado, publicación y lectura del registro.
+
+## [0.0.1] - 2026-11-26
+
+### Añadido
+- Planificación de la fusión de Lorewake y Farm Advisor.
+- README, CHANGELOG, TODO y VERSION.

@@ -1,0 +1,17 @@
+package-as: AllRounder
+
+manual-changelog:
+  filename: docs/RELEASE_NOTES.md
+  markup-type: markdown
+
+ignore:
+  - docs
+  - tools
+  - tests
+  - dist
+  - .github
+  - TODO.md
+  - VERSION
+  - .gitignore
+  - AllRounderDev.toc
+  - .pkgmeta
