@@ -1,0 +1,72 @@
+local mock = dofile("tests/wowmock.lua")
+local AR = mock.loadAddon("AllRounderDev")
+mock.event("ADDON_LOADED", "AllRounderDev")
+
+local opportunities = {}
+for index = 1, 8 do
+    opportunities[#opportunities + 1] = {
+        id = "now-" .. index, kind = "quest", conf = "CJ", titleText = "Oportunidad " .. index,
+        reasons = { { "NOW_WHY" }, { "NOW_TRAVEL" } },
+        location = index == 1 and { mapID = 2, x = 0.4, y = 0.6 } or nil,
+    }
+end
+opportunities[#opportunities + 1] = {
+    id = "later-1", kind = "quest", conf = "CJ", titleText = "Más adelante",
+    level = { min = 20 }, reasons = { { "NOW_WHY" } },
+}
+AR.UI.Toggle()
+local module = AR.UI.Main.modules.now
+local list = module.list
+assert(list.empty:IsShown() == true)
+assert(list.empty.body.text == AR.L.NOW_EMPTY_BODY)
+
+AR.State.char.level = 10
+AR.Engine:Register("test-now", function() return opportunities end, "quest")
+AR.UI.Main:Refresh()
+local model = list.model
+assert(list.empty:IsShown() == false)
+assert(model.sections[1].title == AR.L.NOW_SECTION_NOW)
+assert(#model.sections[1].rows > 0 and model.sections[1].count == #model.sections[1].rows)
+assert(#model.sections[2].rows > 0)
+assert(model.sections[3].rows[1].meta == string.format(AR.L.NOW_LEVEL, 20))
+assert(model.sections[3].rows[1].dim == true)
+
+local first = model.sections[1].rows[1]
+local second = model.sections[1].rows[2]
+local secondWidget
+for _, row in ipairs(list.rows.used) do if row.data.title == second.title then secondWidget = row end end
+assert(secondWidget and secondWidget.onClick)
+secondWidget.onClick()
+assert(list.selectedKey == second.key)
+AR.UI.Main:Refresh()
+assert(list.selectedKey == second.key)
+assert(list.model.sections[1].rows[2].detail.blocks[1].text:find(AR.L.NOW_TRAVEL, 1, true))
+
+local routeRow = model.sections[1].rows[1]
+assert(routeRow.detail.buttons[1].text == AR.L.NOW_ROUTE)
+local marked
+AR.Waypoint.Mark = function(_, destination, opts)
+    marked = { destination = destination, opts = opts }
+end
+routeRow.detail.buttons[1].onClick()
+assert(marked.destination.mapID == 2 and marked.destination.x == 0.4 and marked.destination.y == 0.6)
+assert(marked.opts.openMap == true)
+assert(model.sections[3].rows[1].detail.buttons[1].text ~= AR.L.NOW_ROUTE)
+
+local frames = #mock.frames
+AR.UI.Main:Refresh()
+AR.UI.Main:Refresh()
+assert(#mock.frames == frames)
+
+local dismiss
+for _, row in ipairs(model.sections[1].rows) do
+    if row.key == "now-1" then dismiss = row.detail.buttons[2].onClick end
+end
+dismiss()
+for _, row in ipairs(list.model.sections[1].rows) do assert(row.key ~= "now-1") end
+
+local oldModel = list.model
+AR.State.inCombat = true
+AR.Engine:Register("test-combat", function() return opportunities end, "quest")
+assert(list.model == oldModel)
+assert(#mock.frames == frames)

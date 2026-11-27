@@ -6,6 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Añadido
 - Ventana principal con pestañas, estado del personaje y tema visual de Lorewake.
+- Lista con detalle reutilizable y pestaña Ahora con recomendaciones del motor.
 
 ## [0.3.0] - 2026-11-27
 
