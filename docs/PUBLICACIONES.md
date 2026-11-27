@@ -8,3 +8,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.1.1 | 7a9e0d0 | Licencia e identificador de CurseForge | no hace falta | no |
 | 0.1.2 | a1b87a9 | Interno: pruebas válidas en una copia limpia | no hace falta | no |
 | 0.2.0 | 41d7bc1 | Núcleo y lectura del personaje | sí (2026-11-27), fallos corregidos en 0.2.1 | no |
+| 0.2.1 | 863036d | Correcciones tras la prueba en el juego | no | no |
