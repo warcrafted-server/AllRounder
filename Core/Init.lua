@@ -30,8 +30,11 @@ local function command(input)
         say(visible and L.MINIMAP_ON or L.MINIMAP_OFF)
     elseif action == "reset" then
         if AR.MinimapButton then AR.MinimapButton:Reset() end
+        if AR.UI.Main then AR.UI.Main:ResetPosition() end
         say(L.MINIMAP_RESET)
-    elseif action == nil or action == "help" then help()
+    elseif action == "help" then help()
+    elseif action == nil then
+        if type(AR.UI.Toggle) == "function" then AR.UI.Toggle() else help() end
     else help() end
 end
 SLASH_ALLROUNDER1, SLASH_ALLROUNDER2 = "/ar", "/allrounder"

@@ -1,17 +1,73 @@
 local mock = { frames = {} }
 mock.prints = {}
 function print(message) mock.prints[#mock.prints + 1] = tostring(message) end
-function CreateFrame(_, name, parent)
-    local frame = { events = {}, scripts = {}, parent = parent, name = name }
+function CreateFrame(frameType, name, parent, template)
+    if template and mock.frameTemplatesUnavailable then error("unknown template: " .. template) end
+    local frame = { events = {}, scripts = {}, parent = parent, name = name, type = frameType, template = template, shown = true }
     function frame:SetScript(name, fn) self.script = fn end
     function frame:RegisterEvent(name) self.events[name] = true end
     function frame:UnregisterEvent(name) self.events[name] = nil end
     function frame:SetSize(width, height) self.width, self.height = width, height end
+    function frame:SetWidth(width) self.width = width end
+    function frame:SetHeight(height) self.height = height end
+    function frame:GetHeight() return self.height or 0 end
+    function frame:SetScale(value) self.scale = value end
+    function frame:SetResizable(value) self.resizable = value end
+    function frame:SetClampedToScreen(value) self.clamped = value end
+    function frame:SetMovable(value) self.movable = value end
+    function frame:EnableMouse(value) self.mouseEnabled = value end
+    function frame:StartMoving() self.moving = true end
+    function frame:StopMovingOrSizing() self.moving = false end
+    function frame:SetText(value) self.text = value end
+    function frame:GetText() return self.text end
+    function frame:SetChecked(value) self.checked = value end
+    function frame:GetChecked() return self.checked end
+    function frame:SetMinMaxValues(min, max) self.minimum, self.maximum = min, max end
+    function frame:SetValue(value) self.value = value end
+    function frame:SetStatusBarTexture(value) self.statusTexture = value end
+    function frame:SetColorTexture(...) self.color = { ... } end
+    function frame:SetVertexColor(...) self.color = { ... } end
+    function frame:SetTextColor(...) self.textColor = { ... } end
+    function frame:SetFontObject(value) self.font = value end
+    function frame:SetJustifyH(value) self.justifyH = value end
+    function frame:SetJustifyV(value) self.justifyV = value end
+    function frame:SetSpacing(value) self.spacing = value end
+    function frame:SetWordWrap(value) self.wrap = value end
+    function frame:SetAllPoints(value) self.allPoints = value end
+    function frame:SetBackdrop(value) self.backdrop = value end
+    function frame:SetBackdropColor(...) self.backdropColor = { ... } end
+    function frame:SetBackdropBorderColor(...) self.backdropBorder = { ... } end
+    function frame:SetNormalTexture(value) self.normalTexture = value end
+    function frame:SetHighlightTexture(value) self.highlightTexture = value end
+    function frame:SetPushedTexture(value) self.pushedTexture = value end
+    function frame:GetPoint() return unpack(self.point or {}) end
+    function frame:IsShown() return self.shown == true end
+    function frame:RegisterForClicks(...) self.clicks = { ... } end
+    function frame:SetParent(value) self.parent = value end
+    function frame:SetAlpha(value) self.alpha = value end
+    function frame:SetTexCoord(...) self.texCoord = { ... } end
+    function frame:SetDrawLayer(value) self.drawLayer = value end
+    function frame:SetEnabled(value) self.enabled = value end
     function frame:SetFrameStrata(value) self.strata = value end
     function frame:SetFrameLevel(value) self.level = value end
+    function frame:GetFrameLevel() return self.level or 1 end
+    function frame:SetID(value) self.id = value end
+    function frame:SetScrollChild(value) self.scrollChild = value end
+    function frame:EnableMouseWheel(value) self.mouseWheel = value end
+    function frame:GetVerticalScrollRange() return self.scrollRange or 0 end
+    function frame:GetVerticalScroll() return self.scroll or 0 end
+    function frame:SetVerticalScroll(value) self.scroll = value end
+    function frame:HookScript(name, fn)
+        local previous = self.scripts[name]
+        self:SetScript(name, function(...)
+            if previous then previous(...) end
+            fn(...)
+        end)
+    end
     function frame:RegisterForClicks(...) self.clicks = { ... } end
     function frame:RegisterForDrag(...) self.dragButtons = { ... } end
-    function frame:CreateTexture() return CreateFrame("Texture") end
+    function frame:CreateTexture(_, layer) local texture = CreateFrame("Texture", nil, self); texture.layer = layer; return texture end
+    function frame:CreateFontString(_, layer, font) assert(font == nil or type(font) == "string", "CreateFontString: la plantilla debe ser una cadena"); local text = CreateFrame("FontString", nil, self); text.layer, text.font = layer, font; return text end
     function frame:SetTexture(value) self.texture = value end
     function frame:SetPoint(...) self.point = { ... } end
     function frame:ClearAllPoints() self.point = nil end
@@ -31,9 +87,18 @@ function CreateFrame(_, name, parent)
         self.scripts[name] = fn
         setScript(self, name, fn)
     end
+    if template == "ButtonFrameTemplate" then
+        function frame:SetTitle(value) self.titleValue = value end
+        function frame:SetPortraitToAsset(value) self.portraitAsset = value end
+        frame.CloseButton = CreateFrame("Button", nil, frame)
+        frame.TitleContainer = CreateFrame("Frame", nil, frame)
+        frame.Inset = CreateFrame("Frame", nil, frame)
+    end
     mock.frames[#mock.frames + 1] = frame
+    if name then _G[name] = frame end
     return frame
 end
+UIParent = CreateFrame("Frame", "UIParent")
 Minimap = nil
 GameTooltip = {
     lines = {},
@@ -65,6 +130,7 @@ C_Timer = { queue = {} }
 function C_Timer.After(seconds, fn) C_Timer.queue[#C_Timer.queue + 1] = { seconds = seconds, fn = fn } end
 SLASH_OTHER1 = "/ar"
 function UnitClass() return "Mage", "MAGE" end
+LOCALIZED_CLASS_NAMES_MALE = { MAGE = "Mage" }
 function UnitLevel() return 10 end
 function UnitFactionGroup() return "Alliance" end
 function InCombatLockdown() return false end

@@ -15,7 +15,7 @@ assert(not AR.Settings:Set("test.choice", "c"))
 assert(AR.Settings:Set("test.amount", 5) and applied == 5 and changes == 2)
 assert(not AR.Settings:Set("test.amount", 6))
 local listed = AR.Settings:List()
-assert(listed[1].key == "general.debug" and listed[2].key == "general.minimap" and listed[3].key == "test.amount")
+assert(listed[1].key == "general.debug" and listed[2].key == "general.minimap" and listed[3].key == "general.scale" and listed[4].key == "test.amount")
 AllRounderDB.debug = true
 mock.event("ADDON_LOADED", "AllRounder")
 assert(AllRounderDB.settings.test.choice == "b")
