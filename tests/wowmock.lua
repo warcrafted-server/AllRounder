@@ -32,11 +32,33 @@ function GetXPExhaustion() return 0 end
 function IsResting() return false end
 function UnitRace() return "Human", "Human" end
 function GetMoney() return 0 end
-function GetTime() return 123 end
+mock.now = 123
+function GetTime() return mock.now end
 function GetRealZoneText() return "Unknown" end
 C_Map = { GetBestMapForUnit = function() return nil end }
 C_UnitAuras = { GetAuraDataByIndex = function() return nil end }
 function issecretvalue() return false end
+function GetProfessions() return nil end
+function GetProfessionInfo() return nil end
+function IsPlayerSpell() return nil end
+function IsSpellKnown() return nil end
+GetInventoryItemLink = function() return nil end
+GetInventoryItemID = function() return nil end
+C_SpellBook = { IsSpellKnown = function() return nil end }
+C_ClassTalents = { HasUnspentTalentPoints = function() return false end }
+C_Item = {
+    GetItemInfo = function() return nil end,
+    RequestLoadItemDataByID = function() end,
+    IsEquippableItem = function() return false end,
+    GetDetailedItemLevelInfo = function() return nil end,
+}
+C_TradeSkillUI = {
+    IsTradeSkillReady = function() return true end,
+    GetBaseProfessionInfo = function() return nil end,
+    GetAllRecipeIDs = function() return {} end,
+    GetRecipeInfo = function() return nil end,
+    GetRecipeSchematic = function() return nil end,
+}
 function mock.loadAddon(name)
     local AR = {}
     local files = {}

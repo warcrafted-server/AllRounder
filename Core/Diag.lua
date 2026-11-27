@@ -42,6 +42,17 @@ function AR.Diag:Run()
             if (tonumber(item.missing) or 0) > 0 then itemCount = itemCount + 1 end
         end
         for _ in pairs(state.auras or {}) do auraCount = auraCount + 1 end
+        local professions = {}
+        for _, profession in ipairs(state.professions or {}) do
+            professions[#professions + 1] = string.format("%s %s/%s (%s)", profession.name,
+                tostring(profession.rank), tostring(profession.maximum), tostring(profession.skillLine))
+        end
+        local scannedRecipes = 0
+        for _, entry in pairs(AllRounderCharDB and AllRounderCharDB.recipes or {}) do
+            if type(entry) == "table" and type(entry.scanned) == "number" then
+                scannedRecipes = scannedRecipes + entry.scanned
+            end
+        end
         saved.state = {
             level = state.char and state.char.level,
             class = state.char and state.char.class,
@@ -49,6 +60,10 @@ function AR.Diag:Run()
             quests = questCount,
             missingItems = itemCount,
             auras = auraCount,
+            professions = professions,
+            chest = AR.Gear and AR.Gear:Describe(5),
+            scannedRecipes = scannedRecipes,
+            unspentTalents = state.talents and state.talents.unspent,
         }
     end
     if AllRounderDB then AllRounderDB.diag = saved end

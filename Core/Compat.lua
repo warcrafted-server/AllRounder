@@ -29,6 +29,23 @@ AR.Compat = { capabilities = {
     "C_Spell.GetSpellName",
     "C_Spell.GetSpellInfo",
     "GetSpellInfo",
+    "GetProfessions",
+    "GetProfessionInfo",
+    "C_TradeSkillUI.GetAllRecipeIDs",
+    "C_TradeSkillUI.GetBaseProfessionInfo",
+    "C_TradeSkillUI.GetRecipeInfo",
+    "C_TradeSkillUI.GetRecipeSchematic",
+    "C_TradeSkillUI.IsTradeSkillReady",
+    "IsPlayerSpell",
+    "C_SpellBook.IsSpellKnown",
+    "IsSpellKnown",
+    "C_ClassTalents.HasUnspentTalentPoints",
+    "C_Item.GetItemInfo",
+    "C_Item.RequestLoadItemDataByID",
+    "C_Item.IsEquippableItem",
+    "C_Item.GetDetailedItemLevelInfo",
+    "GetInventoryItemLink",
+    "GetInventoryItemID",
 } }
 function AR.Compat:has(path)
     local value = _G

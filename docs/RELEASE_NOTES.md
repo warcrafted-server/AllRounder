@@ -4,6 +4,7 @@
 
 - Core: grouped events, modules enabled according to the client, and declarative settings.
 - Reads character, location, quests, and auras.
+- Reads professions and recipes, equipment, known spells, and talents.
 
 ## 0.1.2 (2026-11-27)
 
@@ -23,6 +24,7 @@
 
 - Núcleo: eventos agrupados, módulos que se activan según el cliente y ajustes declarativos.
 - Lectura del personaje, la ubicación, las misiones y las auras.
+- Lectura de profesiones y recetas, equipo, hechizos conocidos y talentos.
 
 ## 0.1.2 (2026-11-27)
 

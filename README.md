@@ -2,7 +2,7 @@
 
 Addon para **World of Warcraft Forever** que reúne en una sola ventana lo necesario para subir de nivel y prepararse: qué hacer ahora, dónde conseguir lo que te falta, cómo subir tus profesiones, mazmorras y guía de tu clase. Sustituye a Lorewake y Farm Advisor. Español e inglés.
 
-> **Estado: en desarrollo (0.1.2).** El addon carga con sus comandos, el registro y el diagnóstico; todavía no tiene ventana. Probado en el juego. Lo previsto está en [TODO.md](TODO.md).
+> **Estado: en desarrollo (0.2.0).** El addon carga con sus comandos, el registro y el diagnóstico, y ya lee tu personaje (misiones, profesiones, equipo y hechizos); todavía no tiene ventana. La 0.1.0 está probada en el juego; la 0.2.0, aún no. Lo previsto está en [TODO.md](TODO.md).
 
 ## Requisitos
 

@@ -26,3 +26,6 @@ State/Character.lua
 State/Location.lua
 State/Quests.lua
 State/Auras.lua
+State/Professions.lua
+State/Gear.lua
+State/Spells.lua
