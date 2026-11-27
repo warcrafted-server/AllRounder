@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.5.1] - 2026-11-27
+
+### Añadido
+- Datos generados desde wowdata incluidos en el addon: misiones, PNJ, libros de la biblioteca y niveles de zona.
+
+### Cambiado
+- El generador ya no publica los datos manuales de wowdata, cuya procedencia no está documentada; los hechizos de instructor se rehacen más adelante desde los datos del cliente.
+
 ## [0.5.0] - 2026-11-27
 
 ### Añadido

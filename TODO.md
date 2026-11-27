@@ -1,7 +1,8 @@
 # TODO
 
 ## Alta
-- Incluir en el paquete los datos generados cuando se confirme la procedencia de los datos manuales de wowdata (origen `forever`).
+- Aclarar la procedencia de los datos manuales de wowdata (`manual/*`, origen `forever`); sin eso no se publican (hechizos de instructor, requisitos y misiones de clase).
+- Regenerar los datos tras cada `/reload`: hoy el sniffer solo lo hace tras una actualización completa de wowdata.
 - Fase 2: primera versión publicable en CurseForge que sustituya a Lorewake y Farm Advisor.
 - Preparar en wowdata y en el sniffer los datos que necesita el addon.
 

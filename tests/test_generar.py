@@ -109,16 +109,17 @@ class GenerarTests(unittest.TestCase):
         quests = self.cargar("Quests.lua")["quests"]
         q10 = quests[10]
         self.assertEqual(q10["name"]["es"], "Misión")
-        self.assertEqual((q10["lvl"], q10["req"], q10["xp"], q10["next"]), (12, 8, 450, 11))
-        self.assertEqual(list(q10["prev"].values()), [9])
-        self.assertEqual(list(q10["excl"].values()), [12])
+        self.assertEqual((q10["lvl"], q10["xp"]), (12, 450))
+        for campo in ("req", "next", "prev", "excl"):
+            self.assertIsNone(q10[campo], f"{campo} es manual y no se publica")
         self.assertEqual(list(q10["choice"].values()), [1, 2])
         self.assertEqual(q10["o"], "juego")
         self.assertIsNone(quests[20]["xp"], "la XP de Questie no se publica")
         self.assertEqual(list(quests[30]["giver"].values()), [102])
+        self.assertIsNone(quests[30]["name"], "título manual")
         self.assertIsNone(quests[30]["turnin"], "la entrega de Questie no se publica")
-        self.assertEqual(quests[30]["o"], "forever")
-        self.assertEqual(list(quests[40]["classes"].values()), ["DRUID"])
+        self.assertEqual(quests[30]["o"], "wowhead")
+        self.assertIsNone(quests[40], "misión solo con datos manuales")
         self.assertIsNone(quests[50], "una misión solo con datos externos no entra")
 
         npcs = self.cargar("Npcs.lua")["npcs"]
@@ -128,11 +129,7 @@ class GenerarTests(unittest.TestCase):
         self.assertIsNone(npcs[101]["pos"], "zona sin mapa: punto descartado")
         self.assertIsNone(npcs[103], "PNJ citado solo por Questie")
 
-        spells = self.cargar("ClassSpells.lua")["classSpells"]
-        druida = spells["DRUID"]
-        self.assertEqual((druida[1]["id"], druida[2]["id"]), (5185, 774))
-        self.assertEqual((druida[2]["cost"], druida[2]["rank"]), (90, 1))
-        self.assertIsNone(spells["MAGE"], "hechizos de origen Questie")
+        self.assertFalse((self.salida / "ClassSpells.lua").exists(), "hechizos de instructor: solo fuente manual")
 
         books = self.cargar("Books.lua")["books"]
         self.assertEqual(books[500]["name"]["es"], "Libro uno")
@@ -149,11 +146,10 @@ class GenerarTests(unittest.TestCase):
 
         huecos = json.loads((self.informe / "huecos.json").read_text(encoding="utf-8"))
         tipos = {(h["tipo"], h["id"]) for h in huecos}
-        self.assertIn(("mision_dador", 40), tipos)
         self.assertIn(("npc_pos", 101), tipos)
         self.assertIn(("libro_pos", 502), tipos)
         self.assertIn(("zona_mapa", 777), tipos)
-        self.assertEqual(huecos[0]["tipo"], "mision_dador")
+        self.assertEqual(huecos[0]["tipo"], "npc_pos")
         for hueco in huecos:
             self.assertEqual(set(hueco), {"tipo", "id", "zona", "motivo"})
         self.assertTrue((self.informe / "informe-datos.md").exists())
@@ -165,7 +161,7 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual((self.salida / "Quests.lua").read_text(encoding="utf-8"), primero)
 
         conexion = sqlite3.connect(self.db)
-        conexion.executescript("DELETE FROM obs_wdc_quest; DELETE FROM obs_quest; DELETE FROM man_mision_es;")
+        conexion.executescript("DELETE FROM obs_wdc_quest; DELETE FROM obs_quest; DELETE FROM v_mision_npc;")
         conexion.commit()
         conexion.close()
         self.assertEqual(self.generar(), 1)

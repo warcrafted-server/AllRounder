@@ -4,7 +4,7 @@
 
 ## Reglas comunes
 
-- **Fuentes publicables** (constante `FUENTES_PUBLICABLES` del generador): `db2`, `juego`, `forever` (correcciones manuales de wowdata), `wowhead` (solo hechos) y `deducido`. **Nunca** `questie` ni `externa`: lo que falte lo consulta el addon en vivo al Questie instalado.
+- **Fuentes publicables** (constante `FUENTES_PUBLICABLES` del generador): `db2`, `juego`, `wowhead` (solo hechos) y `deducido`. **Nunca** `questie` ni `externa`: lo que falte lo consulta el addon en vivo al Questie instalado. **Tampoco `forever`** (tablas `man_*` de wowdata): según la consulta del 2026-11-27 no tienen procedencia ni permiso de redistribución documentados. Las filas de abajo que citan `man_*` quedan vacías mientras sea así.
 - **Campo a campo.** Las vistas de wowdata rellenan un campo con una fuente inferior aunque la fila diga `origen = 'juego'`. Por eso cada campo se lee de las tablas o vistas indicadas abajo, en ese orden, y solo de fuentes publicables. Si la tabla indicada no existe, el campo queda vacío y se anota en el informe; el generador no busca otra fuente por su cuenta.
 - **Vistas `ar_`**: si falta una, se usa su `v_` y se anota en el informe; si tampoco existe, la tabla no se genera y se conserva el archivo anterior.
 - **Coordenadas**: wowdata da `zona_id` (AreaTable) y `x`, `y` en 0-100. Se publican como `{ m = uiMapID, x, y }` con `x`, `y` en **0-1** redondeados a 3 decimales. `uiMapID` sale de `ext_area_to_uimap` (`area_id` → `ui_map_id`; es una correspondencia de identificadores, no se publica). Una zona sin correspondencia descarta el punto y genera un hueco.
@@ -45,7 +45,10 @@ Clave: `npcID`. Solo los PNJ que usa otra tabla generada (dadores, entregas).
 | `name` | `{ es, en }` | es: `obs_wdc_npc.nombre`; en: no hay fuente publicable (se deja vacío) |
 | `pos` | lista de `{ m, x, y }`, máximo 5 por PNJ | `ar_v_npc_pos` con `origen` en (`juego`, `wowhead`); dentro de cada zona, la fuente que da la vista |
 
-### `AR.Data.classSpells` (`Data/Generated/ClassSpells.lua`)
+### `AR.Data.classSpells` (`Data/Generated/ClassSpells.lua`) — aplazada
+
+No se genera: su única fuente es manual (`forever`). El paso 2.1 la rehace desde DB2 (`SkillLineAbility`, como hacía Lorewake), sin coste. Diseño previsto:
+
 
 Clave: token de clase. Lista ordenada por nivel e id de hechizos del instructor, sin repetir `spell_id` (si varios instructores difieren en coste, el menor).
 
@@ -71,5 +74,5 @@ Clave: `uiMapID`. `{ min, max, faction = "Alliance"|"Horde"|nil, dungeon = true|
 ## En el addon
 
 - `Data/Data.lua` crea `AR.Data = AR.Data or {}` y ofrece `AR.Data:Name(entry)` (nombre en el idioma activo con respaldo al otro) y `AR.Data:Info()` (entradas cargadas de cada tabla, para `/ar diag`).
-- En el TOC: `Data/Data.lua` tras `Core/` y antes de `State/`; los `Data/Generated/*.lua` van a continuación **cuando se confirme la procedencia del origen `forever`** (hasta entonces no se versionan ni se cargan).
+- En el TOC: `Data/Data.lua` tras `Core/` y antes de `State/`, y a continuación los `Data/Generated/*.lua`.
 - Sin archivos generados, el addon carga igual (tablas vacías) y lo dice en `/ar diag`.

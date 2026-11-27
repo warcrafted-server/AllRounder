@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WOWDATA = Path(r"C:\Users\msanc\Documents\Projectes\Wow\wowdata")
-FUENTES_PUBLICABLES = ("db2", "juego", "forever", "wowhead", "deducido")
+# Sin "forever": las tablas man_* de wowdata no tienen procedencia ni permiso de redistribución documentados.
+FUENTES_PUBLICABLES = ("db2", "juego", "wowhead", "deducido")
 TOPE_HUECOS = 1500
 ORDEN_HUECOS = ("mision_dador", "npc_pos", "libro_pos", "zona_mapa")
 CAIDA_MAXIMA = 0.20
@@ -203,13 +204,13 @@ class Generador:
 
         def poner(quest, campo, valor, fuente):
             quest = entero(quest)
-            if quest and valor not in (None, "") and campo not in datos[quest]:
+            if quest and publicable(fuente) and valor not in (None, "") and campo not in datos[quest]:
                 datos[quest][campo] = valor
                 fuentes[quest].add(fuente)
 
         def agregar(quest, campo, valor, fuente):
             quest, valor = entero(quest), entero(valor)
-            if quest and valor:
+            if quest and valor and publicable(fuente):
                 lista = datos[quest].setdefault(campo, [])
                 if valor not in lista:
                     lista.append(valor)
@@ -231,7 +232,7 @@ class Generador:
             poner(fila["quest_id"], "xp", entero(fila["xp"]), "juego")
         for fila in self.f.filas("man_mision_clase", ["quest_id", "clase_id"]):
             token = self.clases().get(entero(fila["clase_id"]))
-            if token and entero(fila["quest_id"]):
+            if token and entero(fila["quest_id"]) and publicable("forever"):
                 lista = datos[entero(fila["quest_id"])].setdefault("classes", [])
                 if token not in lista:
                     lista.append(token)
@@ -416,8 +417,9 @@ class Generador:
 
     def tablas(self):
         # El orden importa: npcs usa los PNJ que citan las misiones.
+        # class_spells queda fuera: su única fuente es manual; el paso 2.1 la sustituye por una de DB2.
         return (("quests", "Quests.lua", self.quests), ("npcs", "Npcs.lua", self.npcs),
-                ("classSpells", "ClassSpells.lua", self.class_spells), ("books", "Books.lua", self.books),
+                ("books", "Books.lua", self.books),
                 ("zones", "Zones.lua", self.zones))
 
 

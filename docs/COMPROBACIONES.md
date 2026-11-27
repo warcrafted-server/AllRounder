@@ -69,3 +69,8 @@ Capturas:
 Comprobado el 2026-11-27.
 
 - [x] El engranaje abre y cierra los ajustes.
+
+## 0.5.1
+
+- [ ] Carga sin errores.
+- [ ] `/ar diag` y `/reload`: el diagnóstico cuenta misiones, PNJ, libros y zonas.
