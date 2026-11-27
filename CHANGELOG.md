@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-11-27
+
+### Añadido
+- Motor de recomendaciones que ordena lo que merece la pena hacer.
+
 ## [0.2.1] - 2026-11-27
 
 ### Corregido

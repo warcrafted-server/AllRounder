@@ -34,6 +34,7 @@ function AR.Diag:Run()
     local saved = { t = type(time) == "function" and time() or 0, version = version, addon = ADDON,
         client = { version = clientVersion or "unknown", build = build or "unknown", interface = interface or "unknown" }, locale = locale,
         character = { class = class or classFile or "unknown", level = level, faction = faction }, capabilities = caps, addons = addons, conflicts = conflicts, errors = errors, modules = AR.Modules:Status() }
+    if AR.Engine then saved.engine = AR.Engine:Diagnostics() end
     local state = AR.State
     if type(state) == "table" then
         local questCount, itemCount, auraCount = 0, 0, 0

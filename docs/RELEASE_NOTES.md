@@ -1,5 +1,9 @@
 # English
 
+## 0.3.0 (2026-11-27)
+
+- Recommendation engine that ranks worthwhile activities.
+
 ## 0.2.1 (2026-11-27)
 
 - A recipe list that is not loaded yet is no longer saved.
@@ -24,6 +28,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.3.0 (2026-11-27)
+
+- Motor de recomendaciones que ordena lo que merece la pena hacer.
 
 ## 0.2.1 (2026-11-27)
 
