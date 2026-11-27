@@ -1,21 +1,10 @@
 local ADDON, AR = ...
 AllRounder = AR
-AR.Events = { handlers = {} }
 local function say(message)
     if type(DEFAULT_CHAT_FRAME) == "table" and type(DEFAULT_CHAT_FRAME.AddMessage) == "function" then
         DEFAULT_CHAT_FRAME:AddMessage("|cff80d0ffAllRounder:|r " .. tostring(message))
     elseif type(print) == "function" then print("AllRounder: " .. tostring(message)) end
 end
-function AR.Events:On(event, handler)
-    self.handlers[event] = self.handlers[event] or {}
-    self.handlers[event][#self.handlers[event] + 1] = AR.Log:Wrap("Events:" .. event, handler)
-    local ok, err = pcall(self.frame.RegisterEvent, self.frame, event)
-    if not ok then AR.Log:Warn("Events", "No se pudo registrar", event, err) end
-end
-AR.Events.frame = CreateFrame("Frame")
-AR.Events.frame:SetScript("OnEvent", function(_, event, ...)
-    for _, handler in ipairs(AR.Events.handlers[event] or {}) do handler(event, ...) end
-end)
 local L = AR.L
 local function help() say(L.HELP) end
 local function command(input)
@@ -29,9 +18,9 @@ local function command(input)
         say(string.format(L.VERSION, version, build or "unknown"))
     elseif action == "log" then
         local mode = words[2]
-        if mode == "on" then AllRounderDB.debug = true; say(L.LOG_ON)
-        elseif mode == "off" then AllRounderDB.debug = false; say(L.LOG_OFF)
-        elseif mode == "status" then say(string.format(L.LOG_STATUS, AllRounderDB.debug and L.LOG_ENABLED or L.LOG_DISABLED))
+        if mode == "on" then AR.Settings:Set("general.debug", true); say(L.LOG_ON)
+        elseif mode == "off" then AR.Settings:Set("general.debug", false); say(L.LOG_OFF)
+        elseif mode == "status" then say(string.format(L.LOG_STATUS, AR.Settings:Get("general.debug") and L.LOG_ENABLED or L.LOG_DISABLED))
         elseif mode == "clear" then AllRounderDB.log = {}; AR.Log.pending = {}; say(L.LOG_CLEAR)
         else help() end
     elseif action == "diag" then AR.Diag:Run(); say(L.DIAG_SAVED)
@@ -46,6 +35,13 @@ local function initialize(_, loadedName)
     if loadedName ~= ADDON then return end
     AllRounderDB = AllRounderDB or {}
     AllRounderDB.log = AllRounderDB.log or {}
+    local settings = AllRounderDB.settings
+    local general = type(settings) == "table" and settings.general
+    if AllRounderDB.debug ~= nil and (type(general) ~= "table" or general.debug == nil) then
+        AR.Settings:Set("general.debug", AllRounderDB.debug)
+    end
+    AllRounderDB.debug = nil
+    AllRounderDB.settings = AllRounderDB.settings or {}
     AllRounderCharDB = AllRounderCharDB or {}
     AR.Log:Flush()
     local locale = type(GetLocale) == "function" and GetLocale() or "enUS"

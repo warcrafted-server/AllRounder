@@ -15,7 +15,7 @@ function AR.Diag:Run()
     local level = type(UnitLevel) == "function" and UnitLevel("player") or nil
     local faction = type(UnitFactionGroup) == "function" and UnitFactionGroup("player") or nil
     local caps = {}
-    for name in pairs({ ["C_Timer.After"]=true, ["C_AddOns.GetAddOnMetadata"]=true, ["C_QuestLog.GetInfo"]=true, ["C_Map.GetBestMapForUnit"]=true, ["C_Map.SetUserWaypoint"]=true, ["C_Container.GetContainerNumSlots"]=true, ["C_UnitAuras.GetAuraDataByIndex"]=true, ["C_TradeSkillUI.GetRecipeInfo"]=true, issecretvalue=true, InCombatLockdown=true }) do caps[name] = AR.Compat:has(name) end
+    for _, name in ipairs(AR.Compat.capabilities) do caps[name] = AR.Compat:has(name) end
     local addons = {}
     for _, name in ipairs({ "TomTom", "QuestieDB", "Questie", "Lorewake", "FarmAdvisor", "ForeverDungeonJournal" }) do
         local loaded = false
@@ -33,7 +33,7 @@ function AR.Diag:Run()
     while #errors > 20 do table.remove(errors, 1) end
     local saved = { t = type(time) == "function" and time() or 0, version = version, addon = ADDON,
         client = { version = clientVersion or "unknown", build = build or "unknown", interface = interface or "unknown" }, locale = locale,
-        character = { class = class or classFile or "unknown", level = level, faction = faction }, capabilities = caps, addons = addons, conflicts = conflicts, errors = errors }
+        character = { class = class or classFile or "unknown", level = level, faction = faction }, capabilities = caps, addons = addons, conflicts = conflicts, errors = errors, modules = AR.Modules:Status() }
     if AllRounderDB then AllRounderDB.diag = saved end
     return saved
 end

@@ -7,7 +7,7 @@ local function join(...)
     return table.concat(out, " ")
 end
 local function store(self, lvl, mod, msg)
-    if lvl == "debug" and not (AllRounderDB and AllRounderDB.debug) then return end
+    if lvl == "debug" and not (AR.Settings and AR.Settings:Get("general.debug")) then return end
     local entry = { t = now(), lvl = lvl, mod = tostring(mod or "Core"), msg = msg }
     local target = AllRounderDB and AllRounderDB.log or self.pending
     target[#target + 1] = entry

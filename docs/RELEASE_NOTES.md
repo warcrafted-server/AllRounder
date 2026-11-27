@@ -1,5 +1,9 @@
 # English
 
+## 0.2.0 (2026-11-27)
+
+- Core: grouped events, modules enabled according to the client, and declarative settings.
+
 ## 0.1.2 (2026-11-27)
 
 - Internal: fixed a test that failed on a clean checkout.
@@ -13,6 +17,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.2.0 (2026-11-27)
+
+- Núcleo: eventos agrupados, módulos que se activan según el cliente y ajustes declarativos.
 
 ## 0.1.2 (2026-11-27)
 
