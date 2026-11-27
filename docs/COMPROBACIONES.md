@@ -28,3 +28,15 @@ Comprobado el 2026-11-27.
 
 - [x] El registro no muestra avisos nuevos.
 - [x] Con el segundo personaje, al abrir Cocina se leen sus recetas.
+
+## 0.3.0
+
+Con AllRounderDev activado:
+
+- [ ] Carga sin errores.
+- [ ] El botón del minimapa aparece abajo a la izquierda sin tapar otros botones.
+- [ ] Se arrastra alrededor del minimapa y conserva el sitio tras `/reload`.
+- [ ] Al pasar el ratón muestra el nombre y qué hace cada clic.
+- [ ] Clic izquierdo y derecho muestran la ayuda (la ventana aún no existe).
+- [ ] `/ar minimap` lo oculta y lo muestra; `/ar reset` lo recoloca.
+

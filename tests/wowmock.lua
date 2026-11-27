@@ -1,13 +1,55 @@
 local mock = { frames = {} }
 mock.prints = {}
 function print(message) mock.prints[#mock.prints + 1] = tostring(message) end
-function CreateFrame()
-    local frame = { events = {} }
+function CreateFrame(_, name, parent)
+    local frame = { events = {}, scripts = {}, parent = parent, name = name }
     function frame:SetScript(name, fn) self.script = fn end
     function frame:RegisterEvent(name) self.events[name] = true end
     function frame:UnregisterEvent(name) self.events[name] = nil end
+    function frame:SetSize(width, height) self.width, self.height = width, height end
+    function frame:SetFrameStrata(value) self.strata = value end
+    function frame:SetFrameLevel(value) self.level = value end
+    function frame:RegisterForClicks(...) self.clicks = { ... } end
+    function frame:RegisterForDrag(...) self.dragButtons = { ... } end
+    function frame:CreateTexture() return CreateFrame("Texture") end
+    function frame:SetTexture(value) self.texture = value end
+    function frame:SetPoint(...) self.point = { ... } end
+    function frame:ClearAllPoints() self.point = nil end
+    function frame:SetBlendMode(value) self.blend = value end
+    function frame:Show() self.shown = true end
+    function frame:Hide() self.shown = false end
+    function frame:GetWidth() return self.width or 150 end
+    function frame:GetCenter() return self.centerX or 0, self.centerY or 0 end
+    function frame:GetEffectiveScale() return 1 end
+    function frame:RunScript(name, ...)
+        if self.scripts[name] then
+            self.scripts[name](self, ...)
+        end
+    end
+    local setScript = frame.SetScript
+    function frame:SetScript(name, fn)
+        self.scripts[name] = fn
+        setScript(self, name, fn)
+    end
     mock.frames[#mock.frames + 1] = frame
     return frame
+end
+Minimap = nil
+GameTooltip = {
+    lines = {},
+    SetOwner = function(self, owner) self.owner = owner end,
+    AddLine = function(self, line) self.lines[#self.lines + 1] = line end,
+    Show = function(self) self.shown = true end,
+    Hide = function(self) self.shown = false end,
+}
+function GetCursorPosition() return mock.cursorX or 0, mock.cursorY or 0 end
+function mock.setupMinimap()
+    Minimap = CreateFrame("Frame")
+    Minimap.width = 150
+    Minimap.height = 150
+    Minimap.centerX = 100
+    Minimap.centerY = 100
+    return Minimap
 end
 DEFAULT_CHAT_FRAME = { messages = {} }
 function DEFAULT_CHAT_FRAME:AddMessage(message) self.messages[#self.messages + 1] = message end

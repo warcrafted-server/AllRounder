@@ -1,10 +1,13 @@
 local ADDON, AR = ...
 AR.L._enUS = {
-    HELP = "Commands: /ar version | log on|off|status|clear | diag | help",
+    HELP = "Commands: /ar version | log on|off|status|clear | diag | minimap | reset | help",
     VERSION = "AllRounder version %s (build %s)",
     LOG_ON = "Debug logging enabled.", LOG_OFF = "Debug logging disabled.",
     LOG_STATUS = "Debug logging is %s.", LOG_CLEAR = "Log cleared.", DEBUG = "Debug logging",
     LOG_ENABLED = "enabled", LOG_DISABLED = "disabled", DIAG_SAVED = "Diagnostics saved. Use /reload to write them to disk.",
+    MINIMAP = "Show minimap button", MINIMAP_ON = "Minimap button shown.", MINIMAP_OFF = "Minimap button hidden.",
+    MINIMAP_LEFT = "Left-click: open AllRounder", MINIMAP_RIGHT = "Right-click: open settings",
+    MINIMAP_NONE = "No recommendations yet.", MINIMAP_RESET = "Minimap button position reset.",
     GEAR_SLOT_HEAD = "Head", GEAR_SLOT_NECK = "Neck", GEAR_SLOT_SHOULDER = "Shoulder",
     GEAR_SLOT_CHEST = "Chest", GEAR_SLOT_WAIST = "Waist", GEAR_SLOT_LEGS = "Legs",
     GEAR_SLOT_FEET = "Feet", GEAR_SLOT_WRIST = "Wrist", GEAR_SLOT_HAND = "Hands",

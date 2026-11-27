@@ -24,13 +24,32 @@ local function command(input)
         elseif mode == "clear" then AllRounderDB.log = {}; AR.Log.pending = {}; say(L.LOG_CLEAR)
         else help() end
     elseif action == "diag" then AR.Diag:Run(); say(L.DIAG_SAVED)
+    elseif action == "minimap" then
+        local visible = not AR.Settings:Get("general.minimap")
+        AR.Settings:Set("general.minimap", visible)
+        say(visible and L.MINIMAP_ON or L.MINIMAP_OFF)
+    elseif action == "reset" then
+        if AR.MinimapButton then AR.MinimapButton:Reset() end
+        say(L.MINIMAP_RESET)
     elseif action == nil or action == "help" then help()
     else help() end
 end
 SLASH_ALLROUNDER1, SLASH_ALLROUNDER2 = "/ar", "/allrounder"
 SlashCmdList = SlashCmdList or {}
 SlashCmdList.ALLROUNDER = AR.Log:Wrap("Commands", command)
-AllRounder_OnCompartmentClick = function() help() end
+AllRounder_OnCompartmentClick = function()
+    if AR.Compat:has("InCombatLockdown") then
+        local ok, locked = AR.Compat:call(InCombatLockdown)
+        if ok and locked then
+            return
+        end
+    end
+    if type(AR.UI) == "table" and type(AR.UI.Toggle) == "function" then
+        AR.UI.Toggle()
+    else
+        help()
+    end
+end
 local function initialize(_, loadedName)
     if loadedName ~= ADDON then return end
     AllRounderDB = AllRounderDB or {}

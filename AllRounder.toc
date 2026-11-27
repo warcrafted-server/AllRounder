@@ -33,3 +33,4 @@ Engine/Weights.lua
 Engine/Engine.lua
 UI/Waypoint.lua
 UI/Travel.lua
+UI/MinimapButton.lua

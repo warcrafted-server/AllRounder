@@ -54,6 +54,8 @@ AR.Compat = { capabilities = {
     "C_Item.RequestLoadItemDataByID",
     "C_Item.IsEquippableItem",
     "C_Item.GetDetailedItemLevelInfo",
+    "CreateFrame",
+    "GetCursorPosition",
     "GetInventoryItemLink",
     "GetInventoryItemID",
 } }

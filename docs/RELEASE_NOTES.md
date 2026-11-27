@@ -4,6 +4,7 @@
 
 - Recommendation engine that ranks worthwhile activities.
 - Mark destinations in TomTom or on the in-game map, with directions to other zones.
+- Minimap button with the top three recommendations and the /ar minimap and /ar reset commands.
 
 ## 0.2.1 (2026-11-27)
 
@@ -34,6 +35,7 @@
 
 - Motor de recomendaciones que ordena lo que merece la pena hacer.
 - Marcar destinos en TomTom o en el mapa del juego, con cómo llegar a otras zonas.
+- Botón del minimapa con las tres recomendaciones principales y los comandos /ar minimap y /ar reset.
 
 ## 0.2.1 (2026-11-27)
 

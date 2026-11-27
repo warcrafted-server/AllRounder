@@ -32,6 +32,12 @@ en = re.search(r"AR\.L\._enUS\s*=\s*\{(.*?)\n\}", (root / "Locales/enUS.lua").re
 es = re.search(r"AR\.L\._esES\s*=\s*\{(.*?)\n\}", (root / "Locales/esES.lua").read_text(encoding="utf-8"), re.S).group(1)
 keys = lambda body: set(re.findall(r"\b([A-Z][A-Z0-9_]*)\s*=", body))
 assert keys(en) == keys(es), (keys(en) - keys(es), keys(es) - keys(en))
+for path in list(root.rglob("*.lua")) + list(root.rglob("*.md")):
+    partes = path.relative_to(root).parts
+    if partes[0] == "dist" or any(parte.startswith(".") for parte in partes):
+        continue
+    texto = path.read_text(encoding="utf-8")
+    assert "Ã" not in texto and "�" not in texto, f"Acentos mal codificados en {path.relative_to(root).as_posix()}"
 allowed = {"AllRounder", "AllRounderDB", "AllRounderCharDB", "AllRounder_OnCompartmentClick", "SLASH_ALLROUNDER1", "SLASH_ALLROUNDER2", "SlashCmdList"}
 test_files = sorted((root / "tests").glob("test_*.lua"))
 assert test_files, "No hay tests/test_*.lua"

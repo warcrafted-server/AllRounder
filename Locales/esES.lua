@@ -1,10 +1,13 @@
 local ADDON, AR = ...
 AR.L._esES = {
-    HELP = "Comandos: /ar version | log on|off|status|clear | diag | help",
+    HELP = "Comandos: /ar version | log on|off|status|clear | diag | minimap | reset | help",
     VERSION = "AllRounder versión %s (compilación %s)",
     LOG_ON = "Registro de depuración activado.", LOG_OFF = "Registro de depuración desactivado.",
     LOG_STATUS = "El registro de depuración está %s.", LOG_CLEAR = "Registro borrado.", DEBUG = "Registro de depuración",
     LOG_ENABLED = "activado", LOG_DISABLED = "desactivado", DIAG_SAVED = "Diagnóstico guardado. Usa /reload para escribirlo en disco.",
+    MINIMAP = "Mostrar botón del minimapa", MINIMAP_ON = "Botón del minimapa mostrado.", MINIMAP_OFF = "Botón del minimapa oculto.",
+    MINIMAP_LEFT = "Clic izquierdo: abrir AllRounder", MINIMAP_RIGHT = "Clic derecho: abrir ajustes",
+    MINIMAP_NONE = "Aún no hay recomendaciones.", MINIMAP_RESET = "Posición del botón del minimapa restablecida.",
     GEAR_SLOT_HEAD = "Cabeza", GEAR_SLOT_NECK = "Cuello", GEAR_SLOT_SHOULDER = "Hombros",
     GEAR_SLOT_CHEST = "Torso", GEAR_SLOT_WAIST = "Cintura", GEAR_SLOT_LEGS = "Piernas",
     GEAR_SLOT_FEET = "Pies", GEAR_SLOT_WRIST = "Muñecas", GEAR_SLOT_HAND = "Manos",
