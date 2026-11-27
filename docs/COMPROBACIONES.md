@@ -24,5 +24,7 @@ Con AllRounderDev activado:
 
 ## 0.2.1
 
-- [ ] El registro no muestra avisos nuevos.
-- [ ] Con el segundo personaje, al abrir Cocina se leen sus recetas.
+Comprobado el 2026-11-27.
+
+- [x] El registro no muestra avisos nuevos.
+- [x] Con el segundo personaje, al abrir Cocina se leen sus recetas.
