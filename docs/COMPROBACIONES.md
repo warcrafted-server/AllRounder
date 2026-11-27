@@ -72,5 +72,7 @@ Comprobado el 2026-11-27.
 
 ## 0.5.1
 
-- [ ] Carga sin errores.
-- [ ] `/ar diag` y `/reload`: el diagnóstico cuenta misiones, PNJ, libros y zonas.
+Comprobado el 2026-11-27.
+
+- [x] Carga sin errores.
+- [x] `/ar diag` y `/reload`: el diagnóstico cuenta misiones, PNJ, libros y zonas.
