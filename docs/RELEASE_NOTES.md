@@ -1,5 +1,27 @@
 # English
 
+## 0.6.0 (2026-11-27)
+
+- AllRounder is now licensed under the GPL-3.0-or-later. Earlier versions keep their license.
+
+## 0.5.1 (2026-11-27)
+
+- Quest, NPC, library book and zone level data is now included in the addon. The tabs will use it in the next updates.
+
+## 0.5.0 (2026-11-27)
+
+- Groundwork for the in-game data (quests, trainers, library books and zone levels). It will show up in the tabs in the next updates.
+
+## 0.4.1 (2026-11-27)
+
+- Fixed: the gear button on the window now opens Settings.
+
+## 0.4.0 (2026-11-27)
+
+- Open the AllRounder window with five tabs, character status and recommendations in Now.
+- Choose the interface language and window scale, manage the minimap button, and reposition the windows from Settings.
+- The other tabs are still being built.
+
 ## 0.3.0 (2026-11-27)
 
 - Recommendation engine that ranks worthwhile activities.
@@ -30,6 +52,28 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.6.0 (2026-11-27)
+
+- AllRounder pasa a la licencia GPL-3.0-or-later. Las versiones anteriores conservan la suya.
+
+## 0.5.1 (2026-11-27)
+
+- El addon ya incluye los datos de misiones, PNJ, libros de la biblioteca y niveles de zona. Las pestañas los usarán en las próximas actualizaciones.
+
+## 0.5.0 (2026-11-27)
+
+- Base para los datos del juego (misiones, instructores, libros de la biblioteca y niveles de zona). Se verán en las pestañas en las próximas actualizaciones.
+
+## 0.4.1 (2026-11-27)
+
+- Corregido: el engranaje de la ventana ya abre los ajustes.
+
+## 0.4.0 (2026-11-27)
+
+- Abre la ventana de AllRounder con cinco pestañas, el estado del personaje y recomendaciones en Ahora.
+- Elige el idioma y la escala, controla el botón del minimapa y recoloca las ventanas desde Ajustes.
+- Las demás pestañas siguen en desarrollo.
 
 ## 0.3.0 (2026-11-27)
 

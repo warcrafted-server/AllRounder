@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-11-27
+
+### Cambiado
+- La licencia pasa de WNCL-TP-1.0 a GPL-3.0-or-later, para poder incluir datos de misiones de Questie (GPL-3.0). Las versiones anteriores conservan su licencia.
+
 ## [0.5.1] - 2026-11-27
 
 ### Añadido

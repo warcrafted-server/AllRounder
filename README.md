@@ -53,12 +53,16 @@ Notas de cada versión en `docs/notas/` y cola de publicación en [docs/PUBLICAC
 **AllRounder** está desarrollado y mantenido por **WarCrafted**, su creador y único mantenedor.
 Copyright (C) 2026 WarCrafted.
 
-Licencia [WNCL-TP-1.0](LICENSE): puedes usarlo, estudiarlo, modificarlo y compartirlo gratis con fines no comerciales. Venderlo o cualquier uso comercial requiere permiso por escrito. Solo cubre el material propio; los componentes de terceros conservan su licencia. Es una licencia propia, no una licencia open source aprobada por la OSI.
+Licencia [GPL-3.0-or-later](LICENSE): puedes usarlo, estudiarlo, modificarlo y compartirlo, también con fines comerciales, siempre que las copias y las versiones modificadas se distribuyan con la misma licencia, con su código fuente y conservando los avisos de copyright. Se ofrece sin ninguna garantía.
 
-Las copias y los forks deben conservar esta atribución y enlazar a https://github.com/warcrafted-server/AllRounder.
+Las copias deben conservar los avisos de copyright y de licencia. Repositorio original: https://github.com/warcrafted-server/AllRounder.
 
 Datos de juego de World of Warcraft (c) Blizzard Entertainment; proyecto no afiliado.
 
 ### Material de terceros
 
-Este proyecto no contiene material de terceros.
+| Componente | Autor | Licencia | Enlace |
+| --- | --- | --- | --- |
+| Datos de misiones (requisitos y cadenas), cuando se incluyan | Equipo y colaboradores de Questie | GPL-3.0 (ver su `LICENSE.md`) | https://github.com/Questie/Questie |
+
+El nombre y el logo de Questie no forman parte de este proyecto.

@@ -10,7 +10,7 @@
 | Categoría principal | Quests & Leveling |
 | Categorías adicionales | Professions, Tooltip, Map & Minimap |
 | Project ID | 1833875 |
-| Licencia | Custom License: WNCL-TP-1.0 (se pega el texto de [LICENSE](../LICENSE)) |
+| Licencia | GNU General Public License version 3 (GPLv3) |
 | Código fuente | https://github.com/warcrafted-server/AllRounder |
 | Incidencias | https://github.com/warcrafted-server/AllRounder/issues |
 | Icono | docs/img/logo.png (400×400) |
