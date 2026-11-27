@@ -99,6 +99,7 @@ function CreateFrame(frameType, name, parent, template)
     return frame
 end
 UIParent = CreateFrame("Frame", "UIParent")
+UISpecialFrames = {}
 Minimap = nil
 GameTooltip = {
     lines = {},

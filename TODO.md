@@ -1,8 +1,7 @@
 # TODO
 
 ## Alta
-- Maqueta de la ventana aprobada.
-- Fase 1: núcleo, ventana con el estilo de Lorewake y generador de datos desde wowdata.
+- Fase 1: generador de datos desde wowdata.
 - Fase 2: primera versión publicable en CurseForge que sustituya a Lorewake y Farm Advisor.
 - Preparar en wowdata y en el sniffer los datos que necesita el addon.
 

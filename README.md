@@ -2,7 +2,7 @@
 
 Addon para **World of Warcraft Forever** que reúne en una sola ventana lo necesario para subir de nivel y prepararse: qué hacer ahora, dónde conseguir lo que te falta, cómo subir tus profesiones, mazmorras y guía de tu clase. Sustituye a Lorewake y Farm Advisor. Español e inglés.
 
-> **Estado: en desarrollo (0.3.0).** El addon carga con sus comandos, el registro y el diagnóstico, y ya lee tu personaje (misiones, profesiones, equipo y hechizos); todavía no tiene ventana. Ya tiene botón de minimapa y la base de recomendaciones y rutas. Probado en el juego hasta la 0.3.0. Lo previsto está en [TODO.md](TODO.md).
+> **Estado: en desarrollo (0.4.0).** Ya hay una ventana con pestañas, estado del personaje, recomendaciones en Ahora y un panel de ajustes. El contenido de las demás pestañas llegará en próximas versiones. La 0.4.0 aún no se ha probado en el juego; las comprobaciones llegan hasta la 0.3.0. Lo previsto está en [TODO.md](TODO.md).
 
 ## Requisitos
 
@@ -23,12 +23,15 @@ Descomprime `dist/AllRounder-<versión>.zip` en `_forever_\Interface\AddOns\` y 
 
 | Comando | Qué hace |
 |---|---|
-| `/ar` o `/allrounder` | Muestra la ayuda |
+| `/ar` o `/allrounder` | Abre o cierra la ventana |
+| `/ar help` | Muestra la ayuda |
 | `/ar version` | Versión del addon y del cliente |
 | `/ar log on\|off\|status\|clear` | Registro de depuración |
 | `/ar diag` | Guarda un diagnóstico (se escribe al hacer `/reload`) |
 | `/ar minimap` | Muestra u oculta el botón del minimapa |
-| `/ar reset` | Restablece la posición del botón del minimapa |
+| `/ar reset` | Restablece las posiciones de la ventana y del botón del minimapa |
+
+La ventana contiene cinco pestañas para consultar Ahora, dónde conseguir objetos, profesiones, mazmorras y la clase. El engranaje y el clic derecho del botón del minimapa abren los ajustes de escala, idioma y visibilidad del botón.
 
 ## Desarrollo
 

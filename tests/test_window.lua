@@ -43,6 +43,10 @@ assert(main.frame.statusText.text:find("28%%"))
 assert(main.frame.restedText.text:find("13%%"))
 
 main:Close()
+AR.State.char.level = 13
+main:Open()
+assert(main.frame.statusText.text:find("13", 1, true))
+main:Close()
 SlashCmdList.ALLROUNDER("")
 assert(main:IsShown())
 local beforeHelp = #DEFAULT_CHAT_FRAME.messages

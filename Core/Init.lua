@@ -6,6 +6,14 @@ local function say(message)
     elseif type(print) == "function" then print("AllRounder: " .. tostring(message)) end
 end
 local L = AR.L
+function AR.SetLocale()
+    local language = AR.Settings:Get("general.language")
+    if language == "auto" then
+        local locale = type(GetLocale) == "function" and GetLocale() or "enUS"
+        language = (locale == "esES" or locale == "esMX") and "esES" or "enUS"
+    end
+    AR.L._active = language == "esES" and AR.L._esES or AR.L._enUS
+end
 local function help() say(L.HELP) end
 local function command(input)
     local words = {}
@@ -66,8 +74,7 @@ local function initialize(_, loadedName)
     AllRounderDB.settings = AllRounderDB.settings or {}
     AllRounderCharDB = AllRounderCharDB or {}
     AR.Log:Flush()
-    local locale = type(GetLocale) == "function" and GetLocale() or "enUS"
-    AR.L._active = (locale == "esES" or locale == "esMX") and AR.L._esES or AR.L._enUS
+    AR.SetLocale()
     local version = "unknown"
     if C_AddOns and C_AddOns.GetAddOnMetadata then version = C_AddOns.GetAddOnMetadata(ADDON, "Version") end
     if (not version or version == "unknown") and type(GetAddOnMetadata) == "function" then version = GetAddOnMetadata(ADDON, "Version") end

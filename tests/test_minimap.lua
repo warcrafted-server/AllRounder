@@ -24,7 +24,7 @@ assert(AllRounderDB.minimap.angle == 220)
 button:RunScript("OnClick", "LeftButton")
 assert(AR.UI.Main:IsShown())
 button:RunScript("OnClick", "RightButton")
-assert(#DEFAULT_CHAT_FRAME.messages == 1)
+assert(AR.UI.SettingsPanel.frame:IsShown())
 local toggled, opened = 0, 0
 AR.UI.Toggle = function() toggled = toggled + 1 end
 AR.UI.OpenSettings = function() opened = opened + 1 end

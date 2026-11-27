@@ -267,6 +267,21 @@ local function buildTabs(frame)
     if PanelTemplates_SetNumTabs then pcall(PanelTemplates_SetNumTabs, frame, #Main.tabs) end
 end
 
+function Main:RefreshLanguage()
+    if not self.tabButtons then return end
+    for _, key in ipairs(self.tabs) do
+        local button = self.tabButtons[key]
+        local label = text("TAB_" .. string.upper(key))
+        if button.allrounderTemplate then
+            W.SetButtonText(button, label)
+            if PanelTemplates_TabResize then pcall(PanelTemplates_TabResize, button, 0) end
+        elseif button.label then
+            button.label:SetText(label)
+        end
+    end
+    self:Refresh()
+end
+
 function Main:_create()
     if self.frame or inCombat() then return self.frame end
     local frame = W.TryCreateFrame("Frame", "AllRounderFrame", UIParent,
@@ -314,6 +329,7 @@ function Main:Open()
     local frame = self:_create()
     if not frame then return end
     frame:Show()
+    setupStatus(frame)
     self:_renderTab(self.selected)
 end
 
@@ -369,7 +385,7 @@ local function applyScale(value)
     if inCombat() then pendingScale = value; return end
     if Main.frame then Main.frame:SetScale(value) end
 end
-AR.Settings:Define({ key = "general.scale", type = "number", min = 0.7, max = 1.3, default = 1, section = "general", label = "SCALE", order = 3, apply = applyScale })
+AR.Settings:Define({ key = "general.scale", type = "number", min = 0.7, max = 1.3, step = 0.05, percent = true, default = 1, section = "general", label = "SCALE", order = 3, apply = applyScale })
 
 AR.Events:On("PLAYER_REGEN_ENABLED", function()
     if Main.resetPending then Main.resetPending = false; Main:ResetPosition() end

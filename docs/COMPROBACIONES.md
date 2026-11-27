@@ -42,3 +42,22 @@ Con AllRounderDev activado:
 - [x] Clic izquierdo y derecho muestran la ayuda (la ventana aún no existe).
 - [x] `/ar minimap` lo oculta y lo muestra; `/ar reset` lo recoloca.
 
+## 0.4.0
+
+- [ ] Carga sin errores.
+- [ ] `/ar` y clic izquierdo del minimapa abren y cierran la ventana.
+- [ ] Se ven el retrato, el título, un solo botón de cerrar y el engranaje.
+- [ ] Las cinco pestañas aparecen bajo la ventana, la activa se distingue y se recuerda tras `/reload`.
+- [ ] Los estados vacíos se leen correctamente.
+- [ ] La línea de estado muestra clase, nivel, XP y descansado.
+- [ ] La ventana se arrastra y conserva el sitio.
+- [ ] `Esc` cierra la ventana.
+- [ ] El engranaje y el clic derecho del minimapa abren los ajustes.
+- [ ] Se pueden cambiar la escala, el idioma y el botón del minimapa, y usar Recolocar.
+- [ ] En combate no aparecen errores.
+
+Capturas:
+
+- `docs/img/0.4.0-ahora.png`
+- `docs/img/0.4.0-vacia.png`
+- `docs/img/0.4.0-ajustes.png`
