@@ -34,6 +34,23 @@ function AR.Diag:Run()
     local saved = { t = type(time) == "function" and time() or 0, version = version, addon = ADDON,
         client = { version = clientVersion or "unknown", build = build or "unknown", interface = interface or "unknown" }, locale = locale,
         character = { class = class or classFile or "unknown", level = level, faction = faction }, capabilities = caps, addons = addons, conflicts = conflicts, errors = errors, modules = AR.Modules:Status() }
+    local state = AR.State
+    if type(state) == "table" then
+        local questCount, itemCount, auraCount = 0, 0, 0
+        for _ in pairs(state.quests and state.quests.inLog or {}) do questCount = questCount + 1 end
+        for _, item in ipairs(state.quests and state.quests.items or {}) do
+            if (tonumber(item.missing) or 0) > 0 then itemCount = itemCount + 1 end
+        end
+        for _ in pairs(state.auras or {}) do auraCount = auraCount + 1 end
+        saved.state = {
+            level = state.char and state.char.level,
+            class = state.char and state.char.class,
+            mapID = state.loc and state.loc.mapID,
+            quests = questCount,
+            missingItems = itemCount,
+            auras = auraCount,
+        }
+    end
     if AllRounderDB then AllRounderDB.diag = saved end
     return saved
 end

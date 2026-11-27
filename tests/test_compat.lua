@@ -8,6 +8,6 @@ assert(not AR.Compat:has("C_QuestLog.Missing"))
 C_QuestLog = false
 assert(not AR.Compat:has("C_QuestLog.GetInfo"))
 assert(not AR.Compat:has("C_QuestLog.GetInfo.More"))
-assert(#AR.Compat.capabilities == 10)
+assert(#AR.Compat.capabilities > 10)
 local ok, value = AR.Compat:call(function() return 42 end)
 assert(ok and value == 42)

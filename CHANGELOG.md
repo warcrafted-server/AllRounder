@@ -8,6 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Añadido
 - Núcleo: eventos agrupados, módulos que se activan según el cliente y ajustes declarativos.
+- Lectura del personaje, la ubicación, las misiones y las auras.
 
 ## [0.1.2] - 2026-11-27
 

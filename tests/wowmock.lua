@@ -25,6 +25,18 @@ SLASH_OTHER1 = "/ar"
 function UnitClass() return "Mage", "MAGE" end
 function UnitLevel() return 10 end
 function UnitFactionGroup() return "Alliance" end
+function InCombatLockdown() return false end
+function UnitXP() return 0 end
+function UnitXPMax() return 100 end
+function GetXPExhaustion() return 0 end
+function IsResting() return false end
+function UnitRace() return "Human", "Human" end
+function GetMoney() return 0 end
+function GetTime() return 123 end
+function GetRealZoneText() return "Unknown" end
+C_Map = { GetBestMapForUnit = function() return nil end }
+C_UnitAuras = { GetAuraDataByIndex = function() return nil end }
+function issecretvalue() return false end
 function mock.loadAddon(name)
     local AR = {}
     local files = {}

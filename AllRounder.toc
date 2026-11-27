@@ -20,3 +20,9 @@ Core/Settings.lua
 Core/Modules.lua
 Core/Diag.lua
 Core/Init.lua
+State/State.lua
+State/Parse.lua
+State/Character.lua
+State/Location.lua
+State/Quests.lua
+State/Auras.lua

@@ -3,6 +3,7 @@
 ## 0.2.0 (2026-11-27)
 
 - Core: grouped events, modules enabled according to the client, and declarative settings.
+- Reads character, location, quests, and auras.
 
 ## 0.1.2 (2026-11-27)
 
@@ -21,6 +22,7 @@
 ## 0.2.0 (2026-11-27)
 
 - Núcleo: eventos agrupados, módulos que se activan según el cliente y ajustes declarativos.
+- Lectura del personaje, la ubicación, las misiones y las auras.
 
 ## 0.1.2 (2026-11-27)
 
