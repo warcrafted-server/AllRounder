@@ -14,3 +14,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.4.1 | e348ba5 | El engranaje abre los ajustes | sí (2026-11-27) | no |
 | 0.5.0 | 61b0c26 | Generador de datos y base de datos del addon | no hace falta (sin cambios visibles) | no |
 | 0.5.1 | 0a4f945 | Datos generados incluidos (sin datos manuales) | sí (2026-11-27) | no |
+| 0.6.0 | d187af1 | Licencia GPL-3.0-or-later | no hace falta | no |
