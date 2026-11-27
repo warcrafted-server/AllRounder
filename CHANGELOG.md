@@ -4,6 +4,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.7.0] - 2026-11-28
+
+### Añadido
+- Datos de instructores (hechizos de clase y de profesión, e instructores por clase y profesión), vendedores, recetas, mazmorras, botín de jefes, servicios, nodos de recolección y objetos de misión, extraídos de las DB2 del cliente y de QuestieDB.
+- Misiones de clase, de mazmorra y con recompensas importantes con sus requisitos, cadenas, dadores y entregas; PNJ con nombre en inglés, facción y posición.
+
+### Cambiado
+- Lo observado en el juego sigue teniendo prioridad; los costes de instructor y la probabilidad de botín solo se publican si se han visto.
+
 ## [0.6.0] - 2026-11-27
 
 ### Cambiado

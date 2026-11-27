@@ -1,0 +1,2485 @@
+{
+ "_fuente": {
+  "fecha": "2026-11-27",
+  "db2": "1.60.1.71139",
+  "questie": "1.1.6"
+ },
+ "datos": [
+  {
+   "objeto": 324,
+   "o": "questie",
+   "nombre": {
+    "en": "Small Thorium Vein",
+    "es": "Filón pequeño de torio"
+   },
+   "skill_id": 186,
+   "zonas": [
+    4,
+    28,
+    46,
+    47,
+    51,
+    139,
+    357,
+    361,
+    440,
+    490,
+    618,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1617,
+   "o": "questie",
+   "nombre": {
+    "en": "Silverleaf",
+    "es": "Hojaplata"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1,
+    12,
+    14,
+    17,
+    38,
+    40,
+    85,
+    130,
+    141,
+    148,
+    215
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1618,
+   "o": "questie",
+   "nombre": {
+    "en": "Peacebloom",
+    "es": "Flor de paz"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1,
+    12,
+    14,
+    17,
+    38,
+    40,
+    44,
+    85,
+    130,
+    141,
+    148,
+    215,
+    1638
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1619,
+   "o": "questie",
+   "nombre": {
+    "en": "Earthroot",
+    "es": "Raíz de tierra"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1,
+    12,
+    14,
+    17,
+    38,
+    40,
+    44,
+    85,
+    130,
+    141,
+    148,
+    215,
+    718
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1620,
+   "o": "questie",
+   "nombre": {
+    "en": "Mageroyal",
+    "es": "Marregal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    10,
+    11,
+    14,
+    17,
+    38,
+    40,
+    44,
+    130,
+    141,
+    148,
+    267,
+    331,
+    406
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1621,
+   "o": "questie",
+   "nombre": {
+    "en": "Briarthorn",
+    "es": "Brezospina"
+   },
+   "skill_id": 182,
+   "zonas": [
+    10,
+    11,
+    17,
+    38,
+    40,
+    44,
+    130,
+    148,
+    267,
+    331,
+    406,
+    491
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1622,
+   "o": "questie",
+   "nombre": {
+    "en": "Bruiseweed",
+    "es": "Hierba cardenal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    10,
+    11,
+    17,
+    36,
+    38,
+    40,
+    44,
+    45,
+    130,
+    148,
+    267,
+    331,
+    400,
+    405,
+    406,
+    718,
+    719
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1623,
+   "o": "questie",
+   "nombre": {
+    "en": "Wild Steelbloom",
+    "es": "Acérita salvaje"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    10,
+    11,
+    17,
+    33,
+    36,
+    45,
+    267,
+    331,
+    400,
+    405,
+    406
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1624,
+   "o": "questie",
+   "nombre": {
+    "en": "Kingsblood",
+    "es": "Sangrerregia"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    10,
+    11,
+    15,
+    17,
+    33,
+    36,
+    45,
+    267,
+    331,
+    400,
+    405,
+    406,
+    718,
+    796
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1628,
+   "o": "questie",
+   "nombre": {
+    "en": "Grave Moss",
+    "es": "Musgo de tumba"
+   },
+   "skill_id": 182,
+   "zonas": [
+    10,
+    11,
+    17,
+    36,
+    45,
+    139,
+    405,
+    722,
+    796
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1731,
+   "o": "questie",
+   "nombre": {
+    "en": "Copper Vein",
+    "es": "Filón de cobre"
+   },
+   "skill_id": 186,
+   "zonas": [
+    1,
+    10,
+    11,
+    12,
+    14,
+    17,
+    36,
+    38,
+    40,
+    44,
+    45,
+    85,
+    130,
+    148,
+    215,
+    267,
+    331,
+    400,
+    405,
+    406,
+    718,
+    1581,
+    1638
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1732,
+   "o": "questie",
+   "nombre": {
+    "en": "Tin Vein",
+    "es": "Filón de estaño"
+   },
+   "skill_id": 186,
+   "zonas": [
+    10,
+    11,
+    17,
+    33,
+    36,
+    38,
+    40,
+    44,
+    45,
+    85,
+    130,
+    148,
+    267,
+    331,
+    400,
+    405,
+    406,
+    718,
+    719,
+    1581
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1733,
+   "o": "questie",
+   "nombre": {
+    "en": "Silver Vein",
+    "es": "Filón de plata"
+   },
+   "skill_id": 186,
+   "zonas": [
+    3,
+    8,
+    10,
+    11,
+    15,
+    17,
+    33,
+    36,
+    38,
+    40,
+    44,
+    45,
+    46,
+    47,
+    51,
+    85,
+    130,
+    148,
+    267,
+    331,
+    400,
+    405,
+    406,
+    719,
+    1581
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1734,
+   "o": "questie",
+   "nombre": {
+    "en": "Gold Vein",
+    "es": "Filón de oro"
+   },
+   "skill_id": 186,
+   "zonas": [
+    3,
+    4,
+    8,
+    10,
+    11,
+    15,
+    16,
+    28,
+    33,
+    36,
+    38,
+    45,
+    46,
+    47,
+    51,
+    139,
+    267,
+    331,
+    357,
+    400,
+    405,
+    406,
+    440,
+    490,
+    491,
+    618,
+    1337,
+    1377,
+    2100
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 1735,
+   "o": "questie",
+   "nombre": {
+    "en": "Iron Deposit",
+    "es": "Depósito de hierro"
+   },
+   "skill_id": 186,
+   "zonas": [
+    3,
+    8,
+    10,
+    11,
+    15,
+    33,
+    36,
+    38,
+    45,
+    46,
+    47,
+    51,
+    267,
+    331,
+    357,
+    400,
+    405,
+    406,
+    491,
+    1337
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2040,
+   "o": "questie",
+   "nombre": {
+    "en": "Mithril Deposit",
+    "es": "Depósito de mitril"
+   },
+   "skill_id": 186,
+   "zonas": [
+    3,
+    4,
+    8,
+    15,
+    16,
+    28,
+    33,
+    36,
+    38,
+    45,
+    46,
+    47,
+    51,
+    139,
+    267,
+    357,
+    400,
+    405,
+    406,
+    440,
+    490,
+    618,
+    1337,
+    1377,
+    2100
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2041,
+   "o": "questie",
+   "nombre": {
+    "en": "Liferoot",
+    "es": "Vidarraíz"
+   },
+   "skill_id": 182,
+   "zonas": [
+    8,
+    11,
+    15,
+    33,
+    36,
+    44,
+    45,
+    47,
+    267,
+    331,
+    357,
+    405,
+    718,
+    796
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2042,
+   "o": "questie",
+   "nombre": {
+    "en": "Fadeleaf",
+    "es": "Pálida"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    15,
+    33,
+    36,
+    45,
+    47,
+    491,
+    796
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2043,
+   "o": "questie",
+   "nombre": {
+    "en": "Khadgar's Whisker",
+    "es": "Vibrisa de Khadgar"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    15,
+    16,
+    33,
+    36,
+    45,
+    47,
+    267,
+    357
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2044,
+   "o": "questie",
+   "nombre": {
+    "en": "Wintersbite",
+    "es": "Invernalia"
+   },
+   "skill_id": 182,
+   "zonas": [
+    36
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2045,
+   "o": "questie",
+   "nombre": {
+    "en": "Stranglekelp",
+    "es": "Alga estranguladora"
+   },
+   "skill_id": 182,
+   "zonas": [
+    8,
+    11,
+    15,
+    16,
+    17,
+    33,
+    36,
+    40,
+    45,
+    47,
+    130,
+    148,
+    267,
+    331,
+    357,
+    405,
+    440,
+    719,
+    2100
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2046,
+   "o": "questie",
+   "nombre": {
+    "en": "Goldthorn",
+    "es": "Espina de oro"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    15,
+    16,
+    33,
+    36,
+    45,
+    47,
+    357,
+    722,
+    796
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2047,
+   "o": "questie",
+   "nombre": {
+    "en": "Truesilver Deposit",
+    "es": "Depósito de veraplata"
+   },
+   "skill_id": 186,
+   "zonas": [
+    3,
+    4,
+    8,
+    15,
+    16,
+    28,
+    36,
+    38,
+    45,
+    46,
+    47,
+    51,
+    139,
+    267,
+    357,
+    361,
+    405,
+    406,
+    440,
+    490,
+    618,
+    1377,
+    2100
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2054,
+   "o": "questie",
+   "nombre": {
+    "en": "Tin Vein",
+    "es": "Filón de estaño"
+   },
+   "skill_id": 186,
+   "zonas": [
+    44
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2055,
+   "o": "questie",
+   "nombre": {
+    "en": "Copper Vein",
+    "es": "Filón de cobre"
+   },
+   "skill_id": 186,
+   "zonas": [
+    44
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 2866,
+   "o": "questie",
+   "nombre": {
+    "en": "Firebloom",
+    "es": "Flor de fuego"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    4,
+    51,
+    440
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3724,
+   "o": "questie",
+   "nombre": {
+    "en": "Peacebloom",
+    "es": "Flor de paz"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3725,
+   "o": "questie",
+   "nombre": {
+    "en": "Silverleaf",
+    "es": "Hojaplata"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3726,
+   "o": "questie",
+   "nombre": {
+    "en": "Earthroot",
+    "es": "Raíz de tierra"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3727,
+   "o": "questie",
+   "nombre": {
+    "en": "Mageroyal",
+    "es": "Marregal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3729,
+   "o": "questie",
+   "nombre": {
+    "en": "Briarthorn",
+    "es": "Brezospina"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3730,
+   "o": "questie",
+   "nombre": {
+    "en": "Bruiseweed",
+    "es": "Hierba cardenal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3763,
+   "o": "questie",
+   "nombre": {
+    "en": "Copper Vein",
+    "es": "Filón de cobre"
+   },
+   "skill_id": 186,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 3764,
+   "o": "questie",
+   "nombre": {
+    "en": "Tin Vein",
+    "es": "Filón de estaño"
+   },
+   "skill_id": 186,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 73940,
+   "o": "questie",
+   "nombre": {
+    "en": "Ooze Covered Silver Vein"
+   },
+   "skill_id": 186,
+   "zonas": [
+    400
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 73941,
+   "o": "questie",
+   "nombre": {
+    "en": "Ooze Covered Gold Vein",
+    "es": "Filón de oro cubierto de moco"
+   },
+   "skill_id": 186,
+   "zonas": [
+    357,
+    400
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 103711,
+   "o": "questie",
+   "nombre": {
+    "en": "Tin Vein",
+    "es": "Filón de estaño"
+   },
+   "skill_id": 186,
+   "zonas": [
+    17,
+    267
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 103713,
+   "o": "questie",
+   "nombre": {
+    "en": "Copper Vein",
+    "es": "Filón de cobre"
+   },
+   "skill_id": 186,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 105569,
+   "o": "questie",
+   "nombre": {
+    "en": "Silver Vein",
+    "es": "Filón de plata"
+   },
+   "skill_id": 186,
+   "zonas": [
+    17,
+    267
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 123309,
+   "o": "questie",
+   "nombre": {
+    "en": "Ooze Covered Truesilver Deposit",
+    "es": "Depósito de veraplata cubierta de moco"
+   },
+   "skill_id": 186,
+   "zonas": [
+    357,
+    490,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 123310,
+   "o": "questie",
+   "nombre": {
+    "en": "Ooze Covered Mithril Deposit",
+    "es": "Depósito de mitril cubierto de moco"
+   },
+   "skill_id": 186,
+   "zonas": [
+    357,
+    400
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 123848,
+   "o": "questie",
+   "nombre": {
+    "en": "Ooze Covered Thorium Vein",
+    "es": "Filón de torio cubierto de moco"
+   },
+   "skill_id": 186,
+   "zonas": [
+    357,
+    490
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 142140,
+   "o": "questie",
+   "nombre": {
+    "en": "Purple Lotus",
+    "es": "Loto cárdeno"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    16,
+    33,
+    47,
+    331,
+    357,
+    440
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 142141,
+   "o": "questie",
+   "nombre": {
+    "en": "Arthas' Tears",
+    "es": "Lágrimas de Arthas"
+   },
+   "skill_id": 182,
+   "zonas": [
+    28,
+    139,
+    361,
+    722
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 142142,
+   "o": "questie",
+   "nombre": {
+    "en": "Sungrass",
+    "es": "Solea"
+   },
+   "skill_id": 182,
+   "zonas": [
+    4,
+    16,
+    28,
+    46,
+    47,
+    139,
+    357,
+    361,
+    490,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 142143,
+   "o": "questie",
+   "nombre": {
+    "en": "Blindweed",
+    "es": "Carolina"
+   },
+   "skill_id": 182,
+   "zonas": [
+    8,
+    490,
+    2100
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 142144,
+   "o": "questie",
+   "nombre": {
+    "en": "Ghost Mushroom",
+    "es": "Champiñón fantasma"
+   },
+   "skill_id": 182,
+   "zonas": [
+    47,
+    405,
+    2100,
+    2557
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 142145,
+   "o": "questie",
+   "nombre": {
+    "en": "Gromsblood",
+    "es": "Gromsanguina"
+   },
+   "skill_id": 182,
+   "zonas": [
+    4,
+    331,
+    361,
+    405,
+    2557
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 150079,
+   "o": "questie",
+   "nombre": {
+    "en": "Mithril Deposit",
+    "es": "Depósito de mitril"
+   },
+   "skill_id": 186,
+   "zonas": [
+    4
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 150080,
+   "o": "questie",
+   "nombre": {
+    "en": "Gold Vein",
+    "es": "Filón de oro"
+   },
+   "skill_id": 186,
+   "zonas": [
+    4
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 150081,
+   "o": "questie",
+   "nombre": {
+    "en": "Truesilver Deposit",
+    "es": "Depósito de veraplata"
+   },
+   "skill_id": 186,
+   "zonas": [
+    4
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 150082,
+   "o": "questie",
+   "nombre": {
+    "en": "Small Thorium Vein",
+    "es": "Filón pequeño de torio"
+   },
+   "skill_id": 186,
+   "zonas": [
+    4
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 165658,
+   "o": "questie",
+   "nombre": {
+    "en": "Dark Iron Deposit",
+    "es": "Depósito de los Hierro Negro"
+   },
+   "skill_id": 186,
+   "zonas": [
+    46,
+    51,
+    1584,
+    2717
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 175404,
+   "o": "questie",
+   "nombre": {
+    "en": "Rich Thorium Vein",
+    "es": "Filón de torio enriquecido"
+   },
+   "skill_id": 186,
+   "zonas": [
+    16,
+    28,
+    46,
+    139,
+    490,
+    618,
+    2557
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176583,
+   "o": "questie",
+   "nombre": {
+    "en": "Golden Sansam",
+    "es": "Sansam dorado"
+   },
+   "skill_id": 182,
+   "zonas": [
+    16,
+    46,
+    47,
+    139,
+    357,
+    361,
+    490,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176584,
+   "o": "questie",
+   "nombre": {
+    "en": "Dreamfoil",
+    "es": "Hojasueño"
+   },
+   "skill_id": 182,
+   "zonas": [
+    16,
+    28,
+    46,
+    139,
+    361,
+    490,
+    1377,
+    2557
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176586,
+   "o": "questie",
+   "nombre": {
+    "en": "Mountain Silversage",
+    "es": "Salviargenta de montaña"
+   },
+   "skill_id": 182,
+   "zonas": [
+    16,
+    28,
+    46,
+    139,
+    361,
+    490,
+    618,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176587,
+   "o": "questie",
+   "nombre": {
+    "en": "Plaguebloom",
+    "es": "flor de peste"
+   },
+   "skill_id": 182,
+   "zonas": [
+    28,
+    139,
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176588,
+   "o": "questie",
+   "nombre": {
+    "en": "Icecap",
+    "es": "Setelo"
+   },
+   "skill_id": 182,
+   "zonas": [
+    618
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176589,
+   "o": "questie",
+   "nombre": {
+    "en": "Black Lotus",
+    "es": "Loto negro"
+   },
+   "skill_id": 182,
+   "zonas": [
+    46,
+    139,
+    618,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176636,
+   "o": "questie",
+   "nombre": {
+    "en": "Sungrass",
+    "es": "Solea"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176637,
+   "o": "questie",
+   "nombre": {
+    "en": "Gromsblood",
+    "es": "Gromsanguina"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176638,
+   "o": "questie",
+   "nombre": {
+    "en": "Golden Sansam",
+    "es": "Sansam dorado"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176639,
+   "o": "questie",
+   "nombre": {
+    "en": "Dreamfoil",
+    "es": "Hojasueño"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176640,
+   "o": "questie",
+   "nombre": {
+    "en": "Mountain Silversage",
+    "es": "Salviargenta de montaña"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176641,
+   "o": "questie",
+   "nombre": {
+    "en": "Plaguebloom",
+    "es": "flor de peste"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176642,
+   "o": "questie",
+   "nombre": {
+    "en": "Arthas' Tears",
+    "es": "Lágrimas de Arthas"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176643,
+   "o": "questie",
+   "nombre": {
+    "en": "Small Thorium Vein",
+    "es": "Filón pequeño de torio"
+   },
+   "skill_id": 186,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 176645,
+   "o": "questie",
+   "nombre": {
+    "en": "Mithril Deposit",
+    "es": "Depósito de mitril"
+   },
+   "skill_id": 186,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 177388,
+   "o": "questie",
+   "nombre": {
+    "en": "Ooze Covered Rich Thorium Vein",
+    "es": "Filón de torio enriquecido cubierto de moco"
+   },
+   "skill_id": 186,
+   "zonas": [
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 180164,
+   "o": "questie",
+   "nombre": {
+    "en": "Sungrass",
+    "es": "Solea"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1977
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 180165,
+   "o": "questie",
+   "nombre": {
+    "en": "Purple Lotus",
+    "es": "Loto cárdeno"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1977
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 180166,
+   "o": "questie",
+   "nombre": {
+    "en": "Mountain Silversage",
+    "es": "Salviargenta de montaña"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1977
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 180167,
+   "o": "questie",
+   "nombre": {
+    "en": "Golden Sansam",
+    "es": "Sansam dorado"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1977
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 180168,
+   "o": "questie",
+   "nombre": {
+    "en": "Dreamfoil",
+    "es": "Hojasueño"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1977
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 180215,
+   "o": "questie",
+   "nombre": {
+    "en": "Hakkari Thorium Vein",
+    "es": "Filon de torio de Hakkari"
+   },
+   "skill_id": 186,
+   "zonas": [
+    1977
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 439558,
+   "o": "questie",
+   "nombre": {
+    "en": "Cold Iron Deposit"
+   },
+   "skill_id": 186,
+   "zonas": [
+    10
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 439628,
+   "o": "questie",
+   "nombre": {
+    "en": "Fool's Gold Vein"
+   },
+   "skill_id": 186,
+   "zonas": [
+    331
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 562111,
+   "o": "questie",
+   "nombre": {
+    "en": "Poor Copper Vein",
+    "es": "Filón de cobre pobre"
+   },
+   "skill_id": 186,
+   "zonas": [
+    1,
+    12,
+    14,
+    85,
+    215,
+    16593
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 566779,
+   "o": "questie",
+   "nombre": {
+    "en": "Heavy Thorium Vein"
+   },
+   "skill_id": 186,
+   "zonas": [
+    616
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 566786,
+   "o": "questie",
+   "nombre": {
+    "en": "Demonsage"
+   },
+   "skill_id": 182,
+   "zonas": [
+    616
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 566788,
+   "o": "questie",
+   "nombre": {
+    "en": "Marefoil"
+   },
+   "skill_id": 182,
+   "zonas": [
+    616
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 613761,
+   "o": "questie",
+   "nombre": {
+    "en": "Spectral Iron Deposit",
+    "es": "Depósito de hierro espectral"
+   },
+   "skill_id": 186,
+   "zonas": [
+    16651
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 613764,
+   "o": "questie",
+   "nombre": {
+    "en": "Spectral Iron Deposit",
+    "es": "Depósito de hierro espectral"
+   },
+   "skill_id": 186,
+   "zonas": [
+    16651
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657380,
+   "o": "questie",
+   "nombre": {
+    "en": "Silverleaf",
+    "es": "Hojaplata"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1,
+    12,
+    14,
+    38,
+    40,
+    85,
+    130,
+    215,
+    267,
+    1638,
+    16593
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657382,
+   "o": "questie",
+   "nombre": {
+    "en": "Peacebloom",
+    "es": "Flor de paz"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1,
+    12,
+    14,
+    38,
+    40,
+    85,
+    130,
+    148,
+    215,
+    1638,
+    16593
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657383,
+   "o": "questie",
+   "nombre": {
+    "en": "Earthroot",
+    "es": "Raíz de tierra"
+   },
+   "skill_id": 182,
+   "zonas": [
+    1,
+    12,
+    14,
+    40,
+    44,
+    85,
+    130,
+    148,
+    215,
+    16593
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657384,
+   "o": "questie",
+   "nombre": {
+    "en": "Mageroyal",
+    "es": "Marregal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    11,
+    14,
+    38,
+    40,
+    130,
+    267,
+    331,
+    406,
+    16593
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657385,
+   "o": "questie",
+   "nombre": {
+    "en": "Briarthorn",
+    "es": "Brezospina"
+   },
+   "skill_id": 182,
+   "zonas": [
+    10,
+    11,
+    38,
+    40,
+    44,
+    130,
+    148,
+    267,
+    331,
+    406
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657386,
+   "o": "questie",
+   "nombre": {
+    "en": "Bruiseweed",
+    "es": "Hierba cardenal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    10,
+    11,
+    36,
+    38,
+    40,
+    45,
+    130,
+    148,
+    267,
+    331,
+    400,
+    405,
+    406,
+    16651
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657387,
+   "o": "questie",
+   "nombre": {
+    "en": "Wild Steelbloom",
+    "es": "Acérita salvaje"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    10,
+    11,
+    17,
+    33,
+    45,
+    267,
+    331,
+    400,
+    405,
+    406,
+    16591
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657388,
+   "o": "questie",
+   "nombre": {
+    "en": "Kingsblood",
+    "es": "Sangrerregia"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    10,
+    11,
+    15,
+    17,
+    33,
+    36,
+    45,
+    267,
+    331,
+    400,
+    405,
+    406,
+    16591
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657389,
+   "o": "questie",
+   "nombre": {
+    "en": "Grave Moss"
+   },
+   "skill_id": 182,
+   "zonas": [
+    10,
+    11,
+    17,
+    36,
+    45,
+    139,
+    405,
+    16651
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657390,
+   "o": "questie",
+   "nombre": {
+    "en": "Liferoot",
+    "es": "Vidarraíz"
+   },
+   "skill_id": 182,
+   "zonas": [
+    8,
+    11,
+    15,
+    33,
+    36,
+    45,
+    47,
+    267,
+    331,
+    357,
+    405,
+    1638,
+    16591
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657391,
+   "o": "questie",
+   "nombre": {
+    "en": "Fadeleaf",
+    "es": "Pálida"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    14,
+    15,
+    33,
+    36,
+    45,
+    47
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657392,
+   "o": "questie",
+   "nombre": {
+    "en": "Khadgar's Whisker",
+    "es": "Vibrisa de Khadgar"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    15,
+    16,
+    33,
+    36,
+    45,
+    47,
+    357,
+    16591
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657393,
+   "o": "questie",
+   "nombre": {
+    "en": "Wintersbite"
+   },
+   "skill_id": 182,
+   "zonas": [
+    36
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657394,
+   "o": "questie",
+   "nombre": {
+    "en": "Stranglekelp",
+    "es": "Alga estranguladora"
+   },
+   "skill_id": 182,
+   "zonas": [
+    8,
+    11,
+    15,
+    16,
+    17,
+    33,
+    36,
+    40,
+    45,
+    47,
+    130,
+    148,
+    267,
+    331,
+    357,
+    405,
+    440,
+    16591
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657395,
+   "o": "questie",
+   "nombre": {
+    "en": "Firebloom",
+    "es": "Flor de Fuego"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    4,
+    51,
+    440
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657396,
+   "o": "questie",
+   "nombre": {
+    "en": "Purple Lotus",
+    "es": "Loto morado"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    16,
+    33,
+    47,
+    331,
+    357,
+    440
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657397,
+   "o": "questie",
+   "nombre": {
+    "en": "Goldthorn",
+    "es": "Espina de oro"
+   },
+   "skill_id": 182,
+   "zonas": [
+    3,
+    8,
+    15,
+    16,
+    33,
+    36,
+    45,
+    47,
+    357,
+    16591
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657398,
+   "o": "questie",
+   "nombre": {
+    "en": "Arthas' Tears"
+   },
+   "skill_id": 182,
+   "zonas": [
+    28,
+    139
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657399,
+   "o": "questie",
+   "nombre": {
+    "en": "Sungrass"
+   },
+   "skill_id": 182,
+   "zonas": [
+    4,
+    16,
+    28,
+    46,
+    47,
+    139,
+    357,
+    490,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657400,
+   "o": "questie",
+   "nombre": {
+    "en": "Blindweed",
+    "es": "Carolina"
+   },
+   "skill_id": 182,
+   "zonas": [
+    8,
+    490
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657401,
+   "o": "questie",
+   "nombre": {
+    "en": "Ghost Mushroom"
+   },
+   "skill_id": 182,
+   "zonas": [
+    47
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657402,
+   "o": "questie",
+   "nombre": {
+    "en": "Gromsblood"
+   },
+   "skill_id": 182,
+   "zonas": [
+    4,
+    331,
+    405
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657403,
+   "o": "questie",
+   "nombre": {
+    "en": "Golden Sansam"
+   },
+   "skill_id": 182,
+   "zonas": [
+    16,
+    46,
+    47,
+    357,
+    490,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657404,
+   "o": "questie",
+   "nombre": {
+    "en": "Dreamfoil"
+   },
+   "skill_id": 182,
+   "zonas": [
+    16,
+    28,
+    46,
+    139,
+    490,
+    616,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657405,
+   "o": "questie",
+   "nombre": {
+    "en": "Mountain Silversage"
+   },
+   "skill_id": 182,
+   "zonas": [
+    16,
+    28,
+    46,
+    139,
+    490,
+    616,
+    618,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657406,
+   "o": "questie",
+   "nombre": {
+    "en": "Icecap"
+   },
+   "skill_id": 182,
+   "zonas": [
+    618
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657408,
+   "o": "questie",
+   "nombre": {
+    "en": "Plaguebloom"
+   },
+   "skill_id": 182,
+   "zonas": [
+    28,
+    139
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657409,
+   "o": "questie",
+   "nombre": {
+    "en": "Black Lotus"
+   },
+   "skill_id": 182,
+   "zonas": [
+    46,
+    139,
+    616,
+    618,
+    1377
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657410,
+   "o": "questie",
+   "nombre": {
+    "en": "Demonsage"
+   },
+   "skill_id": 182,
+   "zonas": [
+    616
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657411,
+   "o": "questie",
+   "nombre": {
+    "en": "Marefoil"
+   },
+   "skill_id": 182,
+   "zonas": [
+    616
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657456,
+   "o": "questie",
+   "nombre": {
+    "en": "Peacebloom"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657457,
+   "o": "questie",
+   "nombre": {
+    "en": "Silverleaf"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657458,
+   "o": "questie",
+   "nombre": {
+    "en": "Earthroot"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657459,
+   "o": "questie",
+   "nombre": {
+    "en": "Mageroyal",
+    "es": "Marregal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17,
+    1637
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657460,
+   "o": "questie",
+   "nombre": {
+    "en": "Briarthorn"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657461,
+   "o": "questie",
+   "nombre": {
+    "en": "Bruiseweed",
+    "es": "Hierba cardenal"
+   },
+   "skill_id": 182,
+   "zonas": [
+    17
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657462,
+   "o": "questie",
+   "nombre": {
+    "en": "Sungrass"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657463,
+   "o": "questie",
+   "nombre": {
+    "en": "Gromsblood"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657464,
+   "o": "questie",
+   "nombre": {
+    "en": "Golden Sansam"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657465,
+   "o": "questie",
+   "nombre": {
+    "en": "Dreamfoil"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657466,
+   "o": "questie",
+   "nombre": {
+    "en": "Mountain Silversage"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657467,
+   "o": "questie",
+   "nombre": {
+    "en": "Plaguebloom"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  },
+  {
+   "objeto": 657468,
+   "o": "questie",
+   "nombre": {
+    "en": "Arthas' Tears"
+   },
+   "skill_id": 182,
+   "zonas": [
+    361
+   ],
+   "o_campos": {
+    "skill_id": "db2"
+   }
+  }
+ ],
+ "nota": "Nodos identificados por su nombre; sin habilidad requerida en las fuentes."
+}

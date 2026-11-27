@@ -1,0 +1,1117 @@
+{
+ "_fuente": {
+  "fecha": "2026-11-27",
+  "db2": "1.60.1.71139",
+  "questie": "1.1.6"
+ },
+ "datos": [
+  {
+   "map_id": 33,
+   "o": "db2",
+   "nombre": {
+    "en": "Shadowfang Keep",
+    "es": "Castillo de Colmillo Oscuro"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    18
+   ],
+   "nivel_jefes": [
+    20,
+    26
+   ],
+   "entrada": {
+    "area": 130,
+    "x": 44.8,
+    "y": 67.8
+   },
+   "jefes": [
+    3914,
+    3886,
+    3887,
+    4278,
+    4279,
+    4274,
+    3927,
+    4275
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 34,
+   "o": "db2",
+   "nombre": {
+    "en": "Stormwind Stockade",
+    "es": "Mazmorras de Ventormenta"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    23
+   ],
+   "nivel_jefes": [
+    24,
+    29
+   ],
+   "entrada": {
+    "area": 1519,
+    "x": 52.41,
+    "y": 70.01
+   },
+   "jefes": [
+    1696,
+    1666,
+    1717,
+    1663,
+    1716
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 36,
+   "o": "db2",
+   "nombre": {
+    "en": "Deadmines",
+    "es": "Minas de la Muerte"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    16
+   ],
+   "nivel_jefes": [
+    19,
+    21
+   ],
+   "entrada": {
+    "area": 40,
+    "x": 42.5,
+    "y": 71.7
+   },
+   "jefes": [
+    644,
+    643,
+    1763,
+    647,
+    646,
+    645,
+    639,
+    3586
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 43,
+   "o": "db2",
+   "nombre": {
+    "en": "Wailing Caverns",
+    "es": "Cuevas de los Lamentos"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    17
+   ],
+   "nivel_jefes": [
+    20,
+    22
+   ],
+   "entrada": {
+    "area": 17,
+    "x": 46,
+    "y": 36.5
+   },
+   "jefes": [
+    3671,
+    3669,
+    3653,
+    3670,
+    3674,
+    3673,
+    5775,
+    3654
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 47,
+   "o": "db2",
+   "nombre": {
+    "en": "Razorfen Kraul",
+    "es": "Horado Rajacieno"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    24
+   ],
+   "nivel_jefes": [
+    28,
+    33
+   ],
+   "entrada": {
+    "area": 17,
+    "x": 42.9,
+    "y": 90.2
+   },
+   "jefes": [
+    6168,
+    4424,
+    4428,
+    4420,
+    4422,
+    4421
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 48,
+   "o": "db2",
+   "nombre": {
+    "en": "Blackfathom Deeps",
+    "es": "Cavernas de Brazanegra"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    22
+   ],
+   "nivel_jefes": [
+    25,
+    28
+   ],
+   "entrada": {
+    "area": 331,
+    "x": 14.5,
+    "y": 14.2
+   },
+   "jefes": [
+    12876,
+    4887,
+    4831,
+    6243,
+    12902,
+    4830,
+    4832,
+    4829
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 70,
+   "o": "db2",
+   "nombre": {
+    "en": "Uldaman",
+    "es": "Uldaman"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    35
+   ],
+   "nivel_jefes": [
+    40,
+    47
+   ],
+   "entrada": {
+    "area": 3,
+    "x": 44.6,
+    "y": 12.1
+   },
+   "jefes": [
+    6910,
+    7228,
+    7206,
+    7291,
+    4854,
+    2748,
+    7023
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 90,
+   "o": "db2",
+   "nombre": {
+    "en": "Gnomeregan",
+    "es": "Gnomeregan"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    25
+   ],
+   "nivel_jefes": [
+    30,
+    34
+   ],
+   "entrada": {
+    "area": 1,
+    "x": 24.3,
+    "y": 39.8
+   },
+   "jefes": [
+    7361,
+    7079,
+    6235,
+    6229,
+    7800
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 109,
+   "o": "db2",
+   "nombre": {
+    "en": "Sunken Temple",
+    "es": "Templo Sumergido"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    45
+   ],
+   "nivel_jefes": [
+    49,
+    55
+   ],
+   "entrada": {
+    "area": 8,
+    "x": 69.9,
+    "y": 53.5
+   },
+   "jefes": [
+    5721,
+    5720,
+    5710,
+    5719,
+    5722,
+    8443,
+    5709,
+    8580,
+    218819
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 129,
+   "o": "db2",
+   "nombre": {
+    "en": "Razorfen Downs",
+    "es": "Zahúrda Rajacieno"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    34
+   ],
+   "nivel_jefes": [
+    39,
+    41
+   ],
+   "entrada": {
+    "area": 17,
+    "x": 49,
+    "y": 93.9
+   },
+   "jefes": [
+    7355,
+    7356,
+    7357,
+    7354,
+    8567,
+    7358
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 189,
+   "o": "db2",
+   "nombre": {
+    "en": "Scarlet Monastery",
+    "es": "Monasterio Escarlata"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    30
+   ],
+   "nivel_jefes": [
+    32,
+    42
+   ],
+   "entrada": {
+    "area": 85,
+    "x": 82.6,
+    "y": 33.8
+   },
+   "jefes": [
+    3983,
+    3974,
+    6487,
+    3975,
+    4542,
+    3977,
+    4543
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 209,
+   "o": "db2",
+   "nombre": {
+    "en": "Zul'Farrak",
+    "es": "Zul'Farrak"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    42
+   ],
+   "nivel_jefes": [
+    46,
+    48
+   ],
+   "entrada": {
+    "area": 440,
+    "x": 38.7,
+    "y": 20.1
+   },
+   "jefes": [
+    7795,
+    7273,
+    8127,
+    7272,
+    7271,
+    7796,
+    7275,
+    7267
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 229,
+   "o": "db2",
+   "nombre": {
+    "en": "Blackrock Spire",
+    "es": "Cumbre de Roca Negra"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    53
+   ],
+   "nivel_jefes": [
+    58,
+    63
+   ],
+   "entrada": {
+    "area": 51,
+    "x": 34.8,
+    "y": 85.3
+   },
+   "jefes": [
+    9196,
+    9236,
+    9237,
+    10596,
+    10584,
+    9736,
+    10268,
+    10220,
+    9568,
+    9816,
+    10429,
+    10430,
+    10363,
+    16042
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 230,
+   "o": "db2",
+   "nombre": {
+    "en": "Blackrock Depths",
+    "es": "Profundidades de Roca Negra"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    48
+   ],
+   "nivel_jefes": [
+    51,
+    59
+   ],
+   "entrada": {
+    "area": 51,
+    "x": 34.8,
+    "y": 85.3
+   },
+   "jefes": [
+    9018,
+    9025,
+    9319,
+    9024,
+    9017,
+    9041,
+    9056,
+    9016,
+    9033,
+    8983,
+    9537,
+    9502,
+    9543,
+    9499,
+    9156,
+    9938,
+    8929,
+    9019
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 249,
+   "o": "db2",
+   "nombre": {
+    "en": "Onyxia's Lair",
+    "es": "Guarida de Onyxia"
+   },
+   "tipo": "banda",
+   "niveles_contenido_db2": [
+    60
+   ],
+   "nivel_jefes": [
+    63,
+    63
+   ],
+   "entrada": {
+    "area": 15,
+    "x": 52.6,
+    "y": 76.8
+   },
+   "jefes": [
+    10184
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 289,
+   "o": "db2",
+   "nombre": {
+    "en": "Scholomance",
+    "es": "Scholomance"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    57
+   ],
+   "nivel_jefes": [
+    58,
+    61
+   ],
+   "entrada": {
+    "area": 28,
+    "x": 69.7,
+    "y": 73.2
+   },
+   "jefes": [
+    1853,
+    11261,
+    10505,
+    10503,
+    10502,
+    10504,
+    10901,
+    10433,
+    11622,
+    10507,
+    10432,
+    16118
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 309,
+   "o": "db2",
+   "nombre": {
+    "en": "Zul'Gurub",
+    "es": "Zul'Gurub"
+   },
+   "tipo": "banda",
+   "niveles_contenido_db2": [
+    60
+   ],
+   "nivel_jefes": [
+    63,
+    63
+   ],
+   "entrada": {
+    "area": 33,
+    "x": 53.89,
+    "y": 17.6
+   },
+   "jefes": [
+    14507,
+    14517,
+    14510,
+    11382,
+    14509,
+    15114,
+    14515,
+    11380,
+    14834
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 329,
+   "o": "db2",
+   "nombre": {
+    "en": "Stratholme",
+    "es": "Stratholme"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    55
+   ],
+   "nivel_jefes": [
+    57,
+    62
+   ],
+   "entrada": {
+    "area": 139,
+    "x": 26.52,
+    "y": 10.36
+   },
+   "jefes": [
+    10516,
+    10558,
+    10808,
+    10997,
+    11032,
+    10811,
+    10813,
+    10436,
+    10437,
+    10438,
+    10435,
+    10439,
+    10440,
+    11121,
+    11120,
+    11058,
+    11143,
+    10393,
+    10809
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 349,
+   "o": "db2",
+   "nombre": {
+    "en": "Maraudon",
+    "es": "Maraudon"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    42
+   ],
+   "nivel_jefes": [
+    47,
+    51
+   ],
+   "entrada": {
+    "area": 405,
+    "x": 29.1,
+    "y": 62.5
+   },
+   "jefes": [
+    13282,
+    12258,
+    12236,
+    12225,
+    12203,
+    13601,
+    13596,
+    12201
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 389,
+   "o": "db2",
+   "nombre": {
+    "en": "Ragefire Chasm",
+    "es": "Sima Ígnea"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    13
+   ],
+   "nivel_jefes": [
+    16,
+    16
+   ],
+   "entrada": {
+    "area": 1637,
+    "x": 52.6,
+    "y": 49
+   },
+   "jefes": [
+    11517,
+    11520,
+    11518,
+    11519
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 409,
+   "o": "db2",
+   "nombre": {
+    "en": "Molten Core",
+    "es": "Núcleo de Magma"
+   },
+   "tipo": "banda",
+   "niveles_contenido_db2": [
+    60
+   ],
+   "nivel_jefes": [
+    63,
+    63
+   ],
+   "entrada": {
+    "area": 51,
+    "x": 34.8,
+    "y": 85.3
+   },
+   "jefes": [
+    12118,
+    11982,
+    12259,
+    12057,
+    12264,
+    12056,
+    12098,
+    11988,
+    11502,
+    227939
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 429,
+   "o": "db2",
+   "nombre": {
+    "en": "Dire Maul",
+    "es": "La Masacre"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    54
+   ],
+   "nivel_jefes": [
+    57,
+    62
+   ],
+   "entrada": {
+    "area": 357,
+    "x": 59.2,
+    "y": 45.1
+   },
+   "jefes": [
+    11490,
+    13280,
+    14327,
+    11492,
+    11488,
+    11487,
+    11496,
+    11489,
+    11486,
+    14326,
+    14322,
+    14321,
+    14323,
+    14325,
+    14324,
+    11501,
+    14354,
+    14506,
+    11467
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 469,
+   "o": "db2",
+   "nombre": {
+    "en": "Blackwing Lair",
+    "es": "Guarida Alanegra"
+   },
+   "tipo": "banda",
+   "niveles_contenido_db2": [
+    60
+   ],
+   "nivel_jefes": [
+    63,
+    63
+   ],
+   "entrada": {
+    "area": 51,
+    "x": 34.8,
+    "y": 85.3
+   },
+   "jefes": [
+    12435,
+    13020,
+    12017,
+    11983,
+    14601,
+    11981,
+    14020,
+    11583
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 2959,
+   "o": "db2",
+   "nombre": {
+    "en": "City of Dalaran",
+    "es": "Ciudad de Dalaran"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    28
+   ],
+   "nivel_jefes": [
+    63,
+    63
+   ],
+   "entrada": {
+    "area": 36,
+    "x": 8.46,
+    "y": 59.21
+   },
+   "jefes": [
+    245999,
+    246003,
+    246008,
+    240352,
+    246017,
+    246020,
+    247032,
+    247126,
+    246931
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 2970,
+   "o": "db2",
+   "nombre": {
+    "en": "The Drowned City",
+    "es": "La Ciudad Sumergida"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    35
+   ]
+  },
+  {
+   "map_id": 2974,
+   "o": "db2",
+   "nombre": {
+    "en": "Blackmaw Hold",
+    "es": "Bastión Faucenegra"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    55
+   ],
+   "jefes": [
+    247195,
+    247206,
+    247198,
+    247207,
+    247209,
+    247234,
+    247231
+   ],
+   "o_campos": {
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 2994,
+   "o": "db2",
+   "nombre": {
+    "en": "Alcaz Prison",
+    "es": "Prisión de Alcaz"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    48
+   ],
+   "jefes": [
+    255391,
+    255702,
+    255997,
+    256236,
+    257016
+   ],
+   "o_campos": {
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 2998,
+   "o": "db2",
+   "nombre": {
+    "en": "Excavation Site: Wetlands",
+    "es": "Excavación: Los Humedales"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    26
+   ],
+   "nivel_jefes": [
+    28,
+    28
+   ],
+   "entrada": {
+    "area": 11,
+    "x": 47.79,
+    "y": 56.16
+   },
+   "jefes": [
+    260322,
+    260325,
+    260326,
+    260808
+   ],
+   "o_campos": {
+    "nivel_jefes": "questie",
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 2999,
+   "o": "db2",
+   "nombre": {
+    "en": "Ruins of Lordaeron",
+    "es": "Ruinas de Lordaeron"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    15
+   ],
+   "entrada": {
+    "area": 1497,
+    "x": 72.41,
+    "y": 11.37
+   },
+   "jefes": [
+    250483,
+    250657,
+    250631,
+    255699,
+    256035,
+    256097
+   ],
+   "o_campos": {
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 3001,
+   "o": "db2",
+   "nombre": {
+    "en": "The Shaper's Terrace",
+    "es": "El Bancal del Creador"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    60
+   ],
+   "jefes": [
+    253201,
+    261812,
+    261813,
+    261809,
+    261974,
+    261993,
+    262081,
+    262127,
+    262297,
+    272561
+   ],
+   "o_campos": {
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 3039,
+   "o": "db2",
+   "nombre": {
+    "en": "Krol'dok Stronghold",
+    "es": "Bastión Krol'dok"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    40
+   ],
+   "jefes": [
+    258964,
+    258966,
+    258972
+   ],
+   "o_campos": {
+    "jefes": "questie"
+   }
+  },
+  {
+   "map_id": 3065,
+   "o": "db2",
+   "nombre": {
+    "en": "The Hall of Thanes",
+    "es": "El Salón de los Feudales"
+   },
+   "tipo": "mazmorra",
+   "nivel_min": 10,
+   "niveles_contenido_db2": [
+    13
+   ],
+   "entrada": {
+    "area": 1537,
+    "x": 27.63,
+    "y": 47.83
+   },
+   "jefes": [
+    261306,
+    261311,
+    261319
+   ],
+   "o_campos": {
+    "entrada": "questie",
+    "jefes": "questie"
+   }
+  }
+ ]
+}

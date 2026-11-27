@@ -1,0 +1,3018 @@
+{
+ "_fuente": {
+  "fecha": "2026-11-27",
+  "questie": "1.1.6"
+ },
+ "datos": [
+  {
+   "npc": 54,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 74,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 78,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 167,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 190,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 222,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 225,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 226,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 228,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 295,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 352,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 523,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 789,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 793,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 836,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 896,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 931,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 945,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 954,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 956,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 959,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 980,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 981,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 984,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1104,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1146,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1147,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1198,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1213,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1214,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1238,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1240,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1247,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 1249,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1273,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1287,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1289,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1291,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1294,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1295,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1296,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1297,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1298,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1299,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1309,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1310,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1312,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1314,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1315,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1319,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1320,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1322,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1323,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1324,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1333,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1339,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1341,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1348,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1349,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1350,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1362,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1381,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1387,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 1407,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1441,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1450,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1454,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1459,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1461,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1462,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1464,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 1469,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1471,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1571,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 1572,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 1573,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 1645,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1668,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1669,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1686,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1687,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1690,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1695,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 1698,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2046,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2113,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2116,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2117,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2135,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2136,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2137,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2226,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2299,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2352,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 2388,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 2389,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2404,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2409,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2432,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2455,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2456,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2457,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2458,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2459,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2460,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2461,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2482,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2483,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2625,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2679,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2704,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 2835,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2839,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2840,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2843,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2844,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2845,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2847,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2849,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2851,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2858,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2859,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2861,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2941,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2995,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 2996,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 2997,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 2999,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3000,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3015,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3018,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3019,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3020,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3021,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3022,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3023,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3053,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3073,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3074,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3075,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3077,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3078,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3079,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3080,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3088,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3092,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3093,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3095,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3097,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3159,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3160,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3161,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3162,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3163,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3165,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3166,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3167,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3177,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3305,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 3309,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 3310,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 3314,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3315,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3316,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3317,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3318,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 3319,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3320,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 3321,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3322,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3330,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3331,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3343,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3349,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3356,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3359,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3360,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3361,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3477,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3479,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3483,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3486,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3488,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3491,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3492,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3493,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3496,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 3522,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3528,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3530,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3532,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3534,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3536,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3537,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3539,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3543,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3552,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3553,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3554,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3588,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3589,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3590,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3591,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3592,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3609,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3610,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3613,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3615,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 3658,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3682,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3683,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3684,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3838,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 3841,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 3934,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 3951,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3952,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 3953,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4043,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4085,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4086,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4155,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 4164,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4173,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4183,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4184,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4186,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4187,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4188,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4203,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4208,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 4209,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 4231,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4240,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4257,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4259,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4267,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4312,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4314,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4317,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4319,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4321,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4407,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4549,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 4550,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 4551,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 4556,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4557,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4558,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4559,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4560,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4569,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4570,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4580,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4592,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4597,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4600,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4601,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4602,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4603,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4604,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4787,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4883,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4884,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4886,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4888,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4889,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4890,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 4892,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5099,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 5102,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5103,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5106,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5107,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5108,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5111,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 5119,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5120,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5121,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5122,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5123,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5125,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5126,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5129,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5133,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5152,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5155,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5156,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5170,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5411,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5508,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5509,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5510,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5512,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5688,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 5754,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5812,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5814,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 5816,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5819,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5820,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 5821,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 6026,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 6028,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 6272,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6300,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 6491,
+   "servicio": "espiritu",
+   "o": "questie"
+  },
+  {
+   "npc": 6706,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 6726,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 6727,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6734,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6735,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6736,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6737,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6738,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6739,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6740,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6741,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6746,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6747,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6749,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 6790,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6791,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6807,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6928,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6929,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 6930,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 7714,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 7731,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 7733,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 7736,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 7737,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 7744,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 7799,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 7823,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 7824,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 7852,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 7976,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8018,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 8019,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 8020,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 8119,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 8123,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 8124,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 8129,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8131,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8159,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8161,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8176,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8356,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 8357,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 8358,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8359,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8360,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8398,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8609,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 8610,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 8661,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8669,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8670,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8671,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8672,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8673,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8674,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8719,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8720,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8721,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8722,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8723,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8724,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 8878,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 8931,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 9179,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9356,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 9501,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 9544,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9548,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9549,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9551,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9552,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9553,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9555,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 9856,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 9857,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 9858,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 9859,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 9976,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9977,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9978,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9979,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9980,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9981,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9982,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9983,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9984,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9985,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9986,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9987,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9988,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 9989,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10045,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10046,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10047,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10048,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10049,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10050,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10051,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10052,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10053,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10054,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10055,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10056,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10057,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10058,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10059,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10060,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10061,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10062,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10063,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10085,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 10293,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 10361,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 10369,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 10378,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 10379,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 10380,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 10583,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 10856,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 10857,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 10897,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 11069,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 11103,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 11104,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 11105,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 11106,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 11116,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 11117,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 11118,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 11119,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 11137,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 11138,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 11139,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 11182,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 11183,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 11184,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 11278,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 11703,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 11798,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 11800,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 11865,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 11866,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 11867,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 11868,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 11869,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 11870,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 11899,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 11900,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 11901,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12023,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 12024,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 12029,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 12045,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 12196,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 12577,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12578,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12596,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12616,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12617,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12636,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12740,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 12777,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 12777,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 12782,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 12782,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 12792,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 12799,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 12805,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 12942,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 13084,
+   "servicio": "armas",
+   "o": "questie"
+  },
+  {
+   "npc": 13177,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 13216,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 13217,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 13218,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 13219,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 13616,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 13617,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 13917,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 14301,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 14337,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 14371,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 14581,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 14624,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 14731,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 14737,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 14741,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 14921,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 15131,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 15174,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 15176,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 15177,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 15178,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 15315,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 15471,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 15659,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15675,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15676,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15677,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15678,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15679,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15681,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15682,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15683,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15684,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15686,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 15722,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 16094,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 16227,
+   "servicio": "vuelo",
+   "o": "questie"
+  },
+  {
+   "npc": 16256,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 16376,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 16458,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 28687,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 28989,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 28990,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 32411,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 32413,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 209889,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 217689,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 222413,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 222684,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 222685,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 222686,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 222687,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 224328,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 228614,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 228615,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 228616,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 235164,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 235251,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 240248,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 240482,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 240568,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 241659,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 242954,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 243815,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 243855,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 244512,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 248197,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 251364,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 251365,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 251537,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 251913,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 251953,
+   "servicio": "establo",
+   "o": "questie"
+  },
+  {
+   "npc": 251965,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 251992,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 251993,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 252019,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 252479,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 252691,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 254089,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 255894,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 255940,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 256507,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 256657,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 256675,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 256730,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 257036,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 257037,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 257292,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 257294,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 257421,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 257422,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 257595,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 258380,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 258878,
+   "servicio": "subasta",
+   "o": "questie"
+  },
+  {
+   "npc": 258880,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 259766,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 259861,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 260543,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 260566,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 260567,
+   "servicio": "banco",
+   "o": "questie"
+  },
+  {
+   "npc": 263440,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 263569,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 263570,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 264797,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 265756,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 265866,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 265883,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 268238,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 269230,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 269234,
+   "servicio": "posadero",
+   "o": "questie"
+  },
+  {
+   "npc": 271465,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 271478,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 271480,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 271483,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 275596,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 275598,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 275603,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 275622,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 275623,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 275625,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 275626,
+   "servicio": "reparar",
+   "o": "questie"
+  },
+  {
+   "npc": 276067,
+   "servicio": "reparar",
+   "o": "questie"
+  }
+ ]
+}

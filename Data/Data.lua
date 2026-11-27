@@ -3,7 +3,10 @@ local ADDON, AR = ...
 AR.Data = AR.Data or {}
 local Data = AR.Data
 
-local TABLES = { "quests", "npcs", "classSpells", "books", "zones" }
+local TABLES = {
+    "quests", "npcs", "objects", "classSpells", "professionSpells", "trainers", "vendors", "recipes",
+    "dungeons", "bossLoot", "services", "nodes", "books", "zones",
+}
 
 -- Nombre en el idioma activo; si falta, el otro. Los datos generados guardan { es = ..., en = ... }.
 function Data:Name(entry)

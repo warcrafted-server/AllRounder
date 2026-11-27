@@ -36,6 +36,9 @@ CREATE TABLE v_zona_niveles (area_id INTEGER, nombre TEXT, nombre_en TEXT, facci
     nivel_min INTEGER, nivel_max INTEGER);
 CREATE TABLE ext_wh_libro_mision (libros INTEGER, quest_id INTEGER, item_id INTEGER);
 CREATE TABLE ext_wh_libro_ref (nombre TEXT, area_id INTEGER, item_id INTEGER, objeto_mundo_id INTEGER, x REAL, y REAL);
+CREATE TABLE obs_instructor_hechizo (clase TEXT, spell_id INTEGER, nombre TEXT, coste INTEGER);
+CREATE TABLE obs_wdc_vendedor (npc_id INTEGER, item_id INTEGER, precio INTEGER, cantidad INTEGER);
+CREATE TABLE obs_wdc_botin (npc_id INTEGER, item_id INTEGER, veces INTEGER, muertes INTEGER);
 """
 
 DATOS = """
@@ -68,7 +71,44 @@ INSERT INTO v_zona_niveles VALUES (12, 'Bosque de Elwynn', 'Elwynn Forest', 'Ali
 INSERT INTO ext_wh_libro_mision VALUES (10, 78150, 7), (10, 78150, 6), (20, 79536, 8);
 INSERT INTO ext_wh_libro_ref VALUES ('Book one', 12, 500, 9000, 10, 20), ('Book two', 141, 501, NULL, 1, 1),
     ('Book three', 777, 502, NULL, 5, 5);
+INSERT INTO obs_instructor_hechizo VALUES ('DRUID', NULL, 'Rejuvenecimiento', 90), ('DRUID', 5185, 'Toque', 10);
+INSERT INTO obs_wdc_vendedor VALUES (110, 159, 25, NULL), (110, 4540, NULL, NULL);
+INSERT INTO obs_wdc_botin VALUES (120, 3, 1, 4), (120, 4, 3, 10);
 """
+
+ENTREGA = {
+    "misiones": {"_fuente": {"questie": "1.1.6"}, "datos": [
+        {"id": 10, "o": "questie", "nombre": {"en": "Quest", "es": "De Questie"}, "nivel": 50, "req": 8,
+         "siguiente": 11, "dador": {"tipo": "npc", "id": 999}},
+        {"id": 60, "o": "questie", "nombre": {"en": "Class quest"}, "nivel": 10, "req": 10, "clases": ["DRUID"],
+         "razas": [4], "previas_alguna": [61, 62], "excluyentes": [63],
+         "dadores": [{"tipo": "npc", "id": 105}, {"tipo": "objeto", "id": 7000}],
+         "entrega": {"tipo": "npc", "id": 105}, "recompensas_sin_clasificar": [9, 8]},
+        {"id": 70, "o": "forever", "nombre": {"en": "No"}},
+    ]},
+    "pnj": {"datos": [
+        {"id": 105, "o": "questie", "nombre": {"en": "Trainer"}, "faccion": "A", "pos": [{"area": 12, "x": 50, "y": 20}]},
+        {"id": 100, "o": "questie", "nombre": {"en": "Giver"}, "pos": [{"area": 12, "x": 1, "y": 1}]},
+        {"id": 7000, "tipo": "objeto", "o": "questie", "nombre": {"en": "Chest"}, "pos": [{"area": 141, "x": 10, "y": 10}]},
+    ]},
+    "instructores": {"datos": [
+        {"tipo": "clase", "clase": "DRUID", "spell_id": 774, "o": "db2", "nombre": {"es": "Rejuvenecimiento"},
+         "rango": 1, "nivel": 4, "adquisicion_db2": 0},
+        {"tipo": "clase", "clase": "DRUID", "spell_id": 5185, "o": "db2", "nombre": {"es": "Toque curativo"},
+         "rango": 1, "nivel": 1, "adquisicion_db2": 0},
+        {"tipo": "clase", "clase": "DRUID", "spell_id": 1, "o": "db2", "nivel": 1, "adquisicion_db2": 3},
+        {"tipo": "profesion", "skill_id": 171, "spell_id": 2259, "o": "db2", "habilidad_min": 1, "escalon": 1},
+    ], "entrenadores_conocidos": {"o": "questie", "por_titulo": {
+        "Druid Trainer": [105], "Master Alchemist": [106], "Pet Trainer": [107], "Innkeeper": [108]}}},
+    "vendedores": {"datos": [{"npc": 110, "o": "questie", "articulos": [
+        {"item_id": 2678, "precio": 10, "cantidad": 5}, {"item_id": 159}]}]},
+    "servicios": {"datos": [{"npc": 108, "servicio": "posadero", "o": "questie"},
+                            {"npc": 108, "servicio": "desconocido", "o": "questie"}]},
+    "jefes_botin": {"datos": [{"jefe": 120, "map_id": 389, "o": "questie", "botin": [{"item_id": 3}, {"item_id": 4}]}]},
+    "mazmorras": {"datos": [{"map_id": 389, "o": "db2", "nombre": {"en": "Chasm"}, "tipo": "mazmorra", "nivel_min": 8,
+                             "nivel_jefes": [13, 18], "entrada": {"area": 12, "x": 50, "y": 50}, "jefes": [120]}]},
+}
+
 
 CARGAR = """function(s)
   local f, e = loadstring(s)
@@ -89,12 +129,17 @@ class GenerarTests(unittest.TestCase):
         conexion.commit()
         conexion.close()
         self.salida, self.informe = base / "Data", base / "salida"
+        self.entrega = base / "entrega"
+        self.entrega.mkdir()
+        for nombre, contenido in ENTREGA.items():
+            (self.entrega / f"{nombre}.json").write_text(json.dumps(contenido), encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def generar(self, forzar=False):
-        return generar_datos.generar(self.db, self.salida, self.informe, forzar=forzar, version="9.9.9")
+        return generar_datos.generar(self.db, self.salida, self.informe, forzar=forzar, version="9.9.9",
+                                     entrega=self.entrega)
 
     def cargar(self, archivo):
         from lupa.lua51 import LuaRuntime
@@ -108,9 +153,11 @@ class GenerarTests(unittest.TestCase):
 
         quests = self.cargar("Quests.lua")["quests"]
         q10 = quests[10]
-        self.assertEqual(q10["name"]["es"], "Misión")
+        self.assertEqual((q10["name"]["es"], q10["name"]["en"]), ("Misión", "Quest"), "lo observado manda")
         self.assertEqual((q10["lvl"], q10["xp"]), (12, 450))
-        for campo in ("req", "next", "prev", "excl"):
+        self.assertEqual((q10["req"], q10["next"]), (8, 11), "requisitos de la entrega (Questie)")
+        self.assertEqual(list(q10["giver"].values()), [100], "el dador observado no se mezcla con el de Questie")
+        for campo in ("prev", "excl"):
             self.assertIsNone(q10[campo], f"{campo} es manual y no se publica")
         self.assertEqual(list(q10["choice"].values()), [1, 2])
         self.assertEqual(q10["o"], "juego")
@@ -121,15 +168,42 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual(quests[30]["o"], "wowhead")
         self.assertIsNone(quests[40], "misión solo con datos manuales")
         self.assertIsNone(quests[50], "una misión solo con datos externos no entra")
+        q60 = quests[60]
+        self.assertEqual((q60["o"], list(q60["classes"].values()), list(q60["prevAny"].values())),
+                         ("questie", ["DRUID"], [61, 62]))
+        self.assertEqual((list(q60["giver"].values()), list(q60["giverObj"].values())), ([105], [7000]))
+        self.assertEqual(list(q60["items"].values()), [8, 9], "recompensas sin clasificar")
+        self.assertIsNone(quests[70], "fuente de la entrega no publicable")
+        objeto = self.cargar("Objects.lua")["objects"][7000]
+        self.assertEqual((objeto["name"]["en"], objeto["pos"][1]["m"]), ("Chest", 1438))
 
         npcs = self.cargar("Npcs.lua")["npcs"]
         punto = npcs[100]["pos"][1]
         self.assertEqual((punto["m"], punto["x"], punto["y"]), (1429, 0.425, 0.653))
         self.assertIsNone(npcs[100]["pos"][2], "la posición de Questie no se publica")
         self.assertIsNone(npcs[101]["pos"], "zona sin mapa: punto descartado")
-        self.assertIsNone(npcs[103], "PNJ citado solo por Questie")
+        self.assertIsNone(npcs[103], "PNJ citado solo por la vista con origen Questie")
+        self.assertEqual(npcs[100]["name"]["en"], "Giver")
+        self.assertIsNone(npcs[100]["pos"][2], "con posición observada no se añade la de la entrega")
+        self.assertEqual((npcs[105]["side"], npcs[105]["pos"][1]["y"], npcs[105]["o"]), ("A", 0.2, "questie"))
 
-        self.assertFalse((self.salida / "ClassSpells.lua").exists(), "hechizos de instructor: solo fuente manual")
+        druida = self.cargar("ClassSpells.lua")["classSpells"]["DRUID"]
+        self.assertEqual([(e["id"], e["cost"]) for e in druida.values()], [(5185, 10), (774, 90)],
+                         "coste por spell_id y por nombre único; sin hechizos que no enseña un instructor")
+        alquimia = self.cargar("ProfessionSpells.lua")["professionSpells"][171][1]
+        self.assertEqual((alquimia["id"], alquimia["tier"]), (2259, 1))
+        trainers = self.cargar("Trainers.lua")["trainers"]
+        self.assertEqual((trainers["DRUID"][1], trainers[171][1], trainers["PET"][1]), (105, 106, 107))
+        self.assertEqual(len(list(trainers)), 3, "títulos que no son de instructor fuera")
+        vendedor = self.cargar("Vendors.lua")["vendors"][110]["items"]
+        self.assertEqual([(a["i"], a["p"], a["n"]) for a in vendedor.values()],
+                         [(159, 25, None), (2678, 10, 5), (4540, None, None)], "precio observado y artículo visto")
+        self.assertEqual(list(self.cargar("Services.lua")["services"][108].values()), ["inn"])
+        jefe = self.cargar("BossLoot.lua")["bossLoot"][120]
+        self.assertEqual((jefe["map"], jefe["pct"][4], jefe["pct"][3]), (389, 30.0, None),
+                         "probabilidad observada solo con 5 muertes o más")
+        mazmorra = self.cargar("Dungeons.lua")["dungeons"][389]
+        self.assertEqual((mazmorra["min"], mazmorra["range"]["max"], mazmorra["entry"]["m"]), (8, 18, 1429))
 
         books = self.cargar("Books.lua")["books"]
         self.assertEqual(books[500]["name"]["es"], "Libro uno")
@@ -175,7 +249,7 @@ class GenerarTests(unittest.TestCase):
         texto = generar_datos.texto_lua("quests", datos, "x")
         self.assertEqual(texto.count("do local function bloque()"), 3)
         self.assertEqual(generar_datos.validar("quests", datos), [])
-        malos = {1: {"o": "questie"}, 2: {"lvl": 99, "o": "juego"}, 3: {"pos": [{"m": 1, "x": 2, "y": 0}], "o": "juego"}}
+        malos = {1: {"o": "forever"}, 2: {"lvl": 99, "o": "juego"}, 3: {"pos": [{"m": 1, "x": 2, "y": 0}], "o": "juego"}}
         self.assertEqual(len(generar_datos.validar("npcs", malos)), 3)
 
     def test_vista_ar_ausente_usa_v(self):
@@ -186,6 +260,12 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual(self.generar(), 0)
         self.assertIn("ar_v_npc_pos", (self.informe / "informe-datos.md").read_text(encoding="utf-8"))
         self.assertEqual(self.cargar("Npcs.lua")["npcs"][100]["pos"][1]["m"], 1429)
+
+    def test_sin_entrega(self):
+        self.entrega = Path(self.tmp.name) / "no-existe"
+        self.assertEqual(self.generar(), 0)
+        self.assertFalse((self.salida / "ClassSpells.lua").exists(), "sin entrega no se crea la tabla")
+        self.assertTrue((self.salida / "Quests.lua").exists())
 
     def test_sin_base(self):
         self.assertEqual(generar_datos.generar(Path(self.tmp.name) / "no.sqlite", self.salida, self.informe), 2)

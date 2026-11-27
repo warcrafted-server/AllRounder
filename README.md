@@ -7,7 +7,7 @@ Addon para **World of Warcraft Forever** que reúne en una sola ventana lo neces
 ## Requisitos
 
 - Cliente WoW Forever (Interface 16001).
-- Opcionales: TomTom (rutas) y Questie (datos adicionales en vivo).
+- Opcionales: TomTom (rutas). No necesita Questie: los datos que usa ya van incluidos.
 
 ## Instalación
 
@@ -41,7 +41,7 @@ Requiere Python 3.10 o superior con `lupa` (`pip install lupa`).
 |---|---|
 | `python tests/run.py` | Pruebas fuera del juego |
 | `python tools/toc_dev.py` | Regenera `AllRounderDev.toc` |
-| `python tools/generar_datos.py` | Genera `Data/Generated/` desde wowdata (solo lectura; informe y huecos en `tools/salida/`). Esquema en [docs/DATOS.md](docs/DATOS.md) |
+| `python tools/generar_datos.py` | Genera `Data/Generated/` desde wowdata (solo lectura) y `tools/fuentes/entrega/` (informe y huecos en `tools/salida/`). Esquema en [docs/DATOS.md](docs/DATOS.md) |
 | `python tools/leer_log.py` | Muestra el registro guardado por el juego (`--diag` para el diagnóstico) |
 
 La carpeta `AddOns\AllRounderDev` puede ser un enlace a este repositorio para convivir con la versión publicada. Activa solo una de las dos.
@@ -63,6 +63,6 @@ Datos de juego de World of Warcraft (c) Blizzard Entertainment; proyecto no afil
 
 | Componente | Autor | Licencia | Enlace |
 | --- | --- | --- | --- |
-| Datos de misiones (requisitos y cadenas), cuando se incluyan | Equipo y colaboradores de Questie | GPL-3.0 (ver su `LICENSE.md`) | https://github.com/Questie/Questie |
+| Datos de misiones, PNJ, vendedores, recetas, botín, servicios y nodos (QuestieDB 1.1.6), en `Data/Generated/` | Equipo y colaboradores de Questie | GPL-3.0 (ver su `LICENSE.md`) | https://github.com/Questie/Questie |
 
 El nombre y el logo de Questie no forman parte de este proyecto.

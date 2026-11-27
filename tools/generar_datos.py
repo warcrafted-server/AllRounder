@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Genera Data/Generated/*.lua desde la base de wowdata, en solo lectura.
+"""Genera Data/Generated/*.lua desde wowdata (solo lectura) y la entrega de tools/fuentes/entrega.
 
 El esquema y las reglas están en docs/DATOS.md: cada campo se lee de fuentes
-publicables, nunca de Questie ni de su exportación.
+publicables y lo observado en el juego tiene prioridad.
 """
 from __future__ import annotations
 
@@ -16,14 +16,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WOWDATA = Path(r"C:\Users\msanc\Documents\Projectes\Wow\wowdata")
-# Sin "forever": las tablas man_* de wowdata no tienen procedencia ni permiso de redistribución documentados.
-FUENTES_PUBLICABLES = ("db2", "juego", "wowhead", "deducido")
+ENTREGA = ROOT / "tools" / "fuentes" / "entrega"
+# En orden de prioridad. Sin "forever" ni "externa": las tablas man_* y ext_* de wowdata no tienen
+# procedencia documentada. "questie" (GPL-3.0) entra con la licencia GPL del addon.
+FUENTES_PUBLICABLES = ("db2", "juego", "questie", "wowhead", "deducido")
 TOPE_HUECOS = 1500
 ORDEN_HUECOS = ("mision_dador", "npc_pos", "libro_pos", "zona_mapa")
 CAIDA_MAXIMA = 0.20
 BLOQUE = 500
 MAX_POS = 5
 FACCIONES = {"Alianza": "Alliance", "Horda": "Horde"}
+MAX_FUENTES = 5
+TABLAS_LISTA = ("classSpells", "professionSpells", "trainers", "services")
+MIN_MUERTES = 5
+NIVELES_REP = {"amistoso": 5, "honrado": 6, "reverenciado": 7, "exaltado": 8}
+SERVICIOS = {"vuelo": "flight", "posadero": "inn", "banco": "bank", "subasta": "auction", "establo": "stable",
+             "reparar": "repair", "armas": "weapons", "espiritu": "spirit"}
+PROFESIONES = {"Alchem": 171, "Blacksmith": 164, "Enchant": 333, "Engineer": 202, "Herbalism": 182,
+               "Leatherwork": 165, "Mining": 186, "Skinning": 393, "Tailor": 197, "Shadoweave": 197,
+               "Cooking": 185, "First Aid": 129, "Fishing": 356}
+PROFESIONES_ES = {"Alquimia": 171, "Herrería": 164, "Encantamiento": 333, "Ingeniería": 202, "Herboristería": 182,
+                  "Peletería": 165, "Minería": 186, "Desuello": 393, "Sastrería": 197, "Cocina": 185,
+                  "Primeros auxilios": 129, "Pesca": 356}
+CLASES_EN = ("Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid")
+OTROS_INSTRUCTORES = {"Pet Trainer": "PET", "Portal Trainer": "PORTAL", "Weapon Master": "WEAPON", "Riding": "RIDING"}
 
 
 # ---------------------------------------------------------------- Lua
@@ -51,7 +67,9 @@ def lua(value):
     if isinstance(value, list):
         return "{ " + ", ".join(lua(v) for v in value) + " }" if value else "{}"
     if isinstance(value, dict):
-        return "{ " + ", ".join(f"{k} = {lua(v)}" for k, v in value.items()) + " }"
+        partes = (f"{k} = {lua(v)}" if isinstance(k, str) and re.fullmatch(r"[A-Za-z_]\w*", k)
+                  else f"{lua_key(k)} = {lua(v)}" for k, v in value.items())
+        return "{ " + ", ".join(partes) + " }"
     raise TypeError(f"Tipo no admitido en Lua: {type(value).__name__}")
 
 
@@ -131,6 +149,50 @@ class Fuente:
             self.notas.append(texto)
 
 
+class Entrega:
+    """JSON de tools/fuentes/entrega (formato en docs/DATOS.md); si falta un archivo, lista vacía y nota."""
+
+    def __init__(self, carpeta, notas):
+        self.carpeta = Path(carpeta) if carpeta else None
+        self.notas = notas
+        self._cache = {}
+
+    def archivo(self, nombre):
+        if nombre not in self._cache:
+            ruta = self.carpeta / f"{nombre}.json" if self.carpeta else None
+            if ruta and ruta.exists():
+                self._cache[nombre] = json.loads(ruta.read_text(encoding="utf-8"))
+            else:
+                self._cache[nombre] = {}
+                if self.carpeta:
+                    self.notas.append(f"Entrega sin `{nombre}.json`: sus datos quedan vacíos.")
+        return self._cache[nombre]
+
+    def datos(self, nombre):
+        return [d for d in self.archivo(nombre).get("datos", []) if isinstance(d, dict) and publicable(d.get("o"))]
+
+
+def nombre_de(valor):
+    if not isinstance(valor, dict):
+        return {}
+    return {k: str(valor[k]) for k in ("es", "en") if valor.get(k)}
+
+
+def clave_instructor(titulo):
+    """Título del PNJ -> token de clase, skill_id de profesión u otra clave; None si no es un instructor conocido."""
+    titulo = str(titulo or "").rstrip("?")
+    for texto, clave in OTROS_INSTRUCTORES.items():
+        if texto in titulo:
+            return clave
+    for texto, habilidad in PROFESIONES.items():
+        if texto in titulo:
+            return habilidad
+    for clase in CLASES_EN:
+        if clase in titulo:
+            return clase.upper()
+    return None
+
+
 def entero(valor):
     try:
         numero = int(valor)
@@ -153,13 +215,17 @@ def publicable(origen):
 # ---------------------------------------------------------------- generador
 
 class Generador:
-    def __init__(self, conexion):
+    def __init__(self, conexion, entrega=None):
         self.f = Fuente(conexion)
+        self.e = Entrega(entrega, self.f.notas)
         self.huecos = []
         self._vistos = set()
         self._mapas = None
         self._clases = None
         self.npcs_usados = set()
+        self.objetos_usados = set()
+        self.dadores = set()
+        self._pnj = None
 
     def hueco(self, tipo, ident, zona, motivo):
         clave = (tipo, ident)
@@ -249,12 +315,15 @@ class Generador:
             if fila["rol"] in roles:
                 agregar(fila["quest_id"], roles[fila["rol"]], fila["npc_id"], "juego")
         for fila in self.f.filas("v_mision_npc", ["quest_id", "npc_id", "rol", "origen"]):
-            if fila["rol"] in roles and publicable(fila["origen"]):
+            # Solo juego y wowhead: los dadores de Questie entran por la entrega, limitados a sus misiones.
+            if fila["rol"] in roles and fila["origen"] in ("juego", "wowhead"):
                 agregar(fila["quest_id"], roles[fila["rol"]], fila["npc_id"], fila["origen"])
         for fila in self.f.filas("obs_wdc_quest_recompensa", ["quest_id", "tipo", "item_id"]):
             campo = {"reward": "rewards", "choice": "choice"}.get(fila["tipo"])
             if campo:
                 agregar(fila["quest_id"], campo, fila["item_id"], "juego")
+
+        self._misiones_entrega(datos, fuentes)
 
         resultado = {}
         for quest, entrada in datos.items():
@@ -266,71 +335,385 @@ class Generador:
             if "classes" in entrada and "giver" not in entrada:
                 self.hueco("mision_dador", quest, None, "misión de clase sin dador conocido")
             self.npcs_usados.update(entrada.get("giver", []) + entrada.get("turnin", []))
+            self.dadores.update(entrada.get("giver", []) + entrada.get("turnin", []))
+            self.objetos_usados.update(entrada.get("giverObj", []) + entrada.get("turninObj", []))
             entrada["o"] = origen_de(fuentes[quest])
             resultado[quest] = entrada
         return resultado
 
+    def _misiones_entrega(self, datos, fuentes):
+        """Completa con la entrega lo que no se observó en el juego, campo a campo."""
+        listas = {"clases": "classes", "razas": "races", "previas": "prev", "previas_alguna": "prevAny",
+                  "excluyentes": "excl"}
+        for m in self.e.datos("misiones"):
+            quest = entero(m.get("id"))
+            if not quest:
+                continue
+            entrada, o = datos[quest], m["o"]
+            nombre = nombre_de(m.get("nombre"))
+            if nombre:
+                previo = entrada.setdefault("name", {})
+                for idioma, texto in nombre.items():
+                    previo.setdefault(idioma, texto)
+                fuentes[quest].add(o)
+            for campo, destino in (("nivel", "lvl"), ("req", "req"), ("siguiente", "next")):
+                if entero(m.get(campo)) and destino not in entrada:
+                    entrada[destino] = entero(m[campo])
+                    fuentes[quest].add(o)
+            for campo, destino in listas.items():
+                valores = [v for v in m.get(campo) or [] if v]
+                if valores and destino not in entrada:
+                    entrada[destino] = sorted(set(valores))
+                    fuentes[quest].add(o)
+            habilidad = m.get("habilidad") or {}
+            if entero(habilidad.get("skill_id")) and "skill" not in entrada:
+                entrada["skill"] = {"id": entero(habilidad["skill_id"]), "min": entero(habilidad.get("min")) or 1}
+            for rol, campo in (("dador", "giver"), ("entrega", "turnin")):
+                if campo in entrada:
+                    continue
+                personas = m.get(rol + "es") or m.get(rol + "s") or ([m[rol]] if m.get(rol) else [])
+                por_tipo = {"npc": campo, "objeto": campo + "Obj", "objeto_inventario": campo + "Item"}
+                for p in personas:
+                    destino = por_tipo.get(p.get("tipo")) if isinstance(p, dict) else None
+                    if destino and entero(p.get("id")):
+                        lista = entrada.setdefault(destino, [])
+                        if entero(p["id"]) not in lista:
+                            lista.append(entero(p["id"]))
+                        fuentes[quest].add(o)
+            sueltas = [entero(i) for i in m.get("recompensas_sin_clasificar") or [] if entero(i)]
+            if sueltas and "rewards" not in entrada and "choice" not in entrada:
+                entrada["items"] = sorted(set(sueltas))
+                fuentes[quest].add(o)
+
     # -- PNJ
+
+    def pnj_entrega(self):
+        if self._pnj is None:
+            self._pnj = {}
+            for p in self.e.datos("pnj"):
+                if entero(p.get("id")):
+                    self._pnj[(p.get("tipo") or "npc", entero(p["id"]))] = p
+        return self._pnj
 
     def npcs(self):
         nombres = {}
-        for fila in self.f.filas("obs_wdc_npc", ["npc_id", "nombre"]):
-            if entero(fila["npc_id"]) and fila["nombre"]:
-                nombres[entero(fila["npc_id"])] = str(fila["nombre"])
+        for tabla, donde in (("obs_wdc_npc", ""), ("obs_wdb_criatura", "idioma = 'esES'")):
+            for fila in self.f.filas(tabla, ["npc_id", "nombre"], donde):
+                if entero(fila["npc_id"]) and fila["nombre"]:
+                    nombres.setdefault(entero(fila["npc_id"]), str(fila["nombre"]))
         posiciones = defaultdict(list)
+        # obs_wdc_npc_pos ya trae uiMapID y x, y en 0-1.
+        for fila in self.f.filas("obs_wdc_npc_pos", ["npc_id", "map_id", "x", "y"]):
+            npc = entero(fila["npc_id"])
+            if npc in self.npcs_usados and entero(fila["map_id"]) and len(posiciones[npc]) < MAX_POS:
+                punto = {"m": entero(fila["map_id"]), "x": round(float(fila["x"]), 3), "y": round(float(fila["y"]), 3)}
+                if punto not in posiciones[npc]:
+                    posiciones[npc].append(punto)
+        observados = {npc for npc, lista in posiciones.items() if lista}
         filas = self.f.filas("ar_v_npc_pos", ["npc_id", "zona_id", "x", "y", "origen"])
         filas.sort(key=lambda r: (FUENTES_PUBLICABLES.index(r["origen"]) if publicable(r["origen"]) else 99,
                                   entero(r["zona_id"]) or 0, r["x"] or 0, r["y"] or 0))
         for fila in filas:
             npc = entero(fila["npc_id"])
-            if npc not in self.npcs_usados or not publicable(fila["origen"]) or len(posiciones[npc]) >= MAX_POS:
+            # Como en los dadores: las posiciones de Questie llegan por la entrega.
+            if (npc not in self.npcs_usados or npc in observados or fila["origen"] not in ("juego", "wowhead")
+                    or len(posiciones[npc]) >= MAX_POS):
                 continue
             punto = self.punto(fila["zona_id"], fila["x"], fila["y"])
             if punto and punto not in posiciones[npc]:
                 posiciones[npc].append(punto)
         resultado = {}
         for npc in self.npcs_usados:
-            entrada = {}
+            entrada, fuentes = {}, set()
+            p = self.pnj_entrega().get(("npc", npc), {})
+            nombre = nombre_de(p.get("nombre"))
+            if nombre:
+                fuentes.add(p["o"])
             if npc in nombres:
-                entrada["name"] = {"es": nombres[npc]}
+                nombre["es"] = nombres[npc]
+                fuentes.add("juego")
+            if nombre:
+                entrada["name"] = nombre
+            if posiciones[npc]:
+                fuentes.add("juego" if npc in observados else "wowhead")
+            else:
+                for q in p.get("pos") or []:
+                    punto = self.punto(q.get("area"), q.get("x"), q.get("y"))
+                    if punto and punto not in posiciones[npc] and len(posiciones[npc]) < MAX_POS:
+                        posiciones[npc].append(punto)
+                        fuentes.add(p["o"])
             if posiciones[npc]:
                 entrada["pos"] = posiciones[npc]
-            else:
+            elif npc in self.dadores:
                 self.hueco("npc_pos", npc, None, "dador o entrega sin posición")
+            if p.get("faccion") in ("A", "H", "AH"):
+                entrada["side"] = p["faccion"]
+                fuentes.add(p["o"])
             if entrada:
-                entrada["o"] = "juego" if npc in nombres else "wowhead"
+                entrada["o"] = origen_de(fuentes)
                 resultado[npc] = entrada
         return resultado
 
-    # -- hechizos de instructor
+    def objects(self):
+        resultado = {}
+        for obj in sorted(self.objetos_usados):
+            p = self.pnj_entrega().get(("objeto", obj))
+            if not p:
+                continue
+            entrada = {"o": p["o"]}
+            if nombre_de(p.get("nombre")):
+                entrada["name"] = nombre_de(p["nombre"])
+            puntos = [self.punto(q.get("area"), q.get("x"), q.get("y")) for q in p.get("pos") or []]
+            puntos = [q for q in puntos if q][:MAX_POS]
+            if puntos:
+                entrada["pos"] = puntos
+            resultado[obj] = entrada
+        return resultado
+
+    # -- instructores
+
+    def _costes_observados(self):
+        """Coste visto en la ventana del instructor: por spell_id y, si falta, por (clave, nombre) sin ambigüedad."""
+        por_id, por_nombre = {}, defaultdict(set)
+        for fila in self.f.filas("obs_instructor_hechizo", ["clase", "spell_id", "nombre", "coste"]):
+            coste = entero(fila["coste"])
+            if coste and entero(fila["spell_id"]):
+                por_id[entero(fila["spell_id"])] = coste
+            elif coste and fila["nombre"]:
+                por_nombre[(str(fila["clase"]), str(fila["nombre"]))].add(coste)
+        for fila in self.f.filas("obs_instructor_servicio", ["spell_id", "nombre", "coste"]):
+            if entero(fila["coste"]) and entero(fila["spell_id"]):
+                por_id.setdefault(entero(fila["spell_id"]), entero(fila["coste"]))
+        return por_id, por_nombre
 
     def class_spells(self):
-        mejores = {}
-        filas = self.f.filas("v_entrenador_hechizo", ["tipo", "clase_id", "spell_id", "hechizo", "hechizo_en",
-                                                      "rango", "coste", "nivel_req", "origen"], "tipo = 'class'")
-        for fila in filas:
-            token = self.clases().get(entero(fila["clase_id"]))
-            hechizo = entero(fila["spell_id"])
-            if not token or not hechizo or not publicable(fila["origen"]):
-                continue
-            coste = int(fila["coste"] or 0)
-            previo = mejores.get((token, hechizo))
-            if previo and previo["cost"] <= coste:
-                continue
-            rango = re.match(r"Rank (\d+)$", str(fila["rango"] or ""))
-            nombre = {k: str(v) for k, v in (("es", fila["hechizo"]), ("en", fila["hechizo_en"])) if v}
-            entrada = {"id": hechizo, "lvl": entero(fila["nivel_req"]) or 1, "cost": coste}
-            if rango:
-                entrada["rank"] = int(rango.group(1))
+        por_id, por_nombre = self._costes_observados()
+        candidatos = [h for h in self.e.datos("instructores")
+                      if h.get("tipo") == "clase" and h.get("clase") and entero(h.get("spell_id"))
+                      and entero(h.get("nivel")) and (h.get("adquisicion_db2") or 0) == 0]
+        # Un nombre observado sin spell_id solo vale si en esa clase hay un único rango con ese nombre.
+        rangos = defaultdict(int)
+        for h in candidatos:
+            rangos[(h["clase"], nombre_de(h.get("nombre")).get("es"))] += 1
+        resultado = defaultdict(list)
+        for h in candidatos:
+            nombre = nombre_de(h.get("nombre"))
+            entrada = {"id": entero(h["spell_id"]), "lvl": min(entero(h["nivel"]), 60)}
+            if entero(h.get("rango")):
+                entrada["rank"] = entero(h["rango"])
             if nombre:
                 entrada["name"] = nombre
-            mejores[(token, hechizo)] = entrada
-        resultado = defaultdict(list)
-        for (token, _), entrada in mejores.items():
-            resultado[token].append(entrada)
+            coste = por_id.get(entrada["id"])
+            clave = (h["clase"], nombre.get("es"))
+            if coste is None and rangos[clave] == 1 and len(por_nombre.get(clave, ())) == 1:
+                coste = next(iter(por_nombre[clave]))
+            if coste is not None:
+                entrada["cost"] = coste
+            resultado[h["clase"]].append(entrada)
         for lista in resultado.values():
             lista.sort(key=lambda e: (e["lvl"], e["id"]))
         return dict(resultado)
+
+    def profession_spells(self):
+        por_id, _ = self._costes_observados()
+        resultado = defaultdict(list)
+        vistos = set()
+        for h in self.e.datos("instructores"):
+            habilidad, hechizo = entero(h.get("skill_id")), entero(h.get("spell_id"))
+            if h.get("tipo") != "profesion" or not habilidad or not hechizo or (habilidad, hechizo) in vistos:
+                continue
+            if (h.get("adquisicion_db2") or 0) != 0 and not h.get("escalon"):
+                continue
+            vistos.add((habilidad, hechizo))
+            entrada = {"id": hechizo, "skill": entero(h.get("habilidad_min")) or 1}
+            if entero(h.get("escalon")):
+                entrada["tier"] = entero(h["escalon"])
+            if nombre_de(h.get("nombre")):
+                entrada["name"] = nombre_de(h["nombre"])
+            if hechizo in por_id:
+                entrada["cost"] = por_id[hechizo]
+            resultado[habilidad].append(entrada)
+        for lista in resultado.values():
+            lista.sort(key=lambda e: (e["skill"], e["id"]))
+        return dict(resultado)
+
+    def trainers(self):
+        titulos = (self.e.archivo("instructores").get("entrenadores_conocidos") or {})
+        if not publicable(titulos.get("o")):
+            return {}
+        resultado = defaultdict(set)
+        for titulo, npcs in (titulos.get("por_titulo") or {}).items():
+            clave = clave_instructor(titulo)
+            if clave:
+                resultado[clave].update(n for n in (entero(x) for x in npcs) if n)
+        self.npcs_usados.update(n for lista in resultado.values() for n in lista)
+        return {k: sorted(v) for k, v in resultado.items()}
+
+    # -- vendedores y recetas
+
+    def vendors(self):
+        resultado = {}
+        for v in self.e.datos("vendedores"):
+            npc = entero(v.get("npc"))
+            if not npc:
+                continue
+            articulos = []
+            for a in v.get("articulos") or []:
+                if not entero(a.get("item_id")):
+                    continue
+                art = {"i": entero(a["item_id"])}
+                if entero(a.get("precio")):
+                    art["p"] = entero(a["precio"])
+                if entero(a.get("cantidad")) and entero(a["cantidad"]) > 1:
+                    art["n"] = entero(a["cantidad"])
+                if a.get("limitado"):
+                    art["l"] = True
+                rep = a.get("rep") or {}
+                if entero(rep.get("faction_id")):
+                    art["f"] = entero(rep["faction_id"])
+                    if rep.get("nivel") in NIVELES_REP:
+                        art["r"] = NIVELES_REP[rep["nivel"]]
+                articulos.append(art)
+            if articulos:
+                resultado[npc] = {"o": v["o"], "items": articulos}
+        for fila in self.f.filas("obs_wdc_vendedor", ["npc_id", "item_id", "precio", "cantidad"]):
+            npc, item = entero(fila["npc_id"]), entero(fila["item_id"])
+            if not npc or not item:
+                continue
+            entrada = resultado.setdefault(npc, {"o": "juego", "items": []})
+            art = next((a for a in entrada["items"] if a["i"] == item), None)
+            if art is None:
+                art = {"i": item}
+                entrada["items"].append(art)
+            if entero(fila["precio"]):
+                art["p"] = entero(fila["precio"])
+        for entrada in resultado.values():
+            entrada["items"].sort(key=lambda a: a["i"])
+        self.npcs_usados.update(resultado)
+        return resultado
+
+    def recipes(self):
+        resultado = {}
+        tipos = {"vendedor": "vendor", "mision": "quest", "botin": "drop", "botin_objeto": "object",
+                 "botin_contenedor": "container"}
+        for r in self.e.datos("recetas_fuentes"):
+            receta = entero(r.get("receta"))
+            if not receta:
+                continue
+            entrada = {"o": r["o"]}
+            if entero(r.get("hechizo")):
+                entrada["spell"] = entero(r["hechizo"])
+            if nombre_de(r.get("nombre")):
+                entrada["name"] = nombre_de(r["nombre"])
+            fuentes = defaultdict(list)
+            for f in r.get("fuentes") or []:
+                tipo = tipos.get(f.get("tipo"))
+                if tipo and entero(f.get("id")) and entero(f["id"]) not in fuentes[tipo]:
+                    fuentes[tipo].append(entero(f["id"]))
+            for tipo, ids in fuentes.items():
+                ids.sort()
+                if len(ids) > MAX_FUENTES:
+                    entrada[tipo + "Count"] = len(ids)
+                    ids = ids[:MAX_FUENTES]
+                entrada[tipo] = ids
+            self.npcs_usados.update(entrada.get("vendor", []))
+            resultado[receta] = entrada
+        return resultado
+
+    # -- mazmorras y botín
+
+    def dungeons(self):
+        resultado = {}
+        for d in self.e.datos("mazmorras"):
+            mapa = entero(d.get("map_id"))
+            if not mapa:
+                continue
+            entrada = {"o": d["o"], "kind": "raid" if d.get("tipo") == "banda" else "dungeon"}
+            if nombre_de(d.get("nombre")):
+                entrada["name"] = nombre_de(d["nombre"])
+            if entero(d.get("nivel_min")):
+                entrada["min"] = entero(d["nivel_min"])
+            jefes = [n for n in (entero(x) for x in d.get("nivel_jefes") or []) if n]
+            contenido = [n for n in (entero(x) for x in d.get("niveles_contenido_db2") or []) if n]
+            niveles = jefes or contenido
+            if niveles:
+                entrada["range"] = {"min": min(min(niveles), 60), "max": min(max(niveles), 63)}
+            e = d.get("entrada") or {}
+            punto = self.punto(e.get("area"), e.get("x"), e.get("y")) if e else None
+            if punto:
+                entrada["entry"] = punto
+            entrada["bosses"] = [n for n in (entero(x) for x in d.get("jefes") or []) if n]
+            resultado[mapa] = entrada
+        return resultado
+
+    def boss_loot(self):
+        observado = defaultdict(dict)
+        for tabla in ("obs_wdc_botin", "obs_botin"):
+            for fila in self.f.filas(tabla, ["npc_id", "item_id", "veces", "muertes"]):
+                npc, item = entero(fila["npc_id"]), entero(fila["item_id"])
+                veces, muertes = entero(fila["veces"]), entero(fila["muertes"])
+                if npc and item and veces and muertes and muertes >= MIN_MUERTES and item not in observado[npc]:
+                    observado[npc][item] = round(100.0 * veces / muertes, 1)
+        resultado = {}
+        for j in self.e.datos("jefes_botin"):
+            jefe = entero(j.get("jefe"))
+            if not jefe:
+                continue
+            entrada = {"o": j["o"], "items": []}
+            if entero(j.get("map_id")):
+                entrada["map"] = entero(j["map_id"])
+            pct = {}
+            for b in j.get("botin") or []:
+                item = entero(b.get("item_id"))
+                if not item:
+                    continue
+                entrada["items"].append(item)
+                if item in observado.get(jefe, {}):
+                    pct[item] = observado[jefe][item]
+                elif isinstance(b.get("prob"), (int, float)) and b["prob"] > 0:
+                    pct[item] = round(float(b["prob"]), 1)
+            entrada["items"].sort()
+            if pct:
+                entrada["pct"] = pct
+            resultado[jefe] = entrada
+        return resultado
+
+    # -- servicios y nodos
+
+    def services(self):
+        resultado = defaultdict(list)
+        for v in self.e.datos("servicios"):
+            npc, servicio = entero(v.get("npc")), SERVICIOS.get(v.get("servicio"))
+            if npc and servicio and servicio not in resultado[npc]:
+                resultado[npc].append(servicio)
+        self.npcs_usados.update(resultado)
+        return {npc: sorted(lista) for npc, lista in resultado.items()}
+
+    def nodes(self):
+        observado = {}
+        for fila in self.f.filas("obs_wdc_nodo_habilidad", ["entry_id", "profesion", "habilidad_min"]):
+            obj, habilidad = entero(fila["entry_id"]), PROFESIONES_ES.get(str(fila["profesion"] or ""))
+            if obj and habilidad and entero(fila["habilidad_min"]):
+                previo = observado.get((obj, habilidad))
+                observado[(obj, habilidad)] = min(previo or 999, entero(fila["habilidad_min"]))
+        resultado = {}
+        for n in self.e.datos("nodos"):
+            obj, habilidad = entero(n.get("objeto")), entero(n.get("skill_id"))
+            if not obj:
+                continue
+            entrada = {"o": n["o"]}
+            if nombre_de(n.get("nombre")):
+                entrada["name"] = nombre_de(n["nombre"])
+            if habilidad:
+                entrada["skill"] = habilidad
+            minimo = entero(n.get("habilidad")) or observado.get((obj, habilidad))
+            if minimo:
+                entrada["min"] = minimo
+            zonas = sorted({self.mapas().get(entero(z)) for z in n.get("zonas") or []} - {None})
+            if zonas:
+                entrada["maps"] = zonas
+            resultado[obj] = entrada
+        return resultado
 
     # -- libros
 
@@ -416,9 +799,19 @@ class Generador:
         return resultado
 
     def tablas(self):
-        # El orden importa: npcs usa los PNJ que citan las misiones.
-        # class_spells queda fuera: su única fuente es manual; el paso 2.1 la sustituye por una de DB2.
-        return (("quests", "Quests.lua", self.quests), ("npcs", "Npcs.lua", self.npcs),
+        # El orden importa: npcs va después de todas las tablas que citan PNJ, y objects después de quests.
+        return (("quests", "Quests.lua", self.quests),
+                ("classSpells", "ClassSpells.lua", self.class_spells),
+                ("professionSpells", "ProfessionSpells.lua", self.profession_spells),
+                ("trainers", "Trainers.lua", self.trainers),
+                ("vendors", "Vendors.lua", self.vendors),
+                ("recipes", "Recipes.lua", self.recipes),
+                ("dungeons", "Dungeons.lua", self.dungeons),
+                ("bossLoot", "BossLoot.lua", self.boss_loot),
+                ("services", "Services.lua", self.services),
+                ("nodes", "Nodes.lua", self.nodes),
+                ("objects", "Objects.lua", self.objects),
+                ("npcs", "Npcs.lua", self.npcs),
                 ("books", "Books.lua", self.books),
                 ("zones", "Zones.lua", self.zones))
 
@@ -439,15 +832,16 @@ def validar(nombre, datos):
 
     for clave, entrada in datos.items():
         donde = f"{nombre}[{clave}]"
-        if nombre == "classSpells":
-            if not isinstance(clave, str) or not isinstance(entrada, list):
-                errores.append(f"{donde}: se esperaba una lista por clase")
+        if nombre in TABLAS_LISTA:
+            if not isinstance(entrada, list):
+                errores.append(f"{donde}: se esperaba una lista")
                 continue
-            ids = [e.get("id") for e in entrada]
-            if len(ids) != len(set(ids)):
-                errores.append(f"{donde}: hechizos repetidos")
-            for e in entrada:
-                nivel(e.get("lvl"), donde, 60)
+            if nombre in ("classSpells", "professionSpells"):
+                ids = [e.get("id") for e in entrada]
+                if len(ids) != len(set(ids)):
+                    errores.append(f"{donde}: hechizos repetidos")
+                for e in entrada:
+                    nivel(e.get("lvl"), donde, 60)
             continue
         if not isinstance(clave, int) or not isinstance(entrada, dict) or not entrada.get("o"):
             errores.append(f"{donde}: clave o entrada no válida")
@@ -459,6 +853,8 @@ def validar(nombre, datos):
         for punto in entrada.get("pos", []) if isinstance(entrada.get("pos"), list) else (
                 [entrada["pos"]] if "pos" in entrada else []):
             coordenadas(punto, donde)
+        if "entry" in entrada:
+            coordenadas(entrada["entry"], donde)
         if nombre == "zones":
             nivel(entrada.get("min"), donde, 60)
             nivel(entrada.get("max"), donde, 60)
@@ -467,7 +863,7 @@ def validar(nombre, datos):
 
 # ---------------------------------------------------------------- principal
 
-def generar(db, salida, informe, forzar=False, version=None):
+def generar(db, salida, informe, forzar=False, version=None, entrega=ENTREGA):
     if not db.exists():
         print(f"No existe la base de wowdata: {db}")
         return 2
@@ -476,7 +872,7 @@ def generar(db, salida, informe, forzar=False, version=None):
         version = archivo_version.read_text(encoding="utf-8").strip() if archivo_version.exists() else "desconocida"
     conexion = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
     try:
-        generador = Generador(conexion)
+        generador = Generador(conexion, entrega)
         salida.mkdir(parents=True, exist_ok=True)
         informe.mkdir(parents=True, exist_ok=True)
         lineas = [f"# Informe de datos ({date.today().isoformat()}, wowdata {version})", ""]
@@ -492,11 +888,12 @@ def generar(db, salida, informe, forzar=False, version=None):
                 motivo = f"{len(errores)} errores de validación: " + "; ".join(errores[:5])
             elif antes and despues < antes * (1 - CAIDA_MAXIMA) and not forzar:
                 motivo = f"cae de {antes} a {despues} entradas (más del {int(CAIDA_MAXIMA * 100)} %); usa --forzar"
-            elif despues == 0:
-                motivo = "sin entradas"
             if motivo:
                 todo_bien = False
                 estado = f"**no escrita**: {motivo}"
+            elif despues == 0:
+                # Sin entradas y sin archivo previo (p. ej. falta la entrega): no se crea, pero no es un error.
+                estado = "sin entradas; no se escribe"
             else:
                 contenido = texto_lua(nombre, datos, version)
                 cuerpo_previo = ruta.read_text(encoding="utf-8").split("\n", 1)[-1] if ruta.exists() else None
@@ -529,9 +926,10 @@ def main(argv=None):
     parser.add_argument("--db", type=Path, default=WOWDATA / "datos" / "wow.sqlite")
     parser.add_argument("--salida", type=Path, default=ROOT / "Data" / "Generated")
     parser.add_argument("--informe", type=Path, default=ROOT / "tools" / "salida")
+    parser.add_argument("--entrega", type=Path, default=ENTREGA)
     parser.add_argument("--forzar", action="store_true", help="escribe aunque una tabla caiga más del 20 %%")
     args = parser.parse_args(argv)
-    return generar(args.db, args.salida, args.informe, args.forzar)
+    return generar(args.db, args.salida, args.informe, args.forzar, entrega=args.entrega)
 
 
 if __name__ == "__main__":

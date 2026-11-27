@@ -1,5 +1,9 @@
 # English
 
+## 0.7.0 (2026-11-28)
+
+- The addon now includes trainer spells, vendors, recipes, dungeons, boss loot, services and gathering nodes, plus class and dungeon quests with their requirements and chains. Questie is no longer needed. The tabs will use this data in the next updates.
+
 ## 0.6.0 (2026-11-27)
 
 - AllRounder is now licensed under the GPL-3.0-or-later. Earlier versions keep their license.
@@ -52,6 +56,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.7.0 (2026-11-28)
+
+- El addon ya incluye hechizos de instructor, vendedores, recetas, mazmorras, botín de jefes, servicios y nodos de recolección, además de las misiones de clase y de mazmorra con sus requisitos y cadenas. Ya no hace falta Questie. Las pestañas usarán estos datos en las próximas actualizaciones.
 
 ## 0.6.0 (2026-11-27)
 
