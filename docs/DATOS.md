@@ -11,7 +11,7 @@
 - **Nombres**: `{ es = "...", en = "..." }`, cada idioma solo si existe; el addon usa el activo y, si falta, el otro.
 - **Origen por registro**: campo `o` con la fuente de mayor peso de los campos publicados (`db2` > `juego` > `forever` > `wowhead` > `deducido`).
 - **Formato Lua**: `local ADDON, AR = ...` y cabecera con fecha y versión de wowdata (`VERSION` de su repo) sin rutas locales. Cada archivo asigna `AR.Data.<tabla>`. Para no superar el límite de constantes de Lua 5.1, las entradas se escriben en bloques de 500 dentro de funciones anónimas que se llaman al cargar. Orden estable (por id) para que los diff sean legibles.
-- **Validación antes de escribir** (por tabla): tipos, ids únicos, coordenadas en 0-1, niveles 1-60. Si una tabla cae **más del 20 %** en número de entradas frente al archivo anterior, no se escribe esa tabla y se anota. Cualquier fallo de validación deja la tabla anterior intacta.
+- **Validación antes de escribir** (por tabla): tipos, ids únicos, coordenadas en 0-1, niveles 1-63 en misiones (hay misiones de nivel 62) y 1-60 en el resto. Si una tabla cae **más del 20 %** en número de entradas frente al archivo anterior, no se escribe esa tabla y se anota. Cualquier fallo de validación deja la tabla anterior intacta.
 - **Salidas fuera del paquete** (`tools/salida/`, ignorada): `informe-datos.md` (por tabla: entradas antes y después, altas, bajas, campos vacíos, vistas sustituidas o ausentes, tablas no escritas y por qué) y `huecos.json`.
 - **Huecos** (`huecos.json`, lo lee wowdata): lista de `{ "tipo", "id", "zona", "motivo" }`, `tipo` en minúsculas con `_`, máximo 1500 entradas (prioridad: `mision_dador`, `npc_pos`, `libro_pos`, `zona_mapa`). `zona` es el `area_id` o `null`. En `libro_pos` el id es el `item_id`.
 
@@ -29,8 +29,8 @@ Clave: `questID`. Se incluye una misión si tiene título publicable **o** es de
 | `lvl` | nivel de la misión | `obs_wdc_quest.nivel`, `obs_quest.nivel` (0 = vacío) |
 | `req` | nivel requerido | `man_mision_req.nivel_req` |
 | `xp` | XP al entregarla | `obs_wdc_quest.xp` (0 = vacío) |
-| `classes` | tokens (`"DRUID"`) | `man_mision_clase` (id de clase) → `ChrClasses.Filename` |
-| `races` | ids de raza | `man_mision_raza.raza` (segunda columna) |
+| `classes` | tokens (`"DRUID"`) | `man_mision_clase.clase_id` → `ChrClasses.Filename` |
+| `races` | ids de raza | `man_mision_raza.raza_id` |
 | `prev`, `prevAny`, `excl`, `next` | ids de misión | `man_mision_relacion.otra_quest_id` según `tipo` (`previa`, `previa_alguna`, `excluyente`); `next` de `man_mision_req.siguiente` |
 | `giver`, `turnin` | ids de PNJ | `obs_wdc_quest_npc` (`rol`: `dador` y `ofrece` → `giver`, `entrega` → `turnin`), luego `v_mision_npc` con `origen` en (`juego`, `wowhead`) |
 | `rewards`, `choice` | ids de objeto fijos y a elegir | `obs_wdc_quest_recompensa` (`tipo` `reward` y `choice`) |
@@ -53,7 +53,7 @@ Clave: token de clase. Lista ordenada por nivel e id de hechizos del instructor,
 
 ### `AR.Data.books` (`Data/Generated/Books.lua`)
 
-Lista de los libros de la biblioteca.
+Clave: `item_id` del libro. `pos` es un solo punto.
 
 | Campo | Contenido | Fuentes |
 |---|---|---|
@@ -70,6 +70,6 @@ Clave: `uiMapID`. `{ min, max, faction = "Alliance"|"Horde"|nil, dungeon = true|
 
 ## En el addon
 
-- `Data/Data.lua` crea `AR.Data = AR.Data or {}` y ofrece `AR.Data:Name(entry)` (nombre en el idioma activo con respaldo al otro) y `AR.Data:Info()` (fecha y versión de wowdata de la última generación, para `/ar diag`).
-- En el TOC: `Data/Data.lua` y después `Data/Generated/*.lua`, tras `Core/` y antes de `State/`.
+- `Data/Data.lua` crea `AR.Data = AR.Data or {}` y ofrece `AR.Data:Name(entry)` (nombre en el idioma activo con respaldo al otro) y `AR.Data:Info()` (entradas cargadas de cada tabla, para `/ar diag`).
+- En el TOC: `Data/Data.lua` tras `Core/` y antes de `State/`; los `Data/Generated/*.lua` van a continuación **cuando se confirme la procedencia del origen `forever`** (hasta entonces no se versionan ni se cargan).
 - Sin archivos generados, el addon carga igual (tablas vacías) y lo dice en `/ar diag`.

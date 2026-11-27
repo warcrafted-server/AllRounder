@@ -1,7 +1,7 @@
 # TODO
 
 ## Alta
-- Fase 1: generador de datos desde wowdata.
+- Incluir en el paquete los datos generados cuando se confirme la procedencia de los datos manuales de wowdata (origen `forever`).
 - Fase 2: primera versión publicable en CurseForge que sustituya a Lorewake y Farm Advisor.
 - Preparar en wowdata y en el sniffer los datos que necesita el addon.
 

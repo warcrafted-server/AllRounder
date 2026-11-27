@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-27
+
+### Añadido
+- Generador de datos desde wowdata (misiones, PNJ, hechizos de instructor, libros de la biblioteca y niveles de zona) con validación, informe y lista de huecos. Solo publica datos de fuentes propias, del juego o de Wowhead; lo que falte se consultará en vivo a Questie.
+- Base de datos del addon: nombres en el idioma elegido y recuento de datos en el diagnóstico.
+
 ## [0.4.1] - 2026-11-27
 
 ### Corregido

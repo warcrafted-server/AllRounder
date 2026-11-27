@@ -2,7 +2,7 @@
 
 Addon para **World of Warcraft Forever** que reúne en una sola ventana lo necesario para subir de nivel y prepararse: qué hacer ahora, dónde conseguir lo que te falta, cómo subir tus profesiones, mazmorras y guía de tu clase. Sustituye a Lorewake y Farm Advisor. Español e inglés.
 
-> **Estado: en desarrollo (0.4.1).** Ya hay una ventana con pestañas, estado del personaje, recomendaciones en Ahora y un panel de ajustes. El contenido de las demás pestañas llegará en próximas versiones. Probado en el juego hasta la 0.4.1. Lo previsto está en [TODO.md](TODO.md).
+> **Estado: en desarrollo (0.5.0).** Ya hay una ventana con pestañas, estado del personaje, recomendaciones en Ahora y un panel de ajustes. El contenido de las demás pestañas llegará en próximas versiones. Probado en el juego hasta la 0.4.1. Lo previsto está en [TODO.md](TODO.md).
 
 ## Requisitos
 
@@ -41,6 +41,7 @@ Requiere Python 3.10 o superior con `lupa` (`pip install lupa`).
 |---|---|
 | `python tests/run.py` | Pruebas fuera del juego |
 | `python tools/toc_dev.py` | Regenera `AllRounderDev.toc` |
+| `python tools/generar_datos.py` | Genera `Data/Generated/` desde wowdata (solo lectura; informe y huecos en `tools/salida/`). Esquema en [docs/DATOS.md](docs/DATOS.md) |
 | `python tools/leer_log.py` | Muestra el registro guardado por el juego (`--diag` para el diagnóstico) |
 
 La carpeta `AddOns\AllRounderDev` puede ser un enlace a este repositorio para convivir con la versión publicada. Activa solo una de las dos.
