@@ -61,9 +61,11 @@ Comprobado el 2026-11-27; solo falló el engranaje (corregido en 0.4.1).
 Capturas:
 
 - ![Pestaña Ahora](img/0.4.0-ahora.png)
-- Pendiente: `docs/img/0.4.0-vacia.png`
+- ![Pestaña vacía](img/0.4.0-vacia.png)
 - ![Ajustes](img/0.4.0-ajustes.png)
 
 ## 0.4.1
 
-- [ ] El engranaje abre y cierra los ajustes.
+Comprobado el 2026-11-27.
+
+- [x] El engranaje abre y cierra los ajustes.

@@ -11,4 +11,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.2.1 | 863036d | Correcciones tras la prueba en el juego | sí (2026-11-27) | no |
 | 0.3.0 | 12cf7fd | Motor de recomendaciones, rutas y botón del minimapa | sí (2026-11-27) | no |
 | 0.4.0 | 4513231 | Ventana con pestañas, pestaña Ahora y ajustes | sí (2026-11-27), fallo del engranaje corregido en 0.4.1 | no |
-| 0.4.1 | e348ba5 | El engranaje abre los ajustes | no | no |
+| 0.4.1 | e348ba5 | El engranaje abre los ajustes | sí (2026-11-27) | no |

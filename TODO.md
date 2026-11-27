@@ -6,6 +6,7 @@
 - Preparar en wowdata y en el sniffer los datos que necesita el addon.
 
 ## Media
+- Refinar el estilo del panel de ajustes (funciona, pero se ve poco cuidado).
 - Fase 3: mazmorras al nivel de DungeonJournal, clase completa (rotaciones, estadísticas, equipo), Legado y bucle de huecos de datos.
 
 ## Descartado
