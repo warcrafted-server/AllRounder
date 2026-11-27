@@ -44,20 +44,26 @@ Con AllRounderDev activado:
 
 ## 0.4.0
 
-- [ ] Carga sin errores.
-- [ ] `/ar` y clic izquierdo del minimapa abren y cierran la ventana.
-- [ ] Se ven el retrato, el título, un solo botón de cerrar y el engranaje.
-- [ ] Las cinco pestañas aparecen bajo la ventana, la activa se distingue y se recuerda tras `/reload`.
-- [ ] Los estados vacíos se leen correctamente.
-- [ ] La línea de estado muestra clase, nivel, XP y descansado.
-- [ ] La ventana se arrastra y conserva el sitio.
-- [ ] `Esc` cierra la ventana.
-- [ ] El engranaje y el clic derecho del minimapa abren los ajustes.
-- [ ] Se pueden cambiar la escala, el idioma y el botón del minimapa, y usar Recolocar.
-- [ ] En combate no aparecen errores.
+Comprobado el 2026-11-27; solo falló el engranaje (corregido en 0.4.1).
+
+- [x] Carga sin errores.
+- [x] `/ar` y clic izquierdo del minimapa abren y cierran la ventana.
+- [x] Se ven el retrato, el título, un solo botón de cerrar y el engranaje.
+- [x] Las cinco pestañas aparecen bajo la ventana, la activa se distingue y se recuerda tras `/reload`.
+- [x] Los estados vacíos se leen correctamente.
+- [x] La línea de estado muestra clase, nivel, XP y descansado.
+- [x] La ventana se arrastra y conserva el sitio.
+- [x] `Esc` cierra la ventana.
+- [ ] El engranaje y el clic derecho del minimapa abren los ajustes (el clic derecho sí).
+- [x] Se pueden cambiar la escala, el idioma y el botón del minimapa, y usar Recolocar.
+- [x] En combate no aparecen errores.
 
 Capturas:
 
-- `docs/img/0.4.0-ahora.png`
-- `docs/img/0.4.0-vacia.png`
-- `docs/img/0.4.0-ajustes.png`
+- ![Pestaña Ahora](img/0.4.0-ahora.png)
+- Pendiente: `docs/img/0.4.0-vacia.png`
+- ![Ajustes](img/0.4.0-ajustes.png)
+
+## 0.4.1
+
+- [ ] El engranaje abre y cierra los ajustes.

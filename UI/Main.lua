@@ -158,17 +158,16 @@ local function buildClose(frame)
     return close
 end
 
-local function buildGear(frame, close)
+local function buildGear(frame)
     local gear = W.CreateIconButton(frame, "Interface\\Buttons\\UI-OptionsButton", 20, nil, function()
         if type(AR.UI.OpenSettings) == "function" then AR.UI.OpenSettings() end
     end)
     gear:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -30, -2)
-    -- Las plantillas nativas dibujan el borde y la barra de título varios niveles por encima.
-    gear:SetFrameLevel(close:GetFrameLevel())
     gear:HookScript("OnEnter", AR.Log:Wrap("UI:GearTooltip", function(self)
         if not inCombat() then W.ShowTooltip(self, text("SETTINGS")) end
     end))
     frame.settingsButton = gear
+    return gear
 end
 
 -- Usa lo que traiga la plantilla nativa y crea a mano solo lo que falte.
@@ -192,7 +191,8 @@ local function buildChrome(frame)
         frame.portrait:SetTexture(Theme.mediaIcon)
     end
     if ButtonFrameTemplate_HideButtonBar then pcall(ButtonFrameTemplate_HideButtonBar, frame) end
-    buildGear(frame, buildClose(frame))
+    buildClose(frame)
+    local gear = buildGear(frame)
 
     local drag = frame.TitleContainer
     if not drag then
@@ -211,6 +211,8 @@ local function buildChrome(frame)
         savePosition(frame)
     end))
     frame.dragArea = drag
+    -- La zona de arrastre cubre la barra de título y se queda con los clics de lo que tenga debajo.
+    gear:SetFrameLevel(drag:GetFrameLevel() + 1)
 end
 
 local function buildStatus(frame)

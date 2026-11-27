@@ -92,6 +92,7 @@ function CreateFrame(frameType, name, parent, template)
         function frame:SetPortraitToAsset(value) self.portraitAsset = value end
         frame.CloseButton = CreateFrame("Button", nil, frame)
         frame.TitleContainer = CreateFrame("Frame", nil, frame)
+        frame.CloseButton.level, frame.TitleContainer.level = 510, 510
         frame.Inset = CreateFrame("Frame", nil, frame)
     end
     mock.frames[#mock.frames + 1] = frame

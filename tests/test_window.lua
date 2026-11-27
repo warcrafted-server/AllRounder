@@ -76,6 +76,7 @@ local native = nativeAR.UI.Main.frame
 assert(native.titleValue == "AllRounder" and native.portraitAsset == nativeAR.UI.Theme.mediaIcon)
 assert(native.title == nil and native.portrait == nil)
 assert(native.closeButton == native.CloseButton and native.dragArea == native.TitleContainer)
+assert(native.settingsButton:GetFrameLevel() > native.dragArea:GetFrameLevel())
 for _, entry in ipairs(AllRounderDB.log) do assert(entry.lvl ~= "error", entry.msg) end
 native.CloseButton:RunScript("OnClick")
 assert(not nativeAR.UI.Main:IsShown())

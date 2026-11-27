@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.4.1] - 2026-11-27
+
+### Corregido
+- El engranaje de la ventana no abría los ajustes.
+
 ## [0.4.0] - 2026-11-27
 
 ### Añadido
