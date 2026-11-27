@@ -30,3 +30,5 @@ State/Gear.lua
 State/Spells.lua
 Engine/Weights.lua
 Engine/Engine.lua
+UI/Waypoint.lua
+UI/Travel.lua

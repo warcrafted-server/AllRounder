@@ -11,4 +11,7 @@ AR.L._enUS = {
     GEAR_SLOT_FINGER = "Finger", GEAR_SLOT_TRINKET = "Trinket", GEAR_SLOT_CLOAK = "Back",
     GEAR_SLOT_ONEHAND = "One-Hand", GEAR_SLOT_MAINHAND = "Main Hand", GEAR_SLOT_TWOHAND = "Two-Hand",
     GEAR_SLOT_SHIELD = "Off Hand", GEAR_SLOT_OFFHAND = "Off Hand", GEAR_SLOT_RANGED = "Ranged",
+    TRAVEL_SAME_CONTINENT = "Travel to %s.",
+    TRAVEL_OTHER_CONTINENT = "Travel to %s in %s.",
+    TRAVEL_FLIGHT_NODE = "Nearest flight point: %s.",
 }

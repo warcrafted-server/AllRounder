@@ -8,6 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Añadido
 - Motor de recomendaciones que ordena lo que merece la pena hacer.
+- Marcar destinos en TomTom o en el mapa del juego, con cómo llegar a otras zonas.
 
 ## [0.2.1] - 2026-11-27
 

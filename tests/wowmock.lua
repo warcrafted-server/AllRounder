@@ -35,7 +35,19 @@ function GetMoney() return 0 end
 mock.now = 123
 function GetTime() return mock.now end
 function GetRealZoneText() return "Unknown" end
-C_Map = { GetBestMapForUnit = function() return nil end }
+C_Map = {
+    GetBestMapForUnit = function() return nil end,
+    GetMapInfo = function() return nil end,
+    GetAllTaxiNodes = function() return nil end,
+    SetUserWaypoint = function() end,
+    ClearUserWaypoint = function() end,
+}
+C_SuperTrack = { SetSuperTrackedUserWaypoint = function() end }
+UiMapPoint = { CreateFromCoordinates = function(mapID, x, y) return { mapID = mapID, x = x, y = y } end }
+C_TaxiMap = { GetAllTaxiNodes = function() return {} end }
+TomTom = {}
+OpenWorldMap = function() end
+WorldMapFrame = { SetMapID = function() end }
 C_UnitAuras = { GetAuraDataByIndex = function() return nil end }
 function issecretvalue() return false end
 function GetProfessions() return nil end
