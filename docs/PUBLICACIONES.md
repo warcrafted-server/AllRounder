@@ -12,4 +12,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.3.0 | 12cf7fd | Motor de recomendaciones, rutas y botón del minimapa | sí (2026-11-27) | no |
 | 0.4.0 | 4513231 | Ventana con pestañas, pestaña Ahora y ajustes | sí (2026-11-27), fallo del engranaje corregido en 0.4.1 | no |
 | 0.4.1 | e348ba5 | El engranaje abre los ajustes | sí (2026-11-27) | no |
-| 0.5.0 | pendiente | Generador de datos y base de datos del addon | no hace falta (sin cambios visibles) | no |
+| 0.5.0 | 61b0c26 | Generador de datos y base de datos del addon | no hace falta (sin cambios visibles) | no |
