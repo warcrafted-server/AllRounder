@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.2.1] - 2026-11-27
+
+### Corregido
+- Una lista de recetas aún sin cargar ya no se guarda como escaneo ni sustituye a uno anterior.
+- Avisos en el registro por un evento de hechizos que no existe en Forever.
+
 ## [0.2.0] - 2026-11-27
 
 ### Añadido

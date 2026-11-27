@@ -14,9 +14,15 @@ Con AllRounderDev activado:
 
 ## 0.2.0
 
+Comprobado el 2026-11-27: profesiones, recetas y pieza de pecho correctas, sin errores.
+
 Con AllRounderDev activado:
 
-- [ ] Carga sin errores.
-- [ ] Tras abrir una profesión, `/ar diag` y `/reload` guardan las profesiones con su nivel, las recetas leídas y la pieza de pecho equipada.
-- [ ] Un combate no produce errores.
+- [x] Carga sin errores.
+- [x] Tras abrir una profesión, `/ar diag` y `/reload` guardan las profesiones con su nivel, las recetas leídas y la pieza de pecho equipada.
+- [x] Un combate no produce errores.
 
+## 0.2.1
+
+- [ ] El registro no muestra avisos nuevos.
+- [ ] Con el segundo personaje, al abrir Cocina se leen sus recetas.

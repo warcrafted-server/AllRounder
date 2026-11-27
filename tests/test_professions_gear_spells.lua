@@ -41,6 +41,12 @@ InCombatLockdown = function() return true end
 mock.event("TRADE_SKILL_LIST_UPDATE")
 assert(AllRounderCharDB.recipes[171].scanned == 2)
 InCombatLockdown = function() return false end
+mock.now = 130
+local allRecipes = C_TradeSkillUI.GetAllRecipeIDs
+C_TradeSkillUI.GetAllRecipeIDs = function() return {} end
+mock.event("TRADE_SKILL_LIST_UPDATE")
+assert(AllRounderCharDB.recipes[171].scanned == 2)
+C_TradeSkillUI.GetAllRecipeIDs = allRecipes
 
 local requests = 0
 C_Item.GetItemInfo = function(id)
@@ -76,7 +82,7 @@ mock.event("SPELLS_CHANGED")
 IsPlayerSpell = nil
 C_SpellBook.IsSpellKnown = function(id) return id == 11 end
 assert(AR.State.spells.isKnown(11) == true)
-mock.event("LEARNED_SPELL_IN_TAB")
+mock.event("SPELLS_CHANGED")
 C_SpellBook.IsSpellKnown = nil
 IsSpellKnown = function(id) return id == 12 end
 assert(AR.State.spells.isKnown(12) == true)

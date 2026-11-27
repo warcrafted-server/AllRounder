@@ -66,8 +66,7 @@ end
 
 AR.StateManager:Register("spells", collect, {
     "PLAYER_TALENT_UPDATE", "TRAIT_CONFIG_UPDATED", "PLAYER_LEVEL_UP",
-    "SPELLS_CHANGED", "LEARNED_SPELL_IN_TAB",
+    "SPELLS_CHANGED",
 })
 
 AR.Events:On("SPELLS_CHANGED", clearSpellCache)
-AR.Events:On("LEARNED_SPELL_IN_TAB", clearSpellCache)

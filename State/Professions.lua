@@ -112,7 +112,8 @@ local function scanRecipes()
         end
     end
     local okRecipes, recipeIDs = AR.Compat:call(C_TradeSkillUI.GetAllRecipeIDs)
-    if not okRecipes or not safe(recipeIDs) or type(recipeIDs) ~= "table" then
+    -- Una lista vacía significa que el cliente aún no la ha cargado: no debe pisar un escaneo anterior.
+    if not okRecipes or not safe(recipeIDs) or type(recipeIDs) ~= "table" or #recipeIDs == 0 then
         return
     end
     local known, unknown, reagents, future = {}, {}, {}, {}
