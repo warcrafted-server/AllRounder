@@ -105,3 +105,13 @@ Comprobado en parte el 2026-11-28 (druida): carga sin errores y salen los objeti
 ## 0.10.1
 
 Comprobado el 2026-11-28 con el cazador: la pestaña Ahora funciona en general (fuentes bajo cada objetivo, misiones de clase e instructor). Quedan matices sin concretar.
+
+## 0.11.0
+
+Pendiente de comprobar.
+
+- [ ] Fuera de una ciudad, encima del marco del personaje: iconos de comida, campamento y los buffos de tu clase que no llevas (druida: Marca de lo salvaje y Espinas). Desaparecen al ponértelos y vuelven con cuenta atrás cuando les quedan menos de 2 minutos.
+- [ ] En ciudad o en una posada el aviso se oculta.
+- [ ] Se puede arrastrar; tras `/reload` sigue donde lo dejaste; «Recolocar» lo devuelve encima del personaje.
+- [ ] Número de huecos libres sobre la mochila (rojo a 0) y, en una bolsa especial, sobre su botón. Al pasar el ratón por una bolsa, el tooltip dice tu dinero.
+- [ ] Ajustes → En pantalla: desactivar cada uno lo quita al momento.

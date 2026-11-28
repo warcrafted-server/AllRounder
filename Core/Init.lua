@@ -39,6 +39,7 @@ local function command(input)
     elseif action == "reset" then
         if AR.MinimapButton then AR.MinimapButton:Reset() end
         if AR.UI.Main then AR.UI.Main:ResetPosition() end
+        if AR.Screen then AR.Screen:ResetAll() end
         say(L.MINIMAP_RESET)
     elseif action == "help" then help()
     elseif action == nil then

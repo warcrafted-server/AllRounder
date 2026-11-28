@@ -4,6 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.11.0] - 2026-11-28
+
+### Añadido
+- En pantalla: aviso de buffos encima del marco del personaje con la comida, el campamento y los buffos de tu clase que conoces y no llevas, o que caducan en menos de 2 minutos; se oculta en ciudades y se arrastra.
+- En pantalla: huecos libres sobre los botones de bolsa (y por separado en bolsas especiales y de componentes) y tu dinero en su tooltip.
+- Ajustes: sección «En pantalla» para activar o desactivar cada elemento; «Recolocar» y `/ar reset` también los devuelven a su sitio.
+
 ## [0.10.1] - 2026-11-28
 
 ### Cambiado

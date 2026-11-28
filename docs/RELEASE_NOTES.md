@@ -1,5 +1,11 @@
 # English
 
+## 0.11.0 (2026-11-28)
+
+- On screen: a buff reminder above your character for food, camp and your class buffs that are missing or about to expire, hidden in cities and draggable.
+- On screen: free slots on your bag buttons, and your money in their tooltip.
+- Settings: a new "On screen" section to turn each element on or off; "Reposition" puts them back.
+
 ## 0.10.1 (2026-11-28)
 
 - Now tab: each objective shows where to get it right under its title, and says so when it is not known yet. Drops you have seen while playing are listed first.
@@ -73,6 +79,12 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.11.0 (2026-11-28)
+
+- En pantalla: aviso de buffos encima de tu personaje para la comida, el campamento y los buffos de tu clase que te faltan o están a punto de caducar; se oculta en ciudades y se puede arrastrar.
+- En pantalla: huecos libres sobre los botones de bolsa y tu dinero en su tooltip.
+- Ajustes: nueva sección «En pantalla» para activar o desactivar cada elemento; «Recolocar» los devuelve a su sitio.
 
 ## 0.10.1 (2026-11-28)
 

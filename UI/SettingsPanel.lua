@@ -122,6 +122,7 @@ local function create()
         if inCombat() then return end
         if AR.UI.Main then AR.UI.Main:ResetPosition() end
         if AR.MinimapButton then AR.MinimapButton:Reset() end
+        if AR.Screen then AR.Screen:ResetAll() end
         frame:ClearAllPoints()
         frame:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
     end)

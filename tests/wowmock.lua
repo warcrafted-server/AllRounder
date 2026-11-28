@@ -101,6 +101,15 @@ function CreateFrame(frameType, name, parent, template)
 end
 UIParent = CreateFrame("Frame", "UIParent")
 UISpecialFrames = {}
+PlayerFrame = CreateFrame("Frame", "PlayerFrame")
+MainMenuBarBackpackButton = CreateFrame("Button", "MainMenuBarBackpackButton")
+CharacterBag1Slot = CreateFrame("Button", "CharacterBag1Slot")
+C_Spell = { GetSpellName = function() return nil end, GetSpellTexture = function() return nil end }
+C_Container = {
+    GetContainerNumFreeSlots = function() return 0, 0 end,
+    GetContainerNumSlots = function() return 0 end,
+}
+function GetCoinTextureString(value) return tostring(value) end
 Minimap = nil
 GameTooltip = {
     lines = {},
