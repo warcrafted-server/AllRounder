@@ -81,18 +81,54 @@ assert(AR.Engine:FormatReasons(turnins[1])[1] == string.format(AR.L.NOW_TURNIN, 
 
 assert(P.Money(12345) == "1o 23p 45c" and P.Money(5) == "5c")
 
--- Recompensas y objetos de misión.
+-- Recompensas.
 local rewards = P.RewardQuests(state, data)
 assert(#rewards == 1 and rewards[1].id == "rewardquest:400" and rewards[1].location.npc == 20)
-state.quests.items = { { name = "Wolf Pelt", have = 2, need = 5, missing = 3, questID = 301, questTitle = "Open" } }
-local items = P.QuestItems(state)
-assert(#items == 1 and items[1].titleText == string.format(AR.L.NOW_QUEST_ITEM, 3, "Wolf Pelt"))
-assert(AR.Engine:FormatReasons(items[1])[1] == string.format(AR.L.NOW_QUEST_ITEM_FOR, "Open", 2, 5))
+
+-- Objetivos del registro con su fuente y el punto más cercano.
+data.objectives = { [301] = { i = { { id = 1 }, { id = 2, drop = { 50, 51 }, pct = { [50] = 40 }, vendor = { 20 } } },
+    k = { 52 }, o = { 7 } } }
+data.spots = {
+    [50] = { name = { en = "Wolf" }, pos = { { m = 9, x = 0.5, y = 0.5 } } },
+    [51] = { name = { en = "Big wolf" }, pos = { { m = 2, x = 0.9, y = 0.9 }, { m = 3, x = 0.1, y = 0.1 } } },
+    [52] = { name = { en = "Boar" }, pos = { { m = 2, x = 0.3, y = 0.3 } } },
+    [-7] = { name = { en = "Crate" }, pos = { { m = 2, x = 0.25, y = 0.35 } } },
+}
+state.loc.x, state.loc.y = 0.2, 0.3
+state.quests.objectives = {
+    { questID = 301, questTitle = "Open", type = "item", index = 2, itemName = "Wolf Pelt", have = 2, need = 5 },
+    { questID = 301, questTitle = "Open", type = "monster", index = 1, text = "Boar slain: 1/8", have = 1, need = 8 },
+    { questID = 301, questTitle = "Open", type = "object", index = 1, text = "Crate opened: 0/1", have = 0, need = 1 },
+    { questID = 999, questTitle = "Unknown", type = "event", index = 1, text = "Explore", have = 0, need = 1 },
+}
+local objectives = P.QuestObjectives(state, data)
+assert(#objectives == 4)
+assert(objectives[1].titleText == string.format(AR.L.NOW_QUEST_ITEM, 3, "Wolf Pelt"))
+local why = AR.Engine:FormatReasons(objectives[1])
+assert(why[1] == string.format(AR.L.NOW_QUEST_ITEM_FOR, "Open", 2, 5))
+assert(why[2] == string.format(AR.L.NOW_SOURCE_DROP, "Wolf (40 %), Big wolf"))
+assert(why[3] == string.format(AR.L.NOW_SOURCE_VENDOR, "Giver"))
+assert(objectives[1].location.mapID == 2 and objectives[1].location.npc == 20, "el más cercano en tu mapa")
+assert(objectives[2].titleText == "Boar slain: 1/8" and objectives[2].location.npc == 52)
+assert(objectives[3].location.mapID == 2 and objectives[3].location.x == 0.25)
+assert(objectives[4].location == nil and #objectives[4].reasons == 1, "sin datos: sin fuente ni ruta")
+
+-- Bonificaciones y Legado.
+local bonus = P.Bonuses({ char = { level = 10, resting = false }, auras = {} })
+assert(#bonus == 1 and bonus[1].id == "bonus:camp")
+bonus = P.Bonuses({ char = { level = 10, resting = false }, auras = { { spellId = 1229741, expirationTime = 200 } }, now = 100 })
+assert(#bonus == 1 and bonus[1].id == "bonus:camp-expiring" and bonus[1].urgent)
+bonus = P.Bonuses({ char = { level = 10, resting = true, rested = 150, xpMax = 100 }, auras = {} })
+assert(#bonus == 1 and bonus[1].id == "bonus:rested-full")
+local legacy = P.Legacy({ char = { level = 22 }, professions = { { name = "Tailoring", skillLine = 197, rank = 140 },
+    { name = "Mining", skillLine = 186, rank = 140 } } })
+assert(#legacy == 2 and legacy[1].id == "legacy:level:25" and legacy[2].id == "legacy:197:150")
 
 -- Registrados en el motor y puntuados.
 local names = {}
 for _, provider in ipairs(AR.Engine.providers) do names[provider.name] = true end
-assert(names.trainer and names.classquests and names.turnins and names.rewardquests and names.questitems)
+assert(names.trainer and names.classquests and names.turnins and names.rewardquests and names.objectives)
+assert(names.bonuses and names.legacy)
 AR.State.char.class, AR.State.char.level = "MAGE", 10
 assert(AR.Engine:Score({ kind = "turnin", conf = "CJ" }, {}) > AR.Engine:Score({ kind = "classquest", conf = "VC" }, {}))
 print("test_providers: ok")

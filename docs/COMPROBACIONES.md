@@ -89,7 +89,15 @@ Comprobado en parte el 2026-11-28 (druida de nivel 12).
 
 ## 0.9.0
 
+Comprobado en parte el 2026-11-28.
+
+- [x] Ahora: «Te faltan N × objeto» para las misiones del registro con objetos por recoger.
+- [ ] Ahora: misiones con recompensa azul cercanas a tu nivel, con su dador.
+
+## 0.10.0
+
 Pendiente de comprobar.
 
-- [ ] Ahora: «Te faltan N × objeto» para una misión del registro con objetos por recoger; desaparece al tenerlos.
-- [ ] Ahora: misiones con recompensa azul cercanas a tu nivel, con su dador.
+- [ ] Ahora: cada objetivo pendiente (objetos, bichos que matar, objetos que usar) con «Lo sueltan…», «Lo vende…» u «Objetivo…»; «Ruta» lleva al sitio más cercano y el objetivo desaparece al cumplirlo.
+- [ ] Ahora: «Beneficios de campamento disponibles» fuera de una ciudad sin el buff de campamento, y aviso cuando le quedan menos de 5 minutos.
+- [ ] Carga sin errores ni tirón con las dos tablas nuevas.

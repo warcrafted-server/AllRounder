@@ -1,5 +1,10 @@
 # English
 
+## 0.10.0 (2026-11-28)
+
+- Now tab: every pending objective of the quests in your log, with who drops it (and the chance), who sells it or where it is, and a route to the nearest spot.
+- Now tab: camp benefits available or about to expire, full rested XP and Legacy milestones.
+
 ## 0.9.0 (2026-11-28)
 
 - Now tab: quests with a rare or better reward within your level range, and the items you still need for the quests in your log.
@@ -64,6 +69,11 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.10.0 (2026-11-28)
+
+- Pestaña Ahora: cada objetivo pendiente de las misiones de tu registro, con quién lo suelta (y la probabilidad), quién lo vende o dónde está, y ruta al sitio más cercano.
+- Pestaña Ahora: beneficios de campamento disponibles o a punto de caducar, descanso al máximo e hitos del Legado.
 
 ## 0.9.0 (2026-11-28)
 

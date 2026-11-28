@@ -232,6 +232,7 @@ class Generador:
         self._clases = None
         self.npcs_usados = set()
         self.objetos_usados = set()
+        self.lugares_usados = set()
         self.dadores = set()
         self._pnj = None
 
@@ -764,6 +765,89 @@ class Generador:
             resultado[jefe] = entrada
         return resultado
 
+    # -- objetivos de misión
+
+    def objectives(self):
+        """Por misión, qué hay que conseguir o matar y de quién sale (QuestieDB: tablas questie_* y ext_*).
+
+        `i` es la lista de objetos en el orden del juego, cada uno `{ id, drop = {npc}, obj = {objeto}, vendor }`
+        con un máximo de MAX_FUENTES fuentes; `k` los PNJ a matar y `o` los objetos de mundo a usar.
+        """
+        tasas = {}
+        for fila in self.f.filas("questie_drop_rate", ["item_id", "npc_id", "percent"]):
+            if entero(fila["item_id"]) and entero(fila["npc_id"]):
+                tasas[(entero(fila["item_id"]), entero(fila["npc_id"]))] = float(fila["percent"] or 0)
+        fuentes = defaultdict(lambda: defaultdict(list))
+        for fila in self.f.filas("questie_item_drop", ["item_id", "source", "source_id"]):
+            item, ident = entero(fila["item_id"]), entero(fila["source_id"])
+            tipo = {"npc": "drop", "object": "obj", "vendor": "vendor"}.get(fila["source"])
+            if item and ident and tipo:
+                fuentes[item][tipo].append(ident)
+        resultado = defaultdict(dict)
+        orden = lambda r: (entero(r["quest_id"]) or 0, entero(r["position"]) or 0)
+        for fila in sorted(self.f.filas("ext_quest_objective_items", ["quest_id", "position", "item_id"]), key=orden):
+            quest, item = entero(fila["quest_id"]), entero(fila["item_id"])
+            if not quest or not item:
+                continue
+            entrada = {"id": item}
+            for tipo, ids in fuentes.get(item, {}).items():
+                ids = sorted(set(ids), key=lambda n: (-tasas.get((item, n), 0), n))[:MAX_FUENTES]
+                entrada[tipo] = ids
+                if tipo == "drop":
+                    pct = {n: round(tasas[(item, n)], 1) for n in ids if tasas.get((item, n))}
+                    if pct:
+                        entrada["pct"] = pct
+                self.lugares_usados.update((("object" if tipo == "obj" else "npc"), n) for n in ids)
+            resultado[quest].setdefault("i", []).append(entrada)
+        for tabla, columna, clave, tipo in (("ext_quest_objective_creatures", "npc_id", "k", "npc"),
+                                            ("ext_quest_objective_objects", "object_id", "o", "object")):
+            for fila in sorted(self.f.filas(tabla, ["quest_id", "position", columna]), key=orden):
+                quest, ident = entero(fila["quest_id"]), entero(fila[columna])
+                if quest and ident:
+                    resultado[quest].setdefault(clave, []).append(ident)
+                    self.lugares_usados.add((tipo, ident))
+        return {q: {**v, "o": "questie"} for q, v in resultado.items()}
+
+    def spots(self):
+        """Dónde están los PNJ y objetos de los objetivos: un punto por mapa, en los 3 mapas con más apariciones."""
+        nombres = {}
+        for tabla, columna in (("ext_npc_l10n", "npc_id"), ("ext_object_l10n", "object_id")):
+            tipo = "npc" if columna == "npc_id" else "object"
+            for fila in self.f.filas(tabla, [columna, "locale", "name"]):
+                ident = entero(fila[columna])
+                idioma = {"enUS": "en", "esES": "es"}.get(fila["locale"])
+                if ident and idioma and fila["name"] and (tipo, ident) in self.lugares_usados:
+                    nombres.setdefault((tipo, ident), {})[idioma] = str(fila["name"])
+        grupos = defaultdict(lambda: defaultdict(list))
+        for fila in self.f.filas("questie_spawn", ["kind", "entity_id", "zone_id", "x", "y"]):
+            clave = (fila["kind"], entero(fila["entity_id"]))
+            # Las apariciones dentro de instancias llegan con coordenadas negativas: no sirven para el mapa.
+            if (clave in self.lugares_usados and fila["x"] is not None and fila["y"] is not None
+                    and 0 <= float(fila["x"]) <= 100 and 0 <= float(fila["y"]) <= 100):
+                mapa = self.mapas().get(entero(fila["zone_id"]))
+                if mapa:
+                    grupos[clave][mapa].append((float(fila["x"]), float(fila["y"])))
+        resultado = {}
+        for (tipo, ident) in sorted(self.lugares_usados, key=lambda c: (c[0], c[1] or 0)):
+            puntos = []
+            for mapa, lista in sorted(grupos.get((tipo, ident), {}).items(), key=lambda kv: (-len(kv[1]), kv[0]))[:3]:
+                cx = sum(p[0] for p in lista) / len(lista)
+                cy = sum(p[1] for p in lista) / len(lista)
+                # La aparición real más cercana al centro: el centro solo puede caer donde no hay ninguno.
+                x, y = min(lista, key=lambda p: ((p[0] - cx) ** 2 + (p[1] - cy) ** 2, p))
+                puntos.append({"m": mapa, "x": round(x / 100, 3), "y": round(y / 100, 3)})
+            nombre = nombres.get((tipo, ident))
+            if not puntos and not nombre:
+                continue
+            entrada = {"o": "questie"}
+            if nombre:
+                entrada["name"] = nombre
+            if puntos:
+                entrada["pos"] = puntos
+            # Los objetos de mundo llevan la clave en negativo para no chocar con los PNJ.
+            resultado[ident if tipo == "npc" else -ident] = entrada
+        return resultado
+
     # -- servicios y nodos
 
     def services(self):
@@ -895,6 +979,8 @@ class Generador:
                 ("dungeons", "Dungeons.lua", self.dungeons),
                 ("bossLoot", "BossLoot.lua", self.boss_loot),
                 ("services", "Services.lua", self.services),
+                ("objectives", "Objectives.lua", self.objectives),
+                ("spots", "Spots.lua", self.spots),
                 ("nodes", "Nodes.lua", self.nodes),
                 ("objects", "Objects.lua", self.objects),
                 ("npcs", "Npcs.lua", self.npcs),

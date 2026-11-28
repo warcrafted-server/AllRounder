@@ -11,7 +11,8 @@ El generador nunca hace commit. Este documento fija qué se genera; un cambio de
 
 - **Fuentes publicables** (constante `FUENTES_PUBLICABLES`, en orden de prioridad): `db2`, `juego`, `questie`, `wowhead` (solo hechos) y `deducido`.
   - `questie` entra porque AllRounder es GPL-3.0-or-later desde la 0.6.0, igual que Questie.
-  - **Nunca** se usan `forever` (tablas `man_*`) ni `externa` (tablas `ext_*` sin procedencia), porque no tienen procedencia documentada. Las únicas excepciones son las tablas de correspondencia de ids, como `ext_area_to_uimap`, que no se publican.
+  - **Nunca** se usa `forever` (tablas `man_*`), porque no tiene procedencia documentada.
+  - Las tablas `ext_*` de wowdata son la exportación de QuestieDB (`fuentes.json`, fuente `questie_ext`) y cuentan como `questie`. Excepciones: `ext_wh_*` es Wowhead (solo hechos) y `ext_icy_*` (Icy Veins) no se usa. Las vistas con `origen = 'externa'` siguen fuera.
 - **Lo observado manda.** Cada campo se toma primero de lo observado en el juego (tablas `obs_*` de wowdata) y la entrega solo rellena lo que falta. Las listas (dadores, posiciones) no se mezclan: si hay una lista observada, se usa solo esa.
 - **Alcance de Questie.** Las misiones, PNJ y posiciones de Questie llegan solo por la entrega, que ya va limitada a lo que usa el addon. En las vistas de wowdata (`v_mision_npc`, `ar_v_npc_pos`) solo se leen las filas con origen `juego` o `wowhead`.
 - **Vistas `ar_`**: si falta una, se usa su `v_` y se anota en el informe.
@@ -116,6 +117,16 @@ Clave: id del jefe. `{ map, items = { item… }, pct = { [item] = % } }`.
 
 - `items` sale de la entrega.
 - `pct` sale de lo observado (`obs_wdc_botin` y `obs_botin`, con 5 muertes o más) o, si no, de la entrega.
+
+### `objectives` (`Objectives.lua`)
+
+Clave: `questID` (todas las misiones de QuestieDB con objetivos). `{ i = { { id = item, drop = {npc}, pct = { [npc] = % }, obj = {objeto}, vendor = {npc} } }, k = {npc a matar}, o = {objeto de mundo} }`, cada lista en el orden de los objetivos del juego y con un máximo de 5 fuentes por objeto, ordenadas por probabilidad.
+
+Fuentes: `ext_quest_objective_items`, `ext_quest_objective_creatures`, `ext_quest_objective_objects`, `questie_item_drop` y `questie_drop_rate` (origen `questie`). El addon cruza cada objetivo del registro por su tipo y su posición entre los de ese tipo.
+
+### `spots` (`Spots.lua`)
+
+Clave: id de PNJ, o id de objeto de mundo en negativo. Son los PNJ y objetos que citan los objetivos: `{ name = { es, en }, pos = hasta 3 { m, x, y } }`, un punto por mapa en los 3 mapas con más apariciones. Ese punto es la aparición real más cercana al centro de las del mapa. Fuentes: `questie_spawn` (se descartan las coordenadas de instancia, que son negativas), `ext_npc_l10n` y `ext_object_l10n`.
 
 ### `services` (`Services.lua`)
 

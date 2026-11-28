@@ -221,16 +221,150 @@ function Providers.RewardQuests(state, data)
     end, "NOW_REWARD_QUEST")
 end
 
--- Objetos que faltan para misiones del registro (sin ubicación: no hay datos de dónde caen).
-function Providers.QuestItems(state)
+-- Punto de una lista de lugares (AR.Data.spots o npcs): en el mapa del jugador, el más cercano; si no, el primero.
+local function nearest(points, state)
+    local loc = state.loc or {}
+    local best, bestDistance, fallback
+    for _, point in ipairs(points) do
+        fallback = fallback or point
+        if loc.mapID and point.mapID == loc.mapID then
+            local distance = loc.x and loc.y and ((point.x - loc.x) ^ 2 + (point.y - loc.y) ^ 2) or 0
+            if not bestDistance or distance < bestDistance then
+                best, bestDistance = point, distance
+            end
+        end
+    end
+    return best or fallback
+end
+
+local function placesOf(data, ids, negative, points)
+    for _, id in ipairs(ids or {}) do
+        local spot = data.spots and data.spots[negative and -id or id]
+        local npc = not negative and data.npcs and data.npcs[id]
+        for _, pos in ipairs(spot and spot.pos or npc and npc.pos or {}) do
+            points[#points + 1] = { mapID = pos.m, x = pos.x, y = pos.y, npc = id, negative = negative }
+        end
+    end
+    return points
+end
+
+local function placeName(data, id, negative)
+    local entry = data.spots and data.spots[negative and -id or id] or (not negative and data.npcs and data.npcs[id])
+    return entry and AR.Data:Name(entry) or nil
+end
+
+local function sourceNames(data, ids, pct, negative)
+    local names = {}
+    for index = 1, math.min(3, #(ids or {})) do
+        local id = ids[index]
+        local name = placeName(data, id, negative)
+        if name then
+            local rate = pct and pct[id]
+            names[#names + 1] = rate and string.format("%s (%s %%)", name, rate) or name
+        end
+    end
+    return table.concat(names, ", ")
+end
+
+-- Objetivos sin cumplir de las misiones del registro, con de dónde sale cada cosa y la ruta al sitio más cercano.
+function Providers.QuestObjectives(state, data)
     local result = {}
-    for _, item in ipairs(state.quests and state.quests.items or {}) do
+    for _, objective in ipairs(state.quests and state.quests.objectives or {}) do
+        local known = data.objectives and data.objectives[objective.questID] or {}
+        local reasons = { { "NOW_QUEST_ITEM_FOR", objective.questTitle or tostring(objective.questID),
+            objective.have or 0, objective.need or 1 } }
+        local points, title = {}, nil
+        if objective.type == "item" then
+            local item = known.i and known.i[objective.index] or {}
+            local missing = (objective.need or 1) - (objective.have or 0)
+            title = string.format(AR.L.NOW_QUEST_ITEM, missing, objective.itemName or objective.text or "?")
+            if item.drop and #item.drop > 0 then
+                reasons[#reasons + 1] = { "NOW_SOURCE_DROP", sourceNames(data, item.drop, item.pct) }
+                placesOf(data, item.drop, false, points)
+            end
+            if item.obj and #item.obj > 0 then
+                reasons[#reasons + 1] = { "NOW_SOURCE_OBJECT", sourceNames(data, item.obj, nil, true) }
+                placesOf(data, item.obj, true, points)
+            end
+            if item.vendor and #item.vendor > 0 then
+                reasons[#reasons + 1] = { "NOW_SOURCE_VENDOR", sourceNames(data, item.vendor) }
+                placesOf(data, item.vendor, false, points)
+            end
+        else
+            title = objective.text or "?"
+            local list = objective.type == "monster" and known.k or objective.type == "object" and known.o or nil
+            local id = list and list[objective.index]
+            if id then
+                local negative = objective.type == "object"
+                local name = placeName(data, id, negative)
+                if name then reasons[#reasons + 1] = { "NOW_SOURCE_WHERE", name } end
+                placesOf(data, { id }, negative, points)
+            end
+        end
         result[#result + 1] = {
-            id = "questitem:" .. tostring(item.questID) .. ":" .. tostring(item.name), kind = "questitem", conf = "CJ",
-            category = "xp", titleText = string.format(AR.L.NOW_QUEST_ITEM, item.missing, item.name),
-            reasons = { { "NOW_QUEST_ITEM_FOR", item.questTitle or tostring(item.questID), item.have, item.need } },
-            icon = QUEST_ICON,
+            id = "objective:" .. objective.questID .. ":" .. objective.type .. ":" .. objective.index,
+            kind = "objective", conf = "CJ", category = "xp", titleText = title, reasons = reasons,
+            location = nearest(points, state), icon = QUEST_ICON,
         }
+    end
+    return result
+end
+
+-- Bonificaciones de XP de Forever (como en Lorewake): campamento y descanso lleno.
+local CAMP_SPELL = 1229741
+local CAMP_WARNING = 300
+
+function Providers.Bonuses(state)
+    local char, result = state.char or {}, {}
+    local camp
+    for _, aura in ipairs(state.auras or {}) do
+        if aura.spellId == CAMP_SPELL then camp = aura end
+    end
+    local now = state.now or (GetTime and GetTime())
+    if camp and camp.expirationTime and now and camp.expirationTime > 0 then
+        local remaining = camp.expirationTime - now
+        if remaining > 0 and remaining < CAMP_WARNING then
+            result[#result + 1] = { id = "bonus:camp-expiring", kind = "bonus", conf = "CJ", category = "xp",
+                urgent = true, titleText = AR.L.NOW_CAMP_EXPIRING,
+                reasons = { { "NOW_EXPIRES_IN", math.ceil(remaining / 60) } } }
+        end
+    elseif not camp and (char.level or 0) >= 5 and char.resting == false and not state.inCombat then
+        result[#result + 1] = { id = "bonus:camp", kind = "bonus", conf = "FF", category = "xp",
+            titleText = AR.L.NOW_CAMP, reasons = { { "NOW_CAMP_REASON" } } }
+    end
+    if char.resting == true and char.rested and char.xpMax and char.rested >= 1.5 * char.xpMax * 0.95 then
+        result[#result + 1] = { id = "bonus:rested-full", kind = "bonus", conf = "FF", category = "xp",
+            titleText = AR.L.NOW_RESTED_FULL, reasons = { { "NOW_RESTED_FULL_REASON" } } }
+    end
+    return result
+end
+
+-- Hitos del Legado: niveles 25, 45 y 60, y 150, 225 y 300 en profesiones de fabricación.
+local LEGACY_LEVELS = { 25, 45, 60 }
+local LEGACY_SKILLS = { 150, 225, 300 }
+local CRAFTING = { [171] = true, [164] = true, [333] = true, [202] = true, [165] = true, [197] = true }
+
+function Providers.Legacy(state)
+    local result, level = {}, tonumber(state.char and state.char.level) or 0
+    for _, target in ipairs(LEGACY_LEVELS) do
+        if level >= target - 4 and level < target then
+            result[#result + 1] = { id = "legacy:level:" .. target, kind = "legacy", conf = "FF", category = "legacy",
+                titleText = string.format(AR.L.NOW_LEGACY_LEVEL, target),
+                reasons = { { "NOW_LEGACY_LEVELS_LEFT", target - level } } }
+        end
+    end
+    for _, profession in ipairs(state.professions or {}) do
+        local skill = tonumber(profession.rank)
+        if CRAFTING[profession.skillLine] and skill then
+            for _, target in ipairs(LEGACY_SKILLS) do
+                if skill >= target - 30 and skill < target then
+                    result[#result + 1] = { id = "legacy:" .. profession.skillLine .. ":" .. target, kind = "legacy",
+                        conf = "FF", category = "legacy",
+                        titleText = string.format(AR.L.NOW_LEGACY_SKILL, profession.name or "?", target),
+                        reasons = { { "NOW_LEGACY_SKILL_LEFT", target - skill } } }
+                end
+            end
+        end
     end
     return result
 end
@@ -257,4 +391,6 @@ AR.Engine:Register("trainer", Providers.Trainer, "xp")
 AR.Engine:Register("classquests", Providers.ClassQuests, "xp")
 AR.Engine:Register("turnins", Providers.TurnIns, "xp")
 AR.Engine:Register("rewardquests", Providers.RewardQuests, "xp")
-AR.Engine:Register("questitems", Providers.QuestItems, "xp")
+AR.Engine:Register("objectives", Providers.QuestObjectives, "xp")
+AR.Engine:Register("bonuses", Providers.Bonuses, "xp")
+AR.Engine:Register("legacy", Providers.Legacy, "legacy")

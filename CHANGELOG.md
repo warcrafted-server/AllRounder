@@ -4,6 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.10.0] - 2026-11-28
+
+### Añadido
+- Ahora: cada objetivo pendiente de las misiones del registro (objetos, bichos y objetos de mundo) con quién lo suelta y con qué probabilidad, quién lo vende o dónde está, y ruta al sitio más cercano.
+- Ahora: beneficios de campamento disponibles o a punto de caducar, descanso al máximo e hitos del Legado (niveles 25, 45 y 60; 150, 225 y 300 en profesiones de fabricación).
+- Datos de objetivos de misión y de dónde están sus PNJ y objetos (QuestieDB).
+
 ## [0.9.0] - 2026-11-28
 
 ### Añadido

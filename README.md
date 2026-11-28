@@ -63,6 +63,6 @@ Datos de juego de World of Warcraft (c) Blizzard Entertainment; proyecto no afil
 
 | Componente | Autor | Licencia | Enlace |
 | --- | --- | --- | --- |
-| Datos de misiones, PNJ, vendedores, recetas, botín, servicios y nodos (QuestieDB 1.1.6), en `Data/Generated/` | Equipo y colaboradores de Questie | GPL-3.0 (ver su `LICENSE.md`) | https://github.com/Questie/Questie |
+| Datos de misiones, objetivos, PNJ, vendedores, recetas, botín, servicios y nodos (QuestieDB 1.1.6), en `Data/Generated/` | Equipo y colaboradores de Questie | GPL-3.0 (ver su `LICENSE.md`) | https://github.com/Questie/Questie |
 
 El nombre y el logo de Questie no forman parte de este proyecto.

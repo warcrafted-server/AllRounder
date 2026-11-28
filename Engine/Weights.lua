@@ -7,7 +7,9 @@ AR.Engine.Weights = {
         turnin = 90,
         trainer = 80,
         classquest = 70,
-        questitem = 65,
+        objective = 75,
+        bonus = 85,
+        legacy = 40,
         rewardquest = 60,
     },
     CONF = {

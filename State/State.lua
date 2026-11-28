@@ -10,7 +10,7 @@ local eventRegistered = {}
 AR.State = {
     char = {},
     loc = {},
-    quests = { inLog = {}, items = {} },
+    quests = { inLog = {}, items = {}, objectives = {} },
     auras = {},
     inCombat = false,
     now = nil,

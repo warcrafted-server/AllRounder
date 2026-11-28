@@ -5,7 +5,7 @@ local Data = AR.Data
 
 local TABLES = {
     "quests", "npcs", "objects", "classSpells", "professionSpells", "trainers", "vendors", "recipes",
-    "dungeons", "bossLoot", "services", "nodes", "books", "zones",
+    "dungeons", "bossLoot", "services", "objectives", "spots", "nodes", "books", "zones",
 }
 
 -- Nombre en el idioma activo; si falta, el otro. Los datos generados guardan { es = ..., en = ... }.
