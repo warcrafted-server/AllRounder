@@ -78,9 +78,11 @@ Clave: id. Solo entran los PNJ que cita otra tabla (misiones, instructores, vend
 
 ### `classSpells` (`ClassSpells.lua`)
 
-Clave: token de clase. Es una lista ordenada por nivel e id de `{ id, lvl, rank, name, cost }`.
+Clave: token de clase. Es una lista ordenada por nivel e id de `{ id, lvl, rank, name, cost, races }`.
 
-- Sale de la entrega (`instructores.json`, `tipo` `clase`, origen `db2`), solo con nivel y `adquisicion_db2 = 0` (se aprenden en el instructor).
+- Sale de las DB2 de wowdata, como en Lorewake: `SkillLineAbility` de las líneas de clase (`SkillLine.CategoryID = 7`) con `AcquireMethod = 0` y nivel en `SpellLevels`; clase por `ClassMask` o por `SkillRaceClassInfo`; rango de `Spell.NameSubtext`; `races` es la máscara de `RaceMasks` (bit `raceID - 1`).
+- Se quitan los talentos (`Talent` y `TraitDefinition`, también los demás rangos con su nombre), lo que disparan los talentos (`SpellEffect`), los pasivos (atributo `0x40`) y las líneas de mascota, grabados y runas. Puede colarse algún efecto suelto.
+- Si faltan esas tablas, se usa la entrega (`instructores.json`, `tipo` `clase`, `adquisicion_db2 = 0`), a la que le faltan rangos intermedios.
 - `cost` (en cobre) solo existe si se ha visto en el juego: `obs_instructor_hechizo` por `spell_id` o, si falta, por nombre, pero solo cuando la clase tiene un único hechizo con ese nombre. También se mira `obs_instructor_servicio`.
 
 ### `professionSpells` (`ProfessionSpells.lua`)

@@ -25,8 +25,11 @@ local function collect(state)
         if ok then char.class = token end
     end
     if AR.Compat:has("UnitRace") then
-        local ok, _, token = AR.Compat:call(UnitRace, "player")
-        if ok then char.race = token end
+        local ok, _, token, raceID = AR.Compat:call(UnitRace, "player")
+        if ok then
+            char.race = token
+            char.raceID = raceID
+        end
     end
     set("UnitFactionGroup", "faction", "player")
     set("GetMoney", "money")

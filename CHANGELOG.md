@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.8.0] - 2026-11-28
+
+### Añadido
+- Pestaña Ahora con recomendaciones reales: hechizos nuevos en el instructor (y los de los próximos niveles), misiones de clase disponibles según nivel, raza, previas y cadenas, y misiones listas para entregar, con el PNJ más cercano de tu facción y la ruta.
+
+### Cambiado
+- Los hechizos de instructor se sacan de las tablas del cliente con sus rangos y sin talentos, pasivos ni hechizos raciales de otras razas.
+
 ## [0.7.0] - 2026-11-28
 
 ### Añadido

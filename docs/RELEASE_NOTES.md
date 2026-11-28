@@ -1,5 +1,9 @@
 # English
 
+## 0.8.0 (2026-11-28)
+
+- The Now tab shows real recommendations: new spells at your trainer (and the ones coming in the next levels), available class quests, and quests ready to turn in, with the nearest NPC of your faction and a route.
+
 ## 0.7.0 (2026-11-28)
 
 - The addon now includes trainer spells, vendors, recipes, dungeons, boss loot, services and gathering nodes, plus class and dungeon quests with their requirements and chains. Questie is no longer needed. The tabs will use this data in the next updates.
@@ -56,6 +60,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.8.0 (2026-11-28)
+
+- La pestaña Ahora muestra recomendaciones reales: hechizos nuevos en tu instructor (y los de los próximos niveles), misiones de clase disponibles y misiones listas para entregar, con el PNJ más cercano de tu facción y la ruta.
 
 ## 0.7.0 (2026-11-28)
 

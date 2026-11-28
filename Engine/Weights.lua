@@ -4,6 +4,9 @@ AR.Engine = AR.Engine or {}
 AR.Engine.Weights = {
     VALUE = {
         default = 50,
+        turnin = 90,
+        trainer = 80,
+        classquest = 70,
     },
     CONF = {
         CJ = 1.0,

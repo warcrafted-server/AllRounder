@@ -1,0 +1,87 @@
+local mock = dofile("tests/wowmock.lua")
+local AR = mock.loadAddon("AllRounder")
+mock.event("ADDON_LOADED", "AllRounder")
+local P = AR.Engine.Providers
+
+local known, done = { [1] = true }, { [200] = true }
+IsPlayerSpell = function(id) return known[id] == true end
+C_QuestLog.IsQuestFlaggedCompleted = function(id) return done[id] == true end
+AR.State.spells.isKnown = function(id) return known[id] == true end
+
+local data = {
+    npcs = {
+        [10] = { name = { en = "Horde trainer" }, side = "H", pos = { { m = 1, x = 0.1, y = 0.1 } } },
+        [11] = { name = { en = "Far trainer" }, side = "A", pos = { { m = 5, x = 0.5, y = 0.5 } } },
+        [12] = { name = { en = "Near trainer" }, side = "AH", pos = { { m = 2, x = 0.2, y = 0.3 } } },
+        [20] = { name = { en = "Giver" }, pos = { { m = 2, x = 0.6, y = 0.6 } } },
+    },
+    trainers = { MAGE = { 10, 11, 12 } },
+    classSpells = { MAGE = {
+        { id = 1, lvl = 1, rank = 1, name = { en = "Fireball" } },
+        { id = 2, lvl = 4, rank = 2, name = { en = "Fireball" }, cost = 100 },
+        { id = 3, lvl = 6, rank = 1, name = { en = "Frost Armor" } },
+        { id = 4, lvl = 11, rank = 1, name = { en = "Arcane" }, cost = 500 },
+        { id = 5, lvl = 12, name = { en = "Later" } },
+        { id = 6, lvl = 2, name = { en = "Dwarf only" }, races = 4 },
+    } },
+    quests = {
+        [100] = { name = { en = "Class quest" }, classes = { "MAGE" }, req = 10, lvl = 10, prevAny = { 200, 201 }, giver = { 20 } },
+        [101] = { name = { en = "Needs prev" }, classes = { "MAGE" }, req = 8, prev = { 202 } },
+        [102] = { name = { en = "Other race" }, classes = { "MAGE" }, req = 8, races = { 2 } },
+        [103] = { name = { en = "Soon" }, classes = { "MAGE" }, req = 12 },
+        [104] = { name = { en = "Too far" }, classes = { "MAGE" }, req = 20 },
+        [105] = { name = { en = "Excluded" }, classes = { "MAGE" }, req = 5, excl = { 200 } },
+        [106] = { name = { en = "Druid" }, classes = { "DRUID" }, req = 5, next = 107 },
+        [107] = { name = { en = "Chain step" }, classes = { "MAGE" }, req = 5 },
+        [108] = { name = { en = "Chain start" }, classes = { "MAGE" }, req = 5, next = 109 },
+        [109] = { name = { en = "Chain next" }, classes = { "MAGE" }, req = 5 },
+        [300] = { name = { en = "Turn in" }, turnin = { 20 } },
+    },
+}
+local state = {
+    char = { class = "MAGE", level = 10, faction = "Alliance", raceID = 1 },
+    loc = { mapID = 2 },
+    quests = { inLog = { [300] = { title = "Log title", isComplete = true }, [301] = { title = "Open" } } },
+}
+
+-- Instructor: el rango 2 de Bola de Fuego y Armadura; el rango 1 ya es conocido; el de nivel 11 queda para después.
+local trainer = P.Trainer(state, data)
+assert(#trainer == 2)
+assert(trainer[1].titleText == string.format(AR.L.NOW_TRAINER, 2))
+assert(trainer[1].location.mapID == 2 and trainer[1].location.npc == 12, "PNJ de su facción en su mapa")
+local reasons = AR.Engine:FormatReasons(trainer[1])
+assert(reasons[1]:find("Fireball, Frost Armor", 1, true))
+assert(reasons[2] == string.format(AR.L.NOW_TRAINER_COST_PART, "1p 0c"))
+assert(trainer[2].level.min == 11 and trainer[2].titleText == string.format(AR.L.NOW_TRAINER_LATER, 11, 1))
+known[2], known[3] = true, true
+assert(#P.Trainer(state, data) == 1, "ya aprendido: solo queda lo de nivel 11")
+
+-- Misiones de clase.
+local quests = {}
+for _, op in ipairs(P.ClassQuests(state, data)) do quests[op.id] = op end
+assert(quests["classquest:100"] and quests["classquest:100"].location.npc == 20)
+assert(AR.Engine:FormatReasons(quests["classquest:100"])[2] == string.format(AR.L.NOW_QUEST_GIVER, "Giver"))
+assert(not quests["classquest:101"], "previa sin hacer")
+assert(not quests["classquest:102"], "otra raza")
+assert(quests["classquest:103"].level.min == 12, "a pocos niveles: más adelante")
+assert(not quests["classquest:104"] and not quests["classquest:105"] and not quests["classquest:106"])
+assert(quests["classquest:108"] and not quests["classquest:109"] and not quests["classquest:107"], "cadena sin previas")
+done[108] = true
+assert(P.ClassQuestState(data.quests[109], 109, state, data.quests) == "available")
+done[100] = true
+assert(not P.ClassQuestState(data.quests[100], 100, state), "ya hecha")
+
+-- Entregas.
+local turnins = P.TurnIns(state, data)
+assert(#turnins == 1 and turnins[1].titleText == "Log title" and turnins[1].location.npc == 20)
+assert(AR.Engine:FormatReasons(turnins[1])[1] == string.format(AR.L.NOW_TURNIN, "Giver"))
+
+assert(P.Money(12345) == "1o 23p 45c" and P.Money(5) == "5c")
+
+-- Registrados en el motor y puntuados.
+local names = {}
+for _, provider in ipairs(AR.Engine.providers) do names[provider.name] = true end
+assert(names.trainer and names.classquests and names.turnins)
+AR.State.char.class, AR.State.char.level = "MAGE", 10
+assert(AR.Engine:Score({ kind = "turnin", conf = "CJ" }, {}) > AR.Engine:Score({ kind = "classquest", conf = "VC" }, {}))
+print("test_providers: ok")

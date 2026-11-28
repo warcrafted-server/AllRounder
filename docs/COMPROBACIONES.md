@@ -76,3 +76,12 @@ Comprobado el 2026-11-27.
 
 - [x] Carga sin errores.
 - [x] `/ar diag` y `/reload`: el diagnóstico cuenta misiones, PNJ, libros y zonas.
+
+## 0.8.0
+
+Pendiente de comprobar (con AllRounderDev).
+
+- [ ] Carga sin errores y sin tirón apreciable; `/ar diag` cuenta todas las tablas nuevas.
+- [ ] Ahora: «Instructor: N hechizos nuevos» solo con hechizos que de verdad faltan; tras aprenderlos, desaparece.
+- [ ] Ahora: las misiones de clase que salen son las que te puede dar el PNJ indicado; «Ruta» marca su posición.
+- [ ] Ahora: una misión completada del registro aparece como «Completada: entrégala a…».

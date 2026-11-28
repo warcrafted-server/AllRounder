@@ -178,6 +178,14 @@ def nombre_de(valor):
     return {k: str(valor[k]) for k in ("es", "en") if valor.get(k)}
 
 
+def mascara_razas(valor):
+    """RaceMasks de DB2 llega como texto "[bajo, alto]"; solo se usa la parte baja (razas 1-32)."""
+    try:
+        return int(json.loads(valor)[0]) or None
+    except (TypeError, ValueError, IndexError, json.JSONDecodeError):
+        return None
+
+
 def clave_instructor(titulo):
     """Título del PNJ -> token de clase, skill_id de profesión u otra clave; None si no es un instructor conocido."""
     titulo = str(titulo or "").rstrip("?")
@@ -486,11 +494,78 @@ class Generador:
                 por_id.setdefault(entero(fila["spell_id"]), entero(fila["coste"]))
         return por_id, por_nombre
 
+    def _hechizos_db2(self):
+        """Hechizos de instructor por clase desde las DB2, como hacía Lorewake.
+
+        Solo los que se aprenden en el instructor (AcquireMethod 0) con nivel en SpellLevels. Fuera: talentos
+        (Talent y TraitDefinition, también por nombre para sus otros rangos), lo que disparan los talentos,
+        pasivos, líneas de mascota, grabados y runas.
+        """
+        db = self.f.db
+        necesarias = ("SkillLineAbility", "SkillLine", "SkillRaceClassInfo", "SpellLevels", "SpellName", "Spell",
+                      "SpellMisc", "Talent", "TraitDefinition", "SpellEffect")
+        if any(not self.f.columnas(t) for t in necesarias):
+            self.f._nota("Faltan tablas DB2 de hechizos: los hechizos de clase salen de la entrega.")
+            return None
+        try:
+            nombres = {fila[0]: (fila[1], fila[2]) for fila in db.execute(
+                "SELECT ID, Name_lang, Name_lang_esES FROM SpellName")}
+            rangos = {}
+            for ident, texto in db.execute("SELECT ID, NameSubtext_lang FROM Spell"):
+                rango = re.match(r"Rank (\d+)$", str(texto or ""))
+                if rango:
+                    rangos[ident] = int(rango.group(1))
+            niveles = dict(db.execute(
+                "SELECT SpellID, MIN(SpellLevel) FROM SpellLevels WHERE SpellLevel > 0 GROUP BY SpellID"))
+            talentos = {f[0] for f in db.execute(
+                "SELECT SpellID FROM Talent WHERE SpellID > 0 UNION SELECT SpellID FROM TraitDefinition WHERE SpellID > 0")}
+            nombres_talento = {nombres.get(t, ("",))[0] for t in talentos} - {"", None}
+            disparados = {f[0] for f in db.execute(
+                "SELECT EffectTriggerSpell FROM SpellEffect WHERE EffectTriggerSpell > 0 AND SpellID IN "
+                "(SELECT SpellID FROM Talent UNION SELECT SpellID FROM TraitDefinition)")}
+            otros = {f[0] for f in db.execute(
+                "SELECT Spell FROM SkillLineAbility WHERE SkillLine IN (SELECT ID FROM SkillLine WHERE ID IN "
+                "(261, 2851, 2853) OR DisplayName_lang LIKE 'Pet %')")}
+            pasivos = set()
+            for ident, atributos in db.execute("SELECT SpellID, Attributes FROM SpellMisc"):
+                try:
+                    if int(json.loads(atributos)[0]) & 0x40:
+                        pasivos.add(ident)
+                except (TypeError, ValueError, IndexError, json.JSONDecodeError):
+                    pass
+            # Muchas filas no llevan clase y la heredan de su línea en SkillRaceClassInfo (solo líneas de una clase).
+            filas = db.execute(
+                "SELECT sba.Spell, COALESCE(NULLIF(sba.ClassMask, 0), (SELECT r.ClassMask FROM SkillRaceClassInfo r "
+                "WHERE r.SkillID = sba.SkillLine AND r.ClassMask > 0 AND (r.ClassMask & (r.ClassMask - 1)) = 0 "
+                "LIMIT 1), 0), sba.RaceMasks FROM SkillLineAbility sba JOIN SkillLine sl ON sl.ID = sba.SkillLine "
+                "WHERE sl.CategoryID = 7 AND sba.AcquireMethod = 0").fetchall()
+        except sqlite3.Error as error:
+            self.f._nota(f"Hechizos DB2 ilegibles ({error}): salen de la entrega.")
+            return None
+        resultado = []
+        for hechizo, mascara, razas in filas:
+            if (not hechizo or hechizo in talentos or hechizo in disparados or hechizo in otros or hechizo in pasivos
+                    or hechizo not in niveles or nombres.get(hechizo, ("",))[0] in nombres_talento):
+                continue
+            for clase_id, token in self.clases().items():
+                if int(mascara or 0) & (1 << (clase_id - 1)):
+                    en, es = nombres.get(hechizo, (None, None))
+                    resultado.append({"tipo": "clase", "clase": token, "spell_id": hechizo, "o": "db2",
+                                      "nombre": {k: v for k, v in (("en", en), ("es", es)) if v},
+                                      "rango": rangos.get(hechizo), "nivel": niveles[hechizo],
+                                      "razas": mascara_razas(razas)})
+        return resultado
+
     def class_spells(self):
         por_id, por_nombre = self._costes_observados()
-        candidatos = [h for h in self.e.datos("instructores")
-                      if h.get("tipo") == "clase" and h.get("clase") and entero(h.get("spell_id"))
-                      and entero(h.get("nivel")) and (h.get("adquisicion_db2") or 0) == 0]
+        candidatos = self._hechizos_db2()
+        if candidatos is None:
+            candidatos = [h for h in self.e.datos("instructores")
+                          if h.get("tipo") == "clase" and h.get("clase") and entero(h.get("spell_id"))
+                          and entero(h.get("nivel")) and (h.get("adquisicion_db2") or 0) == 0]
+        vistos = set()
+        candidatos = [h for h in candidatos if (h["clase"], h["spell_id"]) not in vistos
+                      and not vistos.add((h["clase"], h["spell_id"]))]
         # Un nombre observado sin spell_id solo vale si en esa clase hay un único rango con ese nombre.
         rangos = defaultdict(int)
         for h in candidatos:
@@ -501,6 +576,8 @@ class Generador:
             entrada = {"id": entero(h["spell_id"]), "lvl": min(entero(h["nivel"]), 60)}
             if entero(h.get("rango")):
                 entrada["rank"] = entero(h["rango"])
+            if entero(h.get("razas")):
+                entrada["races"] = entero(h["razas"])
             if nombre:
                 entrada["name"] = nombre
             coste = por_id.get(entrada["id"])
