@@ -6,9 +6,11 @@
 - Regenerar los datos tras cada `/reload`: hoy el sniffer solo lo hace tras una actualización completa de wowdata.
 - Fase 2: primera versión publicable en CurseForge que sustituya a Lorewake y Farm Advisor.
 - Preparar en wowdata y en el sniffer los datos que necesita el addon.
+- Antes de publicar, revisar con el proceso de licencias el uso de hechos de guías de Wowhead (rotaciones, talentos, estadísticas) y su crédito.
 
 ## Media
 - Refinar el estilo del panel de ajustes (funciona, pero se ve poco cuidado).
+- Pestaña Clase: equipo recomendado.
 - Fase 3: mazmorras al nivel de DungeonJournal, clase completa (rotaciones, estadísticas, equipo), Legado y bucle de huecos de datos.
 
 ## Descartado

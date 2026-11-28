@@ -1,5 +1,11 @@
 # Comprobaciones manuales en juego
 
+## 0.16.0
+
+Pendiente de comprobar.
+
+- [ ] En la pestaña Clase, cambiar de rama; revisar la rotación con hechizos conocidos marcados, talentos, estadísticas, instructor y ruta, misiones de clase y próximos niveles; confirmar que no aparecen errores ni acciones bloqueadas.
+
 ## 0.14.0
 
 Pendiente de comprobar.

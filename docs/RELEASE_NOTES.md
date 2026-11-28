@@ -1,5 +1,11 @@
 # English
 
+## 0.16.0 (2026-11-28)
+
+- Added the Class tab with branch selection, rotations, talents, stats, trainer spells and routes, class quests, and upcoming levels.
+- Added class guide data.
+- The log now saves the stack trace for blocked actions.
+
 ## 0.15.0 (2026-11-28)
 
 - Removed the target range indicator and its command: the game only allows rough bands, which were not useful from far away.
@@ -103,6 +109,12 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.16.0 (2026-11-28)
+
+- Añadida la pestaña Clase con selección de rama, rotaciones, talentos, estadísticas, hechizos del instructor y rutas, misiones de clase y próximos niveles.
+- Añadidos los datos de las guías de clase.
+- El registro ahora guarda la pila de las acciones bloqueadas.
 
 ## 0.15.0 (2026-11-28)
 

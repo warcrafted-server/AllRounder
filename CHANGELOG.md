@@ -4,6 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.16.0] - 2026-11-28
+
+### Añadido
+- Pestaña Clase: rama, rotación, talentos, estadísticas, instructor, misiones de clase y próximos niveles.
+- Datos de las guías de clase.
+- El registro guarda la pila de las acciones bloqueadas.
+
 ## [0.15.0] - 2026-11-28
 
 ### Eliminado
