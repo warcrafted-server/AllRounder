@@ -30,3 +30,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.16.1 | fda8f6e | Clase: correcciones tras la prueba | no | no |
 | 0.17.0 | 1e796b4 | Avisos de saco de dormir, bolsas, armas y mazmorras | no | no |
 | 0.17.1 | 8ba5c60 | Clase: Próximos niveles distingue hechizos y talentos | no | no |
+| 0.18.0 | 02e1e87 | Marcador de amenaza | no | no |
