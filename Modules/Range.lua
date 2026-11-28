@@ -10,6 +10,7 @@ local ATTACKS = {
     ROGUE = { 2480, 7918, 7919, 2764 },
 }
 local AUTO_SHOT = 75
+local WIDEST_BAND = 15
 local COLORS = { ready = { 0.2, 1, 0.2 }, far = { 1, 0.85, 0.2 }, close = { 1, 0.2, 0.2 } }
 local frame, updater
 local elapsed = 0
@@ -79,7 +80,8 @@ function Range.Format(result)
     if result.state == "ready" then return AR.L.RANGE_READY end
     if result.state == "close" then return AR.L.RANGE_CLOSE end
     if result.state == "far" then
-        if result.high then
+        -- Sin una referencia cercana por arriba el máximo no orienta (p. ej. 5-65 m): se dice solo el mínimo.
+        if result.high and result.high - result.low <= WIDEST_BAND then
             if result.low == 0 then return string.format(AR.L.RANGE_NEAR_UNDER, result.high) end
             return string.format(AR.L.RANGE_NEAR_BETWEEN, result.low, result.high)
         end
@@ -93,7 +95,7 @@ local function spellInfo(id)
     if type(info) ~= "table" then return nil end
     local max = number(info.maxRange)
     if not max then return nil end
-    return { max = max > 0 and max or 5, min = number(info.minRange, 0) }
+    return { max = max > 0 and max or 5, min = number(info.minRange, 0), melee = max == 0 }
 end
 
 local function knownHighest(id, class)
@@ -141,7 +143,9 @@ local function spellCache(class)
         local harmful = bool(safe(api("C_Spell", "IsSpellHarmful"), spell.id))
         if not chosen[spell.id] and harmful ~= false and bool(safe(isKnown, spell.id)) == true then
             local info = spellInfo(spell.id)
-            if info then
+            -- Los de cuerpo a cuerpo no sirven: Golpe de raptor responde «a tiro» a cualquier distancia.
+            -- Ese tramo ya lo cubre el objeto de 5 m.
+            if info and not info.melee then
                 local key = info.min .. ":" .. info.max
                 if not byRange[key] then
                     byRange[key] = { max = info.max, min = info.min, ids = {} }

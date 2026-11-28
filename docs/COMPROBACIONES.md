@@ -1,15 +1,16 @@
 # Comprobaciones manuales en juego
 
+## 0.13.1
+
+Pendiente de comprobar (cazador, fuera y dentro de combate).
+
+- [ ] Pegado y en la zona muerta: «Demasiado cerca». A distancia de disparo: «A tiro».
+- [ ] Un paso fuera del alcance: «Acércate: menos de 5 m». Mucho más lejos: «Acércate: más de 5 m».
+- [ ] Lo mismo en combate, sin avisos de «acción bloqueada».
+
 ## 0.13.0
 
-Pendiente de comprobar (cazador, con un enemigo seleccionado). Una muestra en cada sitio y `/reload` al final:
-
-- [ ] `/ar alcance pegado` (cuerpo a cuerpo).
-- [ ] `/ar alcance muerta` (separado, pero Disparo automático aún en rojo por estar cerca).
-- [ ] `/ar alcance atiro` (puedes disparar).
-- [ ] `/ar alcance justofuera` (un paso más allá de donde el icono se pone rojo).
-- [ ] `/ar alcance lejos` (bastante más lejos).
-- [ ] El contador no dice «Demasiado cerca» estando lejos.
+Muestras tomadas el 2026-11-28 fuera de combate: los objetos de 5 a 40 m aciertan en las cinco posiciones; los dos rangos de Golpe de raptor responden «sí» siempre.
 
 ## 0.12.0
 

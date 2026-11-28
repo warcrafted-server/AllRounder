@@ -1,5 +1,10 @@
 # English
 
+## 0.13.1 (2026-11-28)
+
+- Fixed: the range indicator still said "Too close" when far away. Melee abilities are no longer checked.
+- Far away it now says "Move closer: more than N m" instead of a very wide band.
+
 ## 0.13.0 (2026-11-28)
 
 - Fixed: the range indicator could say "Too close" while you were far away, because pet spells were counted.
@@ -89,6 +94,11 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.13.1 (2026-11-28)
+
+- Corregido: el contador seguía diciendo «Demasiado cerca» estando lejos. Ya no se consultan los hechizos de cuerpo a cuerpo.
+- Estando muy lejos ahora dice «Acércate: más de N m» en lugar de un tramo demasiado amplio.
 
 ## 0.13.0 (2026-11-28)
 

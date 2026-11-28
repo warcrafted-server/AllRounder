@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.13.1] - 2026-11-28
+
+### Corregido
+- El contador seguía diciendo «Demasiado cerca» estando lejos: los hechizos de cuerpo a cuerpo (Golpe de raptor) responden a cualquier distancia y ya no se consultan.
+- Estando muy lejos dice «Acércate: más de N m» en lugar de un tramo demasiado amplio.
+
 ## [0.13.0] - 2026-11-28
 
 ### Añadido

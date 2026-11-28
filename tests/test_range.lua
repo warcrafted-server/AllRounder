@@ -86,3 +86,31 @@ for index = 1, 31 do AR.Range:Sample("m" .. index) end
 local sample, count = AR.Range:Sample("lejos")
 assert(count == 30 and AllRounderDB.rangeLog[30].label == "lejos" and sample.text)
 
+-- Muestras reales de un cazador (2026-11-28): qué objetos y hechizos responden «sí» en cada sitio.
+AR.Settings:Set("screen.rangeReady", true)
+AR.Data.classSpells.HUNTER = { { id = 75, rank = 1, name = { en = "Shoot" } }, { id = 14260 }, { id = 2974 },
+    { id = 1978 }, { id = 1130 } }
+C_Spell.IsSpellHarmful = function() return true end
+C_Spell.GetSpellInfo = function(id)
+    local ranges = { [75] = { 8, 35 }, [14260] = { 0, 0 }, [2974] = { 0, 0 }, [1978] = { 8, 35 }, [1130] = { 0, 100 } }
+    local range = ranges[id]
+    return range and { minRange = range[1], maxRange = range[2] }
+end
+local items = { [3912] = 5, [9606] = 10, [4559] = 15, [1191] = 20, [835] = 30, [1399] = 35, [4945] = 40 }
+local function at(melee, shot, reach)
+    C_Spell.IsSpellInRange = function(id)
+        if id == 14260 or id == 1130 then return true end
+        if id == 2974 then return melee end
+        return shot
+    end
+    C_Item.IsItemInRange = function(id) return items[id] >= reach end
+    AR.Range:Refresh()
+    return AR.Range.frame.text.text
+end
+mock.event("SPELLS_CHANGED")
+assert(at(true, false, 5) == AR.L.RANGE_CLOSE, "pegado")
+assert(at(false, false, 10) == AR.L.RANGE_CLOSE, "zona muerta")
+assert(at(false, true, 10) == AR.L.RANGE_READY, "a tiro")
+assert(at(false, false, 40) == string.format(AR.L.RANGE_NEAR_UNDER, 5), "justo fuera")
+assert(at(false, false, 41) == string.format(AR.L.RANGE_NEAR_OVER, 5), "lejos")
+
