@@ -28,3 +28,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.15.0 | dd34a24 | Elimina el contador de alcance | no | no |
 | 0.16.0 | a49f163 | Pestaña Clase | no | no |
 | 0.16.1 | fda8f6e | Clase: correcciones tras la prueba | no | no |
+| 0.17.0 | 1e796b4 | Avisos de saco de dormir, bolsas, armas y mazmorras | no | no |
