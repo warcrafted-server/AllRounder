@@ -1,5 +1,10 @@
 # English
 
+## 0.14.0 (2026-11-28)
+
+- Added: NPC tooltips show matching quest targets, item drops and vendors, plus trainers who can teach new spells.
+- Added: tooltip lines can be enabled in settings, including during combat. Hold Shift to see all lines.
+
 ## 0.13.1 (2026-11-28)
 
 - Fixed: the range indicator still said "Too close" when far away. Melee abilities are no longer checked.
@@ -94,6 +99,11 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.14.0 (2026-11-28)
+
+- Añadido: los tooltips de PNJ muestran objetivos de misión, objetos que sueltan o venden e instructores que pueden enseñar hechizos nuevos.
+- Añadido: el tooltip se activa desde ajustes y puede mostrarse también en combate. Mantén Mayús para ver todas las líneas.
 
 ## 0.13.1 (2026-11-28)
 

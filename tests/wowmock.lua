@@ -1,4 +1,11 @@
 local mock = { frames = {} }
+Enum = { TooltipDataType = { Unit = 1 } }
+TooltipDataProcessor = { callbacks = {}, registrations = 0 }
+function TooltipDataProcessor.AddTooltipPostCall(kind, fn)
+    TooltipDataProcessor.registrations = TooltipDataProcessor.registrations + 1
+    TooltipDataProcessor.callbacks[kind] = fn
+end
+function IsShiftKeyDown() return mock.shiftDown == true end
 mock.prints = {}
 function print(message) mock.prints[#mock.prints + 1] = tostring(message) end
 function CreateFrame(frameType, name, parent, template)

@@ -15,7 +15,7 @@ assert(not AR.Settings:Set("test.choice", "c"))
 assert(AR.Settings:Set("test.amount", 5) and applied == 5 and changes == 2)
 assert(not AR.Settings:Set("test.amount", 6))
 local listed = AR.Settings:List()
-assert(listed[1].key == "general.debug" and listed[2].key == "general.minimap" and listed[3].key == "general.scale" and listed[4].key == "general.language" and listed[5].key == "screen.buffs" and listed[6].key == "screen.bags" and listed[7].key == "screen.range" and listed[8].key == "screen.rangeReady" and listed[9].key == "screen.rangeScale" and listed[10].key == "test.amount")
+assert(listed[1].key == "general.debug" and listed[2].key == "general.minimap" and listed[3].key == "general.scale" and listed[4].key == "general.language" and listed[5].key == "screen.buffs" and listed[6].key == "screen.bags" and listed[7].key == "screen.range" and listed[8].key == "screen.rangeReady" and listed[9].key == "screen.rangeScale" and listed[10].key == "screen.tooltip" and listed[11].key == "screen.tooltipCombat" and listed[12].key == "test.amount")
 assert(AR.Settings:Set("screen.rangeScale", 1.1) and AR.Settings:Get("screen.rangeScale") == 1.1, "acepta escalas decimales")
 AllRounderDB.debug = true
 mock.event("ADDON_LOADED", "AllRounder")

@@ -1,5 +1,12 @@
 # Comprobaciones manuales en juego
 
+## 0.14.0
+
+Pendiente de comprobar.
+
+- [ ] Pasar el ratón por un enemigo que suelta un objeto de una misión, uno que cuenta para matar, un vendedor y el instructor de clase; revisar sus líneas y mantener Mayús para verlas todas.
+- [ ] Probar los ajustes del tooltip activado/desactivado y su visibilidad en combate; comprobar que no aparecen errores.
+
 ## 0.13.1
 
 Pendiente de comprobar (cazador, fuera y dentro de combate).

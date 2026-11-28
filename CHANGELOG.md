@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.14.0] - 2026-11-28
+
+### Añadido
+- Tooltip de PNJ con objetivos de misión, objetos que suelta o vende e instructores con hechizos nuevos; configurable y disponible también en combate.
+- El tooltip muestra tres líneas como máximo y permite verlas todas al mantener Mayús.
+
 ## [0.13.1] - 2026-11-28
 
 ### Corregido
