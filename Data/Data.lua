@@ -4,7 +4,7 @@ AR.Data = AR.Data or {}
 local Data = AR.Data
 
 local TABLES = {
-    "quests", "npcs", "objects", "classSpells", "professionSpells", "trainers", "vendors", "recipes",
+    "quests", "npcs", "objects", "classSpells", "classGuides", "professionSpells", "trainers", "vendors", "recipes",
     "dungeons", "bossLoot", "services", "objectives", "spots", "nodes", "books", "zones",
 }
 

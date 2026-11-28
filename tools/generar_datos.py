@@ -28,6 +28,7 @@ MAX_POS = 5
 FACCIONES = {"Alianza": "Alliance", "Horda": "Horde"}
 MAX_FUENTES = 5
 TABLAS_LISTA = ("classSpells", "professionSpells", "trainers", "services")
+CLASES_GUIDA = ("DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR")
 MIN_MUERTES = 5
 NIVELES_REP = {"amistoso": 5, "honrado": 6, "reverenciado": 7, "exaltado": 8}
 SERVICIOS = {"vuelo": "flight", "posadero": "inn", "banco": "bank", "subasta": "auction", "establo": "stable",
@@ -601,6 +602,183 @@ class Generador:
             lista.sort(key=lambda e: (e["lvl"], e["id"]))
         return dict(resultado)
 
+    def class_guides(self):
+        """Publica hechos estructurados de las guias de Wowhead, nunca sus textos editoriales."""
+        contextos_rotacion = ("subida", "mazmorra", "tanque", "curacion")
+        contextos_stats = ("mazmorra", "tanque", "curacion")
+        rotaciones = self.f.filas("ext_wh_rotacion", ["clase", "espec", "contexto", "papel", "objetivo",
+            "fase", "situacion", "nivel_min", "nivel_max", "lista", "orden", "mencion", "spell_id"])
+        builds = self.f.filas("ext_wh_build", ["build_id", "clase", "espec", "titulo", "orden_en_seccion"])
+        talentos = self.f.filas("ext_wh_talento_orden", ["build_id", "nivel", "talento_en", "talento_es",
+            "node_id", "rango"])
+        prioridades = self.f.filas("ext_wh_stat_prioridad", ["clase", "espec", "contexto", "variante", "lista",
+            "orden", "estadistica"])
+
+        por_clase = defaultdict(set)
+        for fila in rotaciones + builds + prioridades:
+            clase, espec = str(fila.get("clase") or "").upper(), str(fila.get("espec") or "")
+            if clase in CLASES_GUIDA and espec:
+                por_clase[clase].add(espec)
+
+        clases = {token.lower(): (ident, token) for ident, token in self.clases().items()}
+        pestanas = defaultdict(list)
+        for fila in self.f.filas("TalentTab", ["Name_lang", "Name_lang_esES", "OrderIndex", "ClassMask"]):
+            try:
+                mascara = int(fila["ClassMask"] or 0)
+            except (TypeError, ValueError):
+                continue
+            ingles = str(fila["Name_lang"] or "")
+            if not ingles:
+                continue
+            espec = ingles.lower().replace(" ", "-")
+            if espec == "feral-combat":
+                espec = "feral"
+            for clave, (ident, _) in clases.items():
+                if mascara & (1 << (ident - 1)):
+                    # OrderIndex empieza en 0: no vale «entero», que descarta el cero.
+                    orden = fila["OrderIndex"]
+                    pestanas[clave].append((999 if orden is None else int(orden), espec,
+                        nombre_de({"en": fila["Name_lang"], "es": fila["Name_lang_esES"]})))
+        for filas in pestanas.values():
+            filas.sort(key=lambda f: (f[0], f[1]))
+        nombres_pestana = {clase: {espec: nombre for _, espec, nombre in filas}
+                           for clase, filas in pestanas.items()}
+        orden_pestana = {clase: {espec: i for i, (_, espec, _) in enumerate(filas)}
+                         for clase, filas in pestanas.items()}
+
+        nombres_talento = {}
+        for fila in self.f.filas("v_talentos", ["NodeID", "Name_enUS", "Name_esES"]):
+            node = entero(fila["NodeID"])
+            if node:
+                nombres_talento[node] = nombre_de({"en": fila["Name_enUS"], "es": fila["Name_esES"]})
+
+        rot_por_clase_espec = defaultdict(list)
+        for fila in rotaciones:
+            if fila["contexto"] in contextos_rotacion:
+                rot_por_clase_espec[(str(fila["clase"] or "").upper(), fila["espec"])].append(fila)
+        build_por_clase_espec = defaultdict(list)
+        for fila in builds:
+            if "level" in str(fila["titulo"] or "").lower():
+                build_por_clase_espec[(str(fila["clase"] or "").upper(), fila["espec"])].append(fila)
+        talentos_por_build = defaultdict(list)
+        for fila in talentos:
+            talentos_por_build[fila["build_id"]].append(fila)
+        stats_por_clase_espec = defaultdict(list)
+        for fila in prioridades:
+            if fila["contexto"] in contextos_stats:
+                stats_por_clase_espec[(str(fila["clase"] or "").upper(), fila["espec"])].append(fila)
+
+        resultado, ids_hechizo = {}, defaultdict(set)
+        for clase in CLASES_GUIDA:
+            specs = []
+            for espec in por_clase.get(clase, ()):
+                clave = (clase, espec)
+                rot = rot_por_clase_espec.get(clave, [])
+                contexto = next((c for c in contextos_rotacion if any(f["contexto"] == c for f in rot)), None)
+                listas = []
+                if contexto:
+                    grupos = defaultdict(list)
+                    for fila in rot:
+                        if fila["contexto"] == contexto and entero(fila["spell_id"]):
+                            grupo = (fila["lista"], fila["papel"], fila["objetivo"], fila["fase"],
+                                     fila["situacion"], fila["nivel_min"], fila["nivel_max"])
+                            grupos[grupo].append(fila)
+                    for (lista, papel, objetivo, fase, situacion, minimo, maximo), filas in sorted(
+                            grupos.items(), key=lambda item: (item[0][0] is None, item[0][0] or 0,
+                                tuple(str(v or "") for v in item[0][1:]))):
+                        pasos = []
+                        por_orden = defaultdict(list)
+                        for fila in filas:
+                            por_orden[fila["orden"]].append(fila)
+                        for orden in sorted(por_orden, key=lambda v: (v is None, v or 0)):
+                            menciones = sorted(por_orden[orden], key=lambda f: (f["mencion"] is None,
+                                f["mencion"] or 0, entero(f["spell_id"]) or 0))
+                            ids = list(dict.fromkeys(entero(f["spell_id"]) for f in menciones if entero(f["spell_id"])))
+                            if ids:
+                                ids_hechizo[clase].update(ids)
+                                paso = {"id": ids[0]}
+                                if len(ids) > 1:
+                                    paso["also"] = ids[1:]
+                                pasos.append(paso)
+                        if not pasos:
+                            continue
+                        entrada = {"steps": pasos}
+                        for campo, valor in (("role", papel), ("target", objetivo), ("phase", fase),
+                                             ("situation", situacion), ("min", entero(minimo)),
+                                             ("max", entero(maximo))):
+                            if valor not in (None, ""):
+                                entrada[campo] = valor
+                        listas.append((lista if lista is not None else 999999, entrada))
+                listas = [entrada for _, entrada in sorted(listas, key=lambda item: item[0])]
+
+                candidatos = build_por_clase_espec.get(clave, [])
+                build = min(candidatos, key=lambda f: (
+                    "tank" in str(f["titulo"] or "").lower() and espec != "protection",
+                    "talent build" not in str(f["titulo"] or "").lower(),
+                    f["orden_en_seccion"] if f["orden_en_seccion"] is not None else 999999,
+                    str(f["build_id"]))) if candidatos else None
+                build_talentos = []
+                if build:
+                    for fila in sorted(talentos_por_build.get(build["build_id"], []),
+                                       key=lambda f: (f["nivel"] is None, f["nivel"] or 0,
+                                                      f["rango"] is None, f["rango"] or 0)):
+                        nivel, node, rango = entero(fila["nivel"]), entero(fila["node_id"]), entero(fila["rango"])
+                        if not (nivel and node and rango):
+                            continue
+                        nombre = nombres_talento.get(node, {})
+                        respaldo = nombre_de({"en": fila["talento_en"], "es": fila["talento_es"]})
+                        nombre = {idioma: nombre.get(idioma) or respaldo.get(idioma)
+                                  for idioma in ("es", "en") if nombre.get(idioma) or respaldo.get(idioma)}
+                        talento = {"lvl": nivel, "node": node, "rank": rango}
+                        if nombre:
+                            talento["name"] = nombre
+                        build_talentos.append(talento)
+
+                filas_stats = stats_por_clase_espec.get(clave, [])
+                contexto_stats = next((c for c in contextos_stats if any(f["contexto"] == c for f in filas_stats)), None)
+                stats = []
+                if contexto_stats:
+                    filas_stats = [f for f in filas_stats if f["contexto"] == contexto_stats]
+                    variante = min({f["variante"] for f in filas_stats},
+                                   key=lambda v: (v is not None, str(v or "").lower()))
+                    filas_stats = [f for f in filas_stats if f["variante"] == variante]
+                    lista_stats = min((f["lista"] for f in filas_stats if f["lista"] is not None), default=None)
+                    filas_stats = [f for f in filas_stats if f["lista"] == lista_stats]
+                    stats = list(dict.fromkeys(f["estadistica"] for f in sorted(filas_stats,
+                        key=lambda f: (f["orden"] is None, f["orden"] or 0, str(f["estadistica"] or "")))
+                        if f["estadistica"]))
+
+                if not listas and not build_talentos and not stats:
+                    continue
+                spec = {"key": espec}
+                nombre = nombres_pestana.get(clase.lower(), {}).get(espec)
+                if nombre:
+                    spec["name"] = nombre
+                if contexto:
+                    spec["context"] = contexto
+                if listas:
+                    spec["rotation"] = listas
+                if build_talentos:
+                    spec["talents"] = build_talentos
+                if stats:
+                    spec["stats"] = stats
+                    spec["statsContext"] = contexto_stats
+                specs.append((orden_pestana.get(clase.lower(), {}).get(espec, 999), espec, spec))
+            if specs:
+                specs.sort(key=lambda item: (item[0], item[1]))
+                resultado[clase] = {"o": "wowhead", "specs": [spec for _, _, spec in specs]}
+
+        if ids_hechizo:
+            for fila in self.f.filas("SpellName", ["ID", "Name_lang", "Name_lang_esES"]):
+                ident = entero(fila["ID"])
+                if ident:
+                    nombre = nombre_de({"en": fila["Name_lang"], "es": fila["Name_lang_esES"]})
+                    if nombre:
+                        for clase, ids in ids_hechizo.items():
+                            if ident in ids and clase in resultado:
+                                resultado[clase].setdefault("spells", {})[ident] = nombre
+        return resultado
+
     def profession_spells(self):
         por_id, _ = self._costes_observados()
         resultado = defaultdict(list)
@@ -986,6 +1164,7 @@ class Generador:
         # El orden importa: npcs va después de todas las tablas que citan PNJ, y objects después de quests.
         return (("quests", "Quests.lua", self.quests),
                 ("classSpells", "ClassSpells.lua", self.class_spells),
+                ("classGuides", "ClassGuides.lua", self.class_guides),
                 ("professionSpells", "ProfessionSpells.lua", self.profession_spells),
                 ("trainers", "Trainers.lua", self.trainers),
                 ("vendors", "Vendors.lua", self.vendors),
@@ -1018,6 +1197,19 @@ def validar(nombre, datos):
 
     for clave, entrada in datos.items():
         donde = f"{nombre}[{clave}]"
+        if nombre == "classGuides":
+            if (not isinstance(clave, str) or clave not in CLASES_GUIDA or not isinstance(entrada, dict)
+                    or not publicable(entrada.get("o")) or not isinstance(entrada.get("specs"), list)):
+                errores.append(f"{donde}: clave o entrada de guia no valida")
+            for spec in entrada.get("specs", []) if isinstance(entrada, dict) else []:
+                if not isinstance(spec, dict):
+                    errores.append(f"{donde}: especializacion no valida")
+                    continue
+                for talento in spec.get("talents", []):
+                    if (not isinstance(talento, dict) or not isinstance(talento.get("lvl"), int)
+                            or isinstance(talento.get("lvl"), bool) or not 1 <= talento["lvl"] <= 60):
+                        errores.append(f"{donde}: nivel de talento fuera de rango")
+            continue
         if nombre in TABLAS_LISTA:
             if not isinstance(entrada, list):
                 errores.append(f"{donde}: se esperaba una lista")

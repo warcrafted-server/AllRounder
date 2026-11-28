@@ -86,7 +86,11 @@ local function initialize(_, loadedName)
 end
 AR.Events:On("ADDON_LOADED", initialize)
 AR.Events:On("ADDON_ACTION_BLOCKED", function(_, addon, fn)
-    if addon == ADDON then AR.Log:Error("Blocked", "Acción bloqueada", fn) end
+    -- La pila dice qué llamada del addon se bloqueó: el cliente a veces solo da «UNKNOWN()».
+    if addon == ADDON then
+        AR.Log:Error("Blocked", "Acción bloqueada", fn, "
+" .. tostring(type(debugstack) == "function" and debugstack() or ""))
+    end
 end)
 AR.Events:On("ADDON_ACTION_FORBIDDEN", function(_, addon, fn)
     if addon == ADDON then AR.Log:Error("Blocked", "Acción prohibida", fn) end

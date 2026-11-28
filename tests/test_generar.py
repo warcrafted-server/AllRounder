@@ -251,6 +251,73 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual(generar_datos.validar("quests", datos), [])
         malos = {1: {"o": "forever"}, 2: {"lvl": 99, "o": "juego"}, 3: {"pos": [{"m": 1, "x": 2, "y": 0}], "o": "juego"}}
         self.assertEqual(len(generar_datos.validar("npcs", malos)), 3)
+        self.assertEqual(len(generar_datos.validar("classGuides", {"HUNTER": {
+            "o": "wowhead", "specs": [{"talents": [{"lvl": 61}]}]}})), 1)
+
+    def test_guias_de_clase(self):
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("""
+        CREATE TABLE ext_wh_rotacion (clase TEXT, espec TEXT, contexto TEXT, papel TEXT, objetivo TEXT,
+            fase TEXT, situacion TEXT, nivel_min INTEGER, nivel_max INTEGER, lista INTEGER, orden INTEGER,
+            mencion INTEGER, spell_id INTEGER);
+        CREATE TABLE ext_wh_build (build_id TEXT, clase TEXT, espec TEXT, titulo TEXT,
+            orden_en_seccion INTEGER);
+        CREATE TABLE ext_wh_talento_orden (build_id TEXT, nivel INTEGER, talento_en TEXT, talento_es TEXT,
+            node_id INTEGER, rango INTEGER);
+        CREATE TABLE ext_wh_stat_prioridad (clase TEXT, espec TEXT, contexto TEXT, variante TEXT,
+            lista INTEGER, orden INTEGER, estadistica TEXT);
+        CREATE TABLE TalentTab (Name_lang TEXT, Name_lang_esES TEXT, OrderIndex INTEGER, ClassMask INTEGER);
+        CREATE TABLE SpellName (ID INTEGER, Name_lang TEXT, Name_lang_esES TEXT);
+        CREATE TABLE v_talentos (NodeID INTEGER, Name_enUS TEXT, Name_esES TEXT);
+        INSERT INTO TalentTab VALUES ('Balance', 'Equilibrio', 2, 1024), ('Feral Combat', 'Combate feral', 0, 1024);
+        INSERT INTO SpellName VALUES (2001, 'Spell One', 'Hechizo Uno'), (2002, 'Spell Two', 'Hechizo Dos');
+        INSERT INTO ext_wh_rotacion VALUES
+            ('druid', 'balance', 'tanque', 'dps', NULL, 'prioridad', NULL, 10, 20, 1, 1, 1, 1999),
+            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 1, 2001),
+            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 2, 2002),
+            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 3, 2001),
+            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 2, 1, 2002),
+            ('druid', 'balance', 'mazmorra', 'tank', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 1, 2001),
+            ('druid', 'feral', 'mazmorra', 'dps', NULL, 'prioridad', NULL, NULL, NULL, 1, 1, 1, 2002);
+        INSERT INTO ext_wh_build VALUES
+            ('raid', 'druid', 'balance', 'Balance Talent Build Raid', 1),
+            ('level', 'druid', 'balance', 'Best Leveling Talent Build', 5),
+            ('tank-level', 'druid', 'balance', 'Tank leveling guide', 9);
+        INSERT INTO ext_wh_talento_orden VALUES ('level', 10, 'Raw talent title', 'Titulo crudo', 111, 1);
+        INSERT INTO ext_wh_talento_orden VALUES ('tank-level', 10, 'Raw tank title', 'Titulo tanque', 112, 1);
+        INSERT INTO v_talentos VALUES (111, 'Talent Name', NULL), (112, 'Tank Pick', NULL);
+        INSERT INTO ext_wh_stat_prioridad VALUES
+            ('druid', 'balance', 'tanque', NULL, 1, 1, 'stamina'),
+            ('druid', 'balance', 'mazmorra', 'melee', 1, 1, 'crit'),
+            ('druid', 'balance', 'mazmorra', NULL, 1, 1, 'spell_power'),
+            ('druid', 'balance', 'mazmorra', NULL, 1, 2, 'hit'),
+            ('druid', 'balance', 'mazmorra', NULL, 1, 3, 'hit');
+        """)
+        conexion.commit()
+        conexion.close()
+
+        self.assertEqual(self.generar(), 0)
+        tabla = self.cargar("ClassGuides.lua")["classGuides"]
+        druida = tabla["DRUID"]
+        self.assertEqual(druida["o"], "wowhead")
+        specs = list(druida["specs"].values())
+        self.assertEqual([s["name"]["en"] for s in specs], ["Feral Combat", "Balance"], "OrderIndex 0 va primero")
+        self.assertEqual([s["key"] for s in specs], ["feral", "balance"])
+        balance = specs[1]
+        self.assertEqual((balance["context"], balance["rotation"][1]["role"],
+                          balance["rotation"][1]["steps"][1]["id"]), ("mazmorra", "dps", 2001))
+        self.assertEqual(list(balance["rotation"][1]["steps"][1]["also"].values()), [2002])
+        self.assertEqual(balance["rotation"][2]["role"], "tank", "diferente papel produce otra lista")
+        self.assertEqual(balance["talents"][1]["name"]["en"], "Talent Name", "la build de tanque no gana")
+        self.assertEqual(balance["talents"][1]["name"]["es"], "Titulo crudo", "completa idioma desde la tabla fuente")
+        self.assertEqual((balance["statsContext"], list(balance["stats"].values())),
+                         ("mazmorra", ["spell_power", "hit"]))
+        self.assertEqual(druida["spells"][2001]["es"], "Hechizo Uno")
+        self.assertIsNone(druida["spells"][1999], "se excluyen hechizos de contextos no elegidos")
+        contenido = (self.salida / "ClassGuides.lua").read_text(encoding="utf-8")
+        self.assertIn("[2001]", contenido, "ids enteros de spells usan claves Lua numéricas")
+        self.assertNotIn("Best Leveling Talent Build", contenido)
+        self.assertNotIn("Tank leveling guide", contenido)
 
     def test_vista_ar_ausente_usa_v(self):
         conexion = sqlite3.connect(self.db)

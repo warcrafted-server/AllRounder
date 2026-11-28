@@ -23,6 +23,7 @@ Core/Init.lua
 Data/Data.lua
 Data/Generated/Quests.lua
 Data/Generated/ClassSpells.lua
+Data/Generated/ClassGuides.lua
 Data/Generated/ProfessionSpells.lua
 Data/Generated/Trainers.lua
 Data/Generated/Vendors.lua
