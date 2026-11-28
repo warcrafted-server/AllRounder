@@ -101,3 +101,7 @@ Comprobado en parte el 2026-11-28 (druida): carga sin errores y salen los objeti
 - [ ] Ahora: cada objetivo pendiente (objetos, bichos que matar, objetos que usar) con «Lo sueltan…», «Lo vende…» u «Objetivo…»; «Ruta» lleva al sitio más cercano y el objetivo desaparece al cumplirlo.
 - [ ] Ahora: «Beneficios de campamento disponibles» fuera de una ciudad sin el buff de campamento, y aviso cuando le quedan menos de 5 minutos.
 - [ ] Carga sin errores ni tirón con las dos tablas nuevas.
+
+## 0.10.1
+
+Comprobado el 2026-11-28 con el cazador: la pestaña Ahora funciona en general (fuentes bajo cada objetivo, misiones de clase e instructor). Quedan matices sin concretar.
