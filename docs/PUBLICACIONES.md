@@ -27,3 +27,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.14.0 | 48c78d0 | Tooltip de PNJ | no | no |
 | 0.15.0 | dd34a24 | Elimina el contador de alcance | no | no |
 | 0.16.0 | a49f163 | Pestaña Clase | no | no |
+| 0.16.1 | fda8f6e | Clase: correcciones tras la prueba | no | no |
