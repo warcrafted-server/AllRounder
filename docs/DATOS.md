@@ -122,7 +122,7 @@ Clave: id del jefe. `{ map, items = { item… }, pct = { [item] = % } }`.
 
 Clave: `questID` (todas las misiones de QuestieDB con objetivos). `{ i = { { id = item, drop = {npc}, pct = { [npc] = % }, obj = {objeto}, vendor = {npc} } }, k = {npc a matar}, o = {objeto de mundo} }`, cada lista en el orden de los objetivos del juego y con un máximo de 5 fuentes por objeto, ordenadas por probabilidad.
 
-Fuentes: `ext_quest_objective_items`, `ext_quest_objective_creatures`, `ext_quest_objective_objects`, `questie_item_drop` y `questie_drop_rate` (origen `questie`). El addon cruza cada objetivo del registro por su tipo y su posición entre los de ese tipo.
+Fuentes: `ext_quest_objective_items`, `ext_quest_objective_creatures`, `ext_quest_objective_objects`, `questie_item_drop` y `questie_drop_rate` (origen `questie`). Delante van los PNJ que el colector ha visto soltar el objeto (`obs_wdc_botin` y `obs_botin`, con probabilidad propia a partir de 5 muertes). El addon cruza cada objetivo del registro por su tipo y su posición entre los de ese tipo.
 
 ### `spots` (`Spots.lua`)
 

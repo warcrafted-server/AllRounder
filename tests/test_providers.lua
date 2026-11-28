@@ -105,13 +105,14 @@ local objectives = P.QuestObjectives(state, data)
 assert(#objectives == 4)
 assert(objectives[1].titleText == string.format(AR.L.NOW_QUEST_ITEM, 3, "Wolf Pelt"))
 local why = AR.Engine:FormatReasons(objectives[1])
-assert(why[1] == string.format(AR.L.NOW_QUEST_ITEM_FOR, "Open", 2, 5))
-assert(why[2] == string.format(AR.L.NOW_SOURCE_DROP, "Wolf (40 %), Big wolf"))
-assert(why[3] == string.format(AR.L.NOW_SOURCE_VENDOR, "Giver"))
+assert(why[1] == string.format(AR.L.NOW_SOURCE_DROP, "Wolf (40 %), Big wolf"))
+assert(why[2] == string.format(AR.L.NOW_SOURCE_VENDOR, "Giver"))
+assert(why[3] == string.format(AR.L.NOW_QUEST_ITEM_FOR, "Open", 2, 5))
 assert(objectives[1].location.mapID == 2 and objectives[1].location.npc == 20, "el más cercano en tu mapa")
 assert(objectives[2].titleText == "Boar slain: 1/8" and objectives[2].location.npc == 52)
 assert(objectives[3].location.mapID == 2 and objectives[3].location.x == 0.25)
-assert(objectives[4].location == nil and #objectives[4].reasons == 1, "sin datos: sin fuente ni ruta")
+assert(objectives[4].location == nil and AR.Engine:FormatReasons(objectives[4])[1] == AR.L.NOW_SOURCE_UNKNOWN,
+    "sin datos: se dice y no hay ruta")
 
 -- Bonificaciones y Legado.
 local bonus = P.Bonuses({ char = { level = 10, resting = false }, auras = {} })

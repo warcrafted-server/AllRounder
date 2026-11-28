@@ -271,8 +271,7 @@ function Providers.QuestObjectives(state, data)
     local result = {}
     for _, objective in ipairs(state.quests and state.quests.objectives or {}) do
         local known = data.objectives and data.objectives[objective.questID] or {}
-        local reasons = { { "NOW_QUEST_ITEM_FOR", objective.questTitle or tostring(objective.questID),
-            objective.have or 0, objective.need or 1 } }
+        local reasons = {}
         local points, title = {}, nil
         if objective.type == "item" then
             local item = known.i and known.i[objective.index] or {}
@@ -301,6 +300,10 @@ function Providers.QuestObjectives(state, data)
                 placesOf(data, { id }, negative, points)
             end
         end
+        -- La fuente va primero: es lo que la lista muestra bajo el título.
+        if #reasons == 0 then reasons[1] = { "NOW_SOURCE_UNKNOWN" } end
+        reasons[#reasons + 1] = { "NOW_QUEST_ITEM_FOR", objective.questTitle or tostring(objective.questID),
+            objective.have or 0, objective.need or 1 }
         result[#result + 1] = {
             id = "objective:" .. objective.questID .. ":" .. objective.type .. ":" .. objective.index,
             kind = "objective", conf = "CJ", category = "xp", titleText = title, reasons = reasons,

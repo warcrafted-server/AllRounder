@@ -26,7 +26,7 @@ AR.L._esES = {
     NOW_REWARD_QUEST = "Misión de nivel %d con recompensa azul o mejor", NOW_QUEST_ITEM = "Te faltan %d × %s",
     NOW_QUEST_ITEM_FOR = "Para «%s» (%d de %d)",
     NOW_SOURCE_DROP = "Lo sueltan: %s", NOW_SOURCE_OBJECT = "Se recoge de: %s", NOW_SOURCE_VENDOR = "Lo vende: %s",
-    NOW_SOURCE_WHERE = "Objetivo: %s", NOW_CAMP = "Beneficios de campamento disponibles",
+    NOW_SOURCE_WHERE = "Objetivo: %s", NOW_SOURCE_UNKNOWN = "Aún no sabemos dónde se consigue", NOW_CAMP = "Beneficios de campamento disponibles",
     NOW_CAMP_REASON = "Monta el campamento para ganar sus beneficios durante una hora",
     NOW_CAMP_EXPIRING = "Los beneficios de campamento están a punto de caducar", NOW_EXPIRES_IN = "Caducan en %d min",
     NOW_RESTED_FULL = "Descanso al máximo", NOW_RESTED_FULL_REASON = "La reserva de descanso está llena: sal a ganar XP",

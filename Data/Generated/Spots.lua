@@ -794,7 +794,6 @@ do local function bloque()
   t[69] = { o = "questie", name = { en = "Timber Wolf", es = "Lobo maderero" }, pos = { { m = 1429, x = 0.494, y = 0.378 } } }
   t[80] = { o = "questie", name = { en = "Kobold Laborer", es = "Obrero kóbold" }, pos = { { m = 1429, x = 0.49, y = 0.284 } } }
   t[92] = { o = "questie", name = { en = "Rock Elemental", es = "Elemental de piedra" }, pos = { { m = 1418, x = 0.366, y = 0.741 } } }
-  t[94] = { o = "questie", name = { en = "Defias Cutpurse", es = "Cortapurso Defias" }, pos = { { m = 1429, x = 0.384, y = 0.579 } } }
   t[95] = { o = "questie", name = { en = "Defias Smuggler", es = "Contrabandista Defias" }, pos = { { m = 1436, x = 0.453, y = 0.269 } } }
   t[97] = { o = "questie", name = { en = "Riverpaw Runt", es = "Jabato Zarparrío" }, pos = { { m = 1429, x = 0.316, y = 0.806 } } }
   t[98] = { o = "questie", name = { en = "Riverpaw Taskmaster", es = "Capataz Zarparrío" }, pos = { { m = 1436, x = 0.61, y = 0.742 } } }
@@ -810,7 +809,6 @@ do local function bloque()
   t[122] = { o = "questie", name = { en = "Defias Highwayman", es = "Bandolero Defias" }, pos = { { m = 1436, x = 0.464, y = 0.783 } } }
   t[123] = { o = "questie", name = { en = "Riverpaw Mongrel", es = "Bastardo Zarparrío" }, pos = { { m = 1436, x = 0.304, y = 0.48 } } }
   t[124] = { o = "questie", name = { en = "Riverpaw Brute", es = "Tosco Zarparrío" }, pos = { { m = 1436, x = 0.327, y = 0.682 } } }
-  t[125] = { o = "questie", name = { en = "Riverpaw Overseer", es = "Sobrestante Zarparrío" }, pos = { { m = 1436, x = 0.635, y = 0.776 } } }
   t[126] = { o = "questie", name = { en = "Murloc Coastrunner", es = "Correcostas múrloc" }, pos = { { m = 1436, x = 0.474, y = 0.094 } } }
   t[127] = { o = "questie", name = { en = "Murloc Tidehunter", es = "Cazamareas múrloc" }, pos = { { m = 1436, x = 0.28, y = 0.757 } } }
   t[151] = { o = "questie", name = { en = "Brog Hamfist", es = "Brog Patosar" }, pos = { { m = 1429, x = 0.44, y = 0.659 } } }
@@ -866,14 +864,13 @@ do local function bloque()
   t[437] = { o = "questie", name = { en = "Blackrock Renegade", es = "Renegado Roca Negra" }, pos = { { m = 1433, x = 0.573, y = 0.453 } } }
   t[440] = { o = "questie", name = { en = "Blackrock Grunt", es = "Bruto Roca Negra" }, pos = { { m = 1433, x = 0.575, y = 0.456 } } }
   t[441] = { o = "questie", name = { en = "Black Dragon Whelp", es = "Cría de dragón Negro" }, pos = { { m = 1433, x = 0.319, y = 0.63 } } }
+  t[442] = { o = "questie", name = { en = "Tarantula", es = "Tarantula" }, pos = { { m = 1433, x = 0.09, y = 0.757 } } }
   t[446] = { o = "questie", name = { en = "Redridge Basher", es = "Partecaras de Crestagrana" }, pos = { { m = 1433, x = 0.224, y = 0.274 } } }
   t[448] = { o = "questie", name = { en = "Hogger", es = "Hogger" }, pos = { { m = 1429, x = 0.25, y = 0.929 } } }
   t[449] = { o = "questie", name = { en = "Defias Knuckleduster", es = "Sacudillo Defias" }, pos = { { m = 1436, x = 0.493, y = 0.789 } } }
-  t[450] = { o = "questie", name = { en = "Defias Renegade Mage", es = "Mago renegado Defias" }, pos = { { m = 1436, x = 0.369, y = 0.826 } } }
   t[454] = { o = "questie", name = { en = "Young Goretusk", es = "Dentosangre joven" }, pos = { { m = 1436, x = 0.504, y = 0.294 } } }
   t[456] = { o = "questie", name = { en = "Murloc Minor Oracle", es = "Oráculo menor múrloc" }, pos = { { m = 1436, x = 0.385, y = 0.143 } } }
   t[458] = { o = "questie", name = { en = "Murloc Hunter", es = "Cazador múrloc" }, pos = { { m = 1436, x = 0.257, y = 0.469 } } }
-  t[462] = { o = "questie", name = { en = "Vultros", es = "Vultros" }, pos = { { m = 1436, x = 0.461, y = 0.577 } } }
   t[465] = { o = "questie", name = { en = "Barkeep Dobbins", es = "Posadero Dobbins" }, pos = { { m = 1429, x = 0.44, y = 0.657 } } }
   t[471] = { o = "questie", name = { en = "Mother Fang", es = "Madre Colmillo" }, pos = { { m = 1429, x = 0.621, y = 0.48 } } }
   t[473] = { o = "questie", name = { en = "Morgan the Collector", es = "Morgan el Coleccionista" }, pos = { { m = 1429, x = 0.711, y = 0.807 } } }
@@ -882,25 +879,28 @@ do local function bloque()
   t[476] = { o = "questie", name = { en = "Kobold Geomancer", es = "Geomántico kóbold" }, pos = { { m = 1429, x = 0.622, y = 0.557 } } }
   t[478] = { o = "questie", name = { en = "Riverpaw Outrunner", es = "Avanzado Zarparrío" }, pos = { { m = 1429, x = 0.274, y = 0.799 } } }
   t[480] = { o = "questie", name = { en = "Rusty Harvest Golem", es = "Gólem oxidado de la cosecha" }, pos = { { m = 1436, x = 0.566, y = 0.21 } } }
+  t[481] = { o = "questie", name = { en = "Defias Footpad", es = "Asaltante de caminos Defias" }, pos = { { m = 1436, x = 0.566, y = 0.193 } } }
   t[483] = { o = "questie", name = { en = "Elaine Trias", es = "Elaine Trias" }, pos = { { m = 1453, x = 0.666, y = 0.734 } } }
   t[485] = { o = "questie", name = { en = "Blackrock Outrunner", es = "Avanzado Roca Negra" }, pos = { { m = 1433, x = 0.593, y = 0.616 } } }
   t[486] = { o = "questie", name = { en = "Tharil'zun", es = "Tharil'zun" }, pos = { { m = 1433, x = 0.644, y = 0.594 } } }
   t[491] = { o = "questie", name = { en = "Quartermaster Lewis", es = "Intendente Lewis" }, pos = { { m = 1436, x = 0.57, y = 0.472 } } }
+  t[500] = { o = "questie", name = { en = "Riverpaw Scout", es = "Explorador Zarparrío" }, pos = { { m = 1436, x = 0.422, y = 0.206 } } }
   t[504] = { o = "questie", name = { en = "Defias Trapper", es = "Trampero Defias" }, pos = { { m = 1436, x = 0.464, y = 0.369 } } }
   t[511] = { o = "questie", name = { en = "Insane Ghoul", es = "Necrófago demente" }, pos = { { m = 1431, x = 0.809, y = 0.72 } } }
   t[513] = { o = "questie", name = { en = "Murloc Netter", es = "Redista múrloc" }, pos = { { m = 1436, x = 0.339, y = 0.187 } } }
   t[514] = { o = "questie", name = { en = "Smith Argus", es = "Herrero Argus" }, pos = { { m = 1429, x = 0.417, y = 0.655 } } }
+  t[515] = { o = "questie", name = { en = "Murloc Raider", es = "Asaltante múrloc" }, pos = { { m = 1436, x = 0.539, y = 0.096 } } }
   t[517] = { o = "questie", name = { en = "Murloc Oracle", es = "Oráculo múrloc" }, pos = { { m = 1436, x = 0.277, y = 0.688 } } }
   t[518] = { o = "questie", name = { en = "Yowler", es = "Ululante" }, pos = { { m = 1433, x = 0.226, y = 0.214 } } }
   t[522] = { o = "questie", name = { en = "Mor'Ladim", es = "Mor'Ladim" }, pos = { { m = 1431, x = 0.167, y = 0.373 } } }
   t[524] = { o = "questie", name = { en = "Rockhide Boar", es = "Jabalí Ocultorroca" }, pos = { { m = 1429, x = 0.58, y = 0.808 } } }
+  t[525] = { o = "questie", name = { en = "Mangy Wolf", es = "Lobo sarnoso" }, pos = { { m = 1429, x = 0.375, y = 0.649 } } }
   t[531] = { o = "questie", name = { en = "Skeletal Fiend", es = "Mefisto esquelético" }, pos = { { m = 1431, x = 0.206, y = 0.464 } } }
   t[533] = { o = "questie", name = { en = "Nightbane Shadow Weaver", es = "Tejesombras Penumbría" }, pos = { { m = 1431, x = 0.619, y = 0.52 } } }
   t[539] = { o = "questie", name = { en = "Pygmy Venom Web Spider", es = "Telarácnida venenosa pigmea" }, pos = { { m = 1431, x = 0.288, y = 0.276 } } }
   t[544] = { o = "questie", name = { en = "Murloc Nightcrawler", es = "Reptanoches múrloc" }, pos = { { m = 1433, x = 0.761, y = 0.596 } } }
   t[545] = { o = "questie", name = { en = "Murloc Tidecaller", es = "Llamamareas múrloc" }, pos = { { m = 1433, x = 0.505, y = 0.539 } } }
   t[547] = { o = "questie", name = { en = "Great Goretusk", es = "Gran dentosangre" }, pos = { { m = 1433, x = 0.203, y = 0.605 }, { m = 1436, x = 0.581, y = 0.623 } } }
-  t[548] = { o = "questie", name = { en = "Murloc Minor Tidecaller", es = "Llamamareas menor múrloc" }, pos = { { m = 1433, x = 0.502, y = 0.617 } } }
   t[550] = { o = "questie", name = { en = "Defias Messenger", es = "Mensajero Defias" }, pos = { { m = 1436, x = 0.451, y = 0.693 } } }
   t[565] = { o = "questie", name = { en = "Rabid Dire Wolf", es = "Lobo temible rabioso" }, pos = { { m = 1431, x = 0.331, y = 0.294 } } }
   t[569] = { o = "questie", name = { en = "Green Recluse", es = "Ermitaña verde" }, pos = { { m = 1431, x = 0.508, y = 0.203 } } }
@@ -1069,9 +1069,7 @@ do local function bloque()
   t[1022] = { o = "questie", name = { en = "Mottled Scytheclaw", es = "Segador jaspeado" }, pos = { { m = 1437, x = 0.353, y = 0.495 } } }
   t[1023] = { o = "questie", name = { en = "Mottled Razormaw", es = "Tajobuche jaspeado" }, pos = { { m = 1437, x = 0.339, y = 0.483 } } }
   t[1024] = { o = "questie", name = { en = "Bluegill Murloc", es = "Múrloc Branquiazul" }, pos = { { m = 1437, x = 0.153, y = 0.398 } } }
-  t[1025] = { o = "questie", name = { en = "Bluegill Puddlejumper", es = "Saltacharco Branquiazul" }, pos = { { m = 1437, x = 0.136, y = 0.366 } } }
   t[1027] = { o = "questie", name = { en = "Bluegill Warrior", es = "Guerrero Branquiazul" }, pos = { { m = 1437, x = 0.136, y = 0.27 } } }
-  t[1028] = { o = "questie", name = { en = "Bluegill Muckdweller", es = "Habitabosta Branquiazul" }, pos = { { m = 1437, x = 0.164, y = 0.362 } } }
   t[1029] = { o = "questie", name = { en = "Bluegill Oracle", es = "Oráculo Branquiazul" }, pos = { { m = 1437, x = 0.166, y = 0.307 } } }
   t[1030] = { o = "questie", name = { en = "Black Slime", es = "Babosa negra" }, pos = { { m = 1437, x = 0.594, y = 0.692 } } }
   t[1031] = { o = "questie", name = { en = "Crimson Ooze", es = "Moco Carmesí" }, pos = { { m = 1437, x = 0.443, y = 0.247 } } }
@@ -1112,7 +1110,6 @@ do local function bloque()
   t[1109] = { o = "questie", name = { en = "Fleshripper", es = "Desgarrador" }, pos = { { m = 1436, x = 0.427, y = 0.508 } } }
   t[1110] = { o = "questie", name = { en = "Skeletal Raider", es = "Asaltante esquelético" }, pos = { { m = 1431, x = 0.172, y = 0.349 } } }
   t[1111] = { o = "questie", name = { en = "Leech Stalker", es = "Acechador sanguijuela" }, pos = { { m = 1437, x = 0.524, y = 0.628 } } }
-  t[1112] = { o = "questie", name = { en = "Leech Widow", es = "Viuda sanguijuela" }, pos = { { m = 1437, x = 0.473, y = 0.592 } } }
   t[1114] = { o = "questie", name = { en = "Jungle Thunderer", es = "Tronador de la selva" }, pos = { { m = 1434, x = 0.441, y = 0.323 } } }
   t[1115] = { o = "questie", name = { en = "Rockjaw Skullthumper", es = "Aplastacráneos Mentueso" } }
   t[1116] = { o = "questie", name = { en = "Rockjaw Ambusher", es = "Emboscador Mentueso" } }
@@ -1124,6 +1121,7 @@ do local function bloque()
   t[1127] = { o = "questie", name = { en = "Elder Crag Boar", es = "Jabalí del risco mayor" } }
   t[1128] = { o = "questie", name = { en = "Young Black Bear", es = "Oso negro joven" } }
   t[1129] = { o = "questie", name = { en = "Black Bear", es = "Oso negro" } }
+  t[1130] = { o = "questie", name = { en = "Bjarn", es = "Bjarn" } }
   t[1134] = { o = "questie", name = { en = "Young Wendigo", es = "Wendigo joven" } }
   t[1135] = { o = "questie", name = { en = "Wendigo", es = "Wendigo" } }
   t[1137] = { o = "questie", name = { en = "Edan the Howler", es = "Edan el Aullador" } }
@@ -1149,6 +1147,7 @@ do local function bloque()
   t[1174] = { o = "questie", name = { en = "Tunnel Rat Geomancer", es = "Geomántico Ratatúnel" }, pos = { { m = 1432, x = 0.351, y = 0.239 } } }
   t[1175] = { o = "questie", name = { en = "Tunnel Rat Digger", es = "Cavador Ratatúnel" }, pos = { { m = 1432, x = 0.355, y = 0.239 } } }
   t[1176] = { o = "questie", name = { en = "Tunnel Rat Forager", es = "Batidor Ratatúnel" }, pos = { { m = 1432, x = 0.37, y = 0.249 } } }
+  t[1177] = { o = "questie", name = { en = "Tunnel Rat Surveyor", es = "Perito Ratatúnel" }, pos = { { m = 1432, x = 0.344, y = 0.268 } } }
   t[1178] = { o = "questie", name = { en = "Mo'grosh Ogre", es = "Ogro Mo'grosh" }, pos = { { m = 1432, x = 0.697, y = 0.255 } } }
   t[1179] = { o = "questie", name = { en = "Mo'grosh Enforcer", es = "Déspota Mo'grosh" }, pos = { { m = 1432, x = 0.707, y = 0.228 } } }
   t[1180] = { o = "questie", name = { en = "Mo'grosh Brute", es = "Tosco Mo'grosh" }, pos = { { m = 1432, x = 0.758, y = 0.175 } } }
@@ -1156,6 +1155,7 @@ do local function bloque()
   t[1183] = { o = "questie", name = { en = "Mo'grosh Mystic", es = "Místico Mo'grosh" }, pos = { { m = 1432, x = 0.686, y = 0.189 } } }
   t[1184] = { o = "questie", name = { en = "Cliff Lurker", es = "Rondador del risco" }, pos = { { m = 1432, x = 0.571, y = 0.652 } } }
   t[1185] = { o = "questie", name = { en = "Wood Lurker", es = "Rondadora maderera" }, pos = { { m = 1432, x = 0.756, y = 0.359 } } }
+  t[1186] = { o = "questie", name = { en = "Elder Black Bear", es = "Oso negro viejo" }, pos = { { m = 1432, x = 0.294, y = 0.403 } } }
   t[1188] = { o = "questie", name = { en = "Grizzled Black Bear", es = "Oso negro grizul" }, pos = { { m = 1432, x = 0.655, y = 0.698 } } }
   t[1189] = { o = "questie", name = { en = "Black Bear Patriarch", es = "Patriarca oso negro" }, pos = { { m = 1432, x = 0.685, y = 0.364 } } }
   t[1190] = { o = "questie", name = { en = "Mountain Boar", es = "Jabalí montés" }, pos = { { m = 1432, x = 0.339, y = 0.318 } } }
@@ -1167,6 +1167,7 @@ do local function bloque()
   t[1197] = { o = "questie", name = { en = "Stonesplinter Shaman", es = "Chamán Rompecantos" }, pos = { { m = 1432, x = 0.375, y = 0.862 } } }
   t[1200] = { o = "questie", name = { en = "Morbent Fel", es = "Morbent Vil" }, pos = { { m = 1431, x = 0.169, y = 0.334 } } }
   t[1201] = { o = "questie", name = { en = "Snow Leopard", es = "Leopardo de la nieve" } }
+  t[1202] = { o = "questie", name = { en = "Tunnel Rat Kobold", es = "Kóbold Ratatúnel" }, pos = { { m = 1432, x = 0.37, y = 0.247 } } }
   t[1205] = { o = "questie", name = { en = "Grawmug", es = "Gromug" }, pos = { { m = 1432, x = 0.348, y = 0.905 } } }
   t[1206] = { o = "questie", name = { en = "Gnasher", es = "Rechín" }, pos = { { m = 1432, x = 0.347, y = 0.908 } } }
   t[1207] = { o = "questie", name = { en = "Brawler", es = "Camorrista" }, pos = { { m = 1432, x = 0.346, y = 0.905 } } }
@@ -1312,7 +1313,6 @@ do local function bloque()
   t[1767] = { o = "questie", name = { en = "Vile Fin Shredder", es = "Machacador Anca Vil" }, pos = { { m = 1421, x = 0.599, y = 0.174 } } }
   t[1768] = { o = "questie", name = { en = "Vile Fin Tidehunter", es = "Cazamareas Anca Vil" }, pos = { { m = 1421, x = 0.605, y = 0.175 } } }
   t[1769] = { o = "questie", name = { en = "Moonrage Whitescalp", es = "Canoso Furia Lunar" }, pos = { { m = 1421, x = 0.528, y = 0.285 } } }
-  t[1770] = { o = "questie", name = { en = "Moonrage Darkrunner", es = "Correoscuro Furia Lunar" }, pos = { { m = 1421, x = 0.527, y = 0.26 } } }
   t[1778] = { o = "questie", name = { en = "Ferocious Grizzled Bear", es = "Grisoso feroz" }, pos = { { m = 1421, x = 0.487, y = 0.329 } } }
   t[1779] = { o = "questie", name = { en = "Moonrage Glutton", es = "Glotón Furia Lunar" }, pos = { { m = 1421, x = 0.447, y = 0.32 } } }
   t[1780] = { o = "questie", name = { en = "Moss Stalker", es = "Acechamusgo" }, pos = { { m = 1421, x = 0.35, y = 0.145 } } }
@@ -1384,7 +1384,6 @@ do local function bloque()
   t[1955] = { o = "questie", name = { en = "Lake Creeper", es = "Trepador del Lago" }, pos = { { m = 1421, x = 0.774, y = 0.277 } } }
   t[1956] = { o = "questie", name = { en = "Elder Lake Creeper", es = "Trepador del Lago viejo" }, pos = { { m = 1421, x = 0.762, y = 0.225 } } }
   t[1957] = { o = "questie", name = { en = "Vile Fin Shorecreeper", es = "Trepacostas Anca Vil" }, pos = { { m = 1421, x = 0.777, y = 0.315 } } }
-  t[1958] = { o = "questie", name = { en = "Vile Fin Tidecaller", es = "Llamamareas Anca Vil" }, pos = { { m = 1421, x = 0.785, y = 0.305 }, { m = 1416, x = 0.272, y = 0.349 } } }
   t[1961] = { o = "questie", name = { en = "Mangeclaw", es = "Sarnagarra" } }
   t[1971] = { o = "questie", name = { en = "Ivar the Foul", es = "Ivar el Hediondo" }, pos = { { m = 1421, x = 0.515, y = 0.139 } } }
   t[1972] = { o = "questie", name = { en = "Grimson the Pale", es = "Grimson el Pálido" }, pos = { { m = 1421, x = 0.586, y = 0.449 } } }
@@ -1406,11 +1405,11 @@ do local function bloque()
   t[1999] = { o = "questie", name = { en = "Webwood Venomfang", es = "Venolmillo Tejemadera" }, pos = { { m = 1438, x = 0.454, y = 0.702 } } }
   t[2000] = { o = "questie", name = { en = "Webwood Silkspinner", es = "Virasedal Tejemadera" }, pos = { { m = 1438, x = 0.451, y = 0.351 } } }
   t[2001] = { o = "questie", name = { en = "Giant Webwood Spider", es = "Araña Tejemadera gigante" }, pos = { { m = 1438, x = 0.412, y = 0.289 } } }
+  t[2004] = { o = "questie", name = { en = "Dark Sprite", es = "Duende oscuro" }, pos = { { m = 1438, x = 0.524, y = 0.502 } } }
   t[2006] = { o = "questie", name = { en = "Gnarlpine Ursa", es = "Ursa Tuercepinos" }, pos = { { m = 1438, x = 0.667, y = 0.604 } } }
   t[2007] = { o = "questie", name = { en = "Gnarlpine Gardener", es = "Jardinero Tuercepinos" }, pos = { { m = 1438, x = 0.661, y = 0.604 } } }
   t[2008] = { o = "questie", name = { en = "Gnarlpine Warrior", es = "Guerrero Tuercepinos" }, pos = { { m = 1438, x = 0.66, y = 0.596 } } }
   t[2009] = { o = "questie", name = { en = "Gnarlpine Shaman", es = "Chamán Tuercepinos" }, pos = { { m = 1438, x = 0.494, y = 0.666 } } }
-  t[2010] = { o = "questie", name = { en = "Gnarlpine Defender", es = "Defensor Tuercepinos" }, pos = { { m = 1438, x = 0.443, y = 0.617 } } }
   t[2015] = { o = "questie", name = { en = "Bloodfeather Harpy", es = "Arpía Sangrepluma" }, pos = { { m = 1438, x = 0.367, y = 0.389 } } }
   t[2017] = { o = "questie", name = { en = "Bloodfeather Rogue", es = "Pícaro Sangrepluma" }, pos = { { m = 1438, x = 0.36, y = 0.378 } } }
   t[2018] = { o = "questie", name = { en = "Bloodfeather Sorceress", es = "Hechicera Sangrepluma" }, pos = { { m = 1438, x = 0.352, y = 0.389 } } }
@@ -1442,7 +1441,6 @@ do local function bloque()
   t[2120] = { o = "questie", name = { en = "Archmage Ataeric", es = "Archimago Ataeric" }, pos = { { m = 1421, x = 0.634, y = 0.643 } } }
   t[2132] = { o = "questie", name = { en = "Carolai Anise", es = "Carolai Anís" }, pos = { { m = 1420, x = 0.594, y = 0.522 } } }
   t[2152] = { o = "questie", name = { en = "Gnarlpine Ambusher", es = "Emboscador Tuercepinos" }, pos = { { m = 1438, x = 0.465, y = 0.534 } } }
-  t[2163] = { o = "questie", name = { en = "Thistle Bear", es = "Oso Cardo" }, pos = { { m = 1439, x = 0.434, y = 0.347 } } }
   t[2164] = { o = "questie", name = { en = "Rabid Thistle Bear", es = "Oso Cardo rabioso" }, pos = { { m = 1439, x = 0.382, y = 0.526 } } }
   t[2165] = { o = "questie", name = { en = "Grizzled Thistle Bear", es = "Grisoso cardo" }, pos = { { m = 1439, x = 0.401, y = 0.798 } } }
   t[2166] = { o = "questie", name = { en = "Oakenscowl", es = "Roblegüello" }, pos = { { m = 1438, x = 0.538, y = 0.751 } } }
@@ -1461,7 +1459,6 @@ do local function bloque()
   t[2201] = { o = "questie", name = { en = "Greymist Raider", es = "Asaltante Brumagris" }, pos = { { m = 1439, x = 0.361, y = 0.506 } } }
   t[2202] = { o = "questie", name = { en = "Greymist Coastrunner", es = "Correcostas Brumagris" }, pos = { { m = 1439, x = 0.421, y = 0.322 } } }
   t[2203] = { o = "questie", name = { en = "Greymist Seer", es = "Profeta Brumagris" }, pos = { { m = 1439, x = 0.419, y = 0.32 } } }
-  t[2206] = { o = "questie", name = { en = "Greymist Hunter", es = "Cazador Brumagris" }, pos = { { m = 1439, x = 0.326, y = 0.804 } } }
   t[2207] = { o = "questie", name = { en = "Greymist Oracle", es = "Oráculo Brumagris" }, pos = { { m = 1439, x = 0.316, y = 0.839 } } }
   t[2208] = { o = "questie", name = { en = "Greymist Tidehunter", es = "Cazamareas Brumagris" }, pos = { { m = 1439, x = 0.314, y = 0.832 } } }
   t[2212] = { o = "questie", name = { en = "Deth'ryll Satyr", es = "Sátiro Deth'ryll" }, pos = { { m = 1439, x = 0.473, y = 0.377 } } }
@@ -1500,7 +1497,6 @@ do local function bloque()
   t[2269] = { o = "questie", name = { en = "Hillsbrad Miner", es = "Minero de Trabalomas" }, pos = { { m = 1424, x = 0.304, y = 0.556 } } }
   t[2271] = { o = "questie", name = { en = "Dalaran Shield Guard", es = "Guardia escudero Dalaran" }, pos = { { m = 1416, x = 0.192, y = 0.884 } } }
   t[2272] = { o = "questie", name = { en = "Dalaran Theurgist", es = "Teurgista Dalaran" }, pos = { { m = 1424, x = 0.27, y = 0.315 }, { m = 1416, x = 0.182, y = 0.907 } } }
-  t[2283] = { o = "questie", name = { en = "Ravenclaw Regent", es = "Regente Corvozarpa" }, pos = { { m = 1421, x = 0.568, y = 0.702 } } }
   t[2287] = { o = "questie", name = { en = "Crushridge Warmonger", es = "Belicista Aplastacresta" }, pos = { { m = 1416, x = 0.364, y = 0.539 } } }
   t[2304] = { o = "questie", name = { en = "Captain Ironhill", es = "Capitán Ferrocolina" }, pos = { { m = 1424, x = 0.725, y = 0.797 } } }
   t[2305] = { o = "questie", name = { en = "Foreman Bonds", es = "Supervisor Bonds" }, pos = { { m = 1424, x = 0.312, y = 0.56 } } }
@@ -1509,12 +1505,12 @@ do local function bloque()
   t[2318] = { o = "questie", name = { en = "Argus Shadow Mage", es = "Mago oscuro Artus" }, pos = { { m = 1416, x = 0.587, y = 0.305 } } }
   t[2319] = { o = "questie", name = { en = "Syndicate Wizard", es = "Zahorí del Sindicato" }, pos = { { m = 1416, x = 0.615, y = 0.455 } } }
   t[2320] = { o = "questie", name = { en = "Nagaz", es = "Nagaz" }, pos = { { m = 1416, x = 0.392, y = 0.143 } } }
-end bloque() end
-do local function bloque()
   t[2321] = { o = "questie", name = { en = "Foreststrider Fledgling", es = "Fugalante zancudo del bosque" }, pos = { { m = 1439, x = 0.419, y = 0.46 } } }
   t[2322] = { o = "questie", name = { en = "Foreststrider", es = "Zancudo del bosque" }, pos = { { m = 1439, x = 0.491, y = 0.366 } } }
   t[2323] = { o = "questie", name = { en = "Giant Foreststrider", es = "Zancudo del bosque gigante" }, pos = { { m = 1439, x = 0.432, y = 0.802 } } }
   t[2324] = { o = "questie", name = { en = "Blackwood Windtalker", es = "Soplaviento Bosquenegro" }, pos = { { m = 1439, x = 0.399, y = 0.544 } } }
+end bloque() end
+do local function bloque()
   t[2326] = { o = "questie", name = { en = "Thamner Pol", es = "Thamner Pol" } }
   t[2329] = { o = "questie", name = { en = "Michelle Belle", es = "Michelle Belle" }, pos = { { m = 1429, x = 0.434, y = 0.655 } } }
   t[2332] = { o = "questie", name = { en = "Valdred Moray", es = "Valdred Moray" }, pos = { { m = 1421, x = 0.45, y = 0.849 } } }
@@ -1906,7 +1902,6 @@ do local function bloque()
   t[3490] = { o = "questie", name = { en = "Hula'mahi", es = "Hula'mahi" }, pos = { { m = 1413, x = 0.514, y = 0.302 } } }
   t[3503] = { o = "questie", name = { en = "Silithid Protector", es = "Protector silítido" }, pos = { { m = 1413, x = 0.455, y = 0.725 } } }
   t[3523] = { o = "questie", name = { en = "Bowen Brisboise", es = "Bowen Bribuesa" }, pos = { { m = 1420, x = 0.526, y = 0.555 } } }
-  t[3533] = { o = "questie", name = { en = "Moonrage Leatherworker", es = "Peletero Furia Lunar" }, pos = { { m = 1421, x = 0.442, y = 0.738 } } }
   t[3548] = { o = "questie", name = { en = "Selina Weston", es = "Selina Weston" }, pos = { { m = 1420, x = 0.618, y = 0.5 } } }
   t[3549] = { o = "questie", name = { en = "Shelene Rhobart", es = "Shelene Rhobart" }, pos = { { m = 1420, x = 0.654, y = 0.601 } } }
   t[3566] = { o = "questie", name = { en = "Flatland Prowler", es = "Merodeador de las estepas" }, pos = { { m = 1412, x = 0.486, y = 0.282 }, { m = 1456, x = 0.642, y = 0.37 } } }
@@ -2011,13 +2006,13 @@ do local function bloque()
   t[4019] = { o = "questie", name = { en = "Great Courser", es = "Gran potro" }, pos = { { m = 1442, x = 0.399, y = 0.099 } } }
   t[4020] = { o = "questie", name = { en = "Sap Beast", es = "Bestia de savia" }, pos = { { m = 1442, x = 0.357, y = 0.183 } } }
   t[4022] = { o = "questie", name = { en = "Bloodfury Harpy", es = "Arpía Furia Sangrienta" }, pos = { { m = 1442, x = 0.326, y = 0.607 } } }
-end bloque() end
-do local function bloque()
   t[4023] = { o = "questie", name = { en = "Bloodfury Roguefeather", es = "Malapluma Furia Sangrienta" }, pos = { { m = 1442, x = 0.349, y = 0.691 } } }
   t[4024] = { o = "questie", name = { en = "Bloodfury Slayer", es = "Destripadora Furia Sangrienta" }, pos = { { m = 1442, x = 0.302, y = 0.696 } } }
   t[4025] = { o = "questie", name = { en = "Bloodfury Ambusher", es = "Emboscadora Furia Sangrienta" }, pos = { { m = 1442, x = 0.308, y = 0.613 } } }
   t[4026] = { o = "questie", name = { en = "Bloodfury Windcaller", es = "Clamavientos Furia Sangrienta" }, pos = { { m = 1442, x = 0.329, y = 0.633 } } }
   t[4028] = { o = "questie", name = { en = "Charred Ancient", es = "Anciano carbonizado" }, pos = { { m = 1442, x = 0.341, y = 0.676 } } }
+end bloque() end
+do local function bloque()
   t[4029] = { o = "questie", name = { en = "Blackened Ancient", es = "Anciano ennegrecido" }, pos = { { m = 1442, x = 0.309, y = 0.647 } } }
   t[4030] = { o = "questie", name = { en = "Vengeful Ancient", es = "Anciano vengativo" }, pos = { { m = 1442, x = 0.304, y = 0.681 } } }
   t[4031] = { o = "questie", name = { en = "Fledgling Chimaera", es = "Quimera volantona" }, pos = { { m = 1442, x = 0.328, y = 0.727 } } }
@@ -2125,6 +2120,7 @@ do local function bloque()
   t[4457] = { o = "questie", name = { en = "Murkgill Forager", es = "Batidor Ancaniebla" }, pos = { { m = 1434, x = 0.34, y = 0.233 } } }
   t[4459] = { o = "questie", name = { en = "Murkgill Oracle", es = "Oráculo Ancaniebla" }, pos = { { m = 1434, x = 0.354, y = 0.227 } } }
   t[4460] = { o = "questie", name = { en = "Murkgill Lord", es = "Señor Ancaniebla" }, pos = { { m = 1434, x = 0.356, y = 0.242 } } }
+  t[4463] = { o = "questie", name = { en = "Blackrock Summoner", es = "Invocador Roca Negra" }, pos = { { m = 1433, x = 0.388, y = 0.196 } } }
   t[4466] = { o = "questie", name = { en = "Vilebranch Scalper", es = "Arrancacabelleras Vilrama" }, pos = { { m = 1425, x = 0.653, y = 0.448 } } }
   t[4467] = { o = "questie", name = { en = "Vilebranch Soothsayer", es = "Veritas Vilrama" }, pos = { { m = 1425, x = 0.496, y = 0.629 } } }
   t[4472] = { o = "questie", name = { en = "Haunting Vision", es = "Visión encantada" }, pos = { { m = 1422, x = 0.636, y = 0.586 } } }
@@ -2134,9 +2130,6 @@ do local function bloque()
   t[4490] = { o = "questie", name = { en = "Grenka Bloodscreech", es = "Grenka Aullasangre" }, pos = { { m = 1441, x = 0.266, y = 0.558 } } }
   t[4499] = { o = "questie", name = { en = "Rok'Alim the Pounder", es = "Rok'Alim el Aporreador" }, pos = { { m = 1441, x = 0.171, y = 0.381 } } }
   t[4504] = { o = "questie", name = { en = "Frostmaw", es = "Faucehielo" }, pos = { { m = 1416, x = 0.375, y = 0.672 } } }
-  t[4511] = { o = "questie", name = { en = "Agam'ar", es = "Agam'ar" } }
-  t[4512] = { o = "questie", name = { en = "Rotting Agam'ar", es = "Agam'ar putrefacto" } }
-  t[4514] = { o = "questie", name = { en = "Raging Agam'ar", es = "Agam'ar enfurecido" } }
   t[4535] = { o = "questie", name = { en = "Tamed Battleboar", es = "Jabaguerrero domado" } }
   t[4538] = { o = "questie", name = { en = "Kraul Bat", es = "Murciélago del Horado" } }
   t[4539] = { o = "questie", name = { en = "Greater Kraul Bat", es = "Murciélago del Horado mayor" } }
@@ -2513,8 +2506,6 @@ do local function bloque()
   t[6519] = { o = "questie", name = { en = "Tar Lord", es = "Señor Tar" }, pos = { { m = 1449, x = 0.481, y = 0.224 } } }
   t[6520] = { o = "questie", name = { en = "Scorching Elemental", es = "Elemental agostador" }, pos = { { m = 1449, x = 0.527, y = 0.457 } } }
   t[6521] = { o = "questie", name = { en = "Living Blaze", es = "Llamarada viviente" }, pos = { { m = 1449, x = 0.51, y = 0.494 } } }
-end bloque() end
-do local function bloque()
   t[6527] = { o = "questie", name = { en = "Tar Creeper", es = "Trepador Tar" }, pos = { { m = 1449, x = 0.589, y = 0.293 } } }
   t[6549] = { o = "questie", name = { en = "Demon of the Orb", es = "Demonio del orbe" }, pos = { { m = 1445, x = 0.458, y = 0.57 } } }
   t[6550] = { o = "questie", name = { en = "Mana Surge", es = "Oleada de maná" }, pos = { { m = 1445, x = 0.458, y = 0.569 } } }
@@ -2522,6 +2513,8 @@ do local function bloque()
   t[6552] = { o = "questie", name = { en = "Gorishi Worker", es = "Trabajador Gorishi" }, pos = { { m = 1449, x = 0.487, y = 0.8 } } }
   t[6553] = { o = "questie", name = { en = "Gorishi Reaver", es = "Atracador Gorishi" }, pos = { { m = 1449, x = 0.481, y = 0.804 } } }
   t[6554] = { o = "questie", name = { en = "Gorishi Stinger", es = "Aguijonero Gorishi" }, pos = { { m = 1449, x = 0.459, y = 0.846 } } }
+end bloque() end
+do local function bloque()
   t[6555] = { o = "questie", name = { en = "Gorishi Tunneler", es = "Tunelador Gorishi" }, pos = { { m = 1449, x = 0.45, y = 0.837 } } }
   t[6556] = { o = "questie", name = { en = "Muculent Ooze", es = "Moco muculento" }, pos = { { m = 1449, x = 0.679, y = 0.364 } } }
   t[6557] = { o = "questie", name = { en = "Primal Ooze", es = "Moco primigenio" }, pos = { { m = 1449, x = 0.573, y = 0.512 } } }
@@ -2618,8 +2611,6 @@ do local function bloque()
   t[7310] = { o = "questie", name = { en = "Mutated Venture Co. Drone", es = "Zángano mutado de Ventura y Cía." }, pos = { { m = 1413, x = 0.547, y = 0.057 } } }
   t[7318] = { o = "questie", name = { en = "Rageclaw", es = "Garrafuria" }, pos = { { m = 1438, x = 0.455, y = 0.586 } } }
   t[7319] = { o = "questie", name = { en = "Lady Sathrah", es = "Lady Sathrah" }, pos = { { m = 1438, x = 0.42, y = 0.254 } } }
-  t[7333] = { o = "questie", name = { en = "Withered Battle Boar", es = "Jabaguerrero marchito" } }
-  t[7334] = { o = "questie", name = { en = "Battle Boar Horror", es = "Horror jabaguerrero" } }
   t[7358] = { o = "questie", name = { en = "Amnennar the Coldbringer", es = "Amnennar el Gélido" } }
   t[7370] = { o = "questie", name = { en = "Restless Shade", es = "Sombra inquieta" }, pos = { { m = 1430, x = 0.52, y = 0.782 } } }
   t[7376] = { o = "questie", name = { en = "Sky Shadow", es = "Sombra de los cielos" }, pos = { { m = 1430, x = 0.432, y = 0.449 } } }
@@ -2925,6 +2916,7 @@ do local function bloque()
   t[10041] = { o = "questie", name = { en = "Gorishi Hive Queen", es = "Reina de la colmena Gorishi" }, pos = { { m = 1449, x = 0.439, y = 0.814 } } }
   t[10083] = { o = "questie", name = { en = "Rage Talon Flamescale", es = "Flamascala Garra de Furia" } }
   t[10120] = { o = "questie", name = { en = "Vault Warder", es = "Guarda de la cámara acorazada" } }
+  t[10159] = { o = "questie", name = { en = "Young Moonkin", es = "Lechúcico lunar joven" }, pos = { { m = 1439, x = 0.431, y = 0.477 } } }
   t[10181] = { o = "questie", name = { en = "Lady Sylvanas Windrunner", es = "Lady Sylvanas Brisaveloz" }, pos = { { m = 1458, x = 0.581, y = 0.918 } } }
   t[10184] = { o = "questie", name = { en = "Onyxia", es = "Onyxia" } }
   t[10198] = { o = "questie", name = { en = "Kashoch the Reaver", es = "Kashoch el Atracador" }, pos = { { m = 1452, x = 0.634, y = 0.702 } } }
@@ -3015,8 +3007,6 @@ do local function bloque()
   t[10668] = { o = "questie", name = { en = "Beaten Corpse", es = "Cadáver apaleado" }, pos = { { m = 1413, x = 0.493, y = 0.503 } } }
   t[10678] = { o = "questie", name = { en = "Plagued Hatchling", es = "Trampedor infestado" } }
   t[10680] = { o = "questie", name = { en = "Summoned Blackhand Dreadweaver", es = "Tejedor de tienieblas Puño Negro invocado" } }
-end bloque() end
-do local function bloque()
   t[10716] = { o = "questie", name = { en = "Belfry Bat", es = "Murciélago Timbralevín" } }
   t[10717] = { o = "questie", name = { en = "Temporal Parasite", es = "Parásito temporal" }, pos = { { m = 1422, x = 0.483, y = 0.658 } } }
   t[10720] = { o = "questie", name = { en = "Galak Assassin", es = "Asesino Galak" }, pos = { { m = 1441, x = 0.211, y = 0.317 } } }
@@ -3025,6 +3015,8 @@ do local function bloque()
   t[10738] = { o = "questie", name = { en = "High Chief Winterfall", es = "Gran Jefe Nevada" }, pos = { { m = 1452, x = 0.696, y = 0.383 } } }
   t[10801] = { o = "questie", name = { en = "Jabbering Ghoul", es = "Necrófago farfullante" }, pos = { { m = 1422, x = 0.38, y = 0.564 } } }
   t[10802] = { o = "questie", name = { en = "Hitah'ya the Keeper", es = "Hitah'ya la Guardiana" }, pos = { { m = 1425, x = 0.573, y = 0.866 } } }
+end bloque() end
+do local function bloque()
   t[10806] = { o = "questie", name = { en = "Ursius", es = "Ursius" }, pos = { { m = 1452, x = 0.609, y = 0.329 } } }
   t[10807] = { o = "questie", name = { en = "Brumeran", es = "Brumerán" }, pos = { { m = 1452, x = 0.625, y = 0.579 } } }
   t[10808] = { o = "questie", name = { en = "Timmy the Cruel", es = "Timmy el Cruel" } }
@@ -3223,7 +3215,6 @@ do local function bloque()
   t[11910] = { o = "questie", name = { en = "Grimtotem Ruffian", es = "Rufián Tótem Siniestro" }, pos = { { m = 1442, x = 0.815, y = 0.873 } } }
   t[11911] = { o = "questie", name = { en = "Grimtotem Mercenary", es = "Mercenario Tótem Siniestro" }, pos = { { m = 1442, x = 0.823, y = 0.88 } } }
   t[11912] = { o = "questie", name = { en = "Grimtotem Brute", es = "Tosco Tótem Siniestro" }, pos = { { m = 1442, x = 0.763, y = 0.867 } } }
-  t[11914] = { o = "questie", name = { en = "Gorehoof the Black", es = "Pezuñasangre el Negro" }, pos = { { m = 1442, x = 0.774, y = 0.854 } } }
   t[11920] = { o = "questie", name = { en = "Goggeroc", es = "Goggeroc" }, pos = { { m = 1442, x = 0.574, y = 0.894 } } }
   t[11921] = { o = "questie", name = { en = "Besseleth", es = "Besseleth" }, pos = { { m = 1442, x = 0.536, y = 0.726 } } }
   t[11937] = { o = "questie", name = { en = "Demon Portal Guardian", es = "Guardia del portal demoníaco" }, pos = { { m = 1443, x = 0.526, y = 0.774 } } }
@@ -3344,6 +3335,8 @@ do local function bloque()
   t[14226] = { o = "questie", name = { en = "Kaskk", es = "Kaskk" }, pos = { { m = 1443, x = 0.511, y = 0.861 } } }
   t[14266] = { o = "questie", name = { en = "Shanda the Spinner", es = "Shanda la Giratoria" }, pos = { { m = 1432, x = 0.781, y = 0.523 } } }
   t[14269] = { o = "questie", name = { en = "Seeker Aqualon", es = "Buscador Aqualon" }, pos = { { m = 1433, x = 0.573, y = 0.612 } } }
+  t[14270] = { o = "questie", name = { en = "Squiddic", es = "Squiddic" }, pos = { { m = 1433, x = 0.393, y = 0.634 } } }
+  t[14271] = { o = "questie", name = { en = "Ribchaser", es = "Rompecostillas" }, pos = { { m = 1433, x = 0.103, y = 0.664 } } }
   t[14272] = { o = "questie", name = { en = "Snarlflare", es = "Llamagruños" }, pos = { { m = 1433, x = 0.376, y = 0.334 } } }
   t[14275] = { o = "questie", name = { en = "Tamra Stormpike", es = "Tamra Pico Tormenta" }, pos = { { m = 1424, x = 0.733, y = 0.811 } } }
   t[14276] = { o = "questie", name = { en = "Scargil", es = "Rasgabranquia" }, pos = { { m = 1424, x = 0.291, y = 0.736 } } }
@@ -3491,10 +3484,6 @@ do local function bloque()
   t[15727] = { o = "questie", name = { en = "C'Thun", es = "C'Thun" } }
   t[15744] = { o = "questie", name = { en = "Imperial Qiraji Destroyer", es = "Destructor qiraji imperial" } }
   t[15747] = { o = "questie", name = { en = "Qiraji Captain", es = "Capitán qiraji" } }
-  t[15807] = { o = "questie", name = { en = "Minor Anubisath Warbringer", es = "Belisario Anubisath menor" } }
-  t[15810] = { o = "questie", name = { en = "Eroded Anubisath Warbringer", es = "Belisario Anubisath erosionado" } }
-  t[15812] = { o = "questie", name = { en = "Qiraji Officer", es = "Oficial qiraji" } }
-  t[15813] = { o = "questie", name = { en = "Qiraji Officer Zod", es = "Oficial qiraji Zod" } }
   t[15814] = { o = "questie", name = { en = "Qiraji Lieutenant Jo-rel", es = "Teniente qiraji Jo-rel" } }
   t[15931] = { o = "questie", name = { en = "Grobbulus", es = "Grobbulus" } }
   t[15932] = { o = "questie", name = { en = "Gluth", es = "Gluth" } }
@@ -3517,8 +3506,6 @@ do local function bloque()
   t[16028] = { o = "questie", name = { en = "Patchwerk", es = "Remendejo" } }
   t[16031] = { o = "questie", name = { en = "Ysida Harmon", es = "Ysida Harmon" } }
   t[16042] = { o = "questie", name = { en = "Lord Valthalak", es = "Lord Valthalak" } }
-end bloque() end
-do local function bloque()
   t[16043] = { o = "questie", name = { en = "Magma Lord Bokk", es = "Señor del Magma Bokk" }, pos = { { m = 1428, x = 0.354, y = 0.578 } } }
   t[16059] = { o = "questie", name = { en = "Theldren", es = "Theldren" } }
   t[16060] = { o = "questie", name = { en = "Gothik the Harvester", es = "Gothik el Cosechador" } }
@@ -3530,6 +3517,8 @@ do local function bloque()
   t[16102] = { o = "questie", name = { en = "Sothos", es = "Sothos" } }
   t[16118] = { o = "questie", name = { en = "Kormok", es = "Kormok" } }
   t[16143] = { o = "questie", name = { en = "Shadow of Doom", es = "Sombra de fatalidad" }, pos = { { m = 1446, x = 0.519, y = 0.503 }, { m = 1419, x = 0.569, y = 0.292 }, { m = 1423, x = 0.587, y = 0.577 } } }
+end bloque() end
+do local function bloque()
   t[16145] = { o = "questie", name = { en = "Deathknight Captain", es = "Capitán Caballero de la Muerte" } }
   t[16168] = { o = "questie", name = { en = "Stoneskin Gargoyle", es = "Gárgola piel de piedra" } }
   t[16184] = { o = "questie", name = { en = "Nerubian Overseer", es = "Sobrestante Nerubiano" }, pos = { { m = 1423, x = 0.056, y = 0.306 } } }

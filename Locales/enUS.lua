@@ -25,7 +25,7 @@ AR.L._enUS = {
     NOW_REWARD_QUEST = "Level %d quest with a rare or better reward", NOW_QUEST_ITEM = "You need %d × %s",
     NOW_QUEST_ITEM_FOR = "For \"%s\" (%d of %d)",
     NOW_SOURCE_DROP = "Dropped by: %s", NOW_SOURCE_OBJECT = "Gathered from: %s", NOW_SOURCE_VENDOR = "Sold by: %s",
-    NOW_SOURCE_WHERE = "Target: %s", NOW_CAMP = "Camp benefits available",
+    NOW_SOURCE_WHERE = "Target: %s", NOW_SOURCE_UNKNOWN = "We don't know yet where to get it", NOW_CAMP = "Camp benefits available",
     NOW_CAMP_REASON = "Set up camp to get its benefits for one hour",
     NOW_CAMP_EXPIRING = "Camp benefits about to expire", NOW_EXPIRES_IN = "Expire in %d min",
     NOW_RESTED_FULL = "Rested XP full", NOW_RESTED_FULL_REASON = "Your rested reserve is full: go earn XP",

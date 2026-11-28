@@ -1,5 +1,9 @@
 # English
 
+## 0.10.1 (2026-11-28)
+
+- Now tab: each objective shows where to get it right under its title, and says so when it is not known yet. Drops you have seen while playing are listed first.
+
 ## 0.10.0 (2026-11-28)
 
 - Now tab: every pending objective of the quests in your log, with who drops it (and the chance), who sells it or where it is, and a route to the nearest spot.
@@ -69,6 +73,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.10.1 (2026-11-28)
+
+- Pestaña Ahora: cada objetivo muestra bajo el título de dónde sale, y avisa cuando aún no se sabe. Lo que has visto caer jugando aparece primero.
 
 ## 0.10.0 (2026-11-28)
 

@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.10.1] - 2026-11-28
+
+### Cambiado
+- Ahora: bajo cada objetivo se ve de dónde sale (quién lo suelta, quién lo vende) en lugar de repetir la misión; si no se sabe, lo dice.
+- Las fuentes de los objetivos incluyen lo que el colector ha visto caer al jugar, delante de las de QuestieDB.
+
 ## [0.10.0] - 2026-11-28
 
 ### Añadido

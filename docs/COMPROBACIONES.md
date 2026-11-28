@@ -96,7 +96,7 @@ Comprobado en parte el 2026-11-28.
 
 ## 0.10.0
 
-Pendiente de comprobar.
+Comprobado en parte el 2026-11-28 (druida): carga sin errores y salen los objetivos de objeto y de «encontrar». «Mecanismos eléctricos» (1579) no tiene fuente en QuestieDB; se completará con lo que vea el colector.
 
 - [ ] Ahora: cada objetivo pendiente (objetos, bichos que matar, objetos que usar) con «Lo sueltan…», «Lo vende…» u «Objetivo…»; «Ruta» lleva al sitio más cercano y el objetivo desaparece al cumplirlo.
 - [ ] Ahora: «Beneficios de campamento disponibles» fuera de una ciudad sin el buff de campamento, y aviso cuando le quedan menos de 5 minutos.

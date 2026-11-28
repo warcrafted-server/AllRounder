@@ -778,11 +778,25 @@ class Generador:
             if entero(fila["item_id"]) and entero(fila["npc_id"]):
                 tasas[(entero(fila["item_id"]), entero(fila["npc_id"]))] = float(fila["percent"] or 0)
         fuentes = defaultdict(lambda: defaultdict(list))
+        observados = defaultdict(set)
         for fila in self.f.filas("questie_item_drop", ["item_id", "source", "source_id"]):
             item, ident = entero(fila["item_id"]), entero(fila["source_id"])
             tipo = {"npc": "drop", "object": "obj", "vendor": "vendor"}.get(fila["source"])
             if item and ident and tipo:
                 fuentes[item][tipo].append(ident)
+        # Lo que el colector ha visto caer va delante, con su probabilidad si hay muertes suficientes.
+        for tabla in ("obs_wdc_botin", "obs_botin"):
+            for fila in self.f.filas(tabla, ["npc_id", "item_id", "veces", "muertes"]):
+                item, npc = entero(fila["item_id"]), entero(fila["npc_id"])
+                if not item or not npc or npc in observados[item]:
+                    continue
+                observados[item].add(npc)
+                veces, muertes = entero(fila["veces"]) or 0, entero(fila["muertes"]) or 0
+                if muertes >= MIN_MUERTES:
+                    tasas[(item, npc)] = round(100.0 * veces / muertes, 1)
+                else:
+                    tasas.setdefault((item, npc), 0)
+                fuentes[item]["drop"].append(npc)
         resultado = defaultdict(dict)
         orden = lambda r: (entero(r["quest_id"]) or 0, entero(r["position"]) or 0)
         for fila in sorted(self.f.filas("ext_quest_objective_items", ["quest_id", "position", "item_id"]), key=orden):
@@ -791,7 +805,7 @@ class Generador:
                 continue
             entrada = {"id": item}
             for tipo, ids in fuentes.get(item, {}).items():
-                ids = sorted(set(ids), key=lambda n: (-tasas.get((item, n), 0), n))[:MAX_FUENTES]
+                ids = sorted(set(ids), key=lambda n: (n not in observados[item], -tasas.get((item, n), 0), n))[:MAX_FUENTES]
                 entrada[tipo] = ids
                 if tipo == "drop":
                     pct = {n: round(tasas[(item, n)], 1) for n in ids if tasas.get((item, n))}
