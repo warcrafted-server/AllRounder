@@ -423,7 +423,14 @@ class Generador:
                     if mascara and len(armas.get(quest, [])) < MAX_ARMAS:
                         nombre = nombre_de({"en": ficha["Display_lang"], "es": ficha["Display_lang_esES"]})
                         armas.setdefault(quest, []).append({"id": item, "classes": mascara, "name": nombre})
-        self._misiones_questie(datos, fuentes, set(bolsas) | set(armas))
+        importantes = set(bolsas) | set(armas)
+        self._misiones_questie(datos, fuentes, importantes)
+        # Las que ya estaban (observadas, sin requisitos) toman la raza de QuestieDB para no ofrecerlas al bando contrario.
+        for fila in self.f.filas("ext_quests", ["quest_id", "required_races"]):
+            quest = entero(fila["quest_id"])
+            if quest in importantes and quest in datos and "races" not in datos[quest] and razas_de(fila["required_races"]):
+                datos[quest]["races"] = razas_de(fila["required_races"])
+                fuentes[quest].add("questie")
         return bolsas, armas
 
     def _misiones_questie(self, datos, fuentes, misiones):
@@ -484,6 +491,10 @@ class Generador:
             idioma = {"enUS": "en", "esES": "es"}.get(fila["locale"])
             if idioma and fila["name"] and entero(fila[columna]) in ids:
                 resultado[entero(fila[columna])].setdefault("nombre", {})[idioma] = str(fila["name"])
+        if tipo == "npc":
+            for fila in self.f.filas("ext_npcs", ["npc_id", "friendly_to_faction"]):
+                if entero(fila["npc_id"]) in ids and fila["friendly_to_faction"] in ("A", "H", "AH"):
+                    resultado[entero(fila["npc_id"])]["faccion"] = fila["friendly_to_faction"]
         for fila in self.f.filas("questie_spawn", ["kind", "entity_id", "zone_id", "x", "y"]):
             ident = entero(fila["entity_id"])
             if fila["kind"] != tipo or ident not in ids or fila["x"] is None or fila["y"] is None:

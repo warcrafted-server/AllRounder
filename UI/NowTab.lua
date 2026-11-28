@@ -79,7 +79,13 @@ function NowTab:Refresh()
     }
     for _, op in ipairs(top) do sections[1].rows[#sections[1].rows + 1] = rowFor(op, false) end
     for index = 1, math.min(10, #rest) do sections[2].rows[#sections[2].rows + 1] = rowFor(rest[index], false) end
-    for index = 1, math.min(5, #blocked) do sections[3].rows[#sections[3].rows + 1] = rowFor(blocked[index], true) end
+    table.sort(blocked, function(a, b)
+        local al, bl = tonumber(a.level and a.level.min) or 0, tonumber(b.level and b.level.min) or 0
+        if al ~= bl then return al < bl end
+        if (a.score or 0) ~= (b.score or 0) then return (a.score or 0) > (b.score or 0) end
+        return a.id < b.id
+    end)
+    for index = 1, math.min(12, #blocked) do sections[3].rows[#sections[3].rows + 1] = rowFor(blocked[index], true) end
     self.list:SetModel({
         sections = any and sections or {},
         empty = { title = AR.L.EMPTY_NOW_TITLE, body = AR.L.NOW_EMPTY_BODY, hint = AR.L.NOW_EMPTY_HINT },

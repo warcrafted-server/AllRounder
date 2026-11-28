@@ -11,6 +11,10 @@ AR.Engine.Weights = {
         bonus = 85,
         legacy = 40,
         rewardquest = 60,
+        sleepingbag = 95,
+        bagquest = 78,
+        weaponquest = 72,
+        dungeon = 55,
     },
     CONF = {
         CJ = 1.0,

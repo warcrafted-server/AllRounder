@@ -9,6 +9,7 @@
 - Antes de publicar, revisar con el proceso de licencias el uso de hechos de guías de Wowhead (rotaciones, talentos, estadísticas) y su crédito.
 
 ## Media
+- Saco de dormir: temporizador de la siesta y aviso del beneficio.
 - Refinar el estilo del panel de ajustes (funciona, pero se ve poco cuidado).
 - Pestaña Clase: equipo recomendado.
 - Fase 3: mazmorras al nivel de DungeonJournal, clase completa (rotaciones, estadísticas, equipo), Legado y bucle de huecos de datos.

@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.17.0] - 2026-11-28
+
+### Añadido
+- Avisos de saco de dormir, bolsas, armas y mazmorras en Ahora y en los próximos niveles de Clase.
+- Datos de misiones con bolsa grande o arma azul.
+
 ## [0.16.1] - 2026-11-28
 
 ### Corregido

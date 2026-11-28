@@ -1,5 +1,6 @@
 local mock = dofile("tests/wowmock.lua")
 local AR = mock.loadAddon("AllRounder")
+for index = #AR.Engine.providers, 1, -1 do table.remove(AR.Engine.providers, index) end
 AllRounderCharDB = {}
 AR.L._enUS.TEST_TITLE = "Test title"
 AR.L._enUS.TEST_REASON = "Reason %s"

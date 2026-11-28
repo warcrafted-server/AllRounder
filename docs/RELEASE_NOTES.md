@@ -1,5 +1,9 @@
 # English
 
+## 0.17.0 (2026-11-28)
+
+Added reminders for the sleeping bag, large quest bags, class-usable weapons, and dungeons in Now and upcoming Class levels. Added quest data for large bags and blue weapons.
+
 ## 0.16.1 (2026-11-28)
 
 Fixed the Class tab so rotations show only known spells, talent guidance matches the character's current level, and the branch can be changed from rotation, talent, and stat details.
@@ -113,6 +117,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.17.0 (2026-11-28)
+
+Añadidos avisos del saco de dormir, bolsas grandes de misión, armas que puede usar la clase y mazmorras en Ahora y en los próximos niveles de Clase. Añadidos datos de misiones con bolsas grandes y armas azules.
 
 ## 0.16.1 (2026-11-28)
 

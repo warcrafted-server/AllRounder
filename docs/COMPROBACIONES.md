@@ -1,5 +1,11 @@
 # Comprobaciones manuales en juego
 
+## 0.17.0
+
+Pendiente de comprobar.
+
+- [ ] Comprobar el aviso del saco de dormir al acercarse al nivel 14 y su ruta al llegar al 14; revisar bolsas y armas con su misión, mazmorras por nivel, que no haya ruta en lo bloqueado, Próximos niveles y ausencia de errores.
+
 ## 0.16.1
 
 Pendiente de comprobar.

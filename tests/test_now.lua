@@ -1,5 +1,6 @@
 local mock = dofile("tests/wowmock.lua")
 local AR = mock.loadAddon("AllRounderDev")
+AR.Data.quests, AR.Data.dungeons = {}, {}
 mock.event("ADDON_LOADED", "AllRounderDev")
 
 local opportunities = {}
@@ -28,8 +29,10 @@ assert(list.empty:IsShown() == false)
 assert(model.sections[1].title == AR.L.NOW_SECTION_NOW)
 assert(#model.sections[1].rows > 0 and model.sections[1].count == #model.sections[1].rows)
 assert(#model.sections[2].rows > 0)
-assert(model.sections[3].rows[1].meta == string.format(AR.L.NOW_LEVEL, 20))
-assert(model.sections[3].rows[1].dim == true)
+local laterRow
+for _, row in ipairs(model.sections[3].rows) do if row.key == "later-1" then laterRow = row end end
+assert(laterRow and laterRow.meta == string.format(AR.L.NOW_LEVEL, 20))
+assert(laterRow.dim == true)
 
 local first = model.sections[1].rows[1]
 local second = model.sections[1].rows[2]

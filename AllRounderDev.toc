@@ -3,7 +3,7 @@
 ## Notes: Tools for progressing in WoW Forever.
 ## Notes-esES: Herramientas para progresar en WoW Forever.
 ## Author: WarCrafted
-## Version: 0.16.1-dev
+## Version: 0.17.0-dev
 ## X-Website: https://github.com/warcrafted-server/AllRounder
 ## SavedVariables: AllRounderDB
 ## SavedVariablesPerCharacter: AllRounderCharDB
@@ -49,6 +49,7 @@ State/Spells.lua
 Engine/Weights.lua
 Engine/Engine.lua
 Engine/Providers.lua
+Engine/Milestones.lua
 UI/Waypoint.lua
 UI/Travel.lua
 UI/Theme.lua

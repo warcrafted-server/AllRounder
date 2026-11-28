@@ -102,7 +102,7 @@ do local function bloque()
   t[146] = { name = { es = "Mensajero a Villa Oscura" }, lvl = 18, xp = 350, giver = { 263 }, turnin = { 344 }, o = "juego" }
   t[147] = { name = { es = "La persecución" }, lvl = 10, xp = 850, giver = { 240 }, turnin = { 240 }, choice = { 1183, 1360 }, o = "juego" }
   t[150] = { name = { es = "Cazadores furtivos" }, lvl = 20, xp = 1596, giver = { 381 }, turnin = { 381 }, o = "juego" }
-  t[151] = { name = { es = "La pobre y vieja Blanchy" }, lvl = 14, xp = 1288, giver = { 238 }, turnin = { 238 }, bag = 8, o = "juego" }
+  t[151] = { name = { es = "La pobre y vieja Blanchy" }, lvl = 14, xp = 1288, giver = { 238 }, turnin = { 238 }, races = { 1, 3, 4, 7, 95 }, bag = 8, o = "juego" }
   t[153] = { name = { es = "Pañuelos rojos de cuero" }, lvl = 15, xp = 1050, giver = { 878 }, turnin = { 878 }, choice = { 3511, 5944, 12295 }, o = "juego" }
   t[155] = { name = { es = "La hermandad de los Defias", en = "The Defias Brotherhood" }, lvl = 18, xp = 1751, giver = { 467 }, turnin = { 234 }, req = 14, next = 166, races = { 1, 3, 4, 7, 95 }, prevAny = { 142 }, o = "juego" }
   t[163] = { name = { es = "Cerro del Cuervo" }, lvl = 20, xp = 390, giver = { 633 }, o = "juego" }
@@ -1849,7 +1849,7 @@ do local function bloque()
   t[93122] = { name = { es = "Vigilancia de los Magram", en = "Checking Things Out" }, lvl = 43, req = 35, next = 93128, races = { 2, 5, 6, 8, 96 }, prev = { 93058, 93062 }, giver = { 253177 }, turnin = { 253177 }, o = "juego" }
   t[93125] = { name = { es = "Vuelta a casa" }, lvl = 43, o = "juego" }
   t[93127] = { name = { es = "Centinelas de la cima" }, lvl = 60, o = "juego" }
-  t[93128] = { name = { es = "Khan Jehn", en = "Khan Jehn" }, lvl = 42, req = 35, prevAny = { 93122 }, giver = { 253177 }, turnin = { 5397 }, items = { 271802 }, best = 3, weapons = { { id = 271802, classes = 1115, name = { es = "Cachiporra de virtudes traicionadas", en = "Bludgeon of Betrayed Virtues" } } }, o = "juego" }
+  t[93128] = { name = { es = "Khan Jehn", en = "Khan Jehn" }, lvl = 42, req = 35, prevAny = { 93122 }, giver = { 253177 }, turnin = { 5397 }, items = { 271802 }, races = { 2, 5, 6, 8, 96 }, best = 3, weapons = { { id = 271802, classes = 1115, name = { es = "Cachiporra de virtudes traicionadas", en = "Bludgeon of Betrayed Virtues" } } }, o = "juego" }
   t[93129] = { name = { es = "Amenaza de inanición" }, lvl = 43, o = "juego" }
   t[93160] = { name = { es = "La recompensa del bosque" }, o = "juego" }
   t[93161] = { name = { es = "La empuñadura ancestral" }, lvl = 16, o = "juego" }

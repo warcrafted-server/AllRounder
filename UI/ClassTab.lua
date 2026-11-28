@@ -323,14 +323,20 @@ end
 
 local function upcomingRows(rows, class, level, spec)
     local candidates = {}
+    local milestones = AR.Engine.Providers.Milestones(AR.State, AR.Data) or {}
     for nextLevel = level + 1, 60 do
         local spells = AR.Engine.Providers.TrainableSpells(AR.Data, AR.State, nextLevel) or {}
         local talents = {}
         for _, talent in ipairs(spec and spec.talents or {}) do if talent.lvl == nextLevel then talents[#talents + 1] = name({ name = talent.name }) or "" end end
-        if #spells + #talents > 0 then
+        local milestoneTitles = {}
+        for _, milestone in ipairs(milestones) do
+            if milestone.need == nextLevel then milestoneTitles[#milestoneTitles + 1] = AR.Engine:FormatTitle(milestone) end
+        end
+        if #spells + #talents + #milestoneTitles > 0 then
             local labels = {}
             for _, spell in ipairs(spells) do labels[#labels + 1] = name(spell) or tostring(spell.id) end
             for _, talent in ipairs(talents) do labels[#labels + 1] = talent end
+            for _, title in ipairs(milestoneTitles) do labels[#labels + 1] = title end
             candidates[#candidates + 1] = { level = nextLevel, labels = labels }
             if #candidates == 3 then break end
         end

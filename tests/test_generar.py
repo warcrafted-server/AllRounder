@@ -349,6 +349,8 @@ class GenerarTests(unittest.TestCase):
             INSERT INTO ext_quest_relations VALUES (800, 'pre_quest_single', 799);
             INSERT INTO ext_quest_blacklist VALUES (803);
             INSERT INTO ext_npc_l10n VALUES (7777, 'enUS', 'Bag giver');
+            CREATE TABLE ext_npcs (npc_id INTEGER, friendly_to_faction TEXT);
+            INSERT INTO ext_npcs VALUES (7777, 'A');
             INSERT INTO questie_spawn VALUES ('npc', 7777, 12, 40, 60);
         """)
         conexion.commit()
@@ -366,6 +368,7 @@ class GenerarTests(unittest.TestCase):
         self.assertIsNone(quests[804], "sin quién la dé")
         npc = self.cargar("Npcs.lua")["npcs"][7777]
         self.assertEqual((npc["name"]["en"], npc["pos"][1]["m"], npc["pos"][1]["x"]), ("Bag giver", 1429, 0.4))
+        self.assertEqual(npc["side"], "A")
 
     def test_vista_ar_ausente_usa_v(self):
         conexion = sqlite3.connect(self.db)

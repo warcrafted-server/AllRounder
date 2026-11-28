@@ -216,7 +216,7 @@ function Providers.RewardQuests(state, data)
     local level = state.char and tonumber(state.char.level)
     if not level then return {} end
     return questOpportunities(state, data, "rewardquest", function(quest)
-        return not quest.classes and (quest.best or 0) >= 3 and (quest.lvl or quest.req or 0) >= level - 5
+        return not quest.classes and not quest.bag and not quest.weapons and (quest.best or 0) >= 3 and (quest.lvl or quest.req or 0) >= level - 5
             and (quest.giver ~= nil)
     end, "NOW_REWARD_QUEST")
 end
