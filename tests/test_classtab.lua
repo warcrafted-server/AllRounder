@@ -20,6 +20,7 @@ local fire = { key = "fire", name = { es = "Fuego", en = "Fire" }, context = "su
     { lvl = 11, node = 1, rank = 2, name = { es = "Talento", en = "Talent" } },
     { lvl = 12, node = 1, rank = 3, name = { es = "Talento", en = "Talent" } },
     { lvl = 13, node = 2, rank = 1, name = { es = "Otro", en = "Other" } },
+    { lvl = 14, node = 3, rank = 1, name = { es = "Solo", en = "Solo" } },
 }, stats = { "hit", "crit", "stamina", "haste" }, statsContext = "mazmorra" }
 local frost = { key = "frost", name = { es = "Escarcha", en = "Frost" }, context = "subida", rotation = {
     { role = "dps", target = "uno", phase = "prioridad", steps = { { id = 100 } } },
@@ -31,7 +32,11 @@ AR.Data.classGuides.MAGE = { specs = { fire, frost }, spells = {
 AR.Data.trainers.MAGE = { 42 }
 AR.Engine.Providers.TrainableSpells = function(_, _, level)
     if level == 13 then return { { id = 200, lvl = 13, name = { es = "Rayo", en = "Bolt" } } } end
-    return { { id = 103, lvl = 20, rank = 2, cost = 50, name = { es = "Nova", en = "Frost Nova" } } }
+    if not level or level == 20 then return { { id = 103, lvl = 20, rank = 2, cost = 50, name = { es = "Nova", en = "Frost Nova" } } } end
+    return {}
+end
+AR.Engine.Providers.Milestones = function()
+    return { { need = 20, id = "milestone:20", title = "Milestone", titleText = "Milestone" } }
 end
 AR.Engine.Providers.Money = function(cost) return tostring(cost) end
 AR.Engine.Providers.NpcLocation = function() return { mapID = 1, x = 0.2, y = 0.3 } end
@@ -71,6 +76,17 @@ assert(rows["class:trainer"].detail.buttons[1].text == AR.L.CLASS_ROUTE)
 assert(rows["classquest:1"].dim == true and rows["classquest:1"].meta == string.format(AR.L.NOW_LEVEL, 20))
 assert(rows["classquest:1"].detail.buttons == nil)
 assert(rows["class:level:13"] ~= nil)
+local level13 = rows["class:level:13"]
+assert(level13.subtitle == string.format(AR.L.CLASS_UPCOMING_SPELLS, 1) .. " · " .. string.format(AR.L.CLASS_UPCOMING_TALENT, "Other"))
+assert(level13.icon == "Interface\\Icons\\INV_Misc_PocketWatch_01")
+assert(#level13.detail.blocks == 2 and level13.detail.blocks[1].label == AR.L.CLASS_UPCOMING_SPELLS_DETAIL and level13.detail.blocks[2].label == AR.L.CLASS_UPCOMING_TALENT_DETAIL)
+assert(level13.detail.blocks[2].steps[1].text == string.format(AR.L.CLASS_TALENT_CURRENT, "Other", 1))
+local level14 = rows["class:level:14"]
+assert(level14.subtitle == string.format(AR.L.CLASS_UPCOMING_TALENT, "Solo") and level14.icon == "Interface\\Icons\\Ability_Marksmanship")
+assert(#level14.detail.blocks == 1 and level14.detail.blocks[1].label == AR.L.CLASS_UPCOMING_TALENT_DETAIL)
+local level20 = rows["class:level:20"]
+assert(level20.subtitle == string.format(AR.L.CLASS_UPCOMING_SPELLS, 1) .. " · " .. string.format(AR.L.CLASS_UPCOMING_OTHER, 1))
+assert(#level20.detail.blocks == 2 and level20.detail.blocks[2].label == AR.L.CLASS_UPCOMING_OTHER_DETAIL and level20.detail.blocks[2].steps[1].text == "Milestone")
 local mark
 AR.Waypoint.Mark = function(_, destination, opts) mark = { destination = destination, opts = opts } end
 rows["class:trainer"].detail.buttons[1].onClick()

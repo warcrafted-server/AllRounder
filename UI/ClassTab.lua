@@ -333,20 +333,36 @@ local function upcomingRows(rows, class, level, spec)
             if milestone.need == nextLevel then milestoneTitles[#milestoneTitles + 1] = AR.Engine:FormatTitle(milestone) end
         end
         if #spells + #talents + #milestoneTitles > 0 then
-            local labels = {}
-            for _, spell in ipairs(spells) do labels[#labels + 1] = name(spell) or tostring(spell.id) end
-            for _, talent in ipairs(talents) do labels[#labels + 1] = talent end
-            for _, title in ipairs(milestoneTitles) do labels[#labels + 1] = title end
-            candidates[#candidates + 1] = { level = nextLevel, labels = labels }
+            candidates[#candidates + 1] = { level = nextLevel, spells = spells, talents = talents, milestones = milestoneTitles }
             if #candidates == 3 then break end
         end
     end
     for _, candidate in ipairs(candidates) do
+        local parts, blocks = {}, {}
+        if #candidate.spells > 0 then
+            parts[#parts + 1] = string.format(AR.L.CLASS_UPCOMING_SPELLS, #candidate.spells)
+            local steps = {}
+            for _, spell in ipairs(candidate.spells) do steps[#steps + 1] = { text = name(spell) or tostring(spell.id) } end
+            blocks[#blocks + 1] = { label = AR.L.CLASS_UPCOMING_SPELLS_DETAIL, steps = steps }
+        end
+        if #candidate.talents > 0 then
+            parts[#parts + 1] = string.format(AR.L.CLASS_UPCOMING_TALENT, table.concat(candidate.talents, ", "))
+            local steps = {}
+            for _, talent in ipairs(spec and spec.talents or {}) do
+                if talent.lvl == candidate.level then steps[#steps + 1] = { text = string.format(AR.L.CLASS_TALENT_CURRENT, name({ name = talent.name }) or "", talent.rank or 1) } end
+            end
+            blocks[#blocks + 1] = { label = AR.L.CLASS_UPCOMING_TALENT_DETAIL, steps = steps }
+        end
+        if #candidate.milestones > 0 then
+            parts[#parts + 1] = string.format(AR.L.CLASS_UPCOMING_OTHER, #candidate.milestones)
+            local steps = {}
+            for _, title in ipairs(candidate.milestones) do steps[#steps + 1] = { text = title } end
+            blocks[#blocks + 1] = { label = AR.L.CLASS_UPCOMING_OTHER_DETAIL, steps = steps }
+        end
+        local onlyTalent = #candidate.talents > 0 and #candidate.spells == 0 and #candidate.milestones == 0
         rows[#rows + 1] = { key = "class:level:" .. candidate.level, title = string.format(AR.L.CLASS_LEVEL, candidate.level),
-            subtitle = string.format(AR.L.CLASS_UPCOMING_COUNT, #candidate.labels), icon = ICONS.level,
-            detail = { title = string.format(AR.L.CLASS_LEVEL, candidate.level), blocks = { { label = AR.L.CLASS_UPCOMING, steps = (function()
-                local result = {}; for _, label in ipairs(candidate.labels) do result[#result + 1] = { text = label } end; return result
-            end)() } } } }
+            subtitle = table.concat(parts, " · "), icon = onlyTalent and ICONS.talents or ICONS.level,
+            detail = { title = string.format(AR.L.CLASS_LEVEL, candidate.level), blocks = blocks } }
     end
 end
 

@@ -62,7 +62,7 @@ AR.L._esES = {
     CLASS_TRAINABLE = "%d hechizos por aprender", CLASS_ALL_LEARNED = "Todo aprendido", CLASS_TRAINER_SECTION = "Instructor", CLASS_TRAINER = "Hechizos por aprender",
     CLASS_RANK = " (rango %d)", CLASS_COST = "Coste: %s", CLASS_IN_ROTATION = "En tu rotación", CLASS_ROUTE = "Ruta",
     CLASS_QUESTS = "Misiones de clase", CLASS_IN_PROGRESS = "En curso", CLASS_COMPLETED = "Completada", CLASS_WHY = "Detalles",
-    CLASS_LEVEL = "Nivel %d", CLASS_UPCOMING = "Próximos niveles", CLASS_UPCOMING_COUNT = "Novedades: %d",
+    CLASS_LEVEL = "Nivel %d", CLASS_UPCOMING = "Próximos niveles", CLASS_UPCOMING_SPELLS = "Hechizos: %d", CLASS_UPCOMING_SPELLS_DETAIL = "Hechizos del instructor", CLASS_UPCOMING_TALENT = "Talento: %s", CLASS_UPCOMING_TALENT_DETAIL = "Talento", CLASS_UPCOMING_OTHER = "Otros: %d", CLASS_UPCOMING_OTHER_DETAIL = "Otros",
     STAT_HIT = "Golpe", STAT_CRIT = "Crítico", STAT_STAMINA = "Aguante", STAT_HASTE = "Celeridad", STAT_INTELLECT = "Intelecto",
     STAT_EXPERTISE = "Pericia", STAT_SPIRIT = "Espíritu", STAT_AGILITY = "Agilidad", STAT_STRENGTH = "Fuerza", STAT_SPELL_POWER = "Poder con hechizos",
     STAT_DEFENSE = "Defensa", STAT_ATTACK_POWER = "Poder de ataque", STAT_SPELL_PENETRATION = "Penetración de hechizos", STAT_ARMOR = "Armadura",

@@ -1,5 +1,11 @@
 # Comprobaciones manuales en juego
 
+## 0.17.1
+
+Pendiente de comprobar.
+
+- [ ] En Próximos niveles se distinguen hechizos, talentos y otros, en la lista y en el detalle, sin errores.
+
 ## 0.17.0
 
 Pendiente de comprobar.

@@ -62,7 +62,7 @@ AR.L._enUS = {
     CLASS_TRAINABLE = "%d spells to learn", CLASS_ALL_LEARNED = "All learned", CLASS_TRAINER_SECTION = "Trainer", CLASS_TRAINER = "Spells to learn",
     CLASS_RANK = " (rank %d)", CLASS_COST = "Cost: %s", CLASS_IN_ROTATION = "In your rotation", CLASS_ROUTE = "Route",
     CLASS_QUESTS = "Class quests", CLASS_IN_PROGRESS = "In progress", CLASS_COMPLETED = "Completed", CLASS_WHY = "Details",
-    CLASS_LEVEL = "Level %d", CLASS_UPCOMING = "Upcoming levels", CLASS_UPCOMING_COUNT = "New: %d",
+    CLASS_LEVEL = "Level %d", CLASS_UPCOMING = "Upcoming levels", CLASS_UPCOMING_SPELLS = "Spells: %d", CLASS_UPCOMING_SPELLS_DETAIL = "Trainer spells", CLASS_UPCOMING_TALENT = "Talent: %s", CLASS_UPCOMING_TALENT_DETAIL = "Talent", CLASS_UPCOMING_OTHER = "Other: %d", CLASS_UPCOMING_OTHER_DETAIL = "Other",
     STAT_HIT = "Hit", STAT_CRIT = "Critical strike", STAT_STAMINA = "Stamina", STAT_HASTE = "Haste", STAT_INTELLECT = "Intellect",
     STAT_EXPERTISE = "Expertise", STAT_SPIRIT = "Spirit", STAT_AGILITY = "Agility", STAT_STRENGTH = "Strength", STAT_SPELL_POWER = "Spell power",
     STAT_DEFENSE = "Defense", STAT_ATTACK_POWER = "Attack power", STAT_SPELL_PENETRATION = "Spell penetration", STAT_ARMOR = "Armor",

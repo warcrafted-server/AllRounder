@@ -1,5 +1,9 @@
 # English
 
+## 0.17.1 (2026-11-28)
+
+Fixed the Class tab's Upcoming levels list to distinguish trainer spells, talents, and other reminders.
+
 ## 0.17.0 (2026-11-28)
 
 Added reminders for the sleeping bag, large quest bags, class-usable weapons, and dungeons in Now and upcoming Class levels. Added quest data for large bags and blue weapons.
@@ -117,6 +121,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.17.1 (2026-11-28)
+
+Corregida la lista Próximos niveles de la pestaña Clase para distinguir los hechizos del instructor, los talentos y los demás avisos.
 
 ## 0.17.0 (2026-11-28)
 

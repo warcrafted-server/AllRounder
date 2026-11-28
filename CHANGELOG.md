@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.17.1] - 2026-11-28
+
+### Corregido
+- La pestaña Clase distingue en Próximos niveles los hechizos del instructor, los talentos y los demás avisos.
+
 ## [0.17.0] - 2026-11-28
 
 ### Añadido
