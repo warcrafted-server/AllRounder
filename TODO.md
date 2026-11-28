@@ -12,5 +12,6 @@
 - Fase 3: mazmorras al nivel de DungeonJournal, clase completa (rotaciones, estadísticas, equipo), Legado y bucle de huecos de datos.
 
 ## Descartado
+- Contador de alcance al objetivo (0.12.0-0.14.0): el juego no da la distancia y las consultas solo permiten tramos; desde lejos no resultaba útil.
 - Registro de misiones, PNJ y auras, aprendizaje en segundo plano y correcciones automáticas dentro del addon: los hace WowdataCollector.
 - Modificar wowdata, el sniffer o WowdataCollector desde este proyecto: cada cambio se hace en su propio proyecto para no romper nada.

@@ -1,5 +1,9 @@
 # English
 
+## 0.15.0 (2026-11-28)
+
+- Removed the target range indicator and its command: the game only allows rough bands, which were not useful from far away.
+
 ## 0.14.0 (2026-11-28)
 
 - Added: NPC tooltips show matching quest targets, item drops and vendors, plus trainers who can teach new spells.
@@ -99,6 +103,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.15.0 (2026-11-28)
+
+- Eliminado el contador de alcance al objetivo y su comando: el juego solo permite dar tramos y desde lejos no resultaba útil.
 
 ## 0.14.0 (2026-11-28)
 

@@ -32,13 +32,6 @@ local function command(input)
         elseif mode == "clear" then AllRounderDB.log = {}; AR.Log.pending = {}; say(L.LOG_CLEAR)
         else help() end
     elseif action == "diag" then AR.Diag:Run(); say(L.DIAG_SAVED)
-    elseif action == "alcance" or action == "range" then
-        local sample, count = AR.Range:Sample(table.concat(words, " ", 2))
-        if sample.target then
-            say(string.format(L.RANGE_SAMPLE, count, sample.label, sample.text or "-"))
-        else
-            say(L.RANGE_SAMPLE_NO_TARGET)
-        end
     elseif action == "minimap" then
         local visible = not AR.Settings:Get("general.minimap")
         AR.Settings:Set("general.minimap", visible)

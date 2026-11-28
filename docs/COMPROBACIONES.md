@@ -7,27 +7,6 @@ Pendiente de comprobar.
 - [ ] Pasar el ratón por un enemigo que suelta un objeto de una misión, uno que cuenta para matar, un vendedor y el instructor de clase; revisar sus líneas y mantener Mayús para verlas todas.
 - [ ] Probar los ajustes del tooltip activado/desactivado y su visibilidad en combate; comprobar que no aparecen errores.
 
-## 0.13.1
-
-Pendiente de comprobar (cazador, fuera y dentro de combate).
-
-- [ ] Pegado y en la zona muerta: «Demasiado cerca». A distancia de disparo: «A tiro».
-- [ ] Un paso fuera del alcance: «Acércate: menos de 5 m». Mucho más lejos: «Acércate: más de 5 m».
-- [ ] Lo mismo en combate, sin avisos de «acción bloqueada».
-
-## 0.13.0
-
-Muestras tomadas el 2026-11-28 fuera de combate: los objetos de 5 a 40 m aciertan en las cinco posiciones; los dos rangos de Golpe de raptor responden «sí» siempre.
-
-## 0.12.0
-
-Probada el 2026-11-28: decía «Demasiado cerca» estando lejos y no mostraba metros (corregido en 0.13.0, pendiente de comprobar).
-
-- [ ] Cazador: objetivo a más de 40 m, entre 35 y 40 m, a tiro y demasiado cerca; confirmar que el texto indica tramos aproximados.
-- [ ] El contador se actualiza en combate y se puede arrastrar también durante el combate.
-- [ ] Los ajustes permiten ocultarlo, ocultar «A tiro» y cambiar la escala.
-- [ ] Con objetivo seleccionado, `/ar diag` y `/reload` guardan `range` en el diagnóstico.
-
 ## 0.1.0
 
 Comprobado el 2026-11-27.

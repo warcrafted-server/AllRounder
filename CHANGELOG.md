@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.15.0] - 2026-11-28
+
+### Eliminado
+- Contador de alcance al objetivo y `/ar alcance`: el juego solo permite dar tramos y desde lejos no resultaba útil.
+
 ## [0.14.0] - 2026-11-28
 
 ### Añadido
