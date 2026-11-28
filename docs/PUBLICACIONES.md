@@ -17,3 +17,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.6.0 | d187af1 | Licencia GPL-3.0-or-later | no hace falta | no |
 | 0.7.0 | b6eed1e | Datos de instructores, vendedores, recetas, mazmorras, botín y misiones con requisitos | no | no |
 | 0.8.0 | 04166a7 | Ahora: instructor, misiones de clase y entregas | no | no |
+| 0.9.0 | 044915c | Ahora: misiones con recompensa y objetos de misión | no | no |
