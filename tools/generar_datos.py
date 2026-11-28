@@ -27,6 +27,11 @@ BLOQUE = 500
 MAX_POS = 5
 FACCIONES = {"Alianza": "Alliance", "Horda": "Horde"}
 MAX_FUENTES = 5
+MIN_HUECOS_BOLSA = 8
+MAX_ARMAS = 4
+# Subclase de arma (Item.SubclassID) -> línea de habilidad que hay que poder aprender para usarla.
+PERICIA_ARMA = {0: 44, 1: 172, 2: 45, 3: 46, 4: 54, 5: 160, 6: 229, 7: 43, 8: 55, 10: 136, 13: 473, 15: 173,
+                16: 176, 18: 226, 19: 228}
 TABLAS_LISTA = ("classSpells", "professionSpells", "trainers", "services")
 CLASES_GUIDA = ("DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR")
 MIN_MUERTES = 5
@@ -187,6 +192,18 @@ def mascara_razas(valor):
         return None
 
 
+def razas_de(mascara):
+    """Máscara de razas de QuestieDB -> ids de ChrRaces; los bits 32 y 33 son las razas de Forever (95 y 96)."""
+    try:
+        mascara = int(mascara or 0)
+    except (TypeError, ValueError):
+        return []
+    if mascara <= 0:
+        return []
+    razas = [bit + 1 for bit in range(32) if mascara >> bit & 1]
+    return razas + [raza for bit, raza in ((32, 95), (33, 96)) if mascara >> bit & 1]
+
+
 def clave_instructor(titulo):
     """Título del PNJ -> token de clase, skill_id de profesión u otra clave; None si no es un instructor conocido."""
     titulo = str(titulo or "").rstrip("?")
@@ -334,6 +351,7 @@ class Generador:
                 agregar(fila["quest_id"], campo, fila["item_id"], "juego")
 
         self._misiones_entrega(datos, fuentes)
+        bolsas, armas = self._recompensas_importantes(datos, fuentes)
 
         calidad = {}
         for fila in self.f.filas("ItemSparse", ["ID", "OverallQualityID"]):
@@ -356,8 +374,125 @@ class Generador:
                         default=0)
             if mejor >= 3:
                 entrada["best"] = mejor
+            if quest in bolsas:
+                entrada["bag"] = bolsas[quest]
+            if quest in armas:
+                entrada["weapons"] = armas[quest]
             entrada["o"] = origen_de(fuentes[quest])
             resultado[quest] = entrada
+        return resultado
+
+    def _recompensas_importantes(self, datos, fuentes):
+        """Misiones que dan una bolsa grande o un arma azul o mejor; las que faltan entran desde QuestieDB.
+
+        Devuelve {misión: huecos} y {misión: armas}, cada arma con la máscara de las clases que pueden usarla.
+        """
+        premios = defaultdict(set)
+        for fila in self.f.filas("ext_item_quest_rewards", ["item_id", "quest_id"]):
+            if entero(fila["item_id"]) and entero(fila["quest_id"]):
+                premios[entero(fila["quest_id"])].add(entero(fila["item_id"]))
+        for quest, entrada in datos.items():
+            premios[quest].update(i for c in ("rewards", "choice", "items") for i in entrada.get(c, []))
+        usados = {i for items in premios.values() for i in items}
+        if not usados:
+            return {}, {}
+        tipos = {entero(f["ID"]): (f["ClassID"], f["SubclassID"])
+                 for f in self.f.filas("Item", ["ID", "ClassID", "SubclassID"]) if entero(f["ID"]) in usados}
+        fichas = {entero(f["ID"]): f for f in self.f.filas(
+            "ItemSparse", ["ID", "Display_lang", "Display_lang_esES", "OverallQualityID", "ContainerSlots",
+                           "AllowableClass"]) if entero(f["ID"]) in usados}
+        # Quién puede aprender cada tipo de arma sale de su línea de habilidad en el cliente.
+        pericias = defaultdict(int)
+        for fila in self.f.filas("SkillRaceClassInfo", ["SkillID", "ClassMask"]):
+            if entero(fila["ClassMask"]):
+                pericias[entero(fila["SkillID"])] |= entero(fila["ClassMask"])
+        bolsas, armas = {}, {}
+        for quest, items in premios.items():
+            for item in sorted(items):
+                clase, subclase = tipos.get(item, (None, None))
+                ficha = fichas.get(item)
+                if not ficha:
+                    continue
+                if clase == 1 and (entero(ficha["ContainerSlots"]) or 0) >= MIN_HUECOS_BOLSA:
+                    bolsas[quest] = max(bolsas.get(quest, 0), entero(ficha["ContainerSlots"]))
+                elif clase == 2 and (entero(ficha["OverallQualityID"]) or 0) >= 3:
+                    mascara = pericias.get(PERICIA_ARMA.get(subclase), 0)
+                    permitidas = entero(ficha["AllowableClass"])
+                    if permitidas:
+                        mascara &= permitidas
+                    if mascara and len(armas.get(quest, [])) < MAX_ARMAS:
+                        nombre = nombre_de({"en": ficha["Display_lang"], "es": ficha["Display_lang_esES"]})
+                        armas.setdefault(quest, []).append({"id": item, "classes": mascara, "name": nombre})
+        self._misiones_questie(datos, fuentes, set(bolsas) | set(armas))
+        return bolsas, armas
+
+    def _misiones_questie(self, datos, fuentes, misiones):
+        """Añade desde QuestieDB las misiones indicadas que no están, solo si se sabe nombre, nivel y quién la da."""
+        faltan = {q for q in misiones if q not in datos or "giver" not in datos[q] and "giverObj" not in datos[q]}
+        faltan -= {entero(f["quest_id"]) for f in self.f.filas("ext_quest_blacklist", ["quest_id"])}
+        if not faltan:
+            return
+        base = {entero(f["quest_id"]): f for f in self.f.filas(
+            "ext_quests", ["quest_id", "required_level", "quest_level", "required_races", "required_classes"])
+            if entero(f["quest_id"]) in faltan}
+        nombres = defaultdict(dict)
+        for fila in self.f.filas("ext_quest_l10n", ["quest_id", "locale", "name"]):
+            idioma = {"enUS": "en", "esES": "es"}.get(fila["locale"])
+            if idioma and fila["name"] and entero(fila["quest_id"]) in faltan:
+                nombres[entero(fila["quest_id"])][idioma] = str(fila["name"])
+        personas = defaultdict(lambda: defaultdict(set))
+        for tabla, campo in (("ext_quest_starters", "giver"), ("ext_quest_finishers", "turnin")):
+            for fila in self.f.filas(tabla, ["quest_id", "entity_type", "entity_id"]):
+                sufijo = {"npc": "", "creature": "", "object": "Obj"}.get(fila["entity_type"])
+                if sufijo is not None and entero(fila["quest_id"]) in faltan and entero(fila["entity_id"]):
+                    personas[entero(fila["quest_id"])][campo + sufijo].add(entero(fila["entity_id"]))
+        relaciones = defaultdict(lambda: defaultdict(set))
+        tipos = {"pre_quest_single": "prevAny", "pre_quest_group": "prev", "exclusive_to": "excl"}
+        for fila in self.f.filas("ext_quest_relations", ["quest_id", "relation", "related_quest_id"]):
+            campo, quest, otra = tipos.get(fila["relation"]), entero(fila["quest_id"]), entero(
+                fila["related_quest_id"])
+            if campo and quest in faltan and otra:
+                relaciones[quest][campo].add(otra)
+        for quest in sorted(faltan):
+            ficha, quien = base.get(quest), personas.get(quest, {})
+            if not ficha or not nombres.get(quest) or not (quien.get("giver") or quien.get("giverObj")):
+                continue
+            entrada = datos[quest]
+            entrada.setdefault("name", dict(nombres[quest]))
+            for campo, valor in (("req", entero(ficha["required_level"])), ("lvl", entero(ficha["quest_level"]))):
+                if valor and valor <= (60 if campo == "req" else 63):
+                    entrada.setdefault(campo, valor)
+            if razas_de(ficha["required_races"]):
+                entrada.setdefault("races", razas_de(ficha["required_races"]))
+            mascara = entero(ficha["required_classes"]) or 0
+            clases = [token for ident, token in sorted(self.clases().items()) if mascara >> (ident - 1) & 1]
+            if clases:
+                entrada.setdefault("classes", clases)
+            for grupo in (quien, relaciones.get(quest, {})):
+                for campo, valores in grupo.items():
+                    entrada.setdefault(campo, sorted(valores))
+            fuentes[quest].add("questie")
+
+    def _apariciones(self, tipo, ids):
+        """Nombre y hasta MAX_POS puntos (uno por mapa) de QuestieDB para lo que no trae la entrega."""
+        ids = set(ids)
+        if not ids:
+            return {}
+        columna = "npc_id" if tipo == "npc" else "object_id"
+        resultado = defaultdict(lambda: {"o": "questie"})
+        for fila in self.f.filas("ext_npc_l10n" if tipo == "npc" else "ext_object_l10n", [columna, "locale", "name"]):
+            idioma = {"enUS": "en", "esES": "es"}.get(fila["locale"])
+            if idioma and fila["name"] and entero(fila[columna]) in ids:
+                resultado[entero(fila[columna])].setdefault("nombre", {})[idioma] = str(fila["name"])
+        for fila in self.f.filas("questie_spawn", ["kind", "entity_id", "zone_id", "x", "y"]):
+            ident = entero(fila["entity_id"])
+            if fila["kind"] != tipo or ident not in ids or fila["x"] is None or fila["y"] is None:
+                continue
+            if not (0 <= float(fila["x"]) <= 100 and 0 <= float(fila["y"]) <= 100):
+                continue
+            puntos = resultado[ident].setdefault("puntos", [])
+            if len(puntos) < MAX_POS and all(p["area"] != fila["zone_id"] for p in puntos):
+                puntos.append({"area": fila["zone_id"], "x": float(fila["x"]), "y": float(fila["y"])})
         return resultado
 
     def _misiones_entrega(self, datos, fuentes):
@@ -441,10 +576,14 @@ class Generador:
             punto = self.punto(fila["zona_id"], fila["x"], fila["y"])
             if punto and punto not in posiciones[npc]:
                 posiciones[npc].append(punto)
+        sin_entrega = [n for n in self.dadores if not posiciones[n] and ("npc", n) not in self.pnj_entrega()]
+        questie = self._apariciones("npc", sin_entrega)
         resultado = {}
         for npc in self.npcs_usados:
             entrada, fuentes = {}, set()
-            p = self.pnj_entrega().get(("npc", npc), {})
+            p = self.pnj_entrega().get(("npc", npc)) or questie.get(npc, {})
+            if "puntos" in p:
+                p = {**p, "pos": p["puntos"]}
             nombre = nombre_de(p.get("nombre"))
             if nombre:
                 fuentes.add(p["o"])
@@ -475,8 +614,14 @@ class Generador:
 
     def objects(self):
         resultado = {}
+        questie = self._apariciones(
+            "object", [o for o in self.objetos_usados if ("objeto", o) not in self.pnj_entrega()])
         for obj in sorted(self.objetos_usados):
             p = self.pnj_entrega().get(("objeto", obj))
+            if not p:
+                p = questie.get(obj)
+                if p:
+                    p = {**p, "pos": p.get("puntos", [])}
             if not p:
                 continue
             entrada = {"o": p["o"]}

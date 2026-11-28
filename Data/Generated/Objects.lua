@@ -5,9 +5,15 @@ AR.Data = AR.Data or {}
 AR.Data.objects = {}
 local t = AR.Data.objects
 do local function bloque()
+  t[33] = { o = "questie", name = { es = "Cofre cerrado", en = "Locked Chest" }, pos = { { m = 1436, x = 0.26, y = 0.169 } } }
+  t[34] = { o = "questie", name = { es = "Jarra antigua", en = "Old Jug" }, pos = { { m = 1436, x = 0.406, y = 0.17 } } }
   t[2076] = { o = "questie", name = { es = "Caldera en ebullición", en = "Bubbling Cauldron" }, pos = { { m = 1434, x = 0.322, y = 0.276 } } }
+  t[2555] = { o = "questie", name = { es = "Pergamino enmohecido", en = "Musty Scroll" }, pos = { { m = 1445, x = 0.311, y = 0.661 } } }
+  t[2556] = { o = "questie", name = { es = "El tesoro de Cortello", en = "Cortello's Treasure" }, pos = { { m = 1425, x = 0.808, y = 0.468 } } }
   t[2868] = { o = "questie", name = { es = "Mapa arrugado", en = "Crumpled Map" }, pos = { { m = 1418, x = 0.53, y = 0.339 } } }
   t[2875] = { o = "questie", name = { es = "Esqueleto de enano maltrecho", en = "Battered Dwarven Skeleton" }, pos = { { m = 1418, x = 0.509, y = 0.624 } } }
+  t[17184] = { o = "questie", name = { es = "Caja mecánica 323", en = "Buzzbox 323" }, pos = { { m = 1439, x = 0.513, y = 0.246 } } }
+  t[17185] = { o = "questie", name = { es = "Caja mecánica 525", en = "Buzzbox 525" }, pos = { { m = 1439, x = 0.414, y = 0.806 } } }
   t[20985] = { o = "questie", name = { es = "Porquería blanda", en = "Loose Dirt" }, pos = { { m = 1445, x = 0.554, y = 0.259 } } }
   t[61934] = { o = "questie", name = { es = "Blandón de la Llama Latente", en = "Brazier of the Dormant Flame" }, pos = { { m = 1411, x = 0.39, y = 0.582 }, { m = 1432, x = 0.318, y = 0.645 } } }
   t[89931] = { o = "questie", name = { es = "Caldera de Bath'rah", en = "Bath'rah's Cauldron" }, pos = { { m = 1416, x = 0.793, y = 0.668 } } }

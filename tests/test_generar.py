@@ -319,6 +319,54 @@ class GenerarTests(unittest.TestCase):
         self.assertNotIn("Best Leveling Talent Build", contenido)
         self.assertNotIn("Tank leveling guide", contenido)
 
+    def test_recompensas_importantes(self):
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("""
+            CREATE TABLE Item (ID INTEGER, ClassID INTEGER, SubclassID INTEGER);
+            CREATE TABLE ItemSparse (ID INTEGER, Display_lang TEXT, Display_lang_esES TEXT,
+                OverallQualityID INTEGER, ContainerSlots INTEGER, AllowableClass INTEGER);
+            CREATE TABLE SkillRaceClassInfo (SkillID INTEGER, ClassMask INTEGER);
+            CREATE TABLE ext_item_quest_rewards (item_id INTEGER, quest_id INTEGER);
+            CREATE TABLE ext_quests (quest_id INTEGER, required_level INTEGER, quest_level INTEGER,
+                required_races INTEGER, required_classes INTEGER);
+            CREATE TABLE ext_quest_l10n (quest_id INTEGER, locale TEXT, name TEXT);
+            CREATE TABLE ext_quest_starters (quest_id INTEGER, entity_type TEXT, entity_id INTEGER);
+            CREATE TABLE ext_quest_relations (quest_id INTEGER, relation TEXT, related_quest_id INTEGER);
+            CREATE TABLE ext_quest_blacklist (quest_id INTEGER);
+            CREATE TABLE ext_npc_l10n (npc_id INTEGER, locale TEXT, name TEXT);
+            CREATE TABLE questie_spawn (kind TEXT, entity_id INTEGER, zone_id INTEGER, x REAL, y REAL);
+            INSERT INTO Item VALUES (900, 1, 0), (901, 1, 0), (902, 2, 7), (903, 2, 10);
+            INSERT INTO ItemSparse VALUES (900, 'Bag', 'Bolsa', 1, 10, -1), (901, 'Pouch', 'Saquito', 1, 6, -1),
+                (902, 'Sword', 'Espada', 3, 0, -1), (903, 'Staff', 'Vara', 2, 0, -1);
+            INSERT INTO SkillRaceClassInfo VALUES (43, 1), (43, 8), (136, 1024);
+            INSERT INTO ext_item_quest_rewards VALUES (900, 800), (901, 801), (902, 800), (903, 802), (900, 803),
+                (900, 804);
+            INSERT INTO ext_quests VALUES (800, 12, 14, 4294967373, NULL), (803, 5, 6, NULL, NULL),
+                (804, 5, 6, NULL, NULL);
+            INSERT INTO ext_quest_l10n VALUES (800, 'enUS', 'Bag quest'), (803, 'enUS', 'Hidden'),
+                (804, 'enUS', 'No giver');
+            INSERT INTO ext_quest_starters VALUES (800, 'npc', 7777), (803, 'npc', 7777);
+            INSERT INTO ext_quest_relations VALUES (800, 'pre_quest_single', 799);
+            INSERT INTO ext_quest_blacklist VALUES (803);
+            INSERT INTO ext_npc_l10n VALUES (7777, 'enUS', 'Bag giver');
+            INSERT INTO questie_spawn VALUES ('npc', 7777, 12, 40, 60);
+        """)
+        conexion.commit()
+        conexion.close()
+        self.assertEqual(self.generar(), 0)
+        quests = self.cargar("Quests.lua")["quests"]
+        q = quests[800]
+        self.assertEqual((q["bag"], q["req"], q["o"], list(q["giver"].values()), list(q["prevAny"].values())),
+                         (10, 12, "questie", [7777], [799]))
+        self.assertEqual(list(q["races"].values()), [1, 3, 4, 7, 95])
+        self.assertEqual((q["weapons"][1]["id"], q["weapons"][1]["classes"]), (902, 9), "espada: quien la aprende")
+        self.assertIsNone(quests[801], "bolsa pequeña")
+        self.assertIsNone(quests[802], "arma que no es azul")
+        self.assertIsNone(quests[803], "misión oculta en QuestieDB")
+        self.assertIsNone(quests[804], "sin quién la dé")
+        npc = self.cargar("Npcs.lua")["npcs"][7777]
+        self.assertEqual((npc["name"]["en"], npc["pos"][1]["m"], npc["pos"][1]["x"]), ("Bag giver", 1429, 0.4))
+
     def test_vista_ar_ausente_usa_v(self):
         conexion = sqlite3.connect(self.db)
         conexion.executescript("ALTER TABLE ar_v_npc_pos RENAME TO v_npc_pos;")
