@@ -104,7 +104,8 @@ UISpecialFrames = {}
 PlayerFrame = CreateFrame("Frame", "PlayerFrame")
 MainMenuBarBackpackButton = CreateFrame("Button", "MainMenuBarBackpackButton")
 CharacterBag1Slot = CreateFrame("Button", "CharacterBag1Slot")
-C_Spell = { GetSpellName = function() return nil end, GetSpellTexture = function() return nil end }
+C_Spell = { GetSpellName = function() return nil end, GetSpellTexture = function() return nil end,
+    GetSpellInfo = function() return nil end, IsSpellInRange = function() return nil end }
 C_Container = {
     GetContainerNumFreeSlots = function() return 0, 0 end,
     GetContainerNumSlots = function() return 0 end,
@@ -182,7 +183,11 @@ C_Item = {
     RequestLoadItemDataByID = function() end,
     IsEquippableItem = function() return false end,
     GetDetailedItemLevelInfo = function() return nil end,
+    IsItemInRange = function() return nil end,
 }
+function UnitExists(unit) return unit == "target" and mock.targetExists == true end
+function UnitIsDead(unit) return unit == "target" and mock.targetDead == true end
+function UnitCanAttack(source, unit) return source == "player" and unit == "target" and mock.targetAttack == true end
 C_TradeSkillUI = {
     IsTradeSkillReady = function() return true end,
     GetBaseProfessionInfo = function() return nil end,

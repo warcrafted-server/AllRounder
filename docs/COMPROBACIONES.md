@@ -1,5 +1,14 @@
 # Comprobaciones manuales en juego
 
+## 0.12.0
+
+Pendiente de comprobar.
+
+- [ ] Cazador: objetivo a más de 40 m, entre 35 y 40 m, a tiro y demasiado cerca; confirmar que el texto indica tramos aproximados.
+- [ ] El contador se actualiza en combate y se puede arrastrar también durante el combate.
+- [ ] Los ajustes permiten ocultarlo, ocultar «A tiro» y cambiar la escala.
+- [ ] Con objetivo seleccionado, `/ar diag` y `/reload` guardan `range` en el diagnóstico.
+
 ## 0.1.0
 
 Comprobado el 2026-11-27.

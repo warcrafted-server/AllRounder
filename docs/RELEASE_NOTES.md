@@ -1,5 +1,10 @@
 # English
 
+## 0.12.0 (2026-11-28)
+
+- On screen: an approximate target range indicator for ranged attacks, showing when the target is in range, too close, or how far to move closer. It reports a range band, not an exact distance.
+- Settings: enable the indicator, show or hide the in-range message, and change its scale.
+
 ## 0.11.0 (2026-11-28)
 
 - On screen: a buff reminder above your character for food, camp and your class buffs that are missing or about to expire, hidden in cities and draggable.
@@ -79,6 +84,11 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.12.0 (2026-11-28)
+
+- En pantalla: contador de alcance aproximado al objetivo para atacar a distancia; indica si está a tiro, demasiado cerca o cuánto falta para acercarse. Muestra un tramo, no la distancia exacta.
+- Ajustes: activar el contador, mostrar u ocultar el aviso «A tiro» y cambiar su escala.
 
 ## 0.11.0 (2026-11-28)
 

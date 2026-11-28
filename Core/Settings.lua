@@ -56,7 +56,7 @@ local function valid(definition, value)
         return false
     end
     if definition.type == "number" then
-        return type(value) == "number"
+        return type(value) == "number" and value == value
             and (not definition.min or value >= definition.min)
             and (not definition.max or value <= definition.max)
     end

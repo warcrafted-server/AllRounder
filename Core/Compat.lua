@@ -38,6 +38,7 @@ AR.Compat = { capabilities = {
     "C_QuestLog.IsQuestFlaggedCompleted",
     "C_Spell.GetSpellName",
     "C_Spell.GetSpellInfo",
+    "C_Spell.IsSpellInRange",
     "GetSpellInfo",
     "GetProfessions",
     "GetProfessionInfo",
@@ -51,6 +52,7 @@ AR.Compat = { capabilities = {
     "IsSpellKnown",
     "C_ClassTalents.HasUnspentTalentPoints",
     "C_Item.GetItemInfo",
+    "C_Item.IsItemInRange",
     "C_Item.RequestLoadItemDataByID",
     "C_Item.IsEquippableItem",
     "C_Item.GetDetailedItemLevelInfo",
@@ -58,6 +60,7 @@ AR.Compat = { capabilities = {
     "GetCursorPosition",
     "GetInventoryItemLink",
     "GetInventoryItemID",
+    "UnitCanAttack",
 } }
 function AR.Compat:has(path)
     local value = _G

@@ -37,6 +37,7 @@ function AR.Diag:Run()
     if AR.Engine then saved.engine = AR.Engine:Diagnostics() end
     if AR.Data and AR.Data.Info then saved.data = AR.Data:Info() end
     if AR.Waypoint then saved.waypoint = AR.Waypoint:Provider() end
+    if AR.Range then saved.range = AR.Range:Probe() end
     local state = AR.State
     if type(state) == "table" then
         local questCount, itemCount, auraCount = 0, 0, 0

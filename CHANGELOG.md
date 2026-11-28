@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.12.0] - 2026-11-28
+
+### Añadido
+- En pantalla: contador de alcance aproximado al objetivo para atacar a distancia, con avisos de alcance, demasiado cerca y tramos para acercarse.
+- Ajustes: activar el contador, mostrar «A tiro» y cambiar su escala.
+
 ## [0.11.0] - 2026-11-28
 
 ### Añadido
