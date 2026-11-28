@@ -78,5 +78,5 @@ AR.L._enUS = {
     TRAVEL_OTHER_CONTINENT = "Travel to %s in %s.",
     TRAVEL_FLIGHT_NODE = "Nearest flight point: %s.",
     SETTINGS_SECTION_THREAT = "Threat", THREAT_TITLE = "Threat", THREAT_YOU = "You", THREAT_PET = "Pet", THREAT_PARTY = "Party member", THREAT_ENEMY_SAMPLE = "Sample enemy", THREAT_AGGRO = "AGGRO!",
-    THREAT_ENABLED = "Threat marker", THREAT_VIEW = "Show", THREAT_VIEW_GROUP = "Whole group", THREAT_VIEW_SELF = "Just me", THREAT_SOLO = "Also show without a group or pet", THREAT_WARN = "Warn me from", THREAT_WARN_OFF = "Never", THREAT_WARN_70 = "70%", THREAT_WARN_80 = "80%", THREAT_WARN_90 = "90%", THREAT_SOUND = "Warning sound", THREAT_SCALE = "Marker scale",
+    THREAT_ENABLED = "Threat marker", THREAT_STYLE = "Style", THREAT_STYLE_BOTH = "Both", THREAT_STYLE_BARS = "Bars", THREAT_STYLE_NUMBER = "Number", THREAT_VIEW = "Bar rows", THREAT_VIEW_GROUP = "Whole group", THREAT_VIEW_SELF = "Just me", THREAT_SOLO = "Also show without a group or pet", THREAT_WARN = "Warn me from", THREAT_WARN_OFF = "Never", THREAT_WARN_70 = "70%", THREAT_WARN_80 = "80%", THREAT_WARN_90 = "90%", THREAT_SOUND = "Warning sound", THREAT_SCALE = "Marker scale",
 }

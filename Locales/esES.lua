@@ -78,5 +78,5 @@ AR.L._esES = {
     TRAVEL_OTHER_CONTINENT = "Viaja a %s en %s.",
     TRAVEL_FLIGHT_NODE = "Punto de vuelo más cercano: %s.",
     SETTINGS_SECTION_THREAT = "Amenaza", THREAT_TITLE = "Amenaza", THREAT_YOU = "Tú", THREAT_PET = "Mascota", THREAT_PARTY = "Compañero", THREAT_ENEMY_SAMPLE = "Enemigo de ejemplo", THREAT_AGGRO = "¡AGRO!",
-    THREAT_ENABLED = "Marcador de amenaza", THREAT_VIEW = "Mostrar", THREAT_VIEW_GROUP = "Todo el grupo", THREAT_VIEW_SELF = "Solo yo", THREAT_SOLO = "Mostrar también sin grupo ni mascota", THREAT_WARN = "Avisarme desde", THREAT_WARN_OFF = "Nunca", THREAT_WARN_70 = "70 %", THREAT_WARN_80 = "80 %", THREAT_WARN_90 = "90 %", THREAT_SOUND = "Sonido de aviso", THREAT_SCALE = "Escala del marcador",
+    THREAT_ENABLED = "Marcador de amenaza", THREAT_STYLE = "Forma", THREAT_STYLE_BOTH = "Las dos", THREAT_STYLE_BARS = "Barras", THREAT_STYLE_NUMBER = "Número", THREAT_VIEW = "Filas de las barras", THREAT_VIEW_GROUP = "Todo el grupo", THREAT_VIEW_SELF = "Solo yo", THREAT_SOLO = "Mostrar también sin grupo ni mascota", THREAT_WARN = "Avisarme desde", THREAT_WARN_OFF = "Nunca", THREAT_WARN_70 = "70 %", THREAT_WARN_80 = "80 %", THREAT_WARN_90 = "90 %", THREAT_SOUND = "Sonido de aviso", THREAT_SCALE = "Escala del marcador",
 }

@@ -31,6 +31,16 @@ assert(f.backdropBorder[1] == 0.9, "self view also warns when grouped")
 AR.Settings:Set("threat.view", "group")
 InCombatLockdown = oldLockdown
 AR.State.inCombat = false
+local number = threat.numberFrame
+assert(AR.Settings:Get("threat.style") == "both" and f:IsShown() and number:IsShown(), "both by default")
+assert(number.text.text == "95%" and number.text.textColor[1] == 0.9, "own percentage, red while warning")
+AR.Settings:Set("threat.warn", "off"); threat:Refresh(); assert(number.text.textColor[2] == 0.55, "orange from 80")
+AR.Settings:Set("threat.style", "bars"); assert(f:IsShown() and not number:IsShown())
+AR.Settings:Set("threat.style", "number"); assert(not f:IsShown() and number:IsShown())
+AR.Settings:Set("threat.view", "self"); assert(number.text.text == "95%")
+values.player = nil; threat:Refresh(); assert(not number:IsShown(), "no own data, no number")
+values.player = { false, 95 }
+AR.Settings:Set("threat.view", "group"); AR.Settings:Set("threat.style", "both"); AR.Settings:Set("threat.warn", "70")
 -- Friendly target falls back to its attackable target.
 function UnitCanAttack(_, unit) return unit == "targettarget" end
 present.targettarget=true; present.target=false; threat:Refresh(); assert(f.enemy.text == "Enemy")
@@ -42,10 +52,11 @@ function issecretvalue(value) return rawequal(value, secretValue) end
 values.player={secretValue, 90}; values.pet={false,100}; values.party1={false,70}
 AR.Settings:Set("threat.view", "group"); threat:Refresh()
 assert(f.rows[1].label.text==AR.L.THREAT_YOU and f.rows[1].bar.color[1] < 0.8 and not f.rows[1].mark:IsShown(), "secret data: neutral colour and no aggro mark")
+assert(threat.numberFrame.text.text == "90%" and threat.numberFrame.text.textColor[2] == 0.82, "secret data: plain number")
 -- No pet/group hides unless solo display is enabled; disabled module hides.
 present.pet=false; present.party1=false; AR.Settings:Set("threat.solo", false); threat:Refresh(); assert(not f:IsShown())
 AR.Settings:Set("threat.solo", true); threat:Refresh(); assert(f:IsShown())
-AR.Settings:Set("threat.enabled", false); assert(not f:IsShown())
+AR.Settings:Set("threat.enabled", false); assert(not f:IsShown() and not threat.numberFrame:IsShown())
 -- Settings panel lifecycle drives the preview and restores real data on close.
 AR.Settings:Set("threat.enabled", true); local panel=AR.UI.SettingsPanel; panel:Open()
 assert(threat.frame:IsShown() and panel.frame:IsShown() and f.enemy.text == AR.L.THREAT_ENEMY_SAMPLE)

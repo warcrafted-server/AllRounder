@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.19.0] - 2026-11-28
+
+### Añadido
+- Marcador de amenaza: tu porcentaje en grande sobre el retrato del objetivo, movible, con un ajuste para elegir barras, número o las dos formas.
+
 ## [0.18.0] - 2026-11-28
 
 ### Añadido

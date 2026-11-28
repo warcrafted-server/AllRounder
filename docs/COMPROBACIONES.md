@@ -1,5 +1,13 @@
 # Comprobaciones manuales en juego
 
+## 0.19.0
+
+Pendiente de comprobar.
+
+- [ ] Con los ajustes abiertos, el número de ejemplo sale sobre el retrato del objetivo; se arrastra, conserva el sitio y «Recolocar» lo devuelve.
+- [ ] Ajustes → Amenaza → Forma: barras, número y las dos.
+- [ ] En combate el número coincide con tu barra y cambia de color; el clic sobre el retrato del objetivo sigue funcionando.
+
 ## 0.18.0
 
 Pendiente de comprobar.

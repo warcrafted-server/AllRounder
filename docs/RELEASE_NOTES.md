@@ -1,5 +1,9 @@
 # English
 
+## 0.19.0 (2026-11-28)
+
+Added a large threat percentage above the target portrait. Choose bars, number or both in the settings.
+
 ## 0.18.0 (2026-11-28)
 
 Added an on-screen threat marker showing threat percentages for you, your pet and your party over the current enemy, with warnings and dedicated settings.
@@ -125,6 +129,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.19.0 (2026-11-28)
+
+Añadido el porcentaje de amenaza en grande sobre el retrato del objetivo. En los ajustes se elige entre barras, número o las dos formas.
 
 ## 0.18.0 (2026-11-28)
 

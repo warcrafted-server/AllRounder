@@ -2,7 +2,7 @@
 
 Addon para **World of Warcraft Forever** que reúne en una sola ventana lo necesario para subir de nivel y prepararse: qué hacer ahora, dónde conseguir lo que te falta, cómo subir tus profesiones, mazmorras y guía de tu clase. Sustituye a Lorewake y Farm Advisor. Español e inglés.
 
-> **Estado: en desarrollo (0.18.0).** Ya hay una ventana con pestañas, estado del personaje, las pestañas Ahora y Clase (rama, rotación, talentos, estadísticas, instructor, misiones de clase y próximos niveles), avisos, contadores en pantalla y marcador de amenaza con porcentajes de tu personaje, mascota y grupo, tooltips de PNJ con objetivos, vendedores e instructores, y un panel de ajustes. El contenido de las demás pestañas llegará en próximas versiones. Probado en el juego hasta la 0.11.0. Lo previsto está en [TODO.md](TODO.md).
+> **Estado: en desarrollo (0.19.0).** Ya hay una ventana con pestañas, estado del personaje, las pestañas Ahora y Clase (rama, rotación, talentos, estadísticas, instructor, misiones de clase y próximos niveles), avisos, contadores en pantalla y marcador de amenaza (barras del grupo, número sobre el objetivo o ambos), tooltips de PNJ con objetivos, vendedores e instructores, y un panel de ajustes. El contenido de las demás pestañas llegará en próximas versiones. Probado en el juego hasta la 0.11.0. Lo previsto está en [TODO.md](TODO.md).
 
 ## Requisitos
 
