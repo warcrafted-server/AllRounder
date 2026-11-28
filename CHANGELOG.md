@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.16.1] - 2026-11-28
+
+### Corregido
+- La pestaña Clase muestra solo hechizos conocidos, los talentos correspondientes al nivel actual y permite cambiar de rama desde sus detalles.
+
 ## [0.16.0] - 2026-11-28
 
 ### Añadido

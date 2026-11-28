@@ -1,5 +1,11 @@
 # Comprobaciones manuales en juego
 
+## 0.16.1
+
+Pendiente de comprobar.
+
+- [ ] En la pestaña Clase, comprobar que la rotación solo muestra hechizos conocidos; que el siguiente talento corresponde al nivel actual; que se puede cambiar de rama desde Rotación, Talentos y Estadísticas; y que no aparecen errores.
+
 ## 0.16.0
 
 Pendiente de comprobar.

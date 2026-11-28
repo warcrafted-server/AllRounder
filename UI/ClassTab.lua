@@ -58,20 +58,15 @@ local function sameSpell(a, b)
     return lower(a or "") == lower(b or "")
 end
 
-local function spellState(class, label, ids, level)
+local function spellKnown(class, label, id)
+    if AR.State.spells.isKnown(id) == true then return true end
     local data = AR.Data.classSpells and AR.Data.classSpells[class] or {}
-    local minimum
     for _, spell in ipairs(data) do
         if sameSpell(name(spell), label) then
-            minimum = not minimum and spell.lvl or math.min(minimum, spell.lvl)
-            if AR.State.spells.isKnown(spell.id) == true then return "done", nil end
+            if AR.State.spells.isKnown(spell.id) == true then return true end
         end
     end
-    for _, id in ipairs(ids) do
-        if AR.State.spells.isKnown(id) == true then return "done", nil end
-    end
-    if minimum and minimum > level then return "next", string.format(AR.L.CLASS_LEARN_AT, minimum) end
-    return "next", AR.L.CLASS_NOT_HAVE
+    return false
 end
 
 local function rotationLabel(rotation)
@@ -92,8 +87,8 @@ local function rotationLabel(rotation)
     return result
 end
 
-local function rotationBlocks(spec, class, guide, level)
-    local blocks, counts, rows = {}, {}, {}
+local function rotationBlocks(spec, class, guide)
+    local blocks, rows = {}, {}
     local first = spec.context ~= "subida"
     if first then
         local context = AR.L["CLASS_CONTEXT_" .. string.upper(spec.context or "mazmorra")] or AR.L.CLASS_CONTEXT_MAZMORRA
@@ -101,25 +96,49 @@ local function rotationBlocks(spec, class, guide, level)
     end
     for _, rotation in ipairs(spec.rotation or {}) do
         local label = rotationLabel(rotation)
-        counts[label] = (counts[label] or 0) + 1
-        if counts[label] > 1 then label = label .. " " .. counts[label] end
-        local steps = {}
-        for index, step in ipairs(rotation.steps or {}) do
+        local steps, seenSteps = {}, {}
+        for _, step in ipairs(rotation.steps or {}) do
             local primary = spellName(guide, step.id)
-            local ids, additions, seen = { step.id }, {}, { [primary] = true }
+            local known = spellKnown(class, primary, step.id)
+            local alternatives = {}
             for _, id in ipairs(step.also or {}) do
                 local alt = spellName(guide, id)
-                ids[#ids + 1] = id
-                if not seen[alt] then seen[alt] = true; if alt ~= primary then additions[#additions + 1] = alt end end
+                if spellKnown(class, alt, id) then alternatives[#alternatives + 1] = { name = alt, id = id } end
             end
-            local text = tostring(index) .. ". " .. primary
+            if not known and #alternatives > 0 then primary, known = alternatives[1].name, true end
+            local additions, seen = {}, { [primary] = true }
+            for _, alt in ipairs(alternatives) do
+                if not seen[alt.name] then seen[alt.name] = true; additions[#additions + 1] = alt.name end
+            end
+            local text = primary
             if #additions > 0 then text = text .. " (" .. string.format(AR.L.CLASS_WITH, table.concat(additions, ", ")) .. ")" end
-            local state, sub = spellState(class, primary, ids, level)
-            steps[#steps + 1] = { text = text, state = state, sub = sub }
+            if known and not seenSteps[primary] then
+                seenSteps[primary] = true
+                steps[#steps + 1] = { text = tostring(#steps + 1) .. ". " .. text, state = "next" }
+            end
         end
-        rows[#rows + 1] = { label = label, steps = steps }
+        if #steps > 0 then
+            local duplicate = false
+            for _, row in ipairs(rows) do
+                if row.baseLabel == label and #row.steps == #steps then
+                    duplicate = true
+                    for index, step in ipairs(steps) do
+                        if step.text ~= row.steps[index].text then duplicate = false; break end
+                    end
+                    if duplicate then break end
+                end
+            end
+            if not duplicate then rows[#rows + 1] = { baseLabel = label, steps = steps } end
+        end
     end
-    for _, row in ipairs(rows) do blocks[#blocks + 1] = { label = row.label, steps = row.steps } end
+    local counts = {}
+    for _, row in ipairs(rows) do
+        counts[row.baseLabel] = (counts[row.baseLabel] or 0) + 1
+        local label = row.baseLabel
+        if counts[label] > 1 then label = label .. " " .. counts[label] end
+        blocks[#blocks + 1] = { label = label, steps = row.steps }
+    end
+    if #rows == 0 then blocks[#blocks + 1] = { text = AR.L.CLASS_ROTATION_EMPTY } end
     return blocks
 end
 
@@ -143,32 +162,41 @@ local function addRoute(row, location)
     end } }
 end
 
+local function changeBranchButton(guide, spec)
+    if #guide.specs <= 1 then return nil end
+    return { text = AR.L.CLASS_CHANGE, primary = true, onClick = function()
+        if inCombat() then return end
+        local nextIndex = 1
+        for index, item in ipairs(guide.specs) do if item.key == spec.key then nextIndex = index % #guide.specs + 1; break end end
+        AllRounderCharDB = type(AllRounderCharDB) == "table" and AllRounderCharDB or {}
+        AllRounderCharDB.spec = guide.specs[nextIndex].key
+        ClassTab:Refresh()
+    end }
+end
+
+local function addBranchButton(detail, guide, spec)
+    local button = changeBranchButton(guide, spec)
+    if button then detail.buttons = { button } end
+end
+
 local function buildGuide(rows, class, guide, spec, level)
     if not spec then return end
-    local specLabel = specName(spec)
-    local switch = { key = "class:spec", title = string.format(AR.L.CLASS_BRANCH, specLabel), subtitle = "", icon = ICONS.spec,
-        detail = { title = string.format(AR.L.CLASS_BRANCH, specLabel), blocks = { { text = AR.L.CLASS_BRANCH_INFO } } } }
-    if #guide.specs > 1 then
-        switch.detail.buttons = { { text = AR.L.CLASS_CHANGE, primary = true, onClick = function()
-            if inCombat() then return end
-            local nextIndex = 1
-            for index, item in ipairs(guide.specs) do if item.key == spec.key then nextIndex = index % #guide.specs + 1; break end end
-            AllRounderCharDB = type(AllRounderCharDB) == "table" and AllRounderCharDB or {}
-            AllRounderCharDB.spec = guide.specs[nextIndex].key
-            ClassTab:Refresh()
-        end } }
-    end
-    rows[#rows + 1] = switch
     if #(spec.rotation or {}) > 0 then
+        local rotationDetail = { title = AR.L.CLASS_ROTATION, subtitle = string.format(AR.L.CLASS_ROTATION_LEVEL, level), blocks = rotationBlocks(spec, class, guide) }
+        addBranchButton(rotationDetail, guide, spec)
         rows[#rows + 1] = { key = "class:rotation", title = AR.L.CLASS_ROTATION, icon = ICONS.rotation,
-            detail = { title = AR.L.CLASS_ROTATION, blocks = rotationBlocks(spec, class, guide, level) } }
+            subtitle = string.format(AR.L.CLASS_ROTATION_LEVEL, level), detail = rotationDetail }
     end
     if #(spec.talents or {}) > 0 then
         local groups, steps, nextLevel = talentGroups(spec.talents), {}, AR.L.CLASS_COMPLETE
-        local nextIndex
+        local nextIndex, nextTalent
         for index, group in ipairs(groups) do
-            if group.max > level then nextLevel, nextIndex = group.min, index; break end
+            if group.max > level then nextIndex = index; break end
         end
+        for _, talent in ipairs(spec.talents) do
+            if talent.lvl > level then nextTalent = talent; break end
+        end
+        if nextTalent then nextLevel = string.format(AR.L.CLASS_TALENT_NEXT, nextTalent.lvl, name({ name = nextTalent.name }) or "", nextTalent.rank) end
         for index, group in ipairs(groups) do
             local talentName = name({ name = group.name }) or ""
             local text
@@ -181,11 +209,28 @@ local function buildGuide(rows, class, guide, spec, level)
         end
         local blocks = {}
         if AR.State.talents and AR.State.talents.unspent == true then blocks[#blocks + 1] = { text = AR.L.CLASS_UNSPENT } end
+        local currentTalents, listed = {}, {}
+        for _, group in ipairs(groups) do
+            local rank
+            for _, talent in ipairs(spec.talents) do
+                if talent.node == group.node and talent.lvl <= level then rank = math.max(rank or 0, talent.rank) end
+            end
+            if listed[group.node] then rank = nil end
+            listed[group.node] = true
+            if rank then currentTalents[#currentTalents + 1] = string.format(AR.L.CLASS_TALENT_CURRENT, name({ name = group.name }) or "", rank) end
+        end
+        if level < 10 then
+            blocks[#blocks + 1] = { label = AR.L.CLASS_TALENTS_CURRENT, text = AR.L.CLASS_TALENTS_START }
+        elseif #currentTalents > 0 then
+            blocks[#blocks + 1] = { label = AR.L.CLASS_TALENTS_CURRENT, text = table.concat(currentTalents, "\n") }
+        end
         blocks[#blocks + 1] = { label = AR.L.CLASS_TALENT_ORDER, steps = steps }
-        local talentSubtitle = nextLevel == AR.L.CLASS_COMPLETE and nextLevel or string.format(AR.L.CLASS_LEVEL, nextLevel)
+        local talentSubtitle = nextLevel
+        local talentDetail = { title = AR.L.CLASS_TALENTS, subtitle = talentSubtitle, blocks = blocks }
+        addBranchButton(talentDetail, guide, spec)
         rows[#rows + 1] = { key = "class:talents", title = AR.L.CLASS_TALENTS, subtitle = talentSubtitle,
             meta = AR.State.talents and AR.State.talents.unspent == true and "!" or nil,
-            icon = ICONS.talents, detail = { title = AR.L.CLASS_TALENTS, subtitle = tostring(nextLevel), blocks = blocks } }
+            icon = ICONS.talents, detail = talentDetail }
     end
     if #(spec.stats or {}) > 0 then
         local top = {}
@@ -198,11 +243,13 @@ local function buildGuide(rows, class, guide, spec, level)
             steps[#steps + 1] = { text = tostring(index) .. ". " .. (AR.L["STAT_" .. string.upper(stat)] or stat) }
         end
         local context = AR.L["CLASS_CONTEXT_" .. string.upper(spec.statsContext or "mazmorra")] or AR.L.CLASS_CONTEXT_MAZMORRA
-        rows[#rows + 1] = { key = "class:stats", title = AR.L.CLASS_STATS, subtitle = table.concat(top, " > "), icon = ICONS.stats,
-            detail = { title = AR.L.CLASS_STATS, subtitle = table.concat(top, " > "), blocks = {
+        local statsDetail = { title = AR.L.CLASS_STATS, subtitle = table.concat(top, " > "), blocks = {
                 { label = AR.L.CLASS_STATS_ORDER, steps = steps },
                 { label = string.format(AR.L.CLASS_STATS_FOR, context) },
-            } } }
+            } }
+        addBranchButton(statsDetail, guide, spec)
+        rows[#rows + 1] = { key = "class:stats", title = AR.L.CLASS_STATS, subtitle = table.concat(top, " > "), icon = ICONS.stats,
+            detail = statsDetail }
     end
 end
 

@@ -2,28 +2,36 @@ local mock = dofile("tests/wowmock.lua")
 local AR = mock.loadAddon("AllRounderDev")
 mock.event("ADDON_LOADED", "AllRounderDev")
 AR.State.char.class = "MAGE"
-AR.State.char.level = 10
-AR.State.spells.isKnown = function(id) return id == 100 end
+AR.State.char.level = 12
+AR.State.spells.isKnown = function(id) return id == 100 or id == 102 end
 AR.State.talents.unspent = true
 AR.Data.classSpells.MAGE = {
     { id = 100, lvl = 1, name = { es = "Bola de fuego", en = "Fireball" } },
-    { id = 101, lvl = 20, name = { es = "Nova", en = "Frost Nova" } },
+    { id = 102, lvl = 6, name = { es = "Rayo", en = "Bolt" } },
+    { id = 103, lvl = 20, name = { es = "Nova", en = "Frost Nova" } },
 }
-AR.Data.classGuides.MAGE = { specs = {
-    { key = "fire", name = { es = "Fuego", en = "Fire" }, context = "subida", rotation = {
-        { role = "dps", target = "uno", phase = "prioridad", steps = { { id = 100 }, { id = 101 } } },
-    }, talents = {
-        { lvl = 10, node = 1, rank = 1, name = { es = "Talento", en = "Talent" } },
-        { lvl = 11, node = 1, rank = 2, name = { es = "Talento", en = "Talent" } },
-        { lvl = 12, node = 1, rank = 3, name = { es = "Talento", en = "Talent" } },
-        { lvl = 13, node = 2, rank = 1, name = { es = "Otro", en = "Other" } },
-    }, stats = { "hit", "crit", "stamina", "haste" }, statsContext = "mazmorra" },
-    { key = "frost", name = { es = "Escarcha", en = "Frost" } },
-}, spells = { [100] = { es = "Bola de fuego", en = "Fireball" }, [101] = { es = "Nova", en = "Frost Nova" } } }
+local fire = { key = "fire", name = { es = "Fuego", en = "Fire" }, context = "subida", rotation = {
+    { role = "dps", target = "uno", phase = "prioridad", steps = { { id = 100, also = { 102, 104 } }, { id = 103 } } },
+    { role = "dps", target = "uno", phase = "prioridad", steps = { { id = 100, also = { 102, 104 } }, { id = 103, also = { 102, 103 } }, { id = 104 } } },
+    { role = "dps", target = "uno", phase = "prioridad", steps = { { id = 100, also = { 102, 104 } }, { id = 103, also = { 102, 103 } }, { id = 104 } } },
+    { role = "tanque", target = "uno", phase = "apertura", steps = { { id = 103 } } },
+}, talents = {
+    { lvl = 10, node = 1, rank = 1, name = { es = "Talento", en = "Talent" } },
+    { lvl = 11, node = 1, rank = 2, name = { es = "Talento", en = "Talent" } },
+    { lvl = 12, node = 1, rank = 3, name = { es = "Talento", en = "Talent" } },
+    { lvl = 13, node = 2, rank = 1, name = { es = "Otro", en = "Other" } },
+}, stats = { "hit", "crit", "stamina", "haste" }, statsContext = "mazmorra" }
+local frost = { key = "frost", name = { es = "Escarcha", en = "Frost" }, context = "subida", rotation = {
+    { role = "dps", target = "uno", phase = "prioridad", steps = { { id = 100 } } },
+}, talents = fire.talents, stats = fire.stats, statsContext = "mazmorra" }
+AR.Data.classGuides.MAGE = { specs = { fire, frost }, spells = {
+    [100] = { es = "Bola de fuego", en = "Fireball" }, [102] = { es = "Rayo", en = "Bolt" },
+    [103] = { es = "Nova", en = "Frost Nova" }, [104] = { es = "Otro", en = "Other" },
+} }
 AR.Data.trainers.MAGE = { 42 }
 AR.Engine.Providers.TrainableSpells = function(_, _, level)
-    if level == 11 then return { { id = 200, lvl = 11, name = { es = "Rayo", en = "Bolt" } } } end
-    return { { id = 101, lvl = 20, rank = 2, cost = 50, name = { es = "Nova", en = "Frost Nova" } } }
+    if level == 13 then return { { id = 200, lvl = 13, name = { es = "Rayo", en = "Bolt" } } } end
+    return { { id = 103, lvl = 20, rank = 2, cost = 50, name = { es = "Nova", en = "Frost Nova" } } }
 end
 AR.Engine.Providers.Money = function(cost) return tostring(cost) end
 AR.Engine.Providers.NpcLocation = function() return { mapID = 1, x = 0.2, y = 0.3 } end
@@ -42,24 +50,59 @@ local model = list.model
 assert(model.sections[1].title == string.format(AR.L.CLASS_GUIDE, "Fire"))
 local rows = {}
 for _, section in ipairs(model.sections) do for _, row in ipairs(section.rows) do rows[row.key] = row end end
-assert(rows["class:rotation"].detail.blocks[1].steps[1].state == "done")
-assert(rows["class:rotation"].detail.blocks[1].steps[2].state == "next")
-assert(rows["class:rotation"].detail.blocks[1].steps[2].sub == string.format(AR.L.CLASS_LEARN_AT, 20))
-assert(rows["class:talents"].meta == "!")
-local talentSteps = rows["class:talents"].detail.blocks[2].steps
-assert(#talentSteps == 2 and talentSteps[1].text:find("Levels 10–12", 1, true))
-assert(talentSteps[1].state == "now" and talentSteps[2].state == "next")
+assert(rows["class:spec"] == nil, "sin fila Rama")
+assert(rows["class:rotation"].subtitle == string.format(AR.L.CLASS_ROTATION_LEVEL, 12))
+local rotation = rows["class:rotation"].detail.blocks
+assert(#rotation == 2 and rotation[1].label:find("Priority", 1, true) and rotation[2].label:find("Priority 2", 1, true))
+assert(#rotation[1].steps == 1 and rotation[1].steps[1].text == "1. Fireball (with: Bolt)")
+assert(rotation[2].steps[1].text == "1. Fireball (with: Bolt)" and rotation[2].steps[2].text == "2. Bolt")
+assert(rotation[2].steps[2].state == "next" and rotation[2].steps[2].sub == nil)
+assert(rows["class:rotation"].detail.buttons[1].text == AR.L.CLASS_CHANGE and rows["class:rotation"].detail.buttons[1].primary == true)
+assert(rows["class:talents"].subtitle == string.format(AR.L.CLASS_TALENT_NEXT, 13, "Other", 1))
+assert(rows["class:talents"].detail.subtitle == rows["class:talents"].subtitle)
+local talentBlocks = rows["class:talents"].detail.blocks
+assert(talentBlocks[2].label == AR.L.CLASS_TALENTS_CURRENT and talentBlocks[2].text == string.format(AR.L.CLASS_TALENT_CURRENT, "Talent", 3))
+assert(talentBlocks[3].label == AR.L.CLASS_TALENT_ORDER)
+assert(talentBlocks[3].steps[1].state == "done" and talentBlocks[3].steps[2].state == "now")
+assert(rows["class:talents"].detail.buttons[1].text == AR.L.CLASS_CHANGE)
+assert(rows["class:stats"].detail.buttons[1].text == AR.L.CLASS_CHANGE)
 assert(rows["class:stats"].subtitle == "Hit > Critical strike > Stamina")
 assert(rows["class:trainer"].detail.buttons[1].text == AR.L.CLASS_ROUTE)
 assert(rows["classquest:1"].dim == true and rows["classquest:1"].meta == string.format(AR.L.NOW_LEVEL, 20))
 assert(rows["classquest:1"].detail.buttons == nil)
-assert(rows["class:level:11"] ~= nil)
+assert(rows["class:level:13"] ~= nil)
 local mark
 AR.Waypoint.Mark = function(_, destination, opts) mark = { destination = destination, opts = opts } end
 rows["class:trainer"].detail.buttons[1].onClick()
 assert(mark.destination.mapID == 1 and mark.opts.openMap == true)
-rows["class:spec"].detail.buttons[1].onClick()
-assert(AllRounderCharDB.spec == "frost" and list.model.sections[1].rows[1].title == string.format(AR.L.CLASS_BRANCH, "Frost"))
+list.selectedKey = "class:rotation"
+rows["class:rotation"].detail.buttons[1].onClick()
+assert(AllRounderCharDB.spec == "frost" and list.selectedKey == "class:rotation")
+AllRounderCharDB.spec = "fire"
+AR.UI.Main.modules.class:Refresh()
+rows = {}
+for _, section in ipairs(list.model.sections) do for _, row in ipairs(section.rows) do rows[row.key] = row end end
+for _, key in ipairs({ "class:talents", "class:stats" }) do
+    list.selectedKey = key
+    rows[key].detail.buttons[1].onClick()
+    assert(AllRounderCharDB.spec == "frost" and list.selectedKey == key)
+    AllRounderCharDB.spec = "fire"
+    AR.UI.Main.modules.class:Refresh()
+    rows = {}
+    for _, section in ipairs(list.model.sections) do for _, row in ipairs(section.rows) do rows[row.key] = row end end
+end
+AR.State.spells.isKnown = function() return false end
+AR.UI.Main.modules.class:Refresh()
+rows = {}
+for _, section in ipairs(list.model.sections) do for _, row in ipairs(section.rows) do rows[row.key] = row end end
+local emptyRotation = rows["class:rotation"].detail.blocks
+assert(#emptyRotation == 1 and emptyRotation[1].text == AR.L.CLASS_ROTATION_EMPTY)
+AR.State.char.level = 9
+AR.UI.Main.modules.class:Refresh()
+rows = {}
+for _, section in ipairs(list.model.sections) do for _, row in ipairs(section.rows) do rows[row.key] = row end end
+assert(rows["class:talents"].subtitle == string.format(AR.L.CLASS_TALENT_NEXT, 10, "Talent", 1))
+assert(rows["class:talents"].detail.blocks[2].text == AR.L.CLASS_TALENTS_START)
 AR.Engine.Providers.TrainableSpells = function() return {} end
 AR.UI.Main.modules.class:Refresh()
 assert(list.model.sections[2].rows[1].title == AR.L.CLASS_ALL_LEARNED)
