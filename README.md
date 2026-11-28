@@ -28,6 +28,7 @@ Descomprime `dist/AllRounder-<versión>.zip` en `_forever_\Interface\AddOns\` y 
 | `/ar version` | Versión del addon y del cliente |
 | `/ar log on\|off\|status\|clear` | Registro de depuración |
 | `/ar diag` | Guarda un diagnóstico (se escribe al hacer `/reload`) |
+| `/ar alcance <texto>` | Guarda lo que responde cada consulta de alcance con el objetivo actual, para calibrar el contador (se escribe al hacer `/reload`) |
 | `/ar reset` | Devuelve la ventana, el botón del minimapa y los elementos en pantalla a su sitio |
 | `/ar minimap` | Muestra u oculta el botón del minimapa |
 

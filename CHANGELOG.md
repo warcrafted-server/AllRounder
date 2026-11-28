@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.13.0] - 2026-11-28
+
+### Añadido
+- `/ar alcance <texto>`: guarda lo que responde cada consulta de alcance al objetivo, para calibrar el contador.
+
+### Corregido
+- El contador decía «Demasiado cerca» estando lejos porque contaba los hechizos de mascota y otros que no son de ataque.
+
 ## [0.12.0] - 2026-11-28
 
 ### Añadido

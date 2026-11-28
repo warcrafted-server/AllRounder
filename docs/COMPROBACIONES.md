@@ -1,8 +1,19 @@
 # Comprobaciones manuales en juego
 
+## 0.13.0
+
+Pendiente de comprobar (cazador, con un enemigo seleccionado). Una muestra en cada sitio y `/reload` al final:
+
+- [ ] `/ar alcance pegado` (cuerpo a cuerpo).
+- [ ] `/ar alcance muerta` (separado, pero Disparo automático aún en rojo por estar cerca).
+- [ ] `/ar alcance atiro` (puedes disparar).
+- [ ] `/ar alcance justofuera` (un paso más allá de donde el icono se pone rojo).
+- [ ] `/ar alcance lejos` (bastante más lejos).
+- [ ] El contador no dice «Demasiado cerca» estando lejos.
+
 ## 0.12.0
 
-Pendiente de comprobar.
+Probada el 2026-11-28: decía «Demasiado cerca» estando lejos y no mostraba metros (corregido en 0.13.0, pendiente de comprobar).
 
 - [ ] Cazador: objetivo a más de 40 m, entre 35 y 40 m, a tiro y demasiado cerca; confirmar que el texto indica tramos aproximados.
 - [ ] El contador se actualiza en combate y se puede arrastrar también durante el combate.

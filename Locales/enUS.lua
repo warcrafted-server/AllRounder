@@ -14,6 +14,7 @@ AR.L._enUS = {
     SETTINGS_SECTION_GENERAL = "General", SETTINGS_SECTION_SCREEN = "On screen",
     SCREEN_BUFFS = "Buff reminder (food, camp and class buffs)", SCREEN_BAGS = "Free bag slots",
     SCREEN_RANGE = "Target range indicator", SCREEN_RANGE_READY = "Show \"In range\"", SCREEN_RANGE_SCALE = "Range indicator scale",
+    RANGE_SAMPLE = "Sample %d (%s) saved. The indicator says: %s", RANGE_SAMPLE_NO_TARGET = "Sample saved without a target: select an enemy.",
     RANGE_READY = "In range", RANGE_CLOSE = "Too close: move away", RANGE_NEAR_UNDER = "Move closer: less than %d m",
     RANGE_NEAR_BETWEEN = "Move closer: %d-%d m", RANGE_NEAR_OVER = "Move closer: more than %d m", RANGE_OUT = "Out of range",
     BUFF_TITLE = "Missing or expiring soon:", BUFF_FOOD = "Food (Well Fed)", BUFF_CAMP = "Camp benefits",

@@ -72,3 +72,17 @@ assert(calls == 2, "principal y un hechizo por alcance: " .. calls)
 calls = 0
 AR.Range:Probe()
 assert(calls == 4, "el diagnóstico consulta todos: " .. calls)
+
+-- Los hechizos que no son de ataque (mascota, curas) no cuentan.
+AR.Data.classSpells.HUNTER = { { id = 75, rank = 1, name = { en = "Shoot" } }, { id = 136 } }
+C_Spell.IsSpellHarmful = function(id) return id ~= 136 end
+mock.event("SPELLS_CHANGED")
+calls = 0
+AR.Range:Probe()
+assert(calls == 1, "solo el ataque principal: " .. calls)
+
+-- Muestra de calibración: se guarda con su etiqueta y como máximo 30.
+for index = 1, 31 do AR.Range:Sample("m" .. index) end
+local sample, count = AR.Range:Sample("lejos")
+assert(count == 30 and AllRounderDB.rangeLog[30].label == "lejos" and sample.text)
+

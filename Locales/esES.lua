@@ -14,6 +14,7 @@ AR.L._esES = {
     SETTINGS_SECTION_GENERAL = "General", SETTINGS_SECTION_SCREEN = "En pantalla",
     SCREEN_BUFFS = "Aviso de buffos (comida, campamento y buffos de clase)", SCREEN_BAGS = "Huecos libres en las bolsas",
     SCREEN_RANGE = "Contador de alcance al objetivo", SCREEN_RANGE_READY = "Mostrar «A tiro»", SCREEN_RANGE_SCALE = "Escala del contador de alcance",
+    RANGE_SAMPLE = "Muestra %d (%s) guardada. El contador dice: %s", RANGE_SAMPLE_NO_TARGET = "Muestra guardada sin objetivo: selecciona un enemigo.",
     RANGE_READY = "A tiro", RANGE_CLOSE = "Demasiado cerca: aléjate", RANGE_NEAR_UNDER = "Acércate: menos de %d m",
     RANGE_NEAR_BETWEEN = "Acércate: %d-%d m", RANGE_NEAR_OVER = "Acércate: más de %d m", RANGE_OUT = "Fuera de alcance",
     BUFF_TITLE = "Te falta o caduca pronto:", BUFF_FOOD = "Comida (Bien alimentado)", BUFF_CAMP = "Beneficios de campamento",

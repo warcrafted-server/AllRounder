@@ -1,5 +1,10 @@
 # English
 
+## 0.13.0 (2026-11-28)
+
+- Fixed: the range indicator could say "Too close" while you were far away, because pet spells were counted.
+- New command `/ar range <note>` to record range checks and calibrate the indicator.
+
 ## 0.12.0 (2026-11-28)
 
 - On screen: an approximate target range indicator for ranged attacks, showing when the target is in range, too close, or how far to move closer. It reports a range band, not an exact distance.
@@ -84,6 +89,11 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.13.0 (2026-11-28)
+
+- Corregido: el contador de alcance podía decir «Demasiado cerca» estando lejos, porque contaba los hechizos de mascota.
+- Nuevo comando `/ar alcance <texto>` para registrar las consultas de alcance y calibrar el contador.
 
 ## 0.12.0 (2026-11-28)
 

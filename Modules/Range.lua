@@ -137,7 +137,9 @@ local function spellCache(class)
     end
     local isKnown = AR.State.spells and AR.State.spells.isKnown
     for _, spell in ipairs(AR.Data.classSpells and AR.Data.classSpells[class] or {}) do
-        if not chosen[spell.id] and bool(safe(isKnown, spell.id)) == true then
+        -- Fuera los hechizos que no son de ataque: los de mascota responden «a tiro» respecto a la mascota.
+        local harmful = bool(safe(api("C_Spell", "IsSpellHarmful"), spell.id))
+        if not chosen[spell.id] and harmful ~= false and bool(safe(isKnown, spell.id)) == true then
             local info = spellInfo(spell.id)
             if info then
                 local key = info.min .. ":" .. info.max
@@ -210,6 +212,33 @@ function Range:Probe()
             result = ref.result or "nil" }
     end
     return out
+end
+
+-- Muestra para calibrar: qué responde cada consulta a una distancia que el jugador describe.
+local MAX_SAMPLES = 30
+function Range:Sample(label)
+    local sample = self:Probe()
+    sample.label = label
+    local result = collect()
+    sample.text = self.Format(result)
+    sample.interact = {}
+    -- CheckInteractDistance está protegida en combate.
+    if not sample.combat then
+        for index = 1, 4 do
+            local _, state = rangeCall(rawget(_G, "CheckInteractDistance"), "target", index)
+            sample.interact[index] = state
+        end
+    end
+    local position = rawget(_G, "UnitPosition")
+    if type(position) == "function" then
+        sample.position = safe(position, "target") ~= nil and "disponible" or "no disponible"
+    end
+    AllRounderDB = type(AllRounderDB) == "table" and AllRounderDB or {}
+    AllRounderDB.rangeLog = type(AllRounderDB.rangeLog) == "table" and AllRounderDB.rangeLog or {}
+    local log = AllRounderDB.rangeLog
+    log[#log + 1] = sample
+    while #log > MAX_SAMPLES do table.remove(log, 1) end
+    return sample, #log
 end
 
 local function defaultPosition(target)
