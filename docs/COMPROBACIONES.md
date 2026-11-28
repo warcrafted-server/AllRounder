@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.18.0
+
+Pendiente de comprobar.
+
+- [ ] Con los ajustes abiertos se ve un ejemplo del marcador; se arrastra y conserva el sitio.
+- [ ] En combate con la mascota y en grupo: porcentajes, orden, marca «¡AGRO!» y borde rojo de aviso.
+- [ ] Al cambiar de objetivo se actualiza; con un aliado seleccionado mide contra su enemigo.
+- [ ] Los ajustes de la sección Amenaza se aplican al momento; sin errores ni «Acción bloqueada».
+- [ ] Tras combatir, `/ar diag` y `/reload`: el diagnóstico dice si los valores son secretos (probar también en mazmorra y contra un jefe).
+
 ## 0.17.1
 
 Pendiente de comprobar.

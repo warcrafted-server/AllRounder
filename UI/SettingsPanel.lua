@@ -2,6 +2,14 @@ local ADDON, AR = ...
 local W, Theme = AR.UI.Widgets, AR.UI.Theme
 local Panel = { rows = {}, headers = {}, pending = false }
 AR.UI.SettingsPanel = Panel
+Panel.previewListeners = {}
+function Panel:RegisterPreview(fn)
+    self.previewListeners[#self.previewListeners + 1] = fn
+    if self.frame then fn(self.frame:IsShown()) end
+end
+local function preview(value)
+    for _, fn in ipairs(Panel.previewListeners) do pcall(fn, value) end
+end
 
 local function inCombat()
     if AR.State and AR.State.inCombat then return true end
@@ -78,6 +86,8 @@ local function create()
     local frame = W.TryCreateFrame("Frame", "AllRounderSettingsFrame", UIParent, "BackdropTemplate")
     if not frame then return nil end
     Panel.frame = frame
+    frame:SetScript("OnShow", function() preview(true) end)
+    frame:SetScript("OnHide", function() preview(false) end)
     frame:Hide()
     frame:SetWidth(420)
     frame:SetFrameStrata("DIALOG")

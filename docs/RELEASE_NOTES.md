@@ -1,5 +1,9 @@
 # English
 
+## 0.18.0 (2026-11-28)
+
+Added an on-screen threat marker showing threat percentages for you, your pet and your party over the current enemy, with warnings and dedicated settings.
+
 ## 0.17.1 (2026-11-28)
 
 Fixed the Class tab's Upcoming levels list to distinguish trainer spells, talents, and other reminders.
@@ -121,6 +125,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.18.0 (2026-11-28)
+
+Añadido un marcador de amenaza en pantalla con el porcentaje tuyo, de la mascota y del grupo sobre el enemigo actual, con avisos y ajustes propios.
 
 ## 0.17.1 (2026-11-28)
 

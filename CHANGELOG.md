@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.18.0] - 2026-11-28
+
+### Añadido
+- Marcador de amenaza en pantalla con el porcentaje tuyo, de la mascota y del grupo sobre el enemigo actual, con aviso y ajustes propios.
+
 ## [0.17.1] - 2026-11-28
 
 ### Corregido

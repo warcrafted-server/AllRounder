@@ -31,6 +31,8 @@ function CreateFrame(frameType, name, parent, template)
     function frame:GetChecked() return self.checked end
     function frame:SetMinMaxValues(min, max) self.minimum, self.maximum = min, max end
     function frame:SetValue(value) self.value = value end
+    function frame:SetStatusBarColor(...) self.color = { ... } end
+    function frame:SetFormattedText(format, ...) self.text = string.format(format, ...) end
     function frame:SetStatusBarTexture(value) self.statusTexture = value end
     function frame:SetColorTexture(...) self.color = { ... } end
     function frame:SetVertexColor(...) self.color = { ... } end
@@ -79,8 +81,8 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetPoint(...) self.point = { ... } end
     function frame:ClearAllPoints() self.point = nil end
     function frame:SetBlendMode(value) self.blend = value end
-    function frame:Show() self.shown = true end
-    function frame:Hide() self.shown = false end
+    function frame:Show() local changed = not self.shown; self.shown = true; if changed then self:RunScript("OnShow") end end
+    function frame:Hide() local changed = self.shown; self.shown = false; if changed then self:RunScript("OnHide") end end
     function frame:GetWidth() return self.width or 150 end
     function frame:GetCenter() return self.centerX or 0, self.centerY or 0 end
     function frame:GetEffectiveScale() return 1 end
@@ -147,6 +149,12 @@ C_QuestLog = {}
 C_Timer = { queue = {} }
 function C_Timer.After(seconds, fn) C_Timer.queue[#C_Timer.queue + 1] = { seconds = seconds, fn = fn } end
 SLASH_OTHER1 = "/ar"
+function UnitExists() return false end
+function UnitCanAttack() return false end
+function UnitName() return nil end
+function UnitDetailedThreatSituation() end
+function PlaySound() end
+SOUNDKIT = { RAID_WARNING = 566 }
 function UnitClass() return "Mage", "MAGE" end
 LOCALIZED_CLASS_NAMES_MALE = { MAGE = "Mage" }
 function UnitLevel() return 10 end
