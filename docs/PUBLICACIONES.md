@@ -19,3 +19,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.8.0 | 04166a7 | Ahora: instructor, misiones de clase y entregas | no | no |
 | 0.9.0 | 044915c | Ahora: misiones con recompensa y objetos de misión | no | no |
 | 0.10.0 | 2a74da3 | Ahora: objetivos con fuente y ruta, bonificaciones y Legado | no | no |
+| 0.10.1 | 3b0af65 | Ahora: fuente bajo cada objetivo y botín observado | no | no |
