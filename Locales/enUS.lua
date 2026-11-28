@@ -22,6 +22,8 @@ AR.L._enUS = {
     NOW_TRAINER_SPELLS = "Learn: %s", NOW_TRAINER_COST = "Cost: %s", NOW_TRAINER_COST_PART = "Known cost: %s (some prices missing)",
     NOW_TRAINER_WHERE = "Trainer: %s", NOW_CLASS_QUEST = "Level %d class quest", NOW_QUEST_GIVER = "Given by: %s",
     NOW_TURNIN = "Complete: turn it in to %s", NOW_TURNIN_ANY = "Complete: ready to turn in",
+    NOW_REWARD_QUEST = "Level %d quest with a rare or better reward", NOW_QUEST_ITEM = "You need %d × %s",
+    NOW_QUEST_ITEM_FOR = "For \"%s\" (%d of %d)",
     NOW_EMPTY_HINT = "Keep adventuring and check back as your character progresses.",
     EMPTY_WHERE_TITLE = "Where to get it", EMPTY_WHERE_BODY = "Find items, quests and other useful rewards, with places and sources to obtain them.",
     EMPTY_PROFESSIONS_TITLE = "Professions", EMPTY_PROFESSIONS_BODY = "Plan profession progress and find useful recipes, trainers and materials.",

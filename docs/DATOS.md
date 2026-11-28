@@ -64,6 +64,7 @@ Clave: `questID`. Entran las misiones con título, clase, dador o entrega public
 | `giver`, `turnin` | ids de PNJ | `obs_wdc_quest_npc`, `v_mision_npc` (`juego`, `wowhead`) y, si no hay ninguno, la entrega |
 | `giverObj`, `turninObj`, `giverItem` | objetos de mundo o de inventario | entrega (`tipo` `objeto` y `objeto_inventario`) |
 | `rewards`, `choice` | objetos fijos y a elegir | `obs_wdc_quest_recompensa` |
+| `best` | calidad de la mejor recompensa si es azul (3) o mejor | `ItemSparse.OverallQualityID` (DB2) |
 | `items` | objetos de recompensa sin clasificar | entrega `recompensas_sin_clasificar`, solo si no hay `rewards` ni `choice` observados |
 
 ### `npcs` (`Npcs.lua`) y `objects` (`Objects.lua`)

@@ -79,9 +79,17 @@ Comprobado el 2026-11-27.
 
 ## 0.8.0
 
-Pendiente de comprobar (con AllRounderDev).
+Comprobado en parte el 2026-11-28 (druida de nivel 12).
 
-- [ ] Carga sin errores y sin tirón apreciable; `/ar diag` cuenta todas las tablas nuevas.
-- [ ] Ahora: «Instructor: N hechizos nuevos» solo con hechizos que de verdad faltan; tras aprenderlos, desaparece.
-- [ ] Ahora: las misiones de clase que salen son las que te puede dar el PNJ indicado; «Ruta» marca su posición.
+- [x] Carga sin errores.
+- [x] Ahora: con todo aprendido y la cadena de Forma de oso hecha, solo salen en «Más adelante» los hechizos del nivel 14 y «Nuevas lecciones» (Mathrengyl Garroso). Sin ruta hasta tener el nivel, como debe ser.
+- [ ] Ahora: «Instructor: N hechizos nuevos» al subir de nivel y desaparece tras aprenderlos.
+- [ ] Ahora: «Ruta» de una misión de clase disponible marca al PNJ.
 - [ ] Ahora: una misión completada del registro aparece como «Completada: entrégala a…».
+
+## 0.9.0
+
+Pendiente de comprobar.
+
+- [ ] Ahora: «Te faltan N × objeto» para una misión del registro con objetos por recoger; desaparece al tenerlos.
+- [ ] Ahora: misiones con recompensa azul cercanas a tu nivel, con su dador.

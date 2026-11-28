@@ -23,6 +23,8 @@ AR.L._esES = {
     NOW_TRAINER_SPELLS = "Aprende: %s", NOW_TRAINER_COST = "Coste: %s", NOW_TRAINER_COST_PART = "Coste conocido: %s (faltan algunos precios)",
     NOW_TRAINER_WHERE = "Instructor: %s", NOW_CLASS_QUEST = "Misión de clase de nivel %d", NOW_QUEST_GIVER = "La da: %s",
     NOW_TURNIN = "Completada: entrégala a %s", NOW_TURNIN_ANY = "Completada: ya puedes entregarla",
+    NOW_REWARD_QUEST = "Misión de nivel %d con recompensa azul o mejor", NOW_QUEST_ITEM = "Te faltan %d × %s",
+    NOW_QUEST_ITEM_FOR = "Para «%s» (%d de %d)",
     EMPTY_WHERE_TITLE = "Dónde conseguirlo", EMPTY_WHERE_BODY = "Encuentra objetos, misiones y otras recompensas útiles, con sus lugares y fuentes.",
     EMPTY_PROFESSIONS_TITLE = "Profesiones", EMPTY_PROFESSIONS_BODY = "Planifica el avance de tus profesiones y encuentra recetas, instructores y materiales útiles.",
     EMPTY_DUNGEONS_TITLE = "Mazmorras", EMPTY_DUNGEONS_BODY = "Explora las recompensas de mazmorra y descubre qué visitas te interesan.",

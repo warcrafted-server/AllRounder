@@ -36,6 +36,9 @@ local data = {
         [108] = { name = { en = "Chain start" }, classes = { "MAGE" }, req = 5, next = 109 },
         [109] = { name = { en = "Chain next" }, classes = { "MAGE" }, req = 5 },
         [300] = { name = { en = "Turn in" }, turnin = { 20 } },
+        [400] = { name = { en = "Blue reward" }, lvl = 9, req = 6, best = 3, giver = { 20 } },
+        [401] = { name = { en = "Green reward" }, lvl = 9, req = 6, giver = { 20 } },
+        [402] = { name = { en = "Old blue" }, lvl = 3, req = 1, best = 4, giver = { 20 } },
     },
 }
 local state = {
@@ -78,10 +81,18 @@ assert(AR.Engine:FormatReasons(turnins[1])[1] == string.format(AR.L.NOW_TURNIN, 
 
 assert(P.Money(12345) == "1o 23p 45c" and P.Money(5) == "5c")
 
+-- Recompensas y objetos de misión.
+local rewards = P.RewardQuests(state, data)
+assert(#rewards == 1 and rewards[1].id == "rewardquest:400" and rewards[1].location.npc == 20)
+state.quests.items = { { name = "Wolf Pelt", have = 2, need = 5, missing = 3, questID = 301, questTitle = "Open" } }
+local items = P.QuestItems(state)
+assert(#items == 1 and items[1].titleText == string.format(AR.L.NOW_QUEST_ITEM, 3, "Wolf Pelt"))
+assert(AR.Engine:FormatReasons(items[1])[1] == string.format(AR.L.NOW_QUEST_ITEM_FOR, "Open", 2, 5))
+
 -- Registrados en el motor y puntuados.
 local names = {}
 for _, provider in ipairs(AR.Engine.providers) do names[provider.name] = true end
-assert(names.trainer and names.classquests and names.turnins)
+assert(names.trainer and names.classquests and names.turnins and names.rewardquests and names.questitems)
 AR.State.char.class, AR.State.char.level = "MAGE", 10
 assert(AR.Engine:Score({ kind = "turnin", conf = "CJ" }, {}) > AR.Engine:Score({ kind = "classquest", conf = "VC" }, {}))
 print("test_providers: ok")

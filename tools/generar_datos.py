@@ -333,6 +333,11 @@ class Generador:
 
         self._misiones_entrega(datos, fuentes)
 
+        calidad = {}
+        for fila in self.f.filas("ItemSparse", ["ID", "OverallQualityID"]):
+            if entero(fila["ID"]) and entero(fila["OverallQualityID"]):
+                calidad[entero(fila["ID"])] = entero(fila["OverallQualityID"])
+
         resultado = {}
         for quest, entrada in datos.items():
             if not any(c in entrada for c in ("name", "classes", "giver", "turnin")):
@@ -345,6 +350,10 @@ class Generador:
             self.npcs_usados.update(entrada.get("giver", []) + entrada.get("turnin", []))
             self.dadores.update(entrada.get("giver", []) + entrada.get("turnin", []))
             self.objetos_usados.update(entrada.get("giverObj", []) + entrada.get("turninObj", []))
+            mejor = max((calidad.get(i, 0) for c in ("rewards", "choice", "items") for i in entrada.get(c, [])),
+                        default=0)
+            if mejor >= 3:
+                entrada["best"] = mejor
             entrada["o"] = origen_de(fuentes[quest])
             resultado[quest] = entrada
         return resultado

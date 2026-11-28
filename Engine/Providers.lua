@@ -182,25 +182,55 @@ function Providers.ClassQuestState(quest, questID, state, quests)
     return "available"
 end
 
-function Providers.ClassQuests(state, data)
-    local class = state.char and state.char.class
-    if not class or not state.char.level then return {} end
+local function questOpportunities(state, data, kind, accept, reasonKey)
     local result = {}
     for questID, quest in pairs(data.quests or {}) do
-        if contains(quest.classes, class) then
+        if accept(quest) then
             local status = Providers.ClassQuestState(quest, questID, state, data.quests)
             if status then
                 local location = Providers.NpcLocation(data, quest.giver, state)
-                local reasons = { { "NOW_CLASS_QUEST", quest.lvl or quest.req or 0 } }
+                local reasons = { { reasonKey, quest.lvl or quest.req or 0 } }
                 local giver = npcName(data, location, quest.giver)
                 if giver then reasons[#reasons + 1] = { "NOW_QUEST_GIVER", giver } end
                 result[#result + 1] = {
-                    id = "classquest:" .. questID, kind = "classquest", conf = "VC", category = "xp",
+                    id = kind .. ":" .. questID, kind = kind, conf = "VC", category = "xp",
                     titleText = AR.Data:Name(quest) or tostring(questID), reasons = reasons, location = location,
                     level = status == "blocked" and { min = quest.req or quest.lvl } or nil, icon = QUEST_ICON,
                 }
             end
         end
+    end
+    return result
+end
+
+function Providers.ClassQuests(state, data)
+    local class = state.char and state.char.class
+    if not class or not state.char.level then return {} end
+    return questOpportunities(state, data, "classquest", function(quest)
+        return contains(quest.classes, class)
+    end, "NOW_CLASS_QUEST")
+end
+
+-- Misiones sin clase con recompensa azul o mejor, solo hasta 5 niveles por debajo del jugador.
+function Providers.RewardQuests(state, data)
+    local level = state.char and tonumber(state.char.level)
+    if not level then return {} end
+    return questOpportunities(state, data, "rewardquest", function(quest)
+        return not quest.classes and (quest.best or 0) >= 3 and (quest.lvl or quest.req or 0) >= level - 5
+            and (quest.giver ~= nil)
+    end, "NOW_REWARD_QUEST")
+end
+
+-- Objetos que faltan para misiones del registro (sin ubicación: no hay datos de dónde caen).
+function Providers.QuestItems(state)
+    local result = {}
+    for _, item in ipairs(state.quests and state.quests.items or {}) do
+        result[#result + 1] = {
+            id = "questitem:" .. tostring(item.questID) .. ":" .. tostring(item.name), kind = "questitem", conf = "CJ",
+            category = "xp", titleText = string.format(AR.L.NOW_QUEST_ITEM, item.missing, item.name),
+            reasons = { { "NOW_QUEST_ITEM_FOR", item.questTitle or tostring(item.questID), item.have, item.need } },
+            icon = QUEST_ICON,
+        }
     end
     return result
 end
@@ -226,3 +256,5 @@ end
 AR.Engine:Register("trainer", Providers.Trainer, "xp")
 AR.Engine:Register("classquests", Providers.ClassQuests, "xp")
 AR.Engine:Register("turnins", Providers.TurnIns, "xp")
+AR.Engine:Register("rewardquests", Providers.RewardQuests, "xp")
+AR.Engine:Register("questitems", Providers.QuestItems, "xp")

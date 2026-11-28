@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.9.0] - 2026-11-28
+
+### Añadido
+- Ahora: misiones con recompensa azul o mejor a tu alcance y objetos que te faltan para las misiones del registro.
+
 ## [0.8.0] - 2026-11-28
 
 ### Añadido

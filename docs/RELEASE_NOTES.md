@@ -1,5 +1,9 @@
 # English
 
+## 0.9.0 (2026-11-28)
+
+- Now tab: quests with a rare or better reward within your level range, and the items you still need for the quests in your log.
+
 ## 0.8.0 (2026-11-28)
 
 - The Now tab shows real recommendations: new spells at your trainer (and the ones coming in the next levels), available class quests, and quests ready to turn in, with the nearest NPC of your faction and a route.
@@ -60,6 +64,10 @@
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.9.0 (2026-11-28)
+
+- Pestaña Ahora: misiones con recompensa azul o mejor a tu alcance y los objetos que aún te faltan para las misiones del registro.
 
 ## 0.8.0 (2026-11-28)
 
