@@ -108,7 +108,7 @@ Comprobado el 2026-11-28 con el cazador: la pestaña Ahora funciona en general (
 
 ## 0.11.0
 
-Pendiente de comprobar.
+Visto en el juego el 2026-11-28: «se ve bien». Sin confirmar punto por punto.
 
 - [ ] Fuera de una ciudad, encima del marco del personaje: iconos de comida, campamento y los buffos de tu clase que no llevas (druida: Marca de lo salvaje y Espinas). Desaparecen al ponértelos y vuelven con cuenta atrás cuando les quedan menos de 2 minutos.
 - [ ] En ciudad o en una posada el aviso se oculta.
