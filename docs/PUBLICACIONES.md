@@ -23,3 +23,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.11.0 | 0614312 | En pantalla: aviso de buffos y huecos en las bolsas | no | no |
 | 0.12.0 | b664f56 | En pantalla: contador de alcance al objetivo | no | no |
 | 0.13.0 | 7a0e58b | Alcance: corrección y muestras de calibración | no | no |
+| 0.13.1 | 790d4d2 | Alcance: corrige «Demasiado cerca» estando lejos | no | no |
