@@ -36,3 +36,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.20.1 | 1c80f7b | Pesca: zonas según lo observado | no | no |
 | 0.21.0 | 233856f | Profesiones: recetas que te convienen | no | no |
 | 0.22.0 | cfc2785 | Ahora: libros de la biblioteca | no | no |
+| 0.23.0 | d17fd7e | Pestaña Mazmorras | no | no |
