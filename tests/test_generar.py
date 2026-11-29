@@ -39,6 +39,12 @@ CREATE TABLE ext_wh_libro_ref (nombre TEXT, area_id INTEGER, item_id INTEGER, ob
 CREATE TABLE obs_instructor_hechizo (clase TEXT, spell_id INTEGER, nombre TEXT, coste INTEGER);
 CREATE TABLE obs_wdc_vendedor (npc_id INTEGER, item_id INTEGER, precio INTEGER, cantidad INTEGER);
 CREATE TABLE obs_wdc_botin (npc_id INTEGER, item_id INTEGER, veces INTEGER, muertes INTEGER);
+CREATE TABLE v_receta (profesion_id INTEGER, spell_id INTEGER, habilidad_requerida INTEGER,
+    habilidad_amarillo INTEGER, habilidad_gris INTEGER, objeto_id INTEGER, objeto_receta_id INTEGER,
+    nombre TEXT, nombre_en TEXT);
+CREATE TABLE v_receta_reactivo (receta_id INTEGER, item_id INTEGER, cantidad INTEGER, objeto TEXT, objeto_en TEXT);
+CREATE TABLE ext_wh_profesion_zona (profesion_id INTEGER, habilidad_desde INTEGER, habilidad_hasta INTEGER,
+    area_id INTEGER, faccion TEXT);
 """
 
 DATOS = """
@@ -74,6 +80,25 @@ INSERT INTO ext_wh_libro_ref VALUES ('Book one', 12, 500, 9000, 10, 20), ('Book 
 INSERT INTO obs_instructor_hechizo VALUES ('DRUID', NULL, 'Rejuvenecimiento', 90), ('DRUID', 5185, 'Toque', 10);
 INSERT INTO obs_wdc_vendedor VALUES (110, 159, 25, NULL), (110, 4540, NULL, NULL);
 INSERT INTO obs_wdc_botin VALUES (120, 3, 1, 4), (120, 4, 3, 10);
+INSERT INTO v_receta VALUES
+    (171, 2331, 25, 60, 90, 118, NULL, 'Poción menor de maná', 'Minor Mana Potion'),
+    (171, 2330, 1, 25, 40, 117, NULL, NULL, NULL),
+    (171, 2331, 25, 60, 90, 118, NULL, 'Repetida', NULL),
+    (171, 2332, 50, 40, 60, 119, 666, 'Rangos al revés', 'Reversed'),
+    (171, 2333, 1, 10, 20, 120, 667, 'Sin reactivos', 'No reagents'),
+    (171, 2334, 1, 10, 20, 121, 668, 'Enseñada', 'Taught'),
+    (164, 2661, 1, 25, 45, 122, NULL, 'Cinturón de cobre', 'Copper Belt');
+INSERT INTO v_receta_reactivo VALUES
+    (2330, 2447, 1, 'Flor de paz', 'Peacebloom'),
+    (2331, 2447, 1, 'Flor de paz', 'Peacebloom'),
+    (2331, 2449, 2, 'Raíz de tierra', 'Earthroot'),
+    (2331, 2449, 2, 'Raíz de tierra', 'Earthroot'),
+    (2334, 2447, 3, 'Flor de paz', 'Peacebloom'),
+    (2334, 5555, 1, NULL, NULL),
+    (2661, 2840, 6, 'Lingote de cobre', 'Copper Bar');
+INSERT INTO ext_wh_profesion_zona VALUES
+    (171, 1, 75, 12, 'Alianza'), (171, 1, 75, 12, 'Horda'), (171, 1, 75, 12, 'Alianza'),
+    (171, 75, 150, 141, 'Horda'), (171, 150, 225, 777, NULL), (164, 1, 50, 12, 'Horda');
 """
 
 ENTREGA = {
@@ -253,6 +278,14 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual(len(generar_datos.validar("npcs", malos)), 3)
         self.assertEqual(len(generar_datos.validar("classGuides", {"HUNTER": {
             "o": "wowhead", "specs": [{"talents": [{"lvl": 61}]}]}})), 1)
+        self.assertEqual(generar_datos.validar("professionRecipes", {
+            171: [{"id": 1, "min": 1, "y": 25, "g": 40, "r": [[2, 1]]}]}), [])
+        self.assertEqual(len(generar_datos.validar("professionRecipes", {
+            171: [{"id": 1, "min": 30, "y": 25, "g": 40}, {"id": 1, "min": 1, "y": 2, "g": 3},
+                  {"id": 2, "min": 1, "y": 2, "g": 3, "r": [[0, 1]]}]})), 3)
+        self.assertEqual(generar_datos.validar("professionZones", {171: [{"from": 1, "to": 75, "m": 1429}]}), [])
+        self.assertEqual(len(generar_datos.validar("professionZones", {
+            171: [{"from": 1, "to": 75, "m": 0}, {"from": 1, "to": 2, "m": 3, "side": "X"}]})), 2)
 
     def test_guias_de_clase(self):
         conexion = sqlite3.connect(self.db)
@@ -369,6 +402,37 @@ class GenerarTests(unittest.TestCase):
         npc = self.cargar("Npcs.lua")["npcs"][7777]
         self.assertEqual((npc["name"]["en"], npc["pos"][1]["m"], npc["pos"][1]["x"]), ("Bag giver", 1429, 0.4))
         self.assertEqual(npc["side"], "A")
+
+    def test_recetas_y_zonas_de_profesion(self):
+        self.assertEqual(self.generar(), 0)
+        recetas = self.cargar("ProfessionRecipes.lua")["professionRecipes"]
+        alquimia = recetas[171]
+        self.assertEqual([e["id"] for e in alquimia.values()], [2330, 2334, 2331],
+                         "orden por min e id; fuera duplicadas, sin reactivos y con rangos invertidos")
+        pocion = alquimia[2]
+        self.assertEqual((pocion["min"], pocion["y"], pocion["g"], pocion["item"], pocion["learn"]),
+                         (1, 10, 20, 121, 668))
+        self.assertEqual([[r[1], r[2]] for r in pocion["r"].values()], [[2447, 3], [5555, 1]])
+        self.assertEqual((pocion["name"]["es"], pocion["name"]["en"]), ("Enseñada", "Taught"))
+        self.assertIsNone(alquimia[1]["name"], "receta sin nombre")
+        menor = alquimia[3]
+        self.assertEqual((menor["min"], menor["item"], menor["learn"]), (25, 118, None))
+        self.assertEqual([[r[1], r[2]] for r in menor["r"].values()], [[2447, 1], [2449, 2]],
+                         "reactivos sin repetir y ordenados")
+        self.assertEqual([e["id"] for e in recetas[164].values()], [2661])
+
+        reactivos = self.cargar("Reagents.lua")["reagents"]
+        self.assertEqual((reactivos[2447]["name"]["es"], reactivos[2447]["name"]["en"], reactivos[2447]["o"]),
+                         ("Flor de paz", "Peacebloom", "db2"))
+        self.assertEqual(sorted(reactivos), [2447, 2449, 2840], "solo reactivos de recetas publicadas y con nombre")
+
+        zonas = self.cargar("ProfessionZones.lua")["professionZones"]
+        tramos = [(e["from"], e["to"], e["m"], e["side"]) for e in zonas[171].values()]
+        self.assertEqual(tramos, [(1, 75, 1429, None), (75, 150, 1438, "H")],
+                         "tramo de las dos facciones sin bando; zona sin mapa descartada")
+        self.assertEqual([(e["from"], e["m"], e["side"]) for e in zonas[164].values()], [(1, 1429, "H")])
+        huecos = json.loads((self.informe / "huecos.json").read_text(encoding="utf-8"))
+        self.assertIn(("zona_mapa", 777), {(h["tipo"], h["id"]) for h in huecos})
 
     def test_vista_ar_ausente_usa_v(self):
         conexion = sqlite3.connect(self.db)

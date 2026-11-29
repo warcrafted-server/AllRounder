@@ -24,6 +24,9 @@ Data/Generated/Quests.lua
 Data/Generated/ClassSpells.lua
 Data/Generated/ClassGuides.lua
 Data/Generated/ProfessionSpells.lua
+Data/Generated/ProfessionRecipes.lua
+Data/Generated/Reagents.lua
+Data/Generated/ProfessionZones.lua
 Data/Generated/Trainers.lua
 Data/Generated/Vendors.lua
 Data/Generated/Recipes.lua

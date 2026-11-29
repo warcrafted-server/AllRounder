@@ -54,7 +54,7 @@ do local function bloque()
   t[1436] = { min = 11, max = 60, faction = "Alliance", name = { es = "Páramos de Poniente", en = "Westfall" }, o = "deducido" }
   t[1437] = { min = 22, max = 32, name = { es = "Los Humedales", en = "Wetlands" }, o = "deducido" }
   t[1438] = { min = 4, max = 11, faction = "Alliance", name = { es = "Teldrassil", en = "Teldrassil" }, o = "deducido" }
-  t[1439] = { min = 12, max = 21, faction = "Alliance", name = { es = "Costa Oscura", en = "Darkshore" }, o = "deducido" }
+  t[1439] = { min = 11, max = 21, faction = "Alliance", name = { es = "Costa Oscura", en = "Darkshore" }, o = "deducido" }
   t[1440] = { min = 20, max = 41, name = { es = "Vallefresno", en = "Ashenvale" }, o = "deducido" }
   t[1441] = { min = 25, max = 40, name = { es = "Las Mil Agujas", en = "Thousand Needles" }, o = "deducido" }
   t[1442] = { min = 15, max = 27, name = { es = "Sierra Espolón", en = "Stonetalon Mountains" }, o = "deducido" }

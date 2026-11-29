@@ -105,6 +105,37 @@ Clave: token de clase. Cada entrada lleva `o = "wowhead"`, las especializaciones
 
 Clave: `skill_id`. Es una lista de `{ id, skill (habilidad mínima), tier (escalón: 1 Aprendiz… 4 Artesano), name, cost }`, sacada de la entrega (`tipo` `profesion`). El coste, como en las clases.
 
+### `professionRecipes` (`ProfessionRecipes.lua`)
+
+Clave: `profesion_id` (el `skill_id` padre). Es una lista ordenada por `min` e `id` de `{ id, min, y, g, item, learn, r, name }`, sacada de la vista `v_receta` (origen `db2`) y de `v_receta_reactivo`.
+
+| Campo | Contenido | Fuentes |
+|---|---|---|
+| `id` | `spell_id` de la receta | `v_receta.spell_id` |
+| `min` | habilidad requerida | `v_receta.habilidad_requerida` |
+| `y` | habilidad a la que la receta pasa a amarillo (trivial bajo) | `v_receta.habilidad_amarillo` (`TrivialSkillLineRankLow`) |
+| `g` | habilidad a la que pasa a gris (trivial alto) | `v_receta.habilidad_gris` (`TrivialSkillLineRankHigh`) |
+| `item` | objeto que crea, si crea alguno | `v_receta.objeto_id` |
+| `learn` | objeto con el que se aprende, si se aprende con una receta | `v_receta.objeto_receta_id` |
+| `r` | reactivos: lista de `{ item_id, cantidad }` ordenada por objeto | `v_receta_reactivo` |
+| `name` | `{ es, en }` | `v_receta.nombre` y `nombre_en` |
+
+- Solo entran las recetas con al menos un reactivo y con los tres rangos numéricos y en orden (`min <= y <= g`); las demás se descartan, porque la barra de subida no puede pintarse con ellas.
+- Un mismo `spell_id` no se repite dentro de una profesión.
+- Si falta la vista, la tabla no se genera y queda anotado en el informe.
+
+### `reagents` (`Reagents.lua`)
+
+Clave: `item_id` de cada reactivo que usan las recetas de `professionRecipes`. `{ o = "db2", name = { es, en } }`, con el nombre de `v_receta_reactivo` (`objeto` y `objeto_en`). Los reactivos sin nombre no entran.
+
+### `professionZones` (`ProfessionZones.lua`)
+
+Clave: `profesion_id`. Es una lista ordenada por `from` y `m` de `{ from, to, m, side }`: el tramo de habilidad (`habilidad_desde`-`habilidad_hasta`) de las guías de Wowhead con la zona donde se sube.
+
+- `m` es el uiMapID de `area_id`; las zonas sin mapa se descartan y se anotan como hueco `zona_mapa`, igual que en `zones`.
+- `side` es `A` (Alianza) o `H` (Horda) y se omite cuando el tramo vale para ambas facciones o la guía no la indica.
+- Solo se publican hechos (ids y rangos), sin frases de la guía; no hay tramos repetidos.
+
 ### `trainers` (`Trainers.lua`)
 
 Clave: token de clase, `skill_id` de profesión, `PET`, `PORTAL`, `WEAPON` o `RIDING`. El valor es la lista de ids de PNJ, tomada de la entrega (`entrenadores_conocidos.por_titulo`, origen `questie`) según el título del PNJ.

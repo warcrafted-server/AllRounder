@@ -32,7 +32,7 @@ MAX_ARMAS = 4
 # Subclase de arma (Item.SubclassID) -> línea de habilidad que hay que poder aprender para usarla.
 PERICIA_ARMA = {0: 44, 1: 172, 2: 45, 3: 46, 4: 54, 5: 160, 6: 229, 7: 43, 8: 55, 10: 136, 13: 473, 15: 173,
                 16: 176, 18: 226, 19: 228}
-TABLAS_LISTA = ("classSpells", "professionSpells", "trainers", "services")
+TABLAS_LISTA = ("classSpells", "professionSpells", "professionRecipes", "professionZones", "trainers", "services")
 CLASES_GUIDA = ("DRUID", "HUNTER", "MAGE", "PALADIN", "PRIEST", "ROGUE", "SHAMAN", "WARLOCK", "WARRIOR")
 MIN_MUERTES = 5
 NIVELES_REP = {"amistoso": 5, "honrado": 6, "reverenciado": 7, "exaltado": 8}
@@ -252,6 +252,7 @@ class Generador:
         self.objetos_usados = set()
         self.lugares_usados = set()
         self.dadores = set()
+        self.reactivos_usados = set()
         self._pnj = None
 
     def hueco(self, tipo, ident, zona, motivo):
@@ -958,6 +959,79 @@ class Generador:
             lista.sort(key=lambda e: (e["skill"], e["id"]))
         return dict(resultado)
 
+    def profession_recipes(self):
+        """Recetas de fabricación por profesión, con rangos de habilidad y reactivos (DB2)."""
+        reactivos = defaultdict(dict)
+        for fila in self.f.filas("v_receta_reactivo", ["receta_id", "item_id", "cantidad"]):
+            receta, item, cantidad = entero(fila["receta_id"]), entero(fila["item_id"]), entero(fila["cantidad"])
+            if receta and item and cantidad:
+                reactivos[receta].setdefault(item, cantidad)
+        resultado = defaultdict(list)
+        vistos = set()
+        for fila in self.f.filas("v_receta", ["profesion_id", "spell_id", "habilidad_requerida", "habilidad_amarillo",
+                                              "habilidad_gris", "objeto_id", "objeto_receta_id", "nombre", "nombre_en"]):
+            profesion, hechizo = entero(fila["profesion_id"]), entero(fila["spell_id"])
+            minimo, amarillo, gris = (entero(fila[c]) for c in ("habilidad_requerida", "habilidad_amarillo",
+                                                               "habilidad_gris"))
+            # Sin rangos coherentes no hay receta utilizable: el addon los usa para pintar la barra de subida.
+            if (not profesion or not hechizo or (profesion, hechizo) in vistos or not reactivos[hechizo]
+                    or not (minimo and amarillo and gris) or not minimo <= amarillo <= gris):
+                continue
+            vistos.add((profesion, hechizo))
+            entrada = {"id": hechizo, "min": minimo, "y": amarillo, "g": gris}
+            if entero(fila["objeto_id"]):
+                entrada["item"] = entero(fila["objeto_id"])
+            if entero(fila["objeto_receta_id"]):
+                entrada["learn"] = entero(fila["objeto_receta_id"])
+            entrada["r"] = [[item, cantidad] for item, cantidad in sorted(reactivos[hechizo].items())]
+            nombre = nombre_de({"es": fila["nombre"], "en": fila["nombre_en"]})
+            if nombre:
+                entrada["name"] = nombre
+            resultado[profesion].append(entrada)
+            self.reactivos_usados.update(reactivos[hechizo])
+        for lista in resultado.values():
+            lista.sort(key=lambda e: (e["min"], e["id"]))
+        return dict(resultado)
+
+    def reagents(self):
+        """Nombre de cada reactivo de las recetas publicadas; los que no tienen nombre se quedan fuera."""
+        resultado = {}
+        for fila in self.f.filas("v_receta_reactivo", ["item_id", "objeto", "objeto_en"]):
+            item = entero(fila["item_id"])
+            nombre = nombre_de({"es": fila["objeto"], "en": fila["objeto_en"]})
+            if item in self.reactivos_usados and nombre:
+                resultado.setdefault(item, {"o": "db2", "name": nombre})
+        return resultado
+
+    def profession_zones(self):
+        """Zonas de subida por profesión de las guías de Wowhead: solo rangos, ids y bando."""
+        lados = {"Alianza": "A", "Horda": "H"}
+        rangos = defaultdict(lambda: defaultdict(set))
+        for fila in self.f.filas("ext_wh_profesion_zona", ["profesion_id", "habilidad_desde", "habilidad_hasta",
+                                                           "area_id", "faccion"]):
+            profesion = entero(fila["profesion_id"])
+            desde, hasta = entero(fila["habilidad_desde"]), entero(fila["habilidad_hasta"])
+            if not (profesion and desde and hasta):
+                continue
+            mapa = self.mapas().get(entero(fila["area_id"]))
+            if not mapa:
+                if entero(fila["area_id"]):
+                    self.hueco("zona_mapa", entero(fila["area_id"]), entero(fila["area_id"]),
+                               "zona sin mapa de interfaz")
+                continue
+            rangos[profesion][(desde, hasta, mapa)].add(lados.get(fila["faccion"]))
+        resultado = {}
+        for profesion, grupos in rangos.items():
+            lista = []
+            for (desde, hasta, mapa), lados_zona in sorted(grupos.items()):
+                entrada = {"from": desde, "to": hasta, "m": mapa}
+                # Una zona de las dos facciones (o sin facción en la guía) vale para ambas: no lleva bando.
+                if len(lados_zona) == 1 and None not in lados_zona:
+                    entrada["side"] = next(iter(lados_zona))
+                lista.append(entrada)
+            resultado[profesion] = lista
+        return resultado
+
     def trainers(self):
         titulos = (self.e.archivo("instructores").get("entrenadores_conocidos") or {})
         if not publicable(titulos.get("o")):
@@ -1322,6 +1396,9 @@ class Generador:
                 ("classSpells", "ClassSpells.lua", self.class_spells),
                 ("classGuides", "ClassGuides.lua", self.class_guides),
                 ("professionSpells", "ProfessionSpells.lua", self.profession_spells),
+                ("professionRecipes", "ProfessionRecipes.lua", self.profession_recipes),
+                ("reagents", "Reagents.lua", self.reagents),
+                ("professionZones", "ProfessionZones.lua", self.profession_zones),
                 ("trainers", "Trainers.lua", self.trainers),
                 ("vendors", "Vendors.lua", self.vendors),
                 ("recipes", "Recipes.lua", self.recipes),
@@ -1376,6 +1453,30 @@ def validar(nombre, datos):
                     errores.append(f"{donde}: hechizos repetidos")
                 for e in entrada:
                     nivel(e.get("lvl"), donde, 60)
+            if nombre in ("professionRecipes", "professionZones"):
+                ids = []
+                for e in entrada:
+                    if not isinstance(e, dict):
+                        errores.append(f"{donde}: entrada no válida")
+                        continue
+                    if nombre == "professionZones":
+                        if not all(isinstance(e.get(c), int) and e.get(c) >= 1 for c in ("from", "to", "m")):
+                            errores.append(f"{donde}: zona sin rango o sin mapa")
+                        if "side" in e and e["side"] not in ("A", "H"):
+                            errores.append(f"{donde}: bando no válido")
+                        continue
+                    ids.append(e.get("id"))
+                    if not all(isinstance(e.get(c), int) and e.get(c) >= 1 for c in ("id", "min", "y", "g")):
+                        errores.append(f"{donde}: receta sin id o sin rangos")
+                        continue
+                    if not e["min"] <= e["y"] <= e["g"]:
+                        errores.append(f"{donde}: rangos desordenados en la receta {e['id']}")
+                    for reactivo in e.get("r") or []:
+                        if (not isinstance(reactivo, list) or len(reactivo) != 2
+                                or not all(isinstance(v, int) and v >= 1 for v in reactivo)):
+                            errores.append(f"{donde}: reactivo no válido en la receta {e['id']}")
+                if len(ids) != len(set(ids)):
+                    errores.append(f"{donde}: recetas repetidas")
             continue
         if not isinstance(clave, int) or not isinstance(entrada, dict) or not entrada.get("o"):
             errores.append(f"{donde}: clave o entrada no válida")
