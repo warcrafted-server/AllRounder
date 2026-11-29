@@ -57,5 +57,8 @@ Creado y mantenido por **WarCrafted**. Proyecto no afiliado a Blizzard Entertain
 
 ## Capturas (galería de CurseForge)
 
-- `docs/img/ahora.png`: pestaña Ahora con los objetivos de las misiones del registro.
-- `docs/img/clase.png`: pestaña Clase con la guía de la rama.
+- `docs/img/ahora.png`: pestaña Ahora con lo que te falta para tus misiones, quién lo suelta y ruta.
+- `docs/img/profesiones.png`: pestaña Profesiones con la ruta de subida y sus materiales.
+- `docs/img/mazmorras.png`: pestaña Mazmorras con las de tu nivel, sus misiones y jefes.
+- `docs/img/clase-rotacion.png`: pestaña Clase con la rotación para tu nivel.
+- `docs/img/clase-talentos.png`: pestaña Clase con el orden de talentos.
