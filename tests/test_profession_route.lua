@@ -115,6 +115,20 @@ assert(blockedRoute.next[2].spellID == 12 and blockedRoute.next[2].trainer == tr
 assert(blockedRoute.next[2].learn == nil)
 assert(R.Build({ rank = 10, maximum = 300 }, baseDeps(grouped), { target = 13 }).next == nil)
 
+-- Con los datos reales: Peletería a 70 propone recetas de objeto y al menos una con vendedor.
+AR.State.char.faction = "Alliance"
+AR.State.loc = { mapID = 2 }
+AR.State.spells.isKnown = function() return false end
+setProfession(165, 70, 300)
+local realKeys = R.KeyRecipes(165)
+assert(type(realKeys) == "table" and #realKeys >= 1 and #realKeys <= 5, "recetas que te convienen reales")
+local realVendor = false
+for _, key in ipairs(realKeys) do
+    assert(key.learn and key.learn > 0 and key.source and key.source.kind)
+    if key.source.kind == "vendor" then realVendor = true end
+end
+assert(realVendor, "con los datos reales hay al menos una receta con vendedor")
+
 -- Vendedor más cercano y peso 0,5 si el reactivo lo vende alguien.
 AR.Data.professionRecipes[9998] = {
     recipe(9001, 1, 100, 200, 40, { { 700, 3 } }),
@@ -249,3 +263,55 @@ assert(R.Query(165) == nil)
 InCombatLockdown = function() return false end
 mock.now = mock.now + 3
 assert(R.Query(165) ~= nil)
+
+-- Recetas que se aprenden con un objeto: filtros, fuentes, prioridad y orden.
+AR.State.char.faction = "Alliance"
+AR.State.loc = { mapID = 1 }
+AR.Data.npcs[30] = { name = { en = "Dropper A" }, pos = { { m = 1, x = 0.1, y = 0.1 } } }
+AR.Data.npcs[31] = { name = { en = "Dropper B" }, pos = { { m = 1, x = 0.2, y = 0.2 } } }
+AR.Data.npcs[32] = { name = { en = "Neutral vendor" }, pos = { { m = 1, x = 0.3, y = 0.3 } } }
+AR.Data.npcs[50] = { name = { en = "Horde vendor" }, pos = { { m = 1, x = 0.4, y = 0.4 } }, side = "H" }
+AR.Data.vendors[32] = { items = { { i = 9101, p = 1500 }, { i = 9102, p = 700 } } }
+AR.Data.recipes[9101] = { spell = 101, vendor = { 50, 32 } }
+AR.Data.recipes[9102] = { spell = 105, vendor = { 50 }, quest = { 5002 } }
+AR.Data.recipes[9103] = { spell = 102, quest = { 5003, 5004 } }
+AR.Data.recipes[9104] = { spell = 103, drop = { 30, 31, 777 }, dropCount = 8 }
+AR.Data.recipes[9105] = { spell = 104, object = { 123, 456 } }
+AR.Data.recipes[9106] = { spell = 106 }
+AR.Data.quests[5002] = { name = { en = "A quest" } }
+AR.Data.quests[5004] = { name = { en = "Named quest" } }
+AR.Data.professionRecipes[9001] = {
+    { id = 101, min = 10, y = 60, g = 100, learn = 9101, name = { en = "Key Vendor" } },
+    { id = 102, min = 55, y = 70, g = 100, learn = 9103, name = { en = "Key Quest" } },
+    { id = 103, min = 1, y = 60, g = 100, learn = 9104, name = { en = "Key Drop" } },
+    { id = 104, min = 1, y = 60, g = 100, learn = 9105, name = { en = "Key Object" } },
+    { id = 105, min = 1, y = 60, g = 100, learn = 9102, name = { en = "Key Fallback" } },
+    { id = 106, min = 1, y = 60, g = 100, learn = 9106, name = { en = "Key No Source" } },
+    { id = 107, min = 1, y = 60, g = 50, learn = 9101, name = { en = "Key Gray" } },
+    { id = 108, min = 61, y = 70, g = 100, learn = 9101, name = { en = "Key Too Far" } },
+    { id = 109, min = 1, y = 60, g = 100, name = { en = "Key Trainer" } },
+    { id = 110, min = 1, y = 60, g = 100, learn = 9101, name = { en = "Key Known" } },
+}
+AR.State.spells.isKnown = function(id) return id == 110 end
+setProfession(9001, 50, 300)
+local keys = R.KeyRecipes(9001)
+assert(type(keys) == "table" and #keys == 5, "conocida, gris, lejana, sin objeto y sin fuente quedan fuera")
+local order = {}
+for index, key in ipairs(keys) do order[index] = key.spellID end
+assert(table.concat(order, ",") == "101,103,104,105,102", table.concat(order, ","))
+assert(keys[1].name == "Key Vendor" and keys[1].color == "orange" and keys[1].min == 10)
+assert(keys[1].source.kind == "vendor" and keys[1].source.npc == 32 and keys[1].source.price == 1500)
+assert(keys[1].source.location.mapID == 1 and near(keys[1].source.location.x, 0.3))
+assert(keys[2].source.kind == "drop" and keys[2].source.count == 8)
+assert(#keys[2].source.names == 2 and keys[2].source.names[1] == "Dropper A"
+    and keys[2].source.names[2] == "Dropper B", "el PNJ que no existe en npcs no da nombre")
+assert(keys[3].source.kind == "object")
+assert(keys[4].source.kind == "quest" and keys[4].source.quest == 5002
+    and keys[4].source.questName == "A quest", "el vendedor del otro bando deja paso a la misión")
+assert(keys[5].source.kind == "quest" and keys[5].source.quest == 5004
+    and keys[5].source.questName == "Named quest", "la primera misión con nombre")
+assert(keys[5].min == 55 and keys[5].color == nil, "aún no se puede usar")
+assert(R.KeyRecipes(9001) ~= nil, "sin combate se puede consultar")
+InCombatLockdown = function() return true end
+assert(R.KeyRecipes(9001) == nil)
+InCombatLockdown = function() return false end

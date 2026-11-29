@@ -61,9 +61,11 @@ end
 function Providers.Money(copper)
     copper = tonumber(copper) or 0
     local gold, silver, rest = math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100
-    if gold > 0 then return string.format("%do %dp %dc", gold, silver, rest) end
-    if silver > 0 then return string.format("%dp %dc", silver, rest) end
-    return string.format("%dc", rest)
+    local parts = {}
+    if gold > 0 then parts[#parts + 1] = gold .. "o" end
+    if silver > 0 then parts[#parts + 1] = silver .. "p" end
+    if rest > 0 or #parts == 0 then parts[#parts + 1] = rest .. "c" end
+    return table.concat(parts, " ")
 end
 
 -- Hechizos de la clase que el jugador puede aprender ya (o en un nivel concreto) y aún no conoce.

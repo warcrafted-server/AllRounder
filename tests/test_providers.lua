@@ -54,7 +54,7 @@ assert(trainer[1].titleText == string.format(AR.L.NOW_TRAINER, 2))
 assert(trainer[1].location.mapID == 2 and trainer[1].location.npc == 12, "PNJ de su facción en su mapa")
 local reasons = AR.Engine:FormatReasons(trainer[1])
 assert(reasons[1]:find("Fireball, Frost Armor", 1, true))
-assert(reasons[2] == string.format(AR.L.NOW_TRAINER_COST_PART, "1p 0c"))
+assert(reasons[2] == string.format(AR.L.NOW_TRAINER_COST_PART, "1p"))
 assert(trainer[2].level.min == 11 and trainer[2].titleText == string.format(AR.L.NOW_TRAINER_LATER, 11, 1))
 known[2], known[3] = true, true
 assert(#P.Trainer(state, data) == 1, "ya aprendido: solo queda lo de nivel 11")
@@ -79,7 +79,7 @@ local turnins = P.TurnIns(state, data)
 assert(#turnins == 1 and turnins[1].titleText == "Log title" and turnins[1].location.npc == 20)
 assert(AR.Engine:FormatReasons(turnins[1])[1] == string.format(AR.L.NOW_TURNIN, "Giver"))
 
-assert(P.Money(12345) == "1o 23p 45c" and P.Money(5) == "5c")
+assert(P.Money(12345) == "1o 23p 45c" and P.Money(5) == "5c" and P.Money(20000) == "2o" and P.Money(0) == "0c")
 
 -- Recompensas.
 local rewards = P.RewardQuests(state, data)

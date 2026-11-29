@@ -1,5 +1,9 @@
 # English
 
+## 0.21.0 (2026-11-29)
+
+The Professions tab now suggests recipes worth getting: recipes learned from an item that still give skill points, where to buy or find them, and a route to the vendor.
+
 ## 0.20.1 (2026-11-29)
 
 Fishing now recommends zones based on what has been observed in the game: where fish no longer get away and which zones open up next.
@@ -137,6 +141,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.21.0 (2026-11-29)
+
+La pestaña Profesiones recomienda recetas que te convienen: recetas que se aprenden con un objeto y aún dan puntos, dónde comprarlas o conseguirlas y ruta al vendedor.
 
 ## 0.20.1 (2026-11-29)
 

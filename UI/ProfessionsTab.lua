@@ -6,6 +6,7 @@ local ICONS = {
     trainer = "Interface\\Icons\\INV_Misc_Book_09",
     cap = "Interface\\Icons\\INV_Misc_Book_09",
     zones = "Interface\\Icons\\INV_Misc_Map_01",
+    recipes = "Interface\\Icons\\INV_Scroll_03",
     empty = "Interface\\Icons\\INV_Misc_Bag_10",
 }
 local SIDES = { Alliance = "A", Horde = "H" }
@@ -284,6 +285,73 @@ local function zoneRow(profession, prefix)
     }
 end
 
+local function keySub(source)
+    if type(source) ~= "table" then return nil end
+    if source.kind == "vendor" then
+        local npc = source.npc and AR.Data.npcs and AR.Data.npcs[source.npc]
+        local npcName = name(npc)
+        if not npcName then return nil end
+        if source.price then
+            return string.format(AR.L.PROF_KEY_VENDOR, npcName, AR.Engine.Providers.Money(source.price))
+        end
+        return string.format(AR.L.PROF_KEY_VENDOR_ONLY, npcName)
+    end
+    if source.kind == "quest" then
+        return source.questName and string.format(AR.L.PROF_KEY_QUEST, source.questName) or nil
+    end
+    if source.kind == "drop" then
+        local names = source.names or {}
+        if #names == 0 then return nil end
+        local text = table.concat(names, ", ")
+        if (source.count or 0) > #names then
+            text = text .. string.format(AR.L.PROF_KEY_MORE, source.count - #names)
+        end
+        return string.format(AR.L.PROF_KEY_DROP, text)
+    end
+    if source.kind == "object" then
+        return AR.L.PROF_KEY_OBJECT
+    end
+    return nil
+end
+
+local function keyShort(source)
+    if type(source) ~= "table" then return nil end
+    if source.kind == "vendor" then
+        local npc = source.npc and AR.Data.npcs and AR.Data.npcs[source.npc]
+        local npcName = name(npc)
+        return npcName and string.format(AR.L.PROF_KEY_SHORT_VENDOR, npcName) or nil
+    end
+    if source.kind == "quest" then return AR.L.PROF_KEY_SHORT_QUEST end
+    if source.kind == "drop" then return AR.L.PROF_KEY_SHORT_DROP end
+    if source.kind == "object" then return AR.L.PROF_KEY_SHORT_OBJECT end
+    return nil
+end
+
+local function keyRow(profession, prefix)
+    local skillLine = profession.skillLine
+    if GATHERING[skillLine] then return nil end
+    local recipes = AR.ProfessionRoute.KeyRecipes(skillLine)
+    if type(recipes) ~= "table" or #recipes == 0 then return nil end
+    local title = AR.L.PROF_KEY_TITLE
+    local first = recipes[1]
+    local subtitle = (first.name or tostring(first.spellID)) .. (keyShort(first.source) or "")
+    local steps, routeLocation, routeTitle = {}, nil, nil
+    for _, recipe in ipairs(recipes) do
+        steps[#steps + 1] = {
+            text = string.format(AR.L.PROF_NEXT_RECIPE, recipe.name or tostring(recipe.spellID), recipe.min or 0),
+            sub = keySub(recipe.source),
+        }
+        if not routeLocation and type(recipe.source) == "table" and recipe.source.kind == "vendor"
+                and recipe.source.location then
+            routeLocation = recipe.source.location
+            routeTitle = recipe.name or title
+        end
+    end
+    local detail = { title = title, subtitle = subtitle, blocks = { { label = AR.L.PROF_KEY_LIST, steps = steps } }, buttons = {} }
+    addRoute(detail, routeLocation, routeTitle)
+    return { key = prefix .. ":recipes", title = title, subtitle = subtitle, icon = ICONS.recipes, detail = detail }
+end
+
 local function buildRows(profession, prefix)
     local rows = {}
     local route = routeRow(profession, prefix)
@@ -291,6 +359,8 @@ local function buildRows(profession, prefix)
     local trainer = AR.ProfessionRoute.NewTrainerSpells(profession.skillLine)
     local trainerEntry = trainerRow(trainer, prefix)
     if trainerEntry then rows[#rows + 1] = trainerEntry end
+    local keyRecipes = keyRow(profession, prefix)
+    if keyRecipes then rows[#rows + 1] = keyRecipes end
     local cap = capRow(profession, trainer, prefix)
     if cap then rows[#rows + 1] = cap end
     local zones = zoneRow(profession, prefix)

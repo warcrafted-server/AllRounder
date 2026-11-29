@@ -660,6 +660,117 @@ function ProfessionRoute.NewTrainerSpells(skillLine)
     }
 end
 
+local MAX_KEY_RECIPES = 5
+
+local function vendorPrice(npcID, itemID)
+    local vendor = AR.Data.vendors and AR.Data.vendors[npcID]
+    for _, entry in ipairs(type(vendor) == "table" and vendor.items or {}) do
+        if tonumber(entry.i) == itemID then
+            return tonumber(entry.p)
+        end
+    end
+    return nil
+end
+
+-- Mejor fuente de una receta de objeto, por orden: vendedor alcanzable, misión, botín y mundo.
+local function keySource(learn)
+    local info = AR.Data.recipes and AR.Data.recipes[learn]
+    if type(info) ~= "table" then
+        return nil
+    end
+    local location = AR.Engine.Providers.NpcLocation(AR.Data, info.vendor, AR.State)
+    if location then
+        return {
+            kind = "vendor",
+            npc = location.npc,
+            price = vendorPrice(location.npc, learn),
+            location = location,
+        }
+    end
+    for _, questID in ipairs(info.quest or {}) do
+        local quest = AR.Data.quests and AR.Data.quests[questID]
+        local questName = quest and AR.Data:Name(quest)
+        if questName then
+            return { kind = "quest", quest = questID, questName = questName }
+        end
+    end
+    local names = {}
+    for _, npcID in ipairs(info.drop or {}) do
+        local npc = AR.Data.npcs and AR.Data.npcs[npcID]
+        local npcName = npc and AR.Data:Name(npc)
+        if npcName and #names < 2 then
+            names[#names + 1] = npcName
+        end
+    end
+    if #names > 0 then
+        return { kind = "drop", names = names, count = tonumber(info.dropCount) or #(info.drop or {}) }
+    end
+    if type(info.object) == "table" and #info.object > 0 then
+        return { kind = "object" }
+    end
+    return nil
+end
+
+-- Recetas de objeto que aún no conoces, que dan puntos o están a punto, y dónde conseguirlas.
+function ProfessionRoute.KeyRecipes(skillLine)
+    if inCombat() then
+        return nil
+    end
+    local profession = professionOf(skillLine)
+    if not profession then
+        return nil
+    end
+    local rank = math.max(0, math.floor(tonumber(profession.rank) or 0))
+    local isKnown = AR.State.spells and AR.State.spells.isKnown
+    local result = {}
+    for _, recipe in ipairs(AR.Data.professionRecipes and AR.Data.professionRecipes[skillLine] or {}) do
+        local spellID = tonumber(recipe.id)
+        local learn = tonumber(recipe.learn)
+        local minimo = tonumber(recipe.min)
+        local gris = tonumber(recipe.g)
+        if spellID and learn and minimo and gris and minimo <= rank + 10 and rank < gris
+                and type(isKnown) == "function" and isKnown(spellID) == false then
+            local source = keySource(learn)
+            if source then
+                result[#result + 1] = {
+                    spellID = spellID,
+                    name = AR.Data:Name(recipe) or rawName(recipe.name),
+                    min = minimo,
+                    learn = learn,
+                    color = ProfessionRoute.Color(rank, recipe),
+                    source = source,
+                }
+            end
+        end
+    end
+    table.sort(result, function(a, b)
+        local usableA, usableB = a.min <= rank, b.min <= rank
+        if usableA ~= usableB then
+            return usableA
+        end
+        local vendorA, vendorB = a.source.kind == "vendor", b.source.kind == "vendor"
+        if vendorA ~= vendorB then
+            return vendorA
+        end
+        local chanceA, chanceB = CHANCES[a.color] or 0, CHANCES[b.color] or 0
+        if chanceA ~= chanceB then
+            return chanceA > chanceB
+        end
+        if a.min ~= b.min then
+            -- Entre las que ya puedes usar, las más avanzadas; entre las próximas, las más cercanas.
+            if usableA then
+                return a.min > b.min
+            end
+            return a.min < b.min
+        end
+        return a.spellID < b.spellID
+    end)
+    while #result > MAX_KEY_RECIPES do
+        result[#result] = nil
+    end
+    return result
+end
+
 -- En el tope del rango actual hay que aprender el siguiente en el instructor.
 function ProfessionRoute.AtCap(profession)
     if type(profession) == "number" then

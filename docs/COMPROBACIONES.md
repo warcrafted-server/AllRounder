@@ -1,5 +1,11 @@
 # Comprobaciones manuales en juego
 
+## 0.21.0
+
+Pendiente de comprobar.
+
+- [ ] En Peletería y Cocina, «Recetas que te convienen» propone recetas útiles a tu habilidad con su vendedor y precio, y la ruta lleva al vendedor.
+
 ## 0.20.1
 
 Pendiente de comprobar.

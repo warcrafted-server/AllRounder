@@ -47,9 +47,10 @@ AR.State.professions = {
     { name = "Cocina", skillLine = 185, rank = 1, maximum = 300 },
 }
 
-local routes, trainers, caps = {}, {}, {}
+local routes, trainers, caps, keys = {}, {}, {}, {}
 AR.ProfessionRoute.Query = function(skillLine) return routes[skillLine] end
 AR.ProfessionRoute.NewTrainerSpells = function(skillLine) return trainers[skillLine] end
+AR.ProfessionRoute.KeyRecipes = function(skillLine) return keys[skillLine] end
 AR.ProfessionRoute.AtCap = function(profession)
     return type(profession) == "table" and caps[profession.skillLine] == true
 end
@@ -175,6 +176,41 @@ trainers[165].cost, trainers[165].partial = 500, false
 AR.UI.Main.modules.professions:Refresh()
 rows = rowsOf(list.model.sections)
 assert(rows["prof:165:trainer"].subtitle == string.format(AR.L.PROF_COST, AR.Engine.Providers.Money(500)))
+
+-- Recetas que te convienen: después del instructor, con cada fuente y ruta al vendedor.
+keys[165] = {
+    { spellID = 1, name = "Receta de vendedor", min = 105, color = "orange",
+        source = { kind = "vendor", npc = 42, price = 2500, location = { mapID = 3, x = 0.5, y = 0.6 } } },
+    { spellID = 2, name = "Receta de misión", min = 106, color = "yellow",
+        source = { kind = "quest", quest = 5001, questName = "Una misión" } },
+    { spellID = 3, name = "Receta de botín", min = 107,
+        source = { kind = "drop", names = { "Bicho A", "Bicho B" }, count = 5 } },
+    { spellID = 4, name = "Receta del mundo", min = 108, source = { kind = "object" } },
+}
+keys[393] = keys[165]
+AR.UI.Main.modules.professions:Refresh()
+rows = rowsOf(list.model.sections)
+local sectionRows = list.model.sections[1].rows
+assert(sectionRows[1].key == "prof:165:route" and sectionRows[2].key == "prof:165:trainer"
+    and sectionRows[3].key == "prof:165:recipes", "justo después del instructor")
+local keyRow = rows["prof:165:recipes"]
+assert(keyRow and keyRow.title == AR.L.PROF_KEY_TITLE)
+assert(keyRow.subtitle == "Receta de vendedor" .. string.format(AR.L.PROF_KEY_SHORT_VENDOR, "Vendor"))
+local keyBlock = keyRow.detail.blocks[1]
+assert(keyBlock.label == AR.L.PROF_KEY_LIST and #keyBlock.steps == 4)
+assert(keyBlock.steps[1].text == string.format(AR.L.PROF_NEXT_RECIPE, "Receta de vendedor", 105))
+assert(keyBlock.steps[1].sub == string.format(AR.L.PROF_KEY_VENDOR, "Vendor", AR.Engine.Providers.Money(2500)))
+assert(keyBlock.steps[2].sub == string.format(AR.L.PROF_KEY_QUEST, "Una misión"))
+assert(keyBlock.steps[3].sub == string.format(AR.L.PROF_KEY_DROP,
+    "Bicho A, Bicho B" .. string.format(AR.L.PROF_KEY_MORE, 3)))
+assert(keyBlock.steps[4].sub == AR.L.PROF_KEY_OBJECT)
+assert(#keyRow.detail.buttons == 1 and keyRow.detail.buttons[1].text == AR.L.PROF_ROUTE_BUTTON)
+mark = nil
+keyRow.detail.buttons[1].onClick()
+assert(mark and mark.destination.mapID == 3 and mark.destination.x == 0.5
+    and mark.destination.y == 0.6 and mark.destination.title == "Receta de vendedor")
+assert(rows["prof:393:recipes"] == nil, "desollar no tiene recetas que te convienen")
+keys[165], keys[393] = nil, nil
 
 -- Tope: aviso con ruta al instructor y sin fila de ruta.
 caps[165] = true

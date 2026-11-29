@@ -967,6 +967,11 @@ class Generador:
             receta, item, cantidad = entero(fila["receta_id"]), entero(fila["item_id"]), entero(fila["cantidad"])
             if receta and item and cantidad:
                 reactivos[receta].setdefault(item, cantidad)
+        # Las recetas que se aprenden con un objeto piden su habilidad en el objeto, no en la receta.
+        habilidad_objeto = {}
+        for fila in self.f.filas("ItemSparse", ["ID", "RequiredSkillRank"]):
+            if entero(fila["RequiredSkillRank"]):
+                habilidad_objeto[entero(fila["ID"])] = entero(fila["RequiredSkillRank"])
         resultado = defaultdict(list)
         vistos = set()
         for fila in self.f.filas("v_receta", ["profesion_id", "spell_id", "habilidad_requerida", "habilidad_amarillo",
@@ -974,6 +979,8 @@ class Generador:
             profesion, hechizo = entero(fila["profesion_id"]), entero(fila["spell_id"])
             minimo, amarillo, gris = (entero(fila[c]) for c in ("habilidad_requerida", "habilidad_amarillo",
                                                                "habilidad_gris"))
+            if minimo and entero(fila["objeto_receta_id"]):
+                minimo = max(minimo, habilidad_objeto.get(entero(fila["objeto_receta_id"]), 0))
             # Sin rangos coherentes no hay receta utilizable: el addon los usa para pintar la barra de subida.
             if (not profesion or not hechizo or (profesion, hechizo) in vistos or not reactivos[hechizo]
                     or not (minimo and amarillo and gris) or not minimo <= amarillo <= gris):

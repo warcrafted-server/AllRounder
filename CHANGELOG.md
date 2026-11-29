@@ -4,6 +4,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.21.0] - 2026-11-29
+
+### Añadido
+- Profesiones: recetas que te convienen, con dónde comprarlas o conseguirlas y ruta al vendedor.
+
+### Corregido
+- Las recetas que se aprenden con un objeto muestran la habilidad que piden de verdad.
+- Los precios ya no muestran partes a cero (por ejemplo, «15p» en vez de «15p 0c»).
+
 ## [0.20.1] - 2026-11-29
 
 ### Cambiado

@@ -112,7 +112,7 @@ Clave: `profesion_id` (el `skill_id` padre). Es una lista ordenada por `min` e `
 | Campo | Contenido | Fuentes |
 |---|---|---|
 | `id` | `spell_id` de la receta | `v_receta.spell_id` |
-| `min` | habilidad requerida | `v_receta.habilidad_requerida` |
+| `min` | habilidad requerida | `v_receta.habilidad_requerida`; si se aprende con un objeto, la mayor entre esa y `ItemSparse.RequiredSkillRank` del objeto |
 | `y` | habilidad a la que la receta pasa a amarillo (trivial bajo) | `v_receta.habilidad_amarillo` (`TrivialSkillLineRankLow`) |
 | `g` | habilidad a la que pasa a gris (trivial alto) | `v_receta.habilidad_gris` (`TrivialSkillLineRankHigh`) |
 | `item` | objeto que crea, si crea alguno | `v_receta.objeto_id` |
