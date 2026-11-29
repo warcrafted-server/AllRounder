@@ -62,3 +62,4 @@ Creado y mantenido por **WarCrafted**. Proyecto no afiliado a Blizzard Entertain
 - `docs/img/mazmorras.png`: pestaña Mazmorras con las de tu nivel, sus misiones y jefes.
 - `docs/img/clase-rotacion.png`: pestaña Clase con la rotación para tu nivel.
 - `docs/img/clase-talentos.png`: pestaña Clase con el orden de talentos.
+- `docs/img/ajustes.png`: ajustes con el marcador de amenaza y lo que se muestra en pantalla.
