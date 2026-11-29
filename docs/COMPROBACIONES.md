@@ -171,7 +171,7 @@ Comprobado en parte el 2026-11-28 (druida de nivel 12).
 
 - [x] Carga sin errores.
 - [x] Ahora: con todo aprendido y la cadena de Forma de oso hecha, solo salen en «Más adelante» los hechizos del nivel 14 y «Nuevas lecciones» (Mathrengyl Garroso). Sin ruta hasta tener el nivel, como debe ser.
-- [ ] Ahora: «Instructor: N hechizos nuevos» al subir de nivel y desaparece tras aprenderlos.
+- [x] Ahora: «Instructor: N hechizos nuevos» al subir de nivel y desaparece tras aprenderlos.
 - [ ] Ahora: «Ruta» de una misión de clase disponible marca al PNJ.
 - [ ] Ahora: una misión completada del registro aparece como «Completada: entrégala a…».
 
@@ -180,15 +180,15 @@ Comprobado en parte el 2026-11-28 (druida de nivel 12).
 Comprobado en parte el 2026-11-28.
 
 - [x] Ahora: «Te faltan N × objeto» para las misiones del registro con objetos por recoger.
-- [ ] Ahora: misiones con recompensa azul cercanas a tu nivel, con su dador.
+- [x] Ahora: misiones con recompensa azul cercanas a tu nivel, con su dador.
 
 ## 0.10.0
 
 Comprobado en parte el 2026-11-28 (druida): carga sin errores y salen los objetivos de objeto y de «encontrar». «Mecanismos eléctricos» (1579) no tiene fuente en QuestieDB; se completará con lo que vea el colector.
 
-- [ ] Ahora: cada objetivo pendiente (objetos, bichos que matar, objetos que usar) con «Lo sueltan…», «Lo vende…» u «Objetivo…»; «Ruta» lleva al sitio más cercano y el objetivo desaparece al cumplirlo.
-- [ ] Ahora: «Beneficios de campamento disponibles» fuera de una ciudad sin el buff de campamento, y aviso cuando le quedan menos de 5 minutos.
-- [ ] Carga sin errores ni tirón con las dos tablas nuevas.
+- [x] Ahora: cada objetivo pendiente (objetos, bichos que matar, objetos que usar) con «Lo sueltan…», «Lo vende…» u «Objetivo…»; «Ruta» lleva al sitio más cercano y el objetivo desaparece al cumplirlo.
+- [x] Ahora: «Beneficios de campamento disponibles» fuera de una ciudad sin el buff de campamento, y aviso cuando le quedan menos de 5 minutos.
+- [x] Carga sin errores ni tirón con las dos tablas nuevas.
 
 ## 0.10.1
 
@@ -198,8 +198,8 @@ Comprobado el 2026-11-28 con el cazador: la pestaña Ahora funciona en general (
 
 Visto en el juego el 2026-11-28: «se ve bien». Sin confirmar punto por punto.
 
-- [ ] Fuera de una ciudad, encima del marco del personaje: iconos de comida, campamento y los buffos de tu clase que no llevas (druida: Marca de lo salvaje y Espinas). Desaparecen al ponértelos y vuelven con cuenta atrás cuando les quedan menos de 2 minutos.
-- [ ] En ciudad o en una posada el aviso se oculta.
-- [ ] Se puede arrastrar; tras `/reload` sigue donde lo dejaste; «Recolocar» lo devuelve encima del personaje.
-- [ ] Número de huecos libres sobre la mochila (rojo a 0) y, en una bolsa especial, sobre su botón. Al pasar el ratón por una bolsa, el tooltip dice tu dinero.
-- [ ] Ajustes → En pantalla: desactivar cada uno lo quita al momento.
+- [x] Fuera de una ciudad, encima del marco del personaje: iconos de comida, campamento y los buffos de tu clase que no llevas (druida: Marca de lo salvaje y Espinas). Desaparecen al ponértelos y vuelven con cuenta atrás cuando les quedan menos de 2 minutos.
+- [x] En ciudad o en una posada el aviso se oculta.
+- [x] Se puede arrastrar; tras `/reload` sigue donde lo dejaste; «Recolocar» lo devuelve encima del personaje.
+- [x] Número de huecos libres sobre la mochila (rojo a 0) y, en una bolsa especial, sobre su botón. Al pasar el ratón por una bolsa, el tooltip dice tu dinero.
+- [x] Ajustes → En pantalla: desactivar cada uno lo quita al momento.
