@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.20.0
+
+Pendiente de comprobar.
+
+- [ ] En Peletería, la ruta de subida muestra pasos y materiales con lo que tienes; el objetivo alterna +5, +10 y Tope, y la ruta lleva al vendedor del primer material que falte.
+- [ ] Las recetas nuevas del instructor aparecen con su coste y su ruta al instructor.
+- [ ] Con la profesión en el tope aparece el aviso correspondiente y no la ruta de subida.
+- [ ] «Donde subir» aparece en Desollar y en Pesca, con las zonas del bando y del rango de habilidad.
+- [ ] Sin errores en el registro ni acciones bloqueadas.
+
 ## 0.19.0
 
 Pendiente de comprobar.

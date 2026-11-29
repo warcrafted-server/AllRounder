@@ -622,8 +622,13 @@ function ProfessionRoute.NewTrainerSpells(skillLine)
     local rank = tonumber(profession.rank) or 0
     local isKnown = AR.State.spells and AR.State.spells.isKnown
     local spells, cost, partial = {}, 0, false
+    -- Solo recetas: los rangos y la propia profesión no están en professionRecipes, y su habilidad es la real.
+    local minimum = {}
+    for _, recipe in ipairs(AR.Data.professionRecipes and AR.Data.professionRecipes[skillLine] or {}) do
+        minimum[recipe.id] = tonumber(recipe.min)
+    end
     for _, spell in ipairs(AR.Data.professionSpells and AR.Data.professionSpells[skillLine] or {}) do
-        local skill = tonumber(spell.skill)
+        local skill = minimum[spell.id]
         if spell.id and skill and skill <= rank and type(isKnown) == "function" and isKnown(spell.id) == false then
             local price = tonumber(spell.cost)
             if price then

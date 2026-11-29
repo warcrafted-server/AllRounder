@@ -1,5 +1,9 @@
 # English
 
+## 0.20.0 (2026-11-29)
+
+Added the Professions tab: leveling route with the minimum materials and where to buy them, new trainer recipes, cap warning and gathering zones. Added recipe, reagent and profession zone data.
+
 ## 0.19.0 (2026-11-28)
 
 Added a large threat percentage above the target portrait. Choose bars, number or both in the settings.
@@ -129,6 +133,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.20.0 (2026-11-29)
+
+Añadida la pestaña Profesiones: ruta de subida con el mínimo de materiales y dónde comprarlos, recetas nuevas del instructor, aviso de tope y zonas de recolección. Añadidos los datos de recetas, reactivos y zonas de profesión.
 
 ## 0.19.0 (2026-11-28)
 

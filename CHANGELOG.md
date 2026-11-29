@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.20.0] - 2026-11-29
+
+### Añadido
+- Pestaña Profesiones: ruta de subida con el mínimo de materiales y dónde comprarlos, recetas nuevas del instructor, aviso de tope y zonas de recolección.
+- Datos de recetas, reactivos y zonas de profesión.
+
 ## [0.19.0] - 2026-11-28
 
 ### Añadido

@@ -205,6 +205,11 @@ AR.Data.professionSpells[9997] = {
     { id = 4, skill = 1, name = { en = "Known" }, cost = 10 },
     { id = 5, skill = 1, name = { en = "Unknown" } },
     { id = 6, skill = 1, name = { en = "No Cost" } },
+    { id = 7, skill = 1, tier = 2, name = { en = "Journeyman" }, cost = 1000 },
+}
+AR.Data.professionRecipes[9997] = {
+    { id = 1, min = 1, y = 10, g = 20 }, { id = 2, min = 25, y = 40, g = 60 }, { id = 3, min = 60, y = 70, g = 80 },
+    { id = 4, min = 1, y = 10, g = 20 }, { id = 5, min = 1, y = 10, g = 20 }, { id = 6, min = 1, y = 10, g = 20 },
 }
 AR.Data.trainers[9997] = { 20, 21 }
 AR.Data.npcs[20] = { name = { en = "Near trainer" }, pos = { { m = 2, x = 0.3, y = 0.3 } } }
@@ -218,6 +223,7 @@ end
 setProfession(9997, 50, 300)
 local trainer = R.NewTrainerSpells(9997)
 assert(trainer and trainer.count == 3, trainer and trainer.count)
+for _, spell in ipairs(trainer.spells) do assert(spell.spellID ~= 7, "los rangos no son recetas") end
 assert(trainer.cost == 600 and trainer.partial == true, "a 6 le falta el coste")
 assert(trainer.spells[1].spellID == 1 and trainer.spells[1].name == "New One")
 assert(trainer.spells[2].spellID == 6 and trainer.spells[3].spellID == 2)
