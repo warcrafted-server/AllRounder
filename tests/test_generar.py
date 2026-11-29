@@ -470,6 +470,33 @@ class GenerarTests(unittest.TestCase):
         self.assertIn("ar_v_npc_pos", (self.informe / "informe-datos.md").read_text(encoding="utf-8"))
         self.assertEqual(self.cargar("Npcs.lua")["npcs"][100]["pos"][1]["m"], 1429)
 
+    def test_misiones_de_mazmorra_y_jefes(self):
+        self.assertEqual(self.generar(), 0)
+        mazmorra = self.cargar("Dungeons.lua")["dungeons"][389]
+        self.assertIsNone(mazmorra["quests"], "sin ext_quests no se pone la lista de misiones")
+        self.assertIn("Sin `ext_quests` o `AreaTable`",
+                      (self.informe / "informe-datos.md").read_text(encoding="utf-8"))
+
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("""
+        CREATE TABLE ext_quests (quest_id INTEGER, zone_or_sort INTEGER, quest_level INTEGER);
+        CREATE TABLE AreaTable (ID INTEGER, ContinentID INTEGER);
+        INSERT INTO AreaTable VALUES (100, 389), (101, 389), (102, 200), (103, NULL);
+        INSERT INTO ext_quests VALUES (30, 101, 12), (10, 100, 12), (20, 100, 5), (999, 100, 3),
+            (300, 102, 7), (301, 103, 1);
+        INSERT INTO obs_wdc_npc VALUES (120, 'Jefe de la sima');
+        """)
+        conexion.commit()
+        conexion.close()
+
+        self.assertEqual(self.generar(), 0)
+        mazmorra = self.cargar("Dungeons.lua")["dungeons"][389]
+        self.assertEqual(list(mazmorra["quests"].values()), [20, 10, 30],
+                         "por nivel y después id; fuera las que no están en quests")
+        self.assertEqual(list(mazmorra["bosses"].values()), [120])
+        self.assertEqual(self.cargar("Npcs.lua")["npcs"][120]["name"]["es"], "Jefe de la sima",
+                         "los jefes de mazmorra entran en npcs")
+
     def test_sin_entrega(self):
         self.entrega = Path(self.tmp.name) / "no-existe"
         self.assertEqual(self.generar(), 0)

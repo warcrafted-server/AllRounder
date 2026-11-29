@@ -250,6 +250,7 @@ class Generador:
         self._mapas = None
         self._clases = None
         self.npcs_usados = set()
+        self.quests_publicadas = set()
         self.objetos_usados = set()
         self.lugares_usados = set()
         self.dadores = set()
@@ -382,6 +383,7 @@ class Generador:
                 entrada["weapons"] = armas[quest]
             entrada["o"] = origen_de(fuentes[quest])
             resultado[quest] = entrada
+        self.quests_publicadas = set(resultado)
         return resultado
 
     def _recompensas_importantes(self, datos, fuentes):
@@ -1140,7 +1142,28 @@ class Generador:
 
     # -- mazmorras y botín
 
+    def _quests_de_mazmorra(self):
+        """{map_id: [quest...]} de ext_quests cruzado con AreaTable; None si faltan esas tablas."""
+        if (not {"quest_id", "zone_or_sort", "quest_level"} <= self.f.columnas("ext_quests")
+                or not {"ID", "ContinentID"} <= self.f.columnas("AreaTable")):
+            self.f._nota("Sin `ext_quests` o `AreaTable`: las mazmorras no llevan su lista de misiones.")
+            return None
+        continente = {}
+        for fila in self.f.filas("AreaTable", ["ID", "ContinentID"]):
+            area, mapa = entero(fila["ID"]), entero(fila["ContinentID"])
+            if area and mapa:
+                continente[area] = mapa
+        misiones = defaultdict(list)
+        for fila in self.f.filas("ext_quests", ["quest_id", "zone_or_sort", "quest_level"]):
+            quest = entero(fila["quest_id"])
+            mapa = continente.get(entero(fila["zone_or_sort"]))
+            # Solo las misiones que ya están publicadas: las demás no tienen nombre ni dador.
+            if quest and mapa and quest in self.quests_publicadas:
+                misiones[mapa].append((entero(fila["quest_level"]) or 0, quest))
+        return {mapa: [quest for _, quest in sorted(lista)] for mapa, lista in misiones.items()}
+
     def dungeons(self):
+        por_mapa = self._quests_de_mazmorra()
         resultado = {}
         for d in self.e.datos("mazmorras"):
             mapa = entero(d.get("map_id"))
@@ -1161,6 +1184,10 @@ class Generador:
             if punto:
                 entrada["entry"] = punto
             entrada["bosses"] = [n for n in (entero(x) for x in d.get("jefes") or []) if n]
+            # Los jefes también van a npcs, para que tengan nombre.
+            self.npcs_usados.update(entrada["bosses"])
+            if por_mapa and por_mapa.get(mapa):
+                entrada["quests"] = por_mapa[mapa]
             resultado[mapa] = entrada
         return resultado
 

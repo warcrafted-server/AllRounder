@@ -74,7 +74,7 @@ Clave: `questID`. Entran las misiones con título, clase, dador o entrega public
 
 ### `npcs` (`Npcs.lua`) y `objects` (`Objects.lua`)
 
-Clave: id. Solo entran los PNJ que cita otra tabla (misiones, instructores, vendedores, servicios) y los objetos de mundo que dan o reciben misiones.
+Clave: id. Solo entran los PNJ que cita otra tabla (misiones, instructores, vendedores, servicios y jefes de mazmorra) y los objetos de mundo que dan o reciben misiones.
 
 | Campo | Contenido | Fuentes, en orden |
 |---|---|---|
@@ -160,9 +160,13 @@ Clave: `item_id` de la receta. `{ spell, name, vendor, quest, drop, object, cont
 
 ### `dungeons` (`Dungeons.lua`)
 
-Clave: `map_id` de la instancia. `{ name, kind = "dungeon"|"raid", min (nivel para entrar), range = { min, max }, entry = { m, x, y }, bosses = { npc… } }`.
+Clave: `map_id` de la instancia. `{ name, kind = "dungeon"|"raid", min (nivel para entrar), range = { min, max }, entry = { m, x, y }, bosses = { npc… }, quests = { questID… } }`.
 
 `range` sale del nivel de los jefes (`questie`) o, si falta, del de LFGDungeons (`db2`).
+
+`quests` son las misiones de la mazmorra, ordenadas por nivel de misión y después id: `ext_quests` (`quest_id`, `zone_or_sort`, `quest_level`) cruzado con DB2 `AreaTable`, donde una misión es de la mazmorra `map_id` si `AreaTable.ID = ext_quests.zone_or_sort` y `AreaTable.ContinentID = map_id`. Solo entran las que ya están en `quests`. Si falta `ext_quests` o `AreaTable`, el campo no se pone y queda anotado en el informe.
+
+Los `bosses` también entran en `npcs`, para que tengan nombre.
 
 ### `bossLoot` (`BossLoot.lua`)
 
