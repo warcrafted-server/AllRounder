@@ -1,5 +1,14 @@
 # Comprobaciones manuales en juego
 
+## 0.23.0
+
+Pendiente de comprobar.
+
+- [ ] Mazmorras muestra las de tu nivel con sus misiones y el estado correcto de cada una.
+- [ ] La ruta lleva a la entrada.
+- [ ] Los jefes muestran su botín.
+- [ ] Sin errores.
+
 ## 0.22.0
 
 Pendiente de comprobar.

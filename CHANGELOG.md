@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.23.0] - 2026-11-29
+
+### Añadido
+- Pestaña Mazmorras: las de tu nivel y las siguientes, con ruta a la entrada, sus misiones (hechas, en curso, disponibles o qué te falta) y los jefes con su mejor botín.
+
+### Cambiado
+- Los datos incluyen las misiones de cada mazmorra y el nombre de sus jefes.
+
 ## [0.22.0] - 2026-11-29
 
 ### Añadido

@@ -1,5 +1,9 @@
 # English
 
+## 0.23.0 (2026-11-29)
+
+Added the Dungeons tab: the dungeons for your level and the next ones, with a route to the entrance, their quests (completed, in progress, available or what you are missing) and the bosses with their best loot.
+
 ## 0.22.0 (2026-11-29)
 
 The Now tab adds the library books: how many you have collected, the nearest safe book for your level with a route, the next reward and the turn-in at the librarian.
@@ -145,6 +149,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.23.0 (2026-11-29)
+
+Añadida la pestaña Mazmorras: las de tu nivel y las siguientes, con ruta a la entrada, sus misiones (hechas, en curso, disponibles o qué te falta) y los jefes con su mejor botín.
 
 ## 0.22.0 (2026-11-29)
 
