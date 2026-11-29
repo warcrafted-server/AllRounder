@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.22.0] - 2026-11-29
+
+### Añadido
+- Ahora: libros de la biblioteca, con el libro más cercano y seguro para tu nivel, el próximo premio y la entrega al bibliotecario.
+
 ## [0.21.0] - 2026-11-29
 
 ### Añadido

@@ -15,6 +15,8 @@ AR.Engine.Weights = {
         bagquest = 78,
         weaponquest = 72,
         dungeon = 55,
+        library = 55,
+        librarian = 88,
     },
     CONF = {
         CJ = 1.0,

@@ -1,5 +1,9 @@
 # English
 
+## 0.22.0 (2026-11-29)
+
+The Now tab adds the library books: how many you have collected, the nearest safe book for your level with a route, the next reward and the turn-in at the librarian.
+
 ## 0.21.0 (2026-11-29)
 
 The Professions tab now suggests recipes worth getting: recipes learned from an item that still give skill points, where to buy or find them, and a route to the vendor.
@@ -141,6 +145,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.22.0 (2026-11-29)
+
+La pestaña Ahora añade los libros de la biblioteca: cuántos llevas reunidos, el libro seguro más cercano para tu nivel con ruta, el próximo premio y la entrega al bibliotecario.
 
 ## 0.21.0 (2026-11-29)
 

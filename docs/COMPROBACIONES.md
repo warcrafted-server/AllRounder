@@ -1,5 +1,13 @@
 # Comprobaciones manuales en juego
 
+## 0.22.0
+
+Pendiente de comprobar.
+
+- [ ] Libros de la biblioteca con el contador correcto y el libro seguro más cercano con ruta.
+- [ ] Al llevar libros, la entrega con ruta al bibliotecario.
+- [ ] Sin errores.
+
 ## 0.21.0
 
 Pendiente de comprobar.
