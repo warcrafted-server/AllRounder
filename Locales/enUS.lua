@@ -95,4 +95,7 @@ AR.L._enUS = {
     PROF_COST = "Cost: %s", PROF_COST_AT_LEAST = "Cost: at least %s", PROF_COST_UNKNOWN = "Cost unknown",
     PROF_CAP = "You have reached the cap (%d)", PROF_CAP_SUBTITLE = "Learn the next rank from the trainer",
     PROF_ZONES = "Where to level", PROF_ZONE_LEVEL = "level %d-%d", PROF_NOTHING = "No recommendations yet",
+    PROF_FISH_TITLE = "Where to fish", PROF_FISH_FEWER = "Fewer fish get away here", PROF_FISH_SAFE = "Fish won't get away here",
+    PROF_FISH_FROM = "From %d skill",
+    PROF_FISH_HARDER = "You also level in harder zones, but many fish will get away.",
 }

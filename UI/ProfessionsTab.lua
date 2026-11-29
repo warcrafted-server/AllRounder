@@ -11,6 +11,9 @@ local ICONS = {
 local SIDES = { Alliance = "A", Horde = "H" }
 -- Herboristería, desuello y pesca solo traen recetas sueltas de campamento: no tienen ruta de fabricación.
 local GATHERING = { [182] = true, [393] = true, [356] = true }
+local FISHING = 356
+local FISH_SUBTITLE = 3
+local FISH_NEXT = 4
 local COLOR_KEYS = { orange = "PROF_COLOR_ORANGE", yellow = "PROF_COLOR_YELLOW", green = "PROF_COLOR_GREEN" }
 local TARGET_NEXT = { [5] = 10, [10] = "max" }
 local TARGET_LABELS = { [5] = "PROF_TARGET_5", [10] = "PROF_TARGET_10", max = "PROF_TARGET_MAX" }
@@ -165,7 +168,92 @@ local function capRow(profession, trainer, prefix)
     return { key = prefix .. ":cap", title = title, subtitle = AR.L.PROF_CAP_SUBTITLE, icon = ICONS.cap, detail = detail }
 end
 
+-- Distancia del rango de niveles de la zona al nivel del personaje: 0 si está dentro.
+local function levelDistance(zone, level)
+    local minimum, maximum = tonumber(zone.min), tonumber(zone.max)
+    if not (level and minimum and maximum) then return math.huge end
+    if level < minimum then return minimum - level end
+    if level > maximum then return level - maximum end
+    return 0
+end
+
+-- Pesca: zonas donde ya no se escapan peces y desde qué habilidad se abren las siguientes.
+local function fishingZoneRow(profession, prefix)
+    local fishing = AR.Data.fishingZones
+    if type(fishing) ~= "table" or next(fishing) == nil then return nil end
+    local rank = tonumber(profession.rank) or 0
+    local faction = AR.State.char and AR.State.char.faction or nil
+    local level = tonumber(AR.State.char and AR.State.char.level)
+    local calm, later = {}, {}
+    local bestMin, nextSafe
+    for mapID, entry in pairs(fishing) do
+        local zone = AR.Data.zones and AR.Data.zones[mapID]
+        local minimum, safe = tonumber(entry.min), tonumber(entry.safe)
+        if type(zone) == "table" and not zone.dungeon and minimum and safe
+                and (not zone.faction or zone.faction == faction) then
+            local data = { mapID = mapID, min = minimum, safe = safe, distance = levelDistance(zone, level) }
+            -- Las zonas de mínimo 1 son las más fáciles aunque aún no lleguen a la habilidad segura.
+            if minimum <= rank and (safe <= rank or minimum <= 1) then
+                calm[#calm + 1] = data
+                if not bestMin or minimum > bestMin then bestMin = minimum end
+            else
+                later[#later + 1] = data
+                if not nextSafe or safe < nextSafe then nextSafe = safe end
+            end
+        end
+    end
+    if #calm == 0 then return nil end
+    local closest = function(a, b)
+        if a.distance ~= b.distance then return a.distance < b.distance end
+        return a.mapID < b.mapID
+    end
+    local function stepsOf(list, limit)
+        local steps = {}
+        for index, data in ipairs(list) do
+            if limit and index > limit then break end
+            local zone = AR.Data.zones[data.mapID]
+            local minimum, maximum = tonumber(zone.min), tonumber(zone.max)
+            steps[#steps + 1] = {
+                text = name(zone) or tostring(data.mapID),
+                sub = minimum and maximum and string.format(AR.L.PROF_ZONE_LEVEL, minimum, maximum) or nil,
+            }
+        end
+        return steps
+    end
+    local names, tranquil = {}, {}
+    for _, data in ipairs(calm) do
+        if data.min == bestMin then tranquil[#tranquil + 1] = data end
+    end
+    table.sort(tranquil, closest)
+    for index, data in ipairs(tranquil) do
+        if index > FISH_SUBTITLE then break end
+        names[#names + 1] = name(AR.Data.zones[data.mapID]) or tostring(data.mapID)
+    end
+    local allSafe = true
+    for _, data in ipairs(tranquil) do if data.safe > rank then allSafe = false end end
+    local blocks = { { label = allSafe and AR.L.PROF_FISH_SAFE or AR.L.PROF_FISH_FEWER, steps = stepsOf(tranquil) } }
+    if nextSafe then
+        local following = {}
+        for _, data in ipairs(later) do
+            if data.safe == nextSafe then following[#following + 1] = data end
+        end
+        table.sort(following, closest)
+        blocks[#blocks + 1] = { label = string.format(AR.L.PROF_FISH_FROM, nextSafe),
+                                steps = stepsOf(following, FISH_NEXT) }
+    end
+    blocks[#blocks + 1] = { text = AR.L.PROF_FISH_HARDER }
+    local subtitle = table.concat(names, ", ")
+    return {
+        key = prefix .. ":zones", title = AR.L.PROF_FISH_TITLE, subtitle = subtitle, icon = ICONS.zones,
+        detail = { title = AR.L.PROF_FISH_TITLE, subtitle = subtitle, blocks = blocks },
+    }
+end
+
 local function zoneRow(profession, prefix)
+    if profession.skillLine == FISHING then
+        local fishing = fishingZoneRow(profession, prefix)
+        if fishing then return fishing end
+    end
     local zones = AR.Data.professionZones and AR.Data.professionZones[profession.skillLine]
     if type(zones) ~= "table" then return nil end
     local rank = tonumber(profession.rank) or 0

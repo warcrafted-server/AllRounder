@@ -45,6 +45,8 @@ CREATE TABLE v_receta (profesion_id INTEGER, spell_id INTEGER, habilidad_requeri
 CREATE TABLE v_receta_reactivo (receta_id INTEGER, item_id INTEGER, cantidad INTEGER, objeto TEXT, objeto_en TEXT);
 CREATE TABLE ext_wh_profesion_zona (profesion_id INTEGER, habilidad_desde INTEGER, habilidad_hasta INTEGER,
     area_id INTEGER, faccion TEXT);
+CREATE TABLE v_pesca_zona (ui_map_id INTEGER, habilidad_minima_para_pescar INTEGER);
+CREATE TABLE ff_pesca_zona (ui_map_id INTEGER, margen_sin_escape INTEGER);
 """
 
 DATOS = """
@@ -99,6 +101,8 @@ INSERT INTO v_receta_reactivo VALUES
 INSERT INTO ext_wh_profesion_zona VALUES
     (171, 1, 75, 12, 'Alianza'), (171, 1, 75, 12, 'Horda'), (171, 1, 75, 12, 'Alianza'),
     (171, 75, 150, 141, 'Horda'), (171, 150, 225, 777, NULL), (164, 1, 50, 12, 'Horda');
+INSERT INTO v_pesca_zona VALUES (1429, 55), (1438, 1), (1440, NULL);
+INSERT INTO ff_pesca_zona VALUES (1429, 80);
 """
 
 ENTREGA = {
@@ -286,6 +290,12 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual(generar_datos.validar("professionZones", {171: [{"from": 1, "to": 75, "m": 1429}]}), [])
         self.assertEqual(len(generar_datos.validar("professionZones", {
             171: [{"from": 1, "to": 75, "m": 0}, {"from": 1, "to": 2, "m": 3, "side": "X"}]})), 2)
+        self.assertEqual(generar_datos.validar("fishingZones", {
+            1429: {"o": "juego", "min": 1, "safe": 96}}), [])
+        self.assertEqual(len(generar_datos.validar("fishingZones", {
+            1429: {"o": "juego", "min": 0, "safe": 96},
+            1438: {"o": "juego", "min": 55, "safe": 55},
+            1440: {"o": "juego", "min": 55, "safe": 150}})), 2)
 
     def test_guias_de_clase(self):
         conexion = sqlite3.connect(self.db)
@@ -433,6 +443,23 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual([(e["from"], e["m"], e["side"]) for e in zonas[164].values()], [(1, 1429, "H")])
         huecos = json.loads((self.informe / "huecos.json").read_text(encoding="utf-8"))
         self.assertIn(("zona_mapa", 777), {(h["tipo"], h["id"]) for h in huecos})
+
+    def test_zonas_de_pesca(self):
+        self.assertEqual(self.generar(), 0)
+        pesca = self.cargar("FishingZones.lua")["fishingZones"]
+        self.assertEqual((pesca[1429]["min"], pesca[1429]["safe"], pesca[1429]["o"]), (55, 135, "juego"),
+                         "margen propio de la zona")
+        self.assertEqual((pesca[1438]["min"], pesca[1438]["safe"]), (1, 96), "sin margen propio se usa 95")
+        self.assertIsNone(pesca[1440], "una zona sin habilidad mínima no entra")
+
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("DROP TABLE v_pesca_zona;")
+        conexion.commit()
+        conexion.close()
+        (self.salida / "FishingZones.lua").unlink()
+        self.assertEqual(self.generar(), 0)
+        self.assertFalse((self.salida / "FishingZones.lua").exists(), "sin la vista no se genera la tabla")
+        self.assertIn("v_pesca_zona", (self.informe / "informe-datos.md").read_text(encoding="utf-8"))
 
     def test_vista_ar_ausente_usa_v(self):
         conexion = sqlite3.connect(self.db)

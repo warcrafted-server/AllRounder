@@ -1,5 +1,9 @@
 # English
 
+## 0.20.1 (2026-11-29)
+
+Fishing now recommends zones based on what has been observed in the game: where fish no longer get away and which zones open up next.
+
 ## 0.20.0 (2026-11-29)
 
 Added the Professions tab: leveling route with the minimum materials and where to buy them, new trainer recipes, cap warning and gathering zones. Added recipe, reagent and profession zone data.
@@ -133,6 +137,10 @@ Fixed the Class tab so rotations show only known spells, talent guidance matches
 - Initial addon skeleton with slash commands, persistent logging, diagnostics, and development and release tools.
 
 # Español
+
+## 0.20.1 (2026-11-29)
+
+La Pesca recomienda zonas según lo observado en el juego: dónde ya no se escapan los peces y qué zonas se abren después.
 
 ## 0.20.0 (2026-11-29)
 

@@ -1,5 +1,11 @@
 # Comprobaciones manuales en juego
 
+## 0.20.1
+
+Pendiente de comprobar.
+
+- [ ] Con Pesca 89, «Dónde pescar» propone zonas tranquilas cercanas a tu nivel y dice desde cuándo se abren las siguientes.
+
 ## 0.20.0
 
 Pendiente de comprobar.

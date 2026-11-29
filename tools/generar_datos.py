@@ -27,6 +27,7 @@ BLOQUE = 500
 MAX_POS = 5
 FACCIONES = {"Alianza": "Alliance", "Horda": "Horde"}
 MAX_FUENTES = 5
+MARGEN_PESCA = 95
 MIN_HUECOS_BOLSA = 8
 MAX_ARMAS = 4
 # Subclase de arma (Item.SubclassID) -> línea de habilidad que hay que poder aprender para usarla.
@@ -1032,6 +1033,21 @@ class Generador:
             resultado[profesion] = lista
         return resultado
 
+    def fishing_zones(self):
+        """Habilidad mínima de pesca por mapa y desde cuándo no se escapan los peces (lo observado)."""
+        margenes = {}
+        for fila in self.f.filas("ff_pesca_zona", ["ui_map_id", "margen_sin_escape"]):
+            mapa, margen = entero(fila["ui_map_id"]), entero(fila["margen_sin_escape"])
+            if mapa and margen:
+                margenes[mapa] = margen
+        resultado = {}
+        for fila in self.f.filas("v_pesca_zona", ["ui_map_id", "habilidad_minima_para_pescar"]):
+            mapa, minimo = entero(fila["ui_map_id"]), entero(fila["habilidad_minima_para_pescar"])
+            if mapa and minimo:
+                resultado.setdefault(mapa, {"o": "juego", "min": minimo,
+                                            "safe": minimo + margenes.get(mapa, MARGEN_PESCA)})
+        return resultado
+
     def trainers(self):
         titulos = (self.e.archivo("instructores").get("entrenadores_conocidos") or {})
         if not publicable(titulos.get("o")):
@@ -1399,6 +1415,7 @@ class Generador:
                 ("professionRecipes", "ProfessionRecipes.lua", self.profession_recipes),
                 ("reagents", "Reagents.lua", self.reagents),
                 ("professionZones", "ProfessionZones.lua", self.profession_zones),
+                ("fishingZones", "FishingZones.lua", self.fishing_zones),
                 ("trainers", "Trainers.lua", self.trainers),
                 ("vendors", "Vendors.lua", self.vendors),
                 ("recipes", "Recipes.lua", self.recipes),
@@ -1483,6 +1500,13 @@ def validar(nombre, datos):
             continue
         if entrada["o"] not in FUENTES_PUBLICABLES:
             errores.append(f"{donde}: origen no publicable {entrada['o']!r}")
+        if nombre == "fishingZones":
+            if not all(isinstance(entrada.get(c), int) and not isinstance(entrada.get(c), bool)
+                       and entrada[c] >= 1 for c in ("min", "safe")):
+                errores.append(f"{donde}: habilidad mínima o segura no válida")
+            elif entrada["safe"] <= entrada["min"]:
+                errores.append(f"{donde}: la habilidad segura debe superar la mínima")
+            continue
         nivel(entrada.get("lvl"), donde)
         nivel(entrada.get("req"), donde, 60)
         for punto in entrada.get("pos", []) if isinstance(entrada.get("pos"), list) else (

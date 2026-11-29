@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.20.1] - 2026-11-29
+
+### Cambiado
+- La Pesca recomienda zonas según lo observado en el juego: dónde ya no se escapan los peces y qué zonas se abren después.
+
 ## [0.20.0] - 2026-11-29
 
 ### Añadido

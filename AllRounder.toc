@@ -3,7 +3,7 @@
 ## Notes: Tools for progressing in WoW Forever.
 ## Notes-esES: Herramientas para progresar en WoW Forever.
 ## Author: WarCrafted
-## Version: 0.20.0
+## Version: 0.20.1
 ## X-Curse-Project-ID: 1833875
 ## X-Website: https://github.com/warcrafted-server/AllRounder
 ## SavedVariables: AllRounderDB
@@ -28,6 +28,7 @@ Data/Generated/ProfessionSpells.lua
 Data/Generated/ProfessionRecipes.lua
 Data/Generated/Reagents.lua
 Data/Generated/ProfessionZones.lua
+Data/Generated/FishingZones.lua
 Data/Generated/Trainers.lua
 Data/Generated/Vendors.lua
 Data/Generated/Recipes.lua

@@ -191,6 +191,7 @@ assert(mark and mark.destination.mapID == 2)
 caps[165] = false
 
 -- Donde subir: filtra por rango y bando, y no lleva botón de ruta.
+AR.Data.fishingZones = {}
 AR.UI.Main.modules.professions:Refresh()
 rows = rowsOf(list.model.sections)
 local zones = rows["prof:393:zones"]
@@ -209,6 +210,47 @@ AR.State.professions[2].rank = 130
 AR.UI.Main.modules.professions:Refresh()
 rows = rowsOf(list.model.sections)
 assert(rows["prof:393:zones"].subtitle == "Map B")
+
+-- Pesca: tranquilas por cercanía a tu nivel y las siguientes desde su habilidad.
+AR.State.professions[3].rank = 89
+AR.State.char.level = 12
+AR.Data.zones[9101] = { name = { es = "Zona Alianza Lejos", en = "Alliance Far" }, min = 1, max = 10, faction = "Alliance" }
+AR.Data.zones[9102] = { name = { es = "Zona Alianza Cerca", en = "Alliance Near" }, min = 5, max = 15, faction = "Alliance" }
+AR.Data.zones[9103] = { name = { es = "Zona Horda Lejos", en = "Horde Far" }, min = 1, max = 10, faction = "Horde" }
+AR.Data.zones[9104] = { name = { es = "Zona Común", en = "Shared" }, min = 1, max = 10 }
+AR.Data.zones[9105] = { name = { es = "Zona Dura Alianza", en = "Alliance Hard" }, min = 55, max = 60, faction = "Alliance" }
+AR.Data.zones[9106] = { name = { es = "Zona Dura Horda", en = "Horde Hard" }, min = 55, max = 60, faction = "Horde" }
+AR.Data.zones[9107] = { name = { es = "Mazmorra", en = "Dungeon" }, min = 1, max = 10, dungeon = true }
+AR.Data.fishingZones = {
+    [9101] = { o = "juego", min = 1, safe = 96 },
+    [9102] = { o = "juego", min = 1, safe = 96 },
+    [9103] = { o = "juego", min = 1, safe = 96 },
+    [9104] = { o = "juego", min = 1, safe = 96 },
+    [9105] = { o = "juego", min = 55, safe = 150 },
+    [9106] = { o = "juego", min = 55, safe = 150 },
+    [9107] = { o = "juego", min = 1, safe = 96 },
+}
+AR.UI.Main.modules.professions:Refresh()
+rows = rowsOf(list.model.sections)
+local fishing = rows["prof:356:zones"]
+assert(fishing.title == AR.L.PROF_FISH_TITLE)
+assert(fishing.subtitle == "Alliance Near, Alliance Far, Shared",
+    "solo las tranquilas de tu facción, por cercanía a tu nivel")
+local safeBlock, fromBlock = fishing.detail.blocks[1], fishing.detail.blocks[2]
+assert(safeBlock.label == AR.L.PROF_FISH_FEWER and #safeBlock.steps == 3, "a 89 aún no se llega a la habilidad segura")
+assert(safeBlock.steps[1].text == "Alliance Near"
+    and safeBlock.steps[1].sub == string.format(AR.L.PROF_ZONE_LEVEL, 5, 15))
+assert(fromBlock.label == string.format(AR.L.PROF_FISH_FROM, 150))
+assert(#fromBlock.steps == 1 and fromBlock.steps[1].text == "Alliance Hard")
+assert(fishing.detail.blocks[3].text == AR.L.PROF_FISH_HARDER and fishing.detail.blocks[3].label == nil)
+assert(fishing.detail.buttons == nil, "sin botón de ruta")
+
+-- Sin datos de pesca vuelve a las zonas de la guía de la profesión.
+AR.State.professions[3].rank = 200
+AR.Data.fishingZones = {}
+AR.UI.Main.modules.professions:Refresh()
+rows = rowsOf(list.model.sections)
+assert(rows["prof:356:zones"].title == AR.L.PROF_ZONES and rows["prof:356:zones"].subtitle == "Map E")
 
 -- Profesión sin nada que recomendar: una fila tenue.
 local cooking = rows["prof:185:empty"]

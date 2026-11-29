@@ -95,4 +95,7 @@ AR.L._esES = {
     PROF_COST = "Coste: %s", PROF_COST_AT_LEAST = "Coste: al menos %s", PROF_COST_UNKNOWN = "Coste desconocido",
     PROF_CAP = "Has llegado al tope (%d)", PROF_CAP_SUBTITLE = "Aprende el rango siguiente con el instructor",
     PROF_ZONES = "Dónde subir", PROF_ZONE_LEVEL = "nivel %d-%d", PROF_NOTHING = "Sin recomendaciones por ahora",
+    PROF_FISH_TITLE = "Dónde pescar", PROF_FISH_SAFE = "Aquí no se te escapan los peces", PROF_FISH_FEWER = "Aquí se te escapan menos peces",
+    PROF_FISH_FROM = "Desde %d de habilidad",
+    PROF_FISH_HARDER = "En zonas más difíciles también subes, pero muchos peces se escaparán.",
 }

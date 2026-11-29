@@ -136,6 +136,14 @@ Clave: `profesion_id`. Es una lista ordenada por `from` y `m` de `{ from, to, m,
 - `side` es `A` (Alianza) o `H` (Horda) y se omite cuando el tramo vale para ambas facciones o la guía no la indica.
 - Solo se publican hechos (ids y rangos), sin frases de la guía; no hay tramos repetidos.
 
+### `fishingZones` (`FishingZones.lua`)
+
+Clave: `uiMapID`. `{ o = "juego", min, safe }`: la habilidad mínima para pescar en la zona y la habilidad desde la que los peces ya no se escapan.
+
+- `min` es `v_pesca_zona.habilidad_minima_para_pescar` (lo observado manda sobre la tabla de Classic); solo entran las zonas con un mínimo numérico.
+- `safe` es `min` más el margen de `ff_pesca_zona.margen_sin_escape` para ese mapa, o 95 si no lo tiene.
+- Si falta la vista, la tabla no se genera y queda anotado en el informe.
+
 ### `trainers` (`Trainers.lua`)
 
 Clave: token de clase, `skill_id` de profesión, `PET`, `PORTAL`, `WEAPON` o `RIDING`. El valor es la lista de ids de PNJ, tomada de la entrega (`entrenadores_conocidos.por_titulo`, origen `questie`) según el título del PNJ.
