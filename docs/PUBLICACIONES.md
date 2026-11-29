@@ -32,3 +32,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.17.1 | 8ba5c60 | Clase: Próximos niveles distingue hechizos y talentos | no | no |
 | 0.18.0 | 02e1e87 | Marcador de amenaza | no | no |
 | 0.19.0 | 8a54523 | Amenaza: número, barras o ambos | no | no |
+| 0.20.0 | 55d853a | Pestaña Profesiones | no | no |
