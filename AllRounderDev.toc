@@ -53,6 +53,7 @@ Engine/Weights.lua
 Engine/Engine.lua
 Engine/Providers.lua
 Engine/Milestones.lua
+Engine/ProfessionRoute.lua
 UI/Waypoint.lua
 UI/Travel.lua
 UI/Theme.lua
