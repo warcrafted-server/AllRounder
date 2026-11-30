@@ -11,7 +11,7 @@ El generador nunca hace commit. Este documento fija qué se genera; un cambio de
 
 - **Fuentes publicables** (constante `FUENTES_PUBLICABLES`, en orden de prioridad): `db2`, `juego`, `questie`, `wowhead` (solo hechos) y `deducido`.
   - `questie` entra porque AllRounder es GPL-3.0-or-later desde la 0.6.0, igual que Questie.
-  - **Nunca** se usa `forever` (tablas `man_*`), porque no tiene procedencia documentada.
+  - **Nunca** se usa `forever` (tablas `man_*`), porque no tiene procedencia documentada. La única excepción es `v_entrenador_hechizo`, cuyas filas traen `origen = 'forever'` y de la que solo se lee la habilidad que pide el instructor de profesión (ver `professionRecipes` y `professionSpells`).
   - Las tablas `ext_*` de wowdata son la exportación de QuestieDB (`fuentes.json`, fuente `questie_ext`) y cuentan como `questie`. Excepciones: `ext_wh_*` es Wowhead (solo hechos) y `ext_icy_*` (Icy Veins) no se usa. Las vistas con `origen = 'externa'` siguen fuera.
 - **Lo observado manda.** Cada campo se toma primero de lo observado en el juego (tablas `obs_*` de wowdata) y la entrega solo rellena lo que falta. Las listas (dadores, posiciones) no se mezclan: si hay una lista observada, se usa solo esa.
 - **Alcance de Questie.** Las misiones, PNJ y posiciones de Questie llegan solo por la entrega, que ya va limitada a lo que usa el addon. En las vistas de wowdata (`v_mision_npc`, `ar_v_npc_pos`) solo se leen las filas con origen `juego` o `wowhead`.
@@ -103,7 +103,7 @@ Clave: token de clase. Cada entrada lleva `o = "wowhead"`, las especializaciones
 
 ### `professionSpells` (`ProfessionSpells.lua`)
 
-Clave: `skill_id`. Es una lista de `{ id, skill (habilidad mínima), tier (escalón: 1 Aprendiz… 4 Artesano), name, cost }`, sacada de la entrega (`tipo` `profesion`). El coste, como en las clases.
+Clave: `skill_id`. Es una lista de `{ id, skill (habilidad mínima), tier (escalón: 1 Aprendiz… 4 Artesano), name, cost }`, sacada de la entrega (`tipo` `profesion`). El coste, como en las clases. La habilidad mínima sale de la entrega, salvo que se conozca la que pide el instructor: `obs_instructor_servicio.habilidad_req` (lo observado manda) o, si falta, el menor `v_entrenador_hechizo.habilidad_req > 0` con `tipo = 'profession'` (origen `forever`); en ese caso se publica la mayor de las dos. Si `v_entrenador_hechizo` tiene datos, las recetas (no los escalones) que ningún instructor enseña se quedan fuera: la entrega mete algunas de botín, misión o temporada.
 
 ### `professionRecipes` (`ProfessionRecipes.lua`)
 
@@ -112,7 +112,7 @@ Clave: `profesion_id` (el `skill_id` padre). Es una lista ordenada por `min` e `
 | Campo | Contenido | Fuentes |
 |---|---|---|
 | `id` | `spell_id` de la receta | `v_receta.spell_id` |
-| `min` | habilidad requerida | `v_receta.habilidad_requerida`; si se aprende con un objeto, la mayor entre esa y `ItemSparse.RequiredSkillRank` del objeto |
+| `min` | habilidad requerida | `v_receta.habilidad_requerida`; si se aprende con un objeto, la mayor entre esa y `ItemSparse.RequiredSkillRank` del objeto; si no, la mayor entre esa y la que pide el instructor (ver abajo) |
 | `y` | habilidad a la que la receta pasa a amarillo (trivial bajo) | `v_receta.habilidad_amarillo` (`TrivialSkillLineRankLow`) |
 | `g` | habilidad a la que pasa a gris (trivial alto) | `v_receta.habilidad_gris` (`TrivialSkillLineRankHigh`) |
 | `item` | objeto que crea, si crea alguno | `v_receta.objeto_id` |
@@ -121,6 +121,7 @@ Clave: `profesion_id` (el `skill_id` padre). Es una lista ordenada por `min` e `
 | `name` | `{ es, en }` | `v_receta.nombre` y `nombre_en` |
 
 - Solo entran las recetas con al menos un reactivo y con los tres rangos numéricos y en orden (`min <= y <= g`); las demás se descartan, porque la barra de subida no puede pintarse con ellas.
+- Las recetas que no se aprenden con un objeto toman la habilidad que pide el instructor cuando se conoce: `obs_instructor_servicio.habilidad_req` (lo observado manda) o, si falta, el menor `v_entrenador_hechizo.habilidad_req > 0` con `tipo = 'profession'` (origen `forever`). Se publica la mayor entre esa y la de la receta; si al subir supera `y`, `y` sube con ella, y si supera `g`, la receta conserva su `min` original y se cuenta en el informe.
 - Un mismo `spell_id` no se repite dentro de una profesión.
 - Si falta la vista, la tabla no se genera y queda anotado en el informe.
 

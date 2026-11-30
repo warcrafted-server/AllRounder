@@ -256,6 +256,7 @@ class Generador:
         self.dadores = set()
         self.reactivos_usados = set()
         self._pnj = None
+        self._habilidades = None
 
     def hueco(self, tipo, ident, zona, motivo):
         clave = (tipo, ident)
@@ -665,6 +666,25 @@ class Generador:
                 por_id.setdefault(entero(fila["spell_id"]), entero(fila["coste"]))
         return por_id, por_nombre
 
+    def habilidades_instructor(self):
+        """Habilidad que pide el instructor por spell_id: lo observado manda y, si no, la vista de entrenadores."""
+        if self._habilidades is None:
+            observado = {}
+            for fila in self.f.filas("obs_instructor_servicio", ["spell_id", "habilidad_req"]):
+                hechizo, habilidad = entero(fila["spell_id"]), entero(fila["habilidad_req"])
+                if hechizo and habilidad:
+                    observado[hechizo] = max(observado.get(hechizo, 0), habilidad)
+            vista = {}
+            for fila in self.f.filas("v_entrenador_hechizo", ["tipo", "spell_id", "habilidad_req"]):
+                hechizo, habilidad = entero(fila["spell_id"]), entero(fila["habilidad_req"])
+                if fila["tipo"] == "profession" and hechizo and habilidad:
+                    vista[hechizo] = min(vista.get(hechizo, habilidad), habilidad)
+            self._habilidades = {**vista, **observado}
+            if not self._habilidades:
+                self.f._nota("Sin `obs_instructor_servicio` ni `v_entrenador_hechizo` con habilidad: "
+                             "las recetas de instructor conservan la habilidad de la receta.")
+        return self._habilidades
+
     def _hechizos_db2(self):
         """Hechizos de instructor por clase desde las DB2, como hacía Lorewake.
 
@@ -941,6 +961,10 @@ class Generador:
 
     def profession_spells(self):
         por_id, _ = self._costes_observados()
+        habilidades = self.habilidades_instructor()
+        # La entrega mete como de instructor recetas que ningún instructor enseña (botín, misiones, temporada).
+        enseñadas = {entero(f["spell_id"]) for f in self.f.filas("v_entrenador_hechizo", ["tipo", "spell_id"])
+                     if f["tipo"] == "profession"}
         resultado = defaultdict(list)
         vistos = set()
         for h in self.e.datos("instructores"):
@@ -949,8 +973,11 @@ class Generador:
                 continue
             if (h.get("adquisicion_db2") or 0) != 0 and not h.get("escalon"):
                 continue
+            if enseñadas and not h.get("escalon") and hechizo not in enseñadas:
+                continue
             vistos.add((habilidad, hechizo))
-            entrada = {"id": hechizo, "skill": entero(h.get("habilidad_min")) or 1}
+            entrada = {"id": hechizo,
+                       "skill": max(entero(h.get("habilidad_min")) or 1, habilidades.get(hechizo, 0))}
             if entero(h.get("escalon")):
                 entrada["tier"] = entero(h["escalon"])
             if nombre_de(h.get("nombre")):
@@ -976,6 +1003,8 @@ class Generador:
                 habilidad_objeto[entero(fila["ID"])] = entero(fila["RequiredSkillRank"])
         resultado = defaultdict(list)
         vistos = set()
+        habilidades = self.habilidades_instructor()
+        desbordadas = 0
         for fila in self.f.filas("v_receta", ["profesion_id", "spell_id", "habilidad_requerida", "habilidad_amarillo",
                                               "habilidad_gris", "objeto_id", "objeto_receta_id", "nombre", "nombre_en"]):
             profesion, hechizo = entero(fila["profesion_id"]), entero(fila["spell_id"])
@@ -983,6 +1012,16 @@ class Generador:
                                                                "habilidad_gris"))
             if minimo and entero(fila["objeto_receta_id"]):
                 minimo = max(minimo, habilidad_objeto.get(entero(fila["objeto_receta_id"]), 0))
+            # La habilidad del instructor manda sobre la de DB2, que sale 1 para sus recetas; y no puede
+            # quedar fuera del tramo amarillo-gris o la barra de subida se pintaría mal.
+            if minimo and not entero(fila["objeto_receta_id"]) and hechizo in habilidades and amarillo and gris:
+                pedida = habilidades[hechizo]
+                if pedida > gris:
+                    desbordadas += 1
+                elif pedida > minimo:
+                    minimo = pedida
+                    if minimo > amarillo:
+                        amarillo = minimo
             # Sin rangos coherentes no hay receta utilizable: el addon los usa para pintar la barra de subida.
             if (not profesion or not hechizo or (profesion, hechizo) in vistos or not reactivos[hechizo]
                     or not (minimo and amarillo and gris) or not minimo <= amarillo <= gris):
@@ -999,6 +1038,9 @@ class Generador:
                 entrada["name"] = nombre
             resultado[profesion].append(entrada)
             self.reactivos_usados.update(reactivos[hechizo])
+        if desbordadas:
+            self.f._nota(f"Recetas de instructor que conservan su habilidad porque la del instructor supera "
+                         f"la de la gris: {desbordadas}.")
         for lista in resultado.values():
             lista.sort(key=lambda e: (e["min"], e["id"]))
         return dict(resultado)

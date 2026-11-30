@@ -28,8 +28,9 @@ CREATE TABLE obs_wdc_quest_recompensa (quest_id INTEGER, tipo TEXT, item_id INTE
 CREATE TABLE questie_xp (quest_id INTEGER, xp INTEGER);
 CREATE TABLE obs_wdc_npc (npc_id INTEGER, nombre TEXT);
 CREATE TABLE ar_v_npc_pos (npc_id INTEGER, zona_id INTEGER, x REAL, y REAL, origen TEXT);
-CREATE TABLE v_entrenador_hechizo (tipo TEXT, clase_id INTEGER, spell_id INTEGER, hechizo TEXT, hechizo_en TEXT,
-    rango TEXT, coste INTEGER, nivel_req INTEGER, origen TEXT);
+CREATE TABLE v_entrenador_hechizo (npc_id INTEGER, npc_nombre TEXT, npc_nombre_en TEXT, tipo TEXT,
+    clase_id INTEGER, clase TEXT, profesion_id INTEGER, etiqueta TEXT, spell_id INTEGER, hechizo TEXT,
+    hechizo_en TEXT, rango TEXT, coste INTEGER, nivel_req INTEGER, habilidad_req INTEGER, origen TEXT);
 CREATE TABLE ar_v_objeto (item_id INTEGER, nombre TEXT, origen TEXT);
 CREATE TABLE obs_wdc_libro (item_id INTEGER, map_id INTEGER, x REAL, y REAL, completo INTEGER, fecha TEXT);
 CREATE TABLE v_zona_niveles (area_id INTEGER, nombre TEXT, nombre_en TEXT, faccion TEXT, es_mazmorra INTEGER,
@@ -67,11 +68,13 @@ INSERT INTO questie_xp VALUES (20, 999);
 INSERT INTO obs_wdc_npc VALUES (100, 'Dador'), (101, 'Entrega'), (103, 'De Questie');
 INSERT INTO ar_v_npc_pos VALUES (100, 12, 42.5, 65.3, 'juego'), (100, 12, 10, 10, 'questie'),
     (101, 999, 50, 50, 'juego'), (102, 141, 30, 40, 'wowhead');
-INSERT INTO v_entrenador_hechizo VALUES ('class', 11, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 100, 4, 'forever'),
-    ('class', 11, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 90, 4, 'forever'),
-    ('class', 11, 5185, 'Toque curativo', 'Healing Touch', NULL, 10, 1, 'forever'),
-    ('class', 8, 116, 'Descarga', 'Frostbolt', 'Rank 1', 100, 4, 'questie'),
-    ('profession', NULL, 2259, 'Alquimia', 'Alchemy', NULL, 10, 5, 'forever');
+INSERT INTO v_entrenador_hechizo (tipo, clase_id, profesion_id, spell_id, hechizo, hechizo_en, rango, coste,
+    nivel_req, origen) VALUES
+    ('class', 11, NULL, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 100, 4, 'forever'),
+    ('class', 11, NULL, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 90, 4, 'forever'),
+    ('class', 11, NULL, 5185, 'Toque curativo', 'Healing Touch', NULL, 10, 1, 'forever'),
+    ('class', 8, NULL, 116, 'Descarga', 'Frostbolt', 'Rank 1', 100, 4, 'questie'),
+    ('profession', NULL, 171, 2259, 'Alquimia', 'Alchemy', NULL, 10, 5, 'forever');
 INSERT INTO ar_v_objeto VALUES (500, 'Libro uno', 'db2'), (501, 'Libro de Questie', 'questie');
 INSERT INTO obs_wdc_libro VALUES (501, 1438, 0.5, 0.25, 1, '2026-11-20'), (501, 1438, 0.9, 0.9, 0, '2026-11-21');
 INSERT INTO v_zona_niveles VALUES (12, 'Bosque de Elwynn', 'Elwynn Forest', 'Alianza', 0, 1, 10),
@@ -443,6 +446,58 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual([(e["from"], e["m"], e["side"]) for e in zonas[164].values()], [(1, 1429, "H")])
         huecos = json.loads((self.informe / "huecos.json").read_text(encoding="utf-8"))
         self.assertIn(("zona_mapa", 777), {(h["tipo"], h["id"]) for h in huecos})
+
+    def test_habilidad_de_instructor(self):
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("""
+            CREATE TABLE obs_instructor_servicio (spell_id INTEGER, nombre TEXT, coste INTEGER,
+                habilidad_req INTEGER);
+            INSERT INTO obs_instructor_servicio VALUES (9003, 'Observada', NULL, 75);
+            INSERT INTO v_receta VALUES
+                (171, 9001, 1, 100, 120, 130, NULL, 'Del instructor', 'Trainer'),
+                (171, 9002, 1, 30, 100, 131, NULL, 'Amarilla baja', 'Low yellow'),
+                (171, 9003, 1, 100, 120, 132, NULL, 'Observada', 'Observed');
+            INSERT INTO v_receta_reactivo VALUES
+                (9001, 2447, 1, 'Flor de paz', 'Peacebloom'),
+                (9002, 2447, 1, 'Flor de paz', 'Peacebloom'),
+                (9003, 2447, 1, 'Flor de paz', 'Peacebloom');
+            INSERT INTO v_entrenador_hechizo (tipo, profesion_id, spell_id, habilidad_req, origen) VALUES
+                ('profession', 171, 9001, 85, 'forever'),
+                ('profession', 171, 9002, 85, 'forever'),
+                ('profession', 171, 9003, 20, 'forever'),
+                ('profession', 171, 2334, 90, 'forever'),
+                ('profession', 171, 2330, 85, 'forever'),
+                ('profession', 171, 2259, 125, 'forever');
+        """)
+        conexion.commit()
+        conexion.close()
+        self.assertEqual(self.generar(), 0)
+        recetas = {e["id"]: e for e in
+                   self.cargar("ProfessionRecipes.lua")["professionRecipes"][171].values()}
+        self.assertEqual((recetas[9001]["min"], recetas[9001]["y"]), (85, 100),
+                         "la habilidad del instructor sustituye a la de DB2")
+        self.assertEqual((recetas[9002]["min"], recetas[9002]["y"]), (85, 85),
+                         "si el nuevo mínimo supera la amarilla, la sube")
+        self.assertEqual(recetas[9003]["min"], 75, "lo observado en el instructor manda sobre la vista")
+        self.assertEqual((recetas[2334]["min"], recetas[2334]["y"]), (1, 10),
+                         "las recetas que se aprenden con un objeto no cambian")
+        self.assertEqual(recetas[2330]["min"], 1, "si supera la gris se deja la habilidad original")
+        informe = (self.informe / "informe-datos.md").read_text(encoding="utf-8")
+        self.assertIn("Recetas de instructor", informe, "las que no se pueden subir se cuentan en el informe")
+        hechizos = self.cargar("ProfessionSpells.lua")["professionSpells"][171]
+        self.assertEqual(hechizos[1]["skill"], 125, "el hechizo de instructor lleva su habilidad")
+
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("DROP TABLE v_entrenador_hechizo; DROP TABLE obs_instructor_servicio;")
+        conexion.commit()
+        conexion.close()
+        self.assertEqual(self.generar(), 0)
+        recetas = {e["id"]: e for e in
+                   self.cargar("ProfessionRecipes.lua")["professionRecipes"][171].values()}
+        self.assertEqual(recetas[9001]["min"], 1, "sin fuentes se queda la habilidad de DB2")
+        hechizos = self.cargar("ProfessionSpells.lua")["professionSpells"][171]
+        self.assertEqual(hechizos[1]["skill"], 1, "sin fuentes se queda la habilidad de la entrega")
+        self.assertIn("v_entrenador_hechizo", (self.informe / "informe-datos.md").read_text(encoding="utf-8"))
 
     def test_zonas_de_pesca(self):
         self.assertEqual(self.generar(), 0)

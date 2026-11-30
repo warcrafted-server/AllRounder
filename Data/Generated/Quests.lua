@@ -122,7 +122,8 @@ do local function bloque()
   t[168] = { name = { es = "La recolección de Tarjetas del Sindicato Minero", en = "Collecting Memories" }, giver = { 656 }, lvl = 18, req = 14, races = { 1, 3, 4, 7, 95 }, turnin = { 656 }, items = { 2036, 2037, 270007 }, o = "juego" }
   t[169] = { name = { es = "SE BUSCA: Gath'Ilzogg" }, lvl = 26, xp = 2730, o = "juego" }
   t[173] = { name = { es = "Ferocanis en el bosque" }, lvl = 28, xp = 1184, giver = { 663 }, o = "juego" }
-  t[174] = { name = { es = "Mira las estrellas" }, lvl = 25, xp = 2060, giver = { 276 }, o = "juego" }
+  t[174] = { name = { es = "Mira las estrellas" }, lvl = 25, xp = 2060, giver = { 276 }, turnin = { 276 }, o = "juego" }
+  t[175] = { name = { es = "Mira las estrellas" }, lvl = 25, xp = 1030, giver = { 276 }, o = "juego" }
   t[176] = { name = { es = "SE BUSCA: Hogger" }, lvl = 11, xp = 875, turnin = { 240 }, choice = { 6084, 6085, 6215, 270000 }, o = "juego" }
   t[177] = { name = { es = "Mira las estrellas" }, o = "juego" }
   t[178] = { name = { es = "Theocritus recupera el colgante" }, o = "juego" }
@@ -504,9 +505,9 @@ do local function bloque()
   t[1708] = { name = { es = "Coral férreo", en = "Iron Coral" }, lvl = 29, req = 20, next = 1709, classes = { "WARRIOR" }, races = { 1, 3, 4, 7, 95 }, prevAny = { 1782 }, giver = { 6169 }, turnin = { 6169 }, o = "juego" }
   t[1709] = { name = { es = "La creación de Klockmort", en = "Klockmort's Creation" }, lvl = 30, req = 20, classes = { "WARRIOR" }, races = { 1, 3, 4, 7, 95 }, prevAny = { 1708 }, giver = { 6169 }, turnin = { 6169 }, items = { 6974 }, o = "juego" }
   t[1710] = { name = { es = "Cáscaras asoladas", en = "Sunscorched Shells" }, lvl = 30, req = 20, next = 1711, classes = { "WARRIOR" }, races = { 1, 3, 4, 7, 95 }, prevAny = { 1782 }, giver = { 6142 }, turnin = { 6142 }, o = "juego" }
-  t[1711] = { name = { es = "La armadura de Mathiel", en = "Mathiel's Armor" }, lvl = 30, req = 20, classes = { "WARRIOR" }, races = { 1, 3, 4, 7, 95 }, prevAny = { 1710 }, giver = { 6142 }, turnin = { 6142 }, items = { 6973 }, o = "juego" }
 end bloque() end
 do local function bloque()
+  t[1711] = { name = { es = "La armadura de Mathiel", en = "Mathiel's Armor" }, lvl = 30, req = 20, classes = { "WARRIOR" }, races = { 1, 3, 4, 7, 95 }, prevAny = { 1710 }, giver = { 6142 }, turnin = { 6142 }, items = { 6973 }, o = "juego" }
   t[1712] = { name = { es = "Cicloniano", en = "Cyclonian" }, lvl = 40, req = 30, next = 1713, classes = { "WARRIOR" }, prevAny = { 1791 }, giver = { 6176 }, turnin = { 6176 }, o = "juego" }
   t[1713] = { name = { es = "La invocación", en = "The Summoning" }, lvl = 40, req = 30, next = 1792, classes = { "WARRIOR" }, prevAny = { 1712 }, giver = { 6176 }, turnin = { 6176 }, o = "juego" }
   t[1714] = { name = { es = "Esencia del exilio", en = "Essence of the Exile" }, lvl = 37, req = 30, classes = { "WARRIOR" }, giverObj = { 89931 }, turninObj = { 89931 }, items = { 6851 }, o = "juego" }
@@ -1006,9 +1007,9 @@ do local function bloque()
   t[5622] = { name = { es = "Los caminos de Elune" }, o = "juego" }
   t[5623] = { name = { es = "Al servicio de la Luz" }, o = "juego" }
   t[5624] = { name = { es = "Las prendas de la Luz" }, o = "juego" }
-  t[5625] = { name = { es = "Las prendas de la Luz" }, o = "juego" }
 end bloque() end
 do local function bloque()
+  t[5625] = { name = { es = "Las prendas de la Luz" }, o = "juego" }
   t[5626] = { name = { es = "Al servicio de la Luz" }, o = "juego" }
   t[5627] = { name = { es = "Estrellas de Elune", en = "Stars of Elune" }, lvl = 10, req = 10, classes = { "PRIEST" }, races = { 4 }, prevAny = { 5628, 5629, 5630, 5631, 5632, 5633 }, excl = { 5628, 5629, 5630, 5631, 5632, 5633 }, giver = { 11401 }, turnin = { 11401 }, o = "juego" }
   t[5628] = { name = { es = "La vuelta a casa", en = "Returning Home" }, lvl = 10, req = 10, classes = { "PRIEST" }, races = { 4 }, excl = { 5627, 5629, 5630, 5631, 5632, 5633 }, giver = { 377 }, turnin = { 11401 }, o = "juego" }
@@ -1508,9 +1509,9 @@ do local function bloque()
   t[79492] = { name = { es = "Metzen el Reno" }, lvl = 60, o = "juego" }
   t[79495] = { name = { es = "Metzen el Reno" }, lvl = 60, o = "juego" }
   t[79535] = { name = { es = "Basiliscos: ¿hay que temer la petrificación?", en = "Basilisks: Should Petrification be Feared?" }, lvl = 35, req = 1, giver = { 211022, 211033 }, giverObj = { 421526 }, turnin = { 211022, 211033 }, items = { 211779 }, o = "juego" }
-  t[79536] = { name = { es = "Un gran amigo de la biblioteca", en = "Greater Friend of the Library" }, lvl = 35, req = 20, prevAny = { 78150 }, giver = { 211022, 211033 }, turnin = { 211022, 211033 }, items = { 281634, 281635 }, best = 3, o = "juego" }
 end bloque() end
 do local function bloque()
+  t[79536] = { name = { es = "Un gran amigo de la biblioteca", en = "Greater Friend of the Library" }, lvl = 35, req = 20, prevAny = { 78150 }, giver = { 211022, 211033 }, turnin = { 211022, 211033 }, items = { 281634, 281635 }, best = 3, o = "juego" }
   t[79624] = { name = { es = "Cualquiera puede cocinar" }, lvl = 40, o = "juego" }
   t[79637] = { name = { es = "Obsequio que hace tic-tac" }, lvl = 40, o = "juego" }
   t[79677] = { name = { es = "Una compra rápida" }, lvl = 40, o = "juego" }
@@ -2010,9 +2011,9 @@ do local function bloque()
   t[94259] = { name = { es = "Libranza del artesano: poción de protección contra la Naturaleza" }, lvl = 60, o = "juego" }
   t[94260] = { name = { es = "Libranza del artesano: jarabe Ojo de gato" }, lvl = 60, o = "juego" }
   t[94261] = { name = { es = "Libranza del artesano: gran poción de cólera" }, lvl = 60, o = "juego" }
-  t[94262] = { name = { es = "Libranza del artesano: poción de maná" }, lvl = 60, o = "juego" }
 end bloque() end
 do local function bloque()
+  t[94262] = { name = { es = "Libranza del artesano: poción de maná" }, lvl = 60, o = "juego" }
   t[94263] = { name = { es = "Libranza del artesano: poción de protección contra el Fuego" }, lvl = 60, o = "juego" }
   t[94264] = { name = { es = "Libranza del artesano: aceite de las Sombras" }, lvl = 60, o = "juego" }
   t[94265] = { name = { es = "Libranza del artesano: combustible de cohete goblin" }, lvl = 60, o = "juego" }
@@ -2512,9 +2513,9 @@ do local function bloque()
   t[96390] = { name = { es = "Arráncalos de raíz" }, giver = { 264936 }, o = "juego" }
   t[96391] = { name = { es = "Mapa subterráneo", en = "Underground Map" }, lvl = 15, req = 9, next = 96393, races = { 1, 3, 4, 7, 95 }, giverItem = { 274268 }, turnin = { 264936 }, o = "juego" }
   t[96392] = { name = { es = "La vigilancia de Farsen" }, giver = { 264936 }, o = "juego" }
-  t[96393] = { name = { es = "Incursión en la Antigua Forjaz", en = "Old Ironforge Incursion" }, lvl = 16, giver = { 264936 }, req = 9, races = { 1, 3, 4, 7, 95 }, prevAny = { 96391 }, turnin = { 2784 }, items = { 279894, 279895, 279896 }, o = "juego" }
 end bloque() end
 do local function bloque()
+  t[96393] = { name = { es = "Incursión en la Antigua Forjaz", en = "Old Ironforge Incursion" }, lvl = 16, giver = { 264936 }, req = 9, races = { 1, 3, 4, 7, 95 }, prevAny = { 96391 }, turnin = { 2784 }, items = { 279894, 279895, 279896 }, o = "juego" }
   t[96394] = { name = { es = "Los muertos sin descanso", en = "The Restless Dead" }, giver = { 264943 }, lvl = 15, req = 10, races = { 1, 3, 4, 7, 95 }, turnin = { 264943 }, items = { 279897, 280095 }, o = "juego" }
   t[96395] = { name = { es = "Un agravio antiguo", en = "An Ancient Grudge" }, giver = { 265002 }, lvl = 15, req = 10, turnin = { 265002 }, o = "juego" }
   t[96403] = { name = { es = "Reliquias importantes", en = "Important Heirlooms" }, giver = { 265003 }, lvl = 15, req = 10, races = { 1, 3, 4, 7, 95 }, turnin = { 265003 }, items = { 279898, 280096 }, o = "juego" }
