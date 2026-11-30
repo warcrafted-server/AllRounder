@@ -1,5 +1,14 @@
 # Comprobaciones manuales en juego
 
+## 0.24.0
+
+Pendiente de comprobar.
+
+- [ ] A nivel 56 o más en Hyjal aparece la bolsa de Sebelia apuntando al primer paso.
+- [ ] Tras entregar ese paso, el hito apunta al siguiente.
+- [ ] La Cartera Pielcorteza muestra la reputación actual y el coste.
+- [ ] Con la bolsa en las bolsas o equipada, el hito desaparece.
+
 ## 0.23.1
 
 Pendiente de comprobar.

@@ -485,6 +485,11 @@ class Generador:
                 for quest in (entero(q) for q in re.findall(r"quest=(\d+)", fuente)):
                     if quest and quest not in eventos:
                         bolsas[quest] = max(bolsas.get(quest, 0), huecos)
+        # Las que piden reputación (Armamento superior del Alba) no se pueden proponer solo por nivel.
+        for fila in self.f.filas("ext_quests", ["quest_id", "required_min_rep_faction_id"]):
+            if entero(fila["required_min_rep_faction_id"]):
+                bolsas.pop(entero(fila["quest_id"]), None)
+                armas.pop(entero(fila["quest_id"]), None)
         importantes = set(bolsas) | set(armas)
         self._misiones_questie(datos, fuentes, importantes)
         # Las que ya estaban (observadas, sin requisitos) toman la raza de QuestieDB para no ofrecerlas al bando contrario.

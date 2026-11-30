@@ -71,7 +71,7 @@ Clave: `questID`. Entran las misiones con título, clase, dador o entrega public
 | `giverObj`, `turninObj`, `giverItem` | objetos de mundo o de inventario | entrega (`tipo` `objeto` y `objeto_inventario`) |
 | `rewards`, `choice` | objetos fijos y a elegir | `obs_wdc_quest_recompensa` |
 | `best` | calidad de la mejor recompensa si es azul (3) o mejor | `ItemSparse.OverallQualityID` (DB2) |
-| `bag` | huecos de la mayor bolsa de recompensa, si tiene 8 o más | DB2 `Item` e `ItemSparse.ContainerSlots`, con recompensas de la misión, de `ext_item_quest_rewards` y de la guía de bolsas del corpus |
+| `bag` | huecos de la mayor bolsa de recompensa, si tiene 8 o más (no en misiones que piden reputación) | DB2 `Item` e `ItemSparse.ContainerSlots`, con recompensas de la misión, de `ext_item_quest_rewards` y de la guía de bolsas del corpus |
 | `weapons` | hasta 4 armas azules o mejores `{ id, name, classes }`; `classes` es la máscara de clases que pueden usarla | DB2 `ItemSparse` y `SkillRaceClassInfo` |
 | `items` | objetos de recompensa sin clasificar | entrega `recompensas_sin_clasificar`, solo si no hay `rewards` ni `choice` observados |
 

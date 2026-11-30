@@ -4,6 +4,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.24.0] - 2026-11-30
+
+### Añadido
+- Hitos: bolsas de Forever que faltaban: Cartera postal de Hyjal (18 huecos, cadena de Sebelia) y Bolsa roja (16, Nami en Vista Eterna).
+- Hitos: Cartera Pielcorteza (18 huecos), con tu reputación con la Madriguera Pielcorteza, el coste y dónde comprarla.
+
+### Cambiado
+- Hitos: las bolsas que se ganan al final de una cadena avisan desde el primer paso y te llevan al paso que toca.
+
+### Corregido
+- Hitos: ya no se proponen como bolsa o arma las misiones que piden reputación (Armamento del Alba Argenta, Tesoro del Atemporal).
+
 ## [0.23.1] - 2026-11-30
 
 ### Corregido

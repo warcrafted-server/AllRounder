@@ -190,10 +190,17 @@ function IsPlayerSpell() return nil end
 function IsSpellKnown() return nil end
 GetInventoryItemLink = function() return nil end
 GetInventoryItemID = function() return nil end
+function GetItemCount() return 0 end
+function GetFactionInfoByID() return nil end
+FACTION_STANDING_LABEL5 = "Friendly"
+FACTION_STANDING_LABEL6 = "Honored"
+FACTION_STANDING_LABEL7 = "Revered"
+FACTION_STANDING_LABEL8 = "Exalted"
 C_SpellBook = { IsSpellKnown = function() return nil end }
 C_ClassTalents = { HasUnspentTalentPoints = function() return false end }
 C_Item = {
     GetItemInfo = function() return nil end,
+    GetItemNameByID = function() return nil end,
     RequestLoadItemDataByID = function() end,
     IsEquippableItem = function() return false end,
     GetDetailedItemLevelInfo = function() return nil end,

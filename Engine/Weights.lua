@@ -13,6 +13,7 @@ AR.Engine.Weights = {
         rewardquest = 60,
         sleepingbag = 95,
         bagquest = 78,
+        bagvendor = 76,
         weaponquest = 72,
         dungeon = 55,
         library = 55,

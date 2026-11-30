@@ -83,6 +83,93 @@ local function questLocation(data, state, quest)
     return source(data, state, quest, false)
 end
 
+-- Paso actual de una cadena: el antecesor en el registro o el primero no completado que ya se puede coger.
+local function chainStep(data, state, quest)
+    local queue, seen, first = {}, {}, nil
+    local function push(list, depth)
+        for _, id in ipairs(list or {}) do
+            if not seen[id] then
+                seen[id] = true
+                queue[#queue + 1] = { id = id, depth = depth }
+            end
+        end
+    end
+    push(quest.prev, 1)
+    push(quest.prevAny, 1)
+    local index = 1
+    while index <= #queue do
+        local entry = queue[index]
+        index = index + 1
+        local ancestor = data.quests and data.quests[entry.id]
+        if ancestor then
+            if inLog(state, entry.id) then return ancestor, entry.id, true, "available" end
+            if not completed(entry.id) then
+                local status = Providers.ClassQuestState(ancestor, entry.id, state, data.quests)
+                if status and not first then first = { quest = ancestor, id = entry.id, status = status } end
+            end
+            if entry.depth < 10 then
+                push(ancestor.prev, entry.depth + 1)
+                push(ancestor.prevAny, entry.depth + 1)
+            end
+        end
+    end
+    if first then return first.quest, first.id, false, first.status end
+end
+
+local function bagOwned(itemID)
+    local count = _G.GetItemCount
+    if type(count) == "function" then
+        local ok, value = pcall(count, itemID, true)
+        if ok and tonumber(value) and tonumber(value) > 0 then return true end
+    end
+    local equipped = _G.GetInventoryItemID
+    if type(equipped) == "function" then
+        for slot = 20, 23 do
+            local ok, id = pcall(equipped, "player", slot)
+            if ok and id == itemID then return true end
+        end
+    end
+    return false
+end
+
+-- Reputación actual con una facción: el valor de la barra y el rango en el que estás.
+local function factionStanding(factionID)
+    local info = _G.GetFactionInfoByID
+    if type(info) ~= "function" or not factionID then return nil end
+    local ok, _, _, standing, _, _, value = pcall(info, factionID)
+    if not ok or not tonumber(value) then return nil end
+    return { standing = standing, value = tonumber(value) }
+end
+
+-- Valor absoluto de reputación -> número de rango (5 Amistoso, 6 Honorable, 7 Venerado, 8 Exaltado).
+local function standingFor(value)
+    value = tonumber(value)
+    if not value then return nil end
+    if value >= 42000 then return 8 end
+    if value >= 21000 then return 7 end
+    if value >= 9000 then return 6 end
+    if value >= 3000 then return 5 end
+end
+
+local function standingLabel(rank)
+    local label = rank and _G["FACTION_STANDING_LABEL" .. rank]
+    if label then return label end
+    return rank and tostring(rank) or "-"
+end
+
+local function itemName(itemID)
+    local getter = C_Item and C_Item.GetItemNameByID
+    if type(getter) == "function" then
+        local ok, name = pcall(getter, itemID)
+        if ok and name then return name end
+    end
+    local info = _G.GetItemInfo
+    if type(info) == "function" then
+        local ok, name = pcall(info, itemID)
+        if ok and name then return name end
+    end
+end
+
 function Providers.Milestones(state, data)
     local char = state.char or {}
     local level, class = tonumber(char.level) or 0, char.class
@@ -119,17 +206,46 @@ function Providers.Milestones(state, data)
         local status = Providers.ClassQuestState(quest, questID, state, data.quests)
         local classAllowed = (not quest.classes or (class and contains(quest.classes, class)))
             and offeredToSide(data, state, quest)
-        if quest.bag and classAllowed and status and required >= level - 8 then
-            local location, giver = source(data, state, quest, false)
-            local name = questName(data, questID, quest)
-            local opportunity = {
-                id = "bag:" .. questID, kind = "bagquest", conf = "VC", category = "xp", need = required,
-                titleText = string.format(AR.L.MILE_BAG_TITLE, quest.bag, name),
-                reasons = { { "MILE_QUEST_LEVEL", quest.lvl or quest.req or 0 } }, icon = ICONS.bagquest,
-            }
-            if giver then opportunity.reasons[#opportunity.reasons + 1] = { "MILE_GIVER", giver } end
-            if status == "blocked" then opportunity.level = { min = required } else opportunity.location = location end
-            result[#result + 1] = opportunity
+        if quest.bag and classAllowed and required >= level - 8 then
+            local step, stepID, stepInLog, stepStatus = quest, questID, false, status
+            if not stepStatus then
+                local racesAllowed = not quest.races or contains(quest.races, char.raceID)
+                local excluded = false
+                for _, other in ipairs(quest.excl or {}) do
+                    if completed(other) or inLog(state, other) then excluded = true break end
+                end
+                if racesAllowed and not excluded and not completed(questID) and not inLog(state, questID) then
+                    step, stepID, stepInLog, stepStatus = chainStep(data, state, quest)
+                end
+            end
+            if step and stepStatus then
+                local stepRequired = tonumber(step.req or step.lvl or 1) or 1
+                local location, giver
+                if stepInLog then
+                    location, giver = questLocation(data, state, { id = stepID, giver = step.giver,
+                        giverObj = step.giverObj, turnin = step.turnin, turninObj = step.turninObj })
+                else
+                    location, giver = source(data, state, step, false)
+                end
+                local name = questName(data, questID, quest)
+                local opportunity = {
+                    id = "bag:" .. questID, kind = "bagquest", conf = "VC", category = "xp", need = stepRequired,
+                    titleText = string.format(AR.L.MILE_BAG_TITLE, quest.bag, name),
+                    reasons = { { "MILE_QUEST_LEVEL", quest.lvl or quest.req or 0 } }, icon = ICONS.bagquest,
+                }
+                if giver then opportunity.reasons[#opportunity.reasons + 1] = { "MILE_GIVER", giver } end
+                if stepID ~= questID then
+                    local stepName = questName(data, stepID, step)
+                    opportunity.reasons[#opportunity.reasons + 1] = stepInLog
+                        and { "MILE_BAG_STEP_LOG", stepName } or { "MILE_BAG_STEP", stepName }
+                end
+                if stepStatus == "blocked" then
+                    opportunity.level = { min = stepRequired }
+                else
+                    opportunity.location = location
+                end
+                result[#result + 1] = opportunity
+            end
         end
         if quest.weapons and not quest.bag and classAllowed and status and required >= level - 5 and class then
             local classID, weapon
@@ -150,6 +266,35 @@ function Providers.Milestones(state, data)
                 if status == "blocked" then opportunity.level = { min = required } else opportunity.location = location end
                 result[#result + 1] = opportunity
             end
+        end
+    end
+
+    for itemID, vendor in pairs(AR.Data.bagVendors or {}) do
+        local required = tonumber(vendor.lvl) or 0
+        if level >= required - 2 and not bagOwned(itemID) then
+            local reasons, location = {}, nil
+            local factionName = AR.Data:Name({ name = vendor.factionName }) or tostring(vendor.faction)
+            local standing = factionStanding(vendor.faction)
+            local requiredRep = tonumber(vendor.rep)
+            if standing and (not requiredRep or standing.value >= requiredRep) then
+                local npc = vendor.npc and data.npcs and data.npcs[vendor.npc]
+                reasons[#reasons + 1] = { "MILE_BAGVENDOR_READY", AR.Data:Name(npc) or "?" }
+                location = Providers.NpcLocation(data, { vendor.npc }, state)
+            else
+                reasons[#reasons + 1] = { "MILE_BAGVENDOR_REP", standingLabel(standingFor(vendor.rep)), factionName,
+                    standing and standingLabel(standing.standing) or "-" }
+            end
+            if vendor.cost then
+                local name = itemName(vendor.cost.item)
+                    or string.format(AR.L.MILE_BAGVENDOR_ITEM, vendor.cost.item)
+                reasons[#reasons + 1] = { "MILE_BAGVENDOR_COST", vendor.cost.n, name }
+            end
+            result[#result + 1] = {
+                id = "bagvendor:" .. itemID, kind = "bagvendor", conf = "VC", category = "xp", need = required,
+                titleText = string.format(AR.L.MILE_BAGVENDOR_TITLE, vendor.slots,
+                    AR.Data:Name(vendor) or tostring(itemID)),
+                reasons = reasons, icon = ICONS.bagquest, location = location,
+            }
         end
     end
 

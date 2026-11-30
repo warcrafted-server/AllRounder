@@ -2096,7 +2096,6 @@ do local function bloque()
   t[15683] = { name = { es = "Subastador Naxxremis", en = "Auctioneer Naxxremis" }, pos = { { m = 1458, x = 0.644, y = 0.358 } }, side = "H", o = "questie" }
   t[15684] = { name = { es = "Subastador Tricket", en = "Auctioneer Tricket" }, pos = { { m = 1458, x = 0.605, y = 0.418 } }, side = "H", o = "questie" }
   t[15686] = { name = { es = "Subastador Rhyker", en = "Auctioneer Rhyker" }, pos = { { m = 1458, x = 0.605, y = 0.464 } }, side = "H", o = "questie" }
-  t[15693] = { name = { es = "Jonathan el Apocalíptico", en = "Jonathan the Revelator" }, pos = { { m = 1451, x = 0.259, y = 0.91 } }, side = "AH", o = "questie" }
   t[15722] = { name = { es = "Escudero Leoren Mal'derath", en = "Squire Leoren Mal'derath" }, pos = { { m = 1451, x = 0.493, y = 0.365 } }, side = "AH", o = "questie" }
   t[15734] = { name = { es = "Oficial de Honor de Forjaz", en = "Ironforge Commendation Officer" }, pos = { { m = 1455, x = 0.611, y = 0.77 } }, side = "A", o = "questie" }
   t[15736] = { name = { es = "Oficial de Honor de Orgrimmar", en = "Orgrimmar Commendation Officer" }, pos = { { m = 1454, x = 0.308, y = 0.737 } }, side = "H", o = "questie" }
@@ -2513,9 +2512,9 @@ do local function bloque()
   t[269152] = { name = { es = "Tylana Garrapezuña", en = "Tylana Clawhoof" }, pos = { { m = 1442, x = 0.46, y = 0.598 } }, side = "H", o = "questie" }
   t[269153] = { name = { es = "Montaraz Ylva" }, pos = { { m = 1432, x = 0.318, y = 0.862 } }, o = "juego" }
   t[269230] = { name = { en = "Kur'gok", es = "Kur'gok" }, o = "juego" }
+  t[269234] = { name = { en = "Ettina Humblerange", es = "Ettina Rangohumilde" }, o = "juego" }
 end bloque() end
 do local function bloque()
-  t[269234] = { name = { en = "Ettina Humblerange", es = "Ettina Rangohumilde" }, o = "juego" }
   t[270263] = { name = { es = "Clarividente Maret Atiendefuego", en = "Farseer Maret Firetend" }, pos = { { m = 1425, x = 0.144, y = 0.426 } }, side = "A", o = "juego" }
   t[270278] = { name = { es = "Bordolf Hachapena", en = "Bordolf Axegrim" }, pos = { { m = 1425, x = 0.144, y = 0.43 } }, side = "A", o = "juego" }
   t[270280] = { name = { es = "Torin Arbolhogar", en = "Torin Treehame" }, pos = { { m = 1425, x = 0.146, y = 0.43 } }, side = "A", o = "juego" }

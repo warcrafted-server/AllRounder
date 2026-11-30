@@ -1,10 +1,18 @@
 # English
 
+## 0.24.0 (2026-11-30)
+
+Bag milestones now warn from the first step of the chain and take you to the step that is due, and there is a new milestone for the Barkskin Satchel with your Barkskin Burrow reputation, its cost and where to buy it. Also added the Forever bags that were missing from the milestones: the Hyjal postal satchel (18 slots, Sebelia's chain) and the red bag (16 slots, Nami in Everlook). Quests that require reputation (Argent Dawn armaments) are no longer suggested as bag or weapon milestones.
+
 ## 0.23.1 (2026-11-30)
 
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.24.0 (2026-11-30)
+
+Los hitos de bolsa ahora avisan desde el primer paso de la cadena y te llevan al paso que toca, y hay un hito nuevo para la Cartera Pielcorteza con tu reputación con la Madriguera Pielcorteza, su coste y dónde comprarla. Además, se añaden las bolsas de Forever que faltaban en los hitos: la Cartera postal de Hyjal (18 huecos, cadena de Sebelia) y la Bolsa roja (16 huecos, Nami en Vista Eterna). Las misiones que piden reputación (armamento del Alba Argenta) ya no se proponen como hito de bolsa o arma.
 
 ## 0.23.1 (2026-11-30)
 
