@@ -114,6 +114,28 @@ assert(objectives[3].location.mapID == 2 and objectives[3].location.x == 0.25)
 assert(objectives[4].location == nil and AR.Engine:FormatReasons(objectives[4])[1] == AR.L.NOW_SOURCE_UNKNOWN,
     "sin datos: se dice y no hay ruta")
 
+-- Objetos del mundo sin nombre en español: se muestra la zona de su primera posición.
+AR.Data.zones[9001] = { name = { es = "Zona del objeto", en = "Object zone" } }
+data.spots[-9001] = { name = { en = "Memory of Valor" }, pos = { { m = 9001, x = 0.5, y = 0.5 } } }
+data.spots[-9002] = { name = { en = "Loose crate" }, pos = { { m = 9003, x = 0.5, y = 0.5 } } }
+data.objectives[999] = { o = { 9001, 9002 }, k = { 52 } }
+state.quests.objectives = {
+    { questID = 999, questTitle = "Objeto", type = "object", index = 1, text = "Memory: 0/1", have = 0, need = 1 },
+    { questID = 999, questTitle = "Objeto", type = "object", index = 2, text = "Crate: 0/1", have = 0, need = 1 },
+    { questID = 999, questTitle = "Objeto", type = "monster", index = 1, text = "Boar: 0/8", have = 0, need = 8 },
+}
+AR.L._active = AR.L._esES
+local spanishObjectives = P.QuestObjectives(state, data)
+assert(AR.Engine:FormatReasons(spanishObjectives[1])[1]
+    == string.format(AR.L.NOW_SOURCE_WHERE, "Zona del objeto"), "sin nombre en español se usa la zona del objeto")
+assert(AR.Engine:FormatReasons(spanishObjectives[2])[1]
+    == string.format(AR.L.NOW_SOURCE_WHERE, "Loose crate"), "sin zona queda el nombre en inglés")
+assert(AR.Engine:FormatReasons(spanishObjectives[3])[1]
+    == string.format(AR.L.NOW_SOURCE_WHERE, "Boar"), "los PNJ no cambian por la zona")
+AR.L._active = AR.L._enUS
+assert(AR.Engine:FormatReasons(P.QuestObjectives(state, data)[1])[1]
+    == string.format(AR.L.NOW_SOURCE_WHERE, "Memory of Valor"), "en inglés se usa el nombre en inglés")
+
 -- Bonificaciones y Legado.
 local bonus = P.Bonuses({ char = { level = 10, resting = false }, auras = {} })
 assert(#bonus == 1 and bonus[1].id == "bonus:camp")

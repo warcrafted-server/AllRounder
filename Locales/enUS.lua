@@ -13,7 +13,7 @@ AR.L._enUS = {
     LANGUAGE_AUTO = "Client default", LANGUAGE_ENUS = "English", LANGUAGE_ESES = "Spanish", REPOSITION = "Reposition",
     SETTINGS_SECTION_GENERAL = "General", SETTINGS_SECTION_SCREEN = "On screen",
     SCREEN_BUFFS = "Buff reminder (food, camp and class buffs)", SCREEN_BAGS = "Free bag slots",
-    SCREEN_TOOLTIP = "Quest objectives, vendors and trainers in tooltips", SCREEN_TOOLTIP_COMBAT = "Show tooltips in combat too",
+    SCREEN_TOOLTIP = "Quests, loot and vendors in the tooltip", SCREEN_TOOLTIP_COMBAT = "Show tooltips in combat too",
     TOOLTIP_PREFIX = "AllRounder: ", TOOLTIP_QUEST_TARGET = "Quest target for \"%s\": %d/%d",
     TOOLTIP_DROP = "Drops %s: %d/%d", TOOLTIP_DROP_PCT = "Drops %s (%s %%): %d/%d",
     TOOLTIP_VENDOR = "Sells %s: %d needed", TOOLTIP_TRAINER = "Can teach you %d new spells",

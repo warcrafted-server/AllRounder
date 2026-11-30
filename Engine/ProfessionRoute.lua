@@ -471,6 +471,31 @@ local function professionOf(skillLine)
     return nil
 end
 
+-- IsPlayerSpell no ve todas las recetas de profesión; la ventana de profesión sí.
+local function recipeKnown(skillLine, spellID)
+    if AR.Professions and type(AR.Professions.KnownRecipes) == "function" then
+        local known = AR.Professions:KnownRecipes(skillLine)
+        if type(known) == "table" and known[spellID] == true then
+            return true
+        end
+    end
+    local isKnown = AR.State.spells and AR.State.spells.isKnown
+    if type(isKnown) ~= "function" then
+        return nil
+    end
+    local ok, known = pcall(isKnown, spellID)
+    if not ok then
+        return nil
+    end
+    if known == true then
+        return true
+    end
+    if known == false then
+        return false
+    end
+    return nil
+end
+
 local function routeTargets()
     AllRounderCharDB = type(AllRounderCharDB) == "table" and AllRounderCharDB or {}
     AllRounderCharDB.routeTargets = type(AllRounderCharDB.routeTargets) == "table" and AllRounderCharDB.routeTargets or {}
@@ -574,7 +599,7 @@ local function dependencies(skillLine)
             return list
         end,
         known = function(spellID)
-            return AR.State.spells.isKnown(spellID) == true
+            return recipeKnown(skillLine, spellID) == true
         end,
         have = itemCount,
         weight = function(itemID)
@@ -620,7 +645,6 @@ function ProfessionRoute.NewTrainerSpells(skillLine)
         return nil
     end
     local rank = tonumber(profession.rank) or 0
-    local isKnown = AR.State.spells and AR.State.spells.isKnown
     local spells, cost, partial = {}, 0, false
     -- Solo recetas: los rangos y la propia profesión no están en professionRecipes, y su habilidad es la real.
     local minimum = {}
@@ -629,7 +653,7 @@ function ProfessionRoute.NewTrainerSpells(skillLine)
     end
     for _, spell in ipairs(AR.Data.professionSpells and AR.Data.professionSpells[skillLine] or {}) do
         local skill = minimum[spell.id]
-        if spell.id and skill and skill <= rank and type(isKnown) == "function" and isKnown(spell.id) == false then
+        if spell.id and skill and skill <= rank and recipeKnown(skillLine, spell.id) == false then
             local price = tonumber(spell.cost)
             if price then
                 cost = cost + price
@@ -721,7 +745,6 @@ function ProfessionRoute.KeyRecipes(skillLine)
         return nil
     end
     local rank = math.max(0, math.floor(tonumber(profession.rank) or 0))
-    local isKnown = AR.State.spells and AR.State.spells.isKnown
     local result = {}
     for _, recipe in ipairs(AR.Data.professionRecipes and AR.Data.professionRecipes[skillLine] or {}) do
         local spellID = tonumber(recipe.id)
@@ -729,7 +752,7 @@ function ProfessionRoute.KeyRecipes(skillLine)
         local minimo = tonumber(recipe.min)
         local gris = tonumber(recipe.g)
         if spellID and learn and minimo and gris and minimo <= rank + 10 and rank < gris
-                and type(isKnown) == "function" and isKnown(spellID) == false then
+                and recipeKnown(skillLine, spellID) == false then
             local source = keySource(learn)
             if source then
                 result[#result + 1] = {

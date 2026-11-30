@@ -252,7 +252,14 @@ end
 
 local function placeName(data, id, negative)
     local entry = data.spots and data.spots[negative and -id or id] or (not negative and data.npcs and data.npcs[id])
-    return entry and AR.Data:Name(entry) or nil
+    if not entry then return nil end
+    if negative and AR.L._active == AR.L._esES and not (entry.name and entry.name.es) then
+        local pos = entry.pos and entry.pos[1]
+        local zone = pos and AR.Data.zones and AR.Data.zones[pos.m]
+        local zoneName = zone and AR.Data:Name(zone)
+        if zoneName then return zoneName end
+    end
+    return AR.Data:Name(entry) or nil
 end
 
 local function sourceNames(data, ids, pct, negative)

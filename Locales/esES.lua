@@ -13,7 +13,7 @@ AR.L._esES = {
     LANGUAGE_AUTO = "Del cliente", LANGUAGE_ENUS = "English", LANGUAGE_ESES = "Español", REPOSITION = "Recolocar",
     SETTINGS_SECTION_GENERAL = "General", SETTINGS_SECTION_SCREEN = "En pantalla",
     SCREEN_BUFFS = "Aviso de buffos (comida, campamento y buffos de clase)", SCREEN_BAGS = "Huecos libres en las bolsas",
-    SCREEN_TOOLTIP = "Objetivos de misión, vendedores e instructores en el tooltip", SCREEN_TOOLTIP_COMBAT = "Mostrar el tooltip también en combate",
+    SCREEN_TOOLTIP = "Misiones, botín y vendedores en el tooltip", SCREEN_TOOLTIP_COMBAT = "Mostrar el tooltip también en combate",
     TOOLTIP_PREFIX = "AllRounder: ", TOOLTIP_QUEST_TARGET = "Objetivo de «%s»: %d/%d",
     TOOLTIP_DROP = "Suelta %s: %d/%d", TOOLTIP_DROP_PCT = "Suelta %s (%s %%): %d/%d",
     TOOLTIP_VENDOR = "Vende %s: te faltan %d", TOOLTIP_TRAINER = "Te puede enseñar %d hechizos nuevos",

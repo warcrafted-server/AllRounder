@@ -1,6 +1,7 @@
 local mock = dofile("tests/wowmock.lua")
 local AR = mock.loadAddon("AllRounder")
 mock.event("ADDON_LOADED", "AllRounder")
+AllRounderCharDB.recipes = AllRounderCharDB.recipes or {}
 local R = AR.ProfessionRoute
 local EPS = 0.000000001
 
@@ -211,6 +212,20 @@ R.SetTarget(9999, "max")
 mock.now = mock.now + 3
 assert(R.Query(9999).target == 20, "sin máximo conocido, el tope es el objetivo normal")
 
+-- La ruta usa la receta conocida por el escaneo de la ventana de profesión aunque IsPlayerSpell no la vea.
+AR.Data.professionRecipes[9996] = {
+    { id = 9201, min = 1, y = 100, g = 200, item = 60, r = { { 704, 1 } } },
+    { id = 9202, min = 1, y = 100, g = 200, item = 61, r = { { 705, 2 } } },
+}
+AR.State.spells.isKnown = function() return false end
+AllRounderCharDB.recipes[9996] = { known = { [9201] = true } }
+setProfession(9996, 10, 300)
+R.SetTarget(9996, 5)
+mock.now = mock.now + 3
+local scannedRoute = R.Query(9996)
+assert(scannedRoute and scannedRoute.segments[1] and scannedRoute.segments[1].spellID == 9201,
+    "la receta conocida por el escaneo sirve para la ruta")
+
 -- Recetas nuevas del instructor con su coste y la ubicación más cercana.
 AR.Data.professionSpells[9997] = {
     { id = 1, skill = 1, tier = 1, name = { en = "New One" }, cost = 500 },
@@ -245,6 +260,12 @@ assert(trainer.location and trainer.location.npc == 20 and trainer.location.mapI
 AR.Data.professionSpells[9997][6].cost = 50
 trainer = R.NewTrainerSpells(9997)
 assert(trainer.cost == 650 and trainer.partial == false, "con todos los costes, el total es exacto")
+-- Aunque IsPlayerSpell no la vea, la receta del escaneo ya está aprendida y no cuenta como nueva.
+AllRounderCharDB.recipes[9997] = { known = { [1] = true } }
+trainer = R.NewTrainerSpells(9997)
+assert(trainer.count == 2 and trainer.cost == 150, "la receta conocida por el escaneo no es nueva")
+for _, spell in ipairs(trainer.spells) do assert(spell.spellID ~= 1, "fuera la receta del escaneo") end
+AllRounderCharDB.recipes[9997] = nil
 
 -- Tope del rango actual: hay que aprender el siguiente en el instructor.
 assert(R.AtCap({ rank = 150, maximum = 150 }) == true)
@@ -315,3 +336,11 @@ assert(R.KeyRecipes(9001) ~= nil, "sin combate se puede consultar")
 InCombatLockdown = function() return true end
 assert(R.KeyRecipes(9001) == nil)
 InCombatLockdown = function() return false end
+
+-- Una receta conocida por el escaneo no sale como receta que te conviene, aunque IsPlayerSpell no la vea.
+AllRounderCharDB.recipes[9001] = { known = { [101] = true } }
+local scannedKeys = R.KeyRecipes(9001)
+local scannedOrder = {}
+for index, key in ipairs(scannedKeys or {}) do scannedOrder[index] = key.spellID end
+assert(table.concat(scannedOrder, ",") == "103,104,105,102", table.concat(scannedOrder, ","))
+AllRounderCharDB.recipes[9001] = nil

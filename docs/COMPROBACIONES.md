@@ -1,5 +1,14 @@
 # Comprobaciones manuales en juego
 
+## 0.23.1
+
+Pendiente de comprobar.
+
+- [ ] Peletería 70 muestra en el instructor solo recetas que de verdad puedes aprender.
+- [ ] «Se recoge de» muestra la zona si el objeto no tiene nombre en español.
+- [ ] Los jefes de las Mazmorras de Ventormenta muestran botín tras abrir la pestaña.
+- [ ] El texto del tooltip cabe en Ajustes.
+
 ## 0.23.0
 
 Pendiente de comprobar.

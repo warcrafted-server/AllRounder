@@ -57,7 +57,7 @@ AR.Data.npcs[98060] = { name = { es = "Sin ruta", en = "Sin ruta" } }
 AR.Data.npcs[98011] = { name = { es = "Jefe Azul", en = "Jefe Azul" } }
 AR.Data.npcs[98012] = { name = { es = "Jefe sin botin", en = "Jefe sin botin" } }
 AR.Data.npcs[98013] = { name = { es = "Jefe Compartido", en = "Jefe Compartido" } }
-AR.Data.bossLoot[98011] = { items = { 98001, 98007, 98002, 98003, 98004 }, pct = { [98002] = 10 } }
+AR.Data.bossLoot[98011] = { items = { 98001, 98007, 98002, 98003, 98004 }, pct = { [98002] = 10, [98003] = 80 } }
 AR.Data.bossLoot[98013] = { items = { 98001, 98005, 98006 }, pct = { [98005] = 10, [98006] = 50 } }
 
 AR.Data.quests[99001] = { name = { es = "Hecha", en = "Hecha" }, lvl = 18, req = 18, races = { 1 }, classes = { "HUNTER" } }
@@ -214,13 +214,14 @@ for _, step in ipairs(quests.steps) do
     assert(step.text ~= string.format(AR.L.DUNGEON_QUEST_STEP, "Otra clase", 18), "filtra por clase")
 end
 
--- Jefes: botín azul o mejor con su porcentaje y sin los objetos sin datos ni los genéricos.
+-- Jefes: botín verde o mejor con su porcentaje y sin los objetos sin datos ni los genéricos.
 local bosses = blocks[3]
 assert(bosses.label == AR.L.DUNGEON_BOSSES_BLOCK and #bosses.steps == 3, "un jefe sin nombre se omite")
 assert(bosses.steps[1].text == "Jefe Azul")
 assert(bosses.steps[1].sub == string.format(AR.L.DUNGEON_BOSS_LOOT, "Cota epica"
-    .. string.format(AR.L.DUNGEON_LOOT_PCT, "10") .. ", Otro azul"),
-    "fuera el objeto compartido, primero el porcentaje y luego el resto")
+    .. string.format(AR.L.DUNGEON_LOOT_PCT, "10") .. ", Otro azul, Anillo verde"
+    .. string.format(AR.L.DUNGEON_LOOT_PCT, "80")),
+    "fuera el objeto compartido; primero la calidad, luego el porcentaje y luego el orden")
 assert(bosses.steps[2].text == "Jefe Compartido")
 assert(bosses.steps[2].sub == string.format(AR.L.DUNGEON_BOSS_LOOT, "Botin raro azul"
     .. string.format(AR.L.DUNGEON_LOOT_PCT, "50") .. ", Botin comun azul"
@@ -253,6 +254,20 @@ assert(marked and marked.destination.x == 0.3 and marked.destination.y == 0.3
     and marked.destination.title == "Disponible")
 assert(rows["dungeon:98006"].detail.buttons == nil or #rows["dungeon:98006"].detail.buttons == 0,
     "sin entrada ni misión disponible no hay botones")
+
+-- Al llegar los datos de un objeto se rehace la pestaña, como mucho una vez cada 0.5 s y fuera de combate.
+mock.flushTimers()
+local beforeRefresh = list.model
+mock.event("GET_ITEM_INFO_RECEIVED", 98004)
+mock.event("GET_ITEM_INFO_RECEIVED", 98004)
+assert(list.model == beforeRefresh, "el refresco espera al temporizador")
+assert(#C_Timer.queue == 1, "varios avisos se agrupan en un solo refresco")
+mock.flushTimers()
+assert(list.model ~= beforeRefresh, "se refresca al llegar los datos del objeto")
+AR.State.inCombat = true
+mock.event("GET_ITEM_INFO_RECEIVED", 98004)
+assert(#C_Timer.queue == 0, "en combate no se programa el refresco")
+AR.State.inCombat = false
 
 -- Sin mazmorras: estado vacío con sus textos.
 AR.Data.dungeons = {}

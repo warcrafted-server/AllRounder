@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.23.1] - 2026-11-30
+
+### Corregido
+- Profesiones: el instructor ya no cuenta como nuevas recetas que aprendiste ni las que piden más habilidad de la que tienes.
+- Ahora: los objetos sin nombre en español muestran su zona en lugar del nombre en inglés.
+- Mazmorras: el botín de los jefes aparece al cargar los objetos e incluye los verdes.
+- Ajustes: el texto del tooltip ya no se sale del panel.
+
 ## [0.23.0] - 2026-11-29
 
 ### Añadido

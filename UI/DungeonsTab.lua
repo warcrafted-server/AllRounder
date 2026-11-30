@@ -2,11 +2,12 @@ local ADDON, AR = ...
 
 local DungeonsTab = {}
 local ICON = "Interface\\Icons\\INV_Misc_Key_03"
-local BLUE = 3
+local MIN_QUALITY = 2
 local LOOT_LIMIT = 3
 local LATER_LIMIT = 4
 local RAID_MARGIN = 5
 local LEVEL_MARGIN = 2
+local REFRESH_SECONDS = 0.5
 -- Orden de las misiones en el detalle: en el registro, disponibles, bloqueadas y hechas al final.
 local QUEST_RANK = { now = 1, available = 2, blocked = 3, done = 4 }
 -- Solo las capitales de la otra facción hacen inaccesible una mazmorra; la zona deducida no sirve.
@@ -201,7 +202,7 @@ local function questBlock(dungeon, state)
     return steps, count, firstAvailable
 end
 
--- Nombre del objeto si ya se conoce y es azul o mejor; si no, se pide al cliente y se omite por ahora.
+-- Nombre y calidad del objeto si ya se conocen y es verde o mejor; si no, se pide al cliente y se omite por ahora.
 local function itemName(itemID)
     if not AR.Compat:has("C_Item.GetItemInfo") then return nil end
     local ok, value, _, quality = AR.Compat:call(C_Item.GetItemInfo, itemID)
@@ -212,41 +213,38 @@ local function itemName(itemID)
         return nil
     end
     quality = tonumber(quality)
-    if not quality or quality < BLUE then return nil end
-    return value
+    if not quality or quality < MIN_QUALITY then return nil end
+    return value, quality
 end
 
 local function lootText(bossID, shared)
     local loot = AR.Data.bossLoot and AR.Data.bossLoot[bossID]
     if type(loot) ~= "table" or type(loot.items) ~= "table" then return nil end
-    local rated, rest = {}, {}
+    local entries = {}
     for index, itemID in ipairs(loot.items) do
         if not (shared and (shared[itemID] or 0) > 1) then
-            local item = itemName(itemID)
+            local item, quality = itemName(itemID)
             if item then
                 local pct = loot.pct and tonumber(loot.pct[itemID])
-                if pct then
-                    rated[#rated + 1] = { text = item .. string.format(AR.L.DUNGEON_LOOT_PCT, tostring(pct)),
-                        pct = pct, index = index }
-                else
-                    rest[#rest + 1] = item
-                end
+                local text = pct and item .. string.format(AR.L.DUNGEON_LOOT_PCT, tostring(pct)) or item
+                entries[#entries + 1] = { text = text, quality = quality, pct = pct, index = index }
             end
         end
     end
-    -- Primero los que tienen porcentaje, del mayor al menor; después el resto en su orden.
-    table.sort(rated, function(a, b)
-        if a.pct ~= b.pct then return a.pct > b.pct end
+    -- Primero la mejor calidad, después el porcentaje (y sin porcentaje al final) y luego su orden.
+    table.sort(entries, function(a, b)
+        if a.quality ~= b.quality then return a.quality > b.quality end
+        if a.pct ~= b.pct then
+            if a.pct == nil then return false end
+            if b.pct == nil then return true end
+            return a.pct > b.pct
+        end
         return a.index < b.index
     end)
     local parts = {}
-    for _, entry in ipairs(rated) do
+    for _, entry in ipairs(entries) do
         if #parts >= LOOT_LIMIT then break end
         parts[#parts + 1] = entry.text
-    end
-    for _, item in ipairs(rest) do
-        if #parts >= LOOT_LIMIT then break end
-        parts[#parts + 1] = item
     end
     if #parts == 0 then return nil end
     return string.format(AR.L.DUNGEON_BOSS_LOOT, table.concat(parts, ", "))
@@ -378,4 +376,25 @@ end
 AR.UI.Main:RegisterTab("dungeons", DungeonsTab)
 AR.Engine:OnChange(function()
     if AR.UI.Main:IsShown() and AR.UI.Main.selected == "dungeons" and not inCombat() then AR.UI.Main:Refresh() end
+end)
+
+-- El botín se pide al cliente; al llegar sus datos hay que rehacer la pestaña, como mucho cada 0.5 s.
+local refreshPending = false
+
+local function refreshDungeons()
+    refreshPending = false
+    if inCombat() then return end
+    if not (AR.UI.Main:IsShown() and AR.UI.Main.selected == "dungeons") then return end
+    DungeonsTab:Refresh()
+end
+
+AR.Events:On("GET_ITEM_INFO_RECEIVED", function()
+    if refreshPending or inCombat() then return end
+    if not (AR.UI.Main:IsShown() and AR.UI.Main.selected == "dungeons") then return end
+    refreshPending = true
+    if AR.Compat:has("C_Timer.After") then
+        C_Timer.After(REFRESH_SECONDS, refreshDungeons)
+    else
+        refreshDungeons()
+    end
 end)
