@@ -30,6 +30,8 @@ MAX_FUENTES = 5
 MARGEN_PESCA = 95
 MIN_HUECOS_BOLSA = 8
 MAX_ARMAS = 4
+GUIA_BOLSAS = "wowhead/bags-storage-bank"
+SECCION_BOLSAS = "All Obtainable Standard Bags in WoW Forever"
 # Subclase de arma (Item.SubclassID) -> línea de habilidad que hay que poder aprender para usarla.
 PERICIA_ARMA = {0: 44, 1: 172, 2: 45, 3: 46, 4: 54, 5: 160, 6: 229, 7: 43, 8: 55, 10: 136, 13: 473, 15: 173,
                 16: 176, 18: 226, 19: 228}
@@ -205,6 +207,15 @@ def razas_de(mascara):
     return razas + [raza for bit, raza in ((32, 95), (33, 96)) if mascara >> bit & 1]
 
 
+def identificadores(valor):
+    """Campo JSON de QuestieDB con una lista de ids ("[93406]"); vacía si no se puede leer."""
+    try:
+        dato = json.loads(valor) if isinstance(valor, str) else valor
+    except json.JSONDecodeError:
+        return []
+    return [entero(v) for v in dato if entero(v)] if isinstance(dato, list) else []
+
+
 def clave_instructor(titulo):
     """Título del PNJ -> token de clase, skill_id de profesión u otra clave; None si no es un instructor conocido."""
     titulo = str(titulo or "").rstrip("?")
@@ -242,13 +253,15 @@ def publicable(origen):
 # ---------------------------------------------------------------- generador
 
 class Generador:
-    def __init__(self, conexion, entrega=None):
+    def __init__(self, conexion, entrega=None, corpus=None):
         self.f = Fuente(conexion)
         self.e = Entrega(entrega, self.f.notas)
+        self.corpus = corpus
         self.huecos = []
         self._vistos = set()
         self._mapas = None
         self._clases = None
+        self._bolsas_guia = None
         self.npcs_usados = set()
         self.quests_publicadas = set()
         self.objetos_usados = set()
@@ -294,6 +307,37 @@ class Generador:
         return self._clases
 
     # -- misiones
+
+    def _guia_bolsas(self):
+        """Filas `(item, huecos, fuente)` de la tabla de bolsas de la guía de Wowhead del corpus."""
+        if self._bolsas_guia is not None:
+            return self._bolsas_guia
+        self._bolsas_guia = []
+        if self.corpus is None:
+            self.f._nota("Sin `corpus.sqlite`: la guía de bolsas de Wowhead no se usa.")
+            return self._bolsas_guia
+        try:
+            fila = self.corpus.execute(
+                "SELECT text FROM sections WHERE guide_key = ? AND heading = ?",
+                (GUIA_BOLSAS, SECCION_BOLSAS)).fetchone()
+        except sqlite3.Error as error:
+            self.f._nota(f"`corpus.sqlite` no se pudo leer ({error}): la guía de bolsas queda sin usar.")
+            return self._bolsas_guia
+        if not fila:
+            self.f._nota(f"`corpus.sqlite` no tiene la sección «{SECCION_BOLSAS}»: la guía de bolsas queda sin usar.")
+            return self._bolsas_guia
+        for linea in str(fila[0]).splitlines():
+            linea = linea.strip()
+            if not linea.startswith("|") or "item=" not in linea:
+                continue
+            celdas = [celda.strip() for celda in linea.strip("|").split("|")]
+            if len(celdas) < 3:
+                continue
+            item = re.search(r"item=(\d+)", celdas[0])
+            huecos = re.search(r"\d+", celdas[1])
+            if item and huecos:
+                self._bolsas_guia.append((int(item.group(1)), int(huecos.group(0)), celdas[2]))
+        return self._bolsas_guia
 
     def quests(self):
         datos = defaultdict(dict)
@@ -392,13 +436,15 @@ class Generador:
 
         Devuelve {misión: huecos} y {misión: armas}, cada arma con la máscara de las clases que pueden usarla.
         """
+        guia = self._guia_bolsas()
         premios = defaultdict(set)
         for fila in self.f.filas("ext_item_quest_rewards", ["item_id", "quest_id"]):
             if entero(fila["item_id"]) and entero(fila["quest_id"]):
                 premios[entero(fila["quest_id"])].add(entero(fila["item_id"]))
         for quest, entrada in datos.items():
             premios[quest].update(i for c in ("rewards", "choice", "items") for i in entrada.get(c, []))
-        usados = {i for items in premios.values() for i in items}
+        items_guia = {item for item, _, _ in guia}
+        usados = {i for items in premios.values() for i in items} | items_guia
         if not usados:
             return {}, {}
         tipos = {entero(f["ID"]): (f["ClassID"], f["SubclassID"])
@@ -428,6 +474,17 @@ class Generador:
                     if mascara and len(armas.get(quest, [])) < MAX_ARMAS:
                         nombre = nombre_de({"en": ficha["Display_lang"], "es": ficha["Display_lang_esES"]})
                         armas.setdefault(quest, []).append({"id": item, "classes": mascara, "name": nombre})
+        if guia:
+            eventos = {entero(f["quest_id"]) for f in self.f.filas("v_evento_mision", ["quest_id"])}
+            for item, huecos, fuente in guia:
+                if "Reward from" not in fuente:
+                    continue
+                huecos = entero(fichas.get(item, {}).get("ContainerSlots")) or huecos
+                if huecos < MIN_HUECOS_BOLSA:
+                    continue
+                for quest in (entero(q) for q in re.findall(r"quest=(\d+)", fuente)):
+                    if quest and quest not in eventos:
+                        bolsas[quest] = max(bolsas.get(quest, 0), huecos)
         importantes = set(bolsas) | set(armas)
         self._misiones_questie(datos, fuentes, importantes)
         # Las que ya estaban (observadas, sin requisitos) toman la raza de QuestieDB para no ofrecerlas al bando contrario.
@@ -484,6 +541,62 @@ class Generador:
                 for campo, valores in grupo.items():
                     entrada.setdefault(campo, sorted(valores))
             fuentes[quest].add("questie")
+        self._misiones_questie_propias(datos, fuentes, faltan)
+
+    def _misiones_questie_propias(self, datos, fuentes, misiones):
+        """Completa desde las tablas `questie_*` las misiones de Forever que no están en la exportación `ext_*`.
+
+        Solo se amplía a misiones ya publicadas y a su cadena, para no abrir el alcance de Questie.
+        """
+        pendientes = {q for q in misiones if q in datos and "giver" not in datos[q] and "giverObj" not in datos[q]}
+        if not pendientes:
+            return
+        fichas = {}
+        for fila in self.f.filas("questie_quest", ["ID", "questLevel", "requiredLevel", "requiredRaces",
+                                                   "requiredClasses", "preQuestSingle", "nextQuestInChain"]):
+            quest = entero(fila["ID"])
+            if quest:
+                fichas[quest] = fila
+        personas = defaultdict(lambda: defaultdict(set))
+        for fila in self.f.filas("questie_quest_giver", ["quest_id", "source", "entity_id", "role"]):
+            quest = entero(fila["quest_id"])
+            campo = {"start": "giver", "end": "turnin"}.get(fila["role"])
+            sufijo = {"npc": "", "creature": ""}.get(fila["source"])
+            if quest and campo and sufijo is not None and entero(fila["entity_id"]):
+                personas[quest][campo + sufijo].add(entero(fila["entity_id"]))
+        cola, vistos = sorted(pendientes), set()
+        while cola:
+            quest = cola.pop(0)
+            if quest in vistos:
+                continue
+            vistos.add(quest)
+            ficha, entrada = fichas.get(quest) or {}, datos[quest]
+            for campo, valor in (("req", entero(ficha.get("requiredLevel"))),
+                                 ("lvl", entero(ficha.get("questLevel")))):
+                if valor and valor <= (60 if campo == "req" else 63):
+                    entrada.setdefault(campo, valor)
+            if razas_de(ficha.get("requiredRaces")):
+                entrada.setdefault("races", razas_de(ficha.get("requiredRaces")))
+            mascara = entero(ficha.get("requiredClasses")) or 0
+            clases = [token for ident, token in sorted(self.clases().items()) if mascara >> (ident - 1) & 1]
+            if clases:
+                entrada.setdefault("classes", clases)
+            relacionadas = set(identificadores(ficha.get("preQuestSingle")))
+            if relacionadas:
+                entrada.setdefault("prevAny", sorted(relacionadas))
+            siguiente = entero(ficha.get("nextQuestInChain"))
+            if siguiente:
+                entrada.setdefault("next", siguiente)
+                relacionadas.add(siguiente)
+            for campo, valores in personas.get(quest, {}).items():
+                if valores:
+                    entrada.setdefault(campo, sorted(valores))
+            fuentes[quest].add("questie")
+            # La cadena también necesita su dador aunque no sea una de las misiones importantes.
+            for otra in sorted(relacionadas):
+                if (otra in datos and otra not in vistos and "giver" not in datos[otra]
+                        and "giverObj" not in datos[otra]):
+                    cola.append(otra)
 
     def _apariciones(self, tipo, ids):
         """Nombre y hasta MAX_POS puntos (uno por mapa) de QuestieDB para lo que no trae la entrega."""
@@ -1154,6 +1267,67 @@ class Generador:
         self.npcs_usados.update(resultado)
         return resultado
 
+    def bag_vendors(self):
+        """Bolsas de vendedor con reputación confirmadas en la guía de bolsas de Wowhead."""
+        items_guia = {item for item, _, _ in self._guia_bolsas()}
+        if not items_guia:
+            return {}
+        tipos = {}
+        for fila in self.f.filas("Item", ["ID", "ClassID", "SubclassID"]):
+            item = entero(fila["ID"])
+            if item in items_guia:
+                tipos[item] = (fila["ClassID"], fila["SubclassID"])
+        fichas = {entero(f["ID"]): f for f in self.f.filas(
+            "ItemSparse", ["ID", "Display_lang", "Display_lang_esES", "ContainerSlots", "RequiredLevel"])
+            if entero(f["ID"]) in items_guia}
+        facciones = {}
+        for fila in self.f.filas("Faction", ["ID", "Name_lang", "Name_lang_esES"]):
+            faccion = entero(fila["ID"])
+            if faccion:
+                facciones[faccion] = nombre_de({"en": fila["Name_lang"], "es": fila["Name_lang_esES"]})
+        posiciones = defaultdict(list)
+        for fila in self.f.filas("ar_v_npc_pos", ["npc_id", "zona_id", "x", "y", "origen"]):
+            if entero(fila["npc_id"]) and entero(fila["zona_id"]):
+                posiciones[entero(fila["npc_id"])].append(fila)
+        zonas = None
+        resultado = {}
+        for fila in self.f.filas("v_vendedor_objeto", ["npc_id", "item_id", "coste_extra", "faccion_id",
+                                                       "faccion", "reputacion_minima", "origen"]):
+            npc, item = entero(fila["npc_id"]), entero(fila["item_id"])
+            rep = entero(fila["reputacion_minima"])
+            if not npc or not rep or item not in items_guia or tipos.get(item) != (1, 0):
+                continue
+            ficha = fichas.get(item) or {}
+            slots = entero(ficha.get("ContainerSlots"))
+            if not slots or slots < 14:
+                continue
+            if zonas is None:
+                zonas = self.zones()
+            lvl = None
+            for pos in sorted(posiciones.get(npc, []), key=lambda r: (
+                    FUENTES_PUBLICABLES.index(r["origen"]) if publicable(r["origen"]) else 99,
+                    entero(r["zona_id"]) or 0)):
+                mapa = self.mapas().get(entero(pos["zona_id"]))
+                if mapa in zonas and zonas[mapa].get("min"):
+                    lvl = zonas[mapa]["min"]
+                    break
+            lvl = lvl or entero(ficha.get("RequiredLevel"))
+            coste = None
+            for parte in str(fila["coste_extra"] or "").split(","):
+                coincidencia = re.search(r"objeto:(\d+)x(\d+)", parte)
+                if coincidencia:
+                    coste = {"item": int(coincidencia.group(1)), "n": int(coincidencia.group(2))}
+                    break
+            faccion = entero(fila["faccion_id"])
+            entrada = {"slots": slots, "npc": npc, "faction": faccion,
+                       "factionName": facciones.get(faccion) or nombre_de({"es": fila["faccion"]}),
+                       "rep": rep, "cost": coste, "lvl": lvl,
+                       "name": nombre_de({"en": ficha.get("Display_lang"), "es": ficha.get("Display_lang_esES")}),
+                       "o": "wowhead"}
+            resultado.setdefault(item, entrada)
+            self.npcs_usados.add(npc)
+        return resultado
+
     def recipes(self):
         resultado = {}
         tipos = {"vendedor": "vendor", "mision": "quest", "botin": "drop", "botin_objeto": "object",
@@ -1502,6 +1676,7 @@ class Generador:
                 ("spots", "Spots.lua", self.spots),
                 ("nodes", "Nodes.lua", self.nodes),
                 ("objects", "Objects.lua", self.objects),
+                ("bagVendors", "BagVendors.lua", self.bag_vendors),
                 ("npcs", "Npcs.lua", self.npcs),
                 ("books", "Books.lua", self.books),
                 ("zones", "Zones.lua", self.zones))
@@ -1606,8 +1781,11 @@ def generar(db, salida, informe, forzar=False, version=None, entrega=ENTREGA):
         archivo_version = db.parent.parent / "VERSION"
         version = archivo_version.read_text(encoding="utf-8").strip() if archivo_version.exists() else "desconocida"
     conexion = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
+    ruta_corpus = Path(db).parent / "corpus.sqlite"
+    conexion_corpus = (sqlite3.connect(ruta_corpus.resolve().as_uri() + "?mode=ro", uri=True)
+                       if ruta_corpus.exists() else None)
     try:
-        generador = Generador(conexion, entrega)
+        generador = Generador(conexion, entrega, conexion_corpus)
         salida.mkdir(parents=True, exist_ok=True)
         informe.mkdir(parents=True, exist_ok=True)
         lineas = [f"# Informe de datos ({date.today().isoformat()}, wowdata {version})", ""]
@@ -1654,6 +1832,8 @@ def generar(db, salida, informe, forzar=False, version=None, entrega=ENTREGA):
         return 0 if todo_bien else 1
     finally:
         conexion.close()
+        if conexion_corpus:
+            conexion_corpus.close()
 
 
 def main(argv=None):

@@ -39,6 +39,7 @@ Data/Generated/Objectives.lua
 Data/Generated/Spots.lua
 Data/Generated/Nodes.lua
 Data/Generated/Objects.lua
+Data/Generated/BagVendors.lua
 Data/Generated/Npcs.lua
 Data/Generated/Books.lua
 Data/Generated/Zones.lua

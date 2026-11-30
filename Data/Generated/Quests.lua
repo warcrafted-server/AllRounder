@@ -1589,7 +1589,7 @@ do local function bloque()
   t[84135] = { name = { es = "El robot de la playa" }, lvl = 60, o = "juego" }
   t[84137] = { name = { es = "Romance mecánico" }, lvl = 60, o = "juego" }
   t[84138] = { name = { es = "Favores helados" }, lvl = 60, o = "juego" }
-  t[84146] = { name = { es = "La bolsa roja extraviada" }, lvl = 60, o = "juego" }
+  t[84146] = { name = { es = "La bolsa roja extraviada" }, lvl = 60, req = 55, giver = { 228216 }, turnin = { 218236 }, bag = 16, o = "juego" }
   t[84147] = { name = { es = "Una propuesta seria" }, lvl = 60, o = "juego" }
   t[84148] = { name = { es = "Una propuesta seria" }, lvl = 60, o = "juego" }
   t[84149] = { name = { es = "Una propuesta seria" }, lvl = 60, o = "juego" }
@@ -1889,18 +1889,18 @@ do local function bloque()
   t[93176] = { name = { es = "Amiguitos por doquier" }, lvl = 35, o = "juego" }
   t[93188] = { name = { es = "Volver con Orgrul", en = "Return to Orgrul" }, lvl = 43, req = 30, next = 93196, prev = { 93072, 93129 }, giver = { 253851 }, turnin = { 253136 }, o = "juego" }
   t[93196] = { name = { es = "Khan Jehn", en = "Khan Jehn" }, lvl = 42, req = 35, races = { 2, 5, 6, 8, 96 }, prevAny = { 93188 }, giver = { 253136 }, turnin = { 254357 }, items = { 271800, 271804 }, best = 3, weapons = { { id = 271800, classes = 1031, name = { es = "Armamento Magram saqueado", en = "Scavenged Magram Armament" } }, { id = 271804, classes = 1115, name = { es = "Maza machacalmas", en = "Soulsplatter Mace" } } }, o = "juego" }
-  t[93197] = { name = { es = "Comunicación sanadora" }, lvl = 58, o = "juego" }
+  t[93197] = { name = { es = "Comunicación sanadora" }, lvl = 58, next = 93406, giver = { 243815 }, turnin = { 11118 }, o = "juego" }
   t[93224] = { name = { es = "Tótems de los centauros tallados" }, lvl = 40, o = "juego" }
   t[93225] = { name = { es = "Tótems de los centauros tallados" }, lvl = 40, o = "juego" }
   t[93226] = { name = { es = "Amistad comprada: Magram" }, lvl = 45, o = "juego" }
   t[93227] = { name = { es = "Amistad comprada: Gelkis" }, lvl = 45, o = "juego" }
-  t[93269] = { name = { es = "Responder al correo" }, lvl = 58, o = "juego" }
+  t[93269] = { name = { es = "Responder al correo" }, lvl = 58, prevAny = { 93406 }, giver = { 11118 }, turnin = { 243815 }, bag = 18, o = "juego" }
   t[93341] = { name = { es = "Jardines Desolados" }, lvl = 43, o = "juego" }
   t[93362] = { name = { es = "Flores de otro día" }, lvl = 43, o = "juego" }
   t[93383] = { name = { es = "Contenido bajo presión" }, lvl = 57, o = "juego" }
   t[93394] = { name = { es = "Conocer al magister" }, lvl = 43, o = "juego" }
   t[93404] = { name = { es = "Podredumbre y remordimiento", en = "Rot and Regret" }, lvl = 49, giver = { 254674 }, req = 35, next = 93601, prevAny = { 93594 }, turnin = { 254674 }, items = { 272187 }, best = 3, o = "juego" }
-  t[93406] = { name = { es = "Entregas descongeladas" }, lvl = 56, o = "juego" }
+  t[93406] = { name = { es = "Entregas descongeladas" }, lvl = 56, req = 56, prevAny = { 93197 }, giver = { 11118 }, turnin = { 11118 }, o = "juego" }
   t[93407] = { name = { es = "Una espina en la pata" }, lvl = 60, o = "juego" }
   t[93422] = { name = { es = "Eliminación de Endrinos" }, lvl = 60, o = "juego" }
   t[93429] = { name = { es = "Sangre de mi sangre" }, lvl = 35, o = "juego" }

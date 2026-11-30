@@ -1,8 +1,9 @@
 # Datos generados
 
-`tools/generar_datos.py` escribe `Data/Generated/*.lua` a partir de dos fuentes:
+`tools/generar_datos.py` escribe `Data/Generated/*.lua` a partir de tres fuentes:
 
 - la base de wowdata (`C:\Users\msanc\Documents\Projectes\Wow\wowdata\datos\wow.sqlite`, cambiable con `--db`), que se abre **en solo lectura**;
+- el corpus de guías de wowdata (`corpus.sqlite`, en la misma carpeta que la base), también **en solo lectura**, del que solo se lee la tabla de bolsas de la guía `wowhead/bags-storage-bank`;
 - la **entrega** de `tools/fuentes/entrega/*.json` (cambiable con `--entrega`).
 
 El generador nunca hace commit. Este documento fija qué se genera; un cambio de esquema se anota aquí antes de tocar el código.
@@ -52,6 +53,8 @@ Para actualizarla, se sustituyen los archivos y se ejecuta el generador. Las mis
 
 Las misiones que dan una bolsa grande o un arma así y no están por otra vía entran desde QuestieDB (`ext_quests`, `ext_quest_l10n`, `ext_quest_starters`, `ext_quest_finishers` y `ext_quest_relations`, sin las de `ext_quest_blacklist`); sus PNJ y objetos toman nombre y posición de `ext_npc_l10n`, `ext_object_l10n` y `questie_spawn`.
 
+Las bolsas de la guía de bolsas del corpus (`wowhead/bags-storage-bank`, sección «All Obtainable Standard Bags in WoW Forever») también cuentan como importantes: de cada fila «Reward from» se toman sus misiones (`quest=`), con los huecos de `ItemSparse.ContainerSlots` o, si el objeto no está en DB2, los de la propia tabla; se descartan las misiones de evento de `v_evento_mision`. Las misiones de Forever que no están en la exportación `ext_*` completan dador, entrega y cadena desde `questie_quest` y `questie_quest_giver`.
+
 Clave: `questID`. Entran las misiones con título, clase, dador o entrega publicables, sean observadas o de la entrega.
 
 | Campo | Contenido | Fuentes, en orden |
@@ -68,7 +71,7 @@ Clave: `questID`. Entran las misiones con título, clase, dador o entrega public
 | `giverObj`, `turninObj`, `giverItem` | objetos de mundo o de inventario | entrega (`tipo` `objeto` y `objeto_inventario`) |
 | `rewards`, `choice` | objetos fijos y a elegir | `obs_wdc_quest_recompensa` |
 | `best` | calidad de la mejor recompensa si es azul (3) o mejor | `ItemSparse.OverallQualityID` (DB2) |
-| `bag` | huecos de la mayor bolsa de recompensa, si tiene 8 o más | DB2 `Item` e `ItemSparse.ContainerSlots`, con recompensas de la misión y de `ext_item_quest_rewards` |
+| `bag` | huecos de la mayor bolsa de recompensa, si tiene 8 o más | DB2 `Item` e `ItemSparse.ContainerSlots`, con recompensas de la misión, de `ext_item_quest_rewards` y de la guía de bolsas del corpus |
 | `weapons` | hasta 4 armas azules o mejores `{ id, name, classes }`; `classes` es la máscara de clases que pueden usarla | DB2 `ItemSparse` y `SkillRaceClassInfo` |
 | `items` | objetos de recompensa sin clasificar | entrega `recompensas_sin_clasificar`, solo si no hay `rewards` ni `choice` observados |
 
@@ -148,6 +151,18 @@ Clave: `uiMapID`. `{ o = "juego", min, safe }`: la habilidad mínima para pescar
 ### `trainers` (`Trainers.lua`)
 
 Clave: token de clase, `skill_id` de profesión, `PET`, `PORTAL`, `WEAPON` o `RIDING`. El valor es la lista de ids de PNJ, tomada de la entrega (`entrenadores_conocidos.por_titulo`, origen `questie`) según el título del PNJ.
+
+### `bagVendors` (`BagVendors.lua`)
+
+Clave: id del objeto (bolsa). Solo entran las bolsas de 14 huecos o más que vende un PNJ con reputación y que aparecen en la guía de bolsas del corpus (`wowhead/bags-storage-bank`).
+
+`{ slots, npc, faction, factionName = { es, en }, rep, cost = { item, n }, lvl, name = { es, en }, o = "wowhead" }`.
+
+- `slots` sale de `ItemSparse.ContainerSlots`; la bolsa se reconoce por `Item.ClassID = 1` y `SubclassID = 0`.
+- `npc`, `faction` y `rep` salen de `v_vendedor_objeto` (solo con `reputacion_minima`); `factionName` de `Faction` (`Name_lang`, `Name_lang_esES`).
+- `cost` es el primer `objeto:IxN` de `coste_extra`; se omite si no hay.
+- `lvl` es el `min` de `zones` para la zona de la primera posición del PNJ en `ar_v_npc_pos`; si no hay, `ItemSparse.RequiredLevel`.
+- El PNJ entra en `npcs`, así que esta tabla se genera antes que `Npcs.lua`.
 
 ### `vendors` (`Vendors.lua`)
 
