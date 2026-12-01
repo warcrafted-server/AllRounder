@@ -15,6 +15,8 @@ opportunities[#opportunities + 1] = {
     id = "later-1", kind = "quest", conf = "CJ", titleText = "Más adelante",
     level = { min = 20 }, reasons = { { "NOW_WHY" } },
 }
+-- Objetivo de misión con objeto: la recomendación del motor lleva su id.
+opportunities[2].itemID = 2589
 AR.UI.Toggle()
 local module = AR.UI.Main.modules.now
 local list = module.list
@@ -55,6 +57,25 @@ routeRow.detail.buttons[1].onClick()
 assert(marked.destination.mapID == 2 and marked.destination.x == 0.4 and marked.destination.y == 0.6)
 assert(marked.opts.openMap == true)
 assert(model.sections[3].rows[1].detail.buttons[1].text ~= AR.L.NOW_ROUTE)
+
+-- La recomendación con objeto lleva «Dónde» y consulta ese objeto; sin objeto no hay botón.
+local whereRow, plainRow
+for _, row in ipairs(model.sections[1].rows) do
+    if row.key == "now-2" then whereRow = row elseif row.key == "now-3" then plainRow = row end
+end
+assert(whereRow ~= nil and plainRow ~= nil)
+local whereButton = whereRow.detail.buttons[#whereRow.detail.buttons]
+assert(whereButton.text == AR.L.WHERE_BUTTON and whereButton.primary ~= true)
+assert(plainRow.detail.buttons[#plainRow.detail.buttons].text ~= AR.L.WHERE_BUTTON, "sin objeto no hay «Dónde»")
+local shown
+AR.UI.Where.Show = function(_, itemID) shown = itemID end
+whereButton.onClick()
+assert(shown == 2589, "el botón consulta el objeto de la recomendación")
+shown = nil
+AR.State.inCombat = true
+whereButton.onClick()
+assert(shown == nil, "en combate no consulta")
+AR.State.inCombat = false
 
 local frames = #mock.frames
 AR.UI.Main:Refresh()

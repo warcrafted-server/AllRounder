@@ -18,6 +18,7 @@ local FISH_NEXT = 4
 local COLOR_KEYS = { orange = "PROF_COLOR_ORANGE", yellow = "PROF_COLOR_YELLOW", green = "PROF_COLOR_GREEN" }
 local TARGET_NEXT = { [5] = 10, [10] = "max" }
 local TARGET_LABELS = { [5] = "PROF_TARGET_5", [10] = "PROF_TARGET_10", max = "PROF_TARGET_MAX" }
+local WHERE_LIMIT = 3
 
 local function inCombat()
     if AR.State and AR.State.inCombat then return true end
@@ -71,6 +72,30 @@ local function vendorText(source, missing)
         return text .. " · " .. string.format(AR.L.PROF_MATERIAL_VENDOR, npcName, AR.Engine.Providers.Money(source.price))
     end
     return text .. " · " .. string.format(AR.L.PROF_MATERIAL_VENDOR_ONLY, npcName)
+end
+
+-- Un botón «Dónde» por material que falte: primero los que más faltan y como mucho tres.
+local function addWhereButtons(detail, materials)
+    local list = {}
+    for _, material in ipairs(materials or {}) do
+        local itemID = tonumber(material.itemID)
+        if itemID and (material.missing or 0) > 0 then
+            list[#list + 1] = { itemID = itemID, name = materialName(material), missing = material.missing or 0 }
+        end
+    end
+    table.sort(list, function(a, b)
+        if a.missing ~= b.missing then return a.missing > b.missing end
+        return a.itemID < b.itemID
+    end)
+    for index, entry in ipairs(list) do
+        if index > WHERE_LIMIT then break end
+        detail.buttons[#detail.buttons + 1] = {
+            text = string.format(AR.L.WHERE_BUTTON_MATERIAL, entry.name),
+            onClick = function()
+                if not inCombat() then AR.UI.Where:Show(entry.itemID) end
+            end,
+        }
+    end
 end
 
 local function routeRow(profession, prefix)
@@ -134,6 +159,7 @@ local function routeRow(profession, prefix)
             end
         end
     end
+    addWhereButtons(detail, route.materials)
     return { key = prefix .. ":route", title = title, subtitle = subtitle, icon = ICONS.route, detail = detail }
 end
 

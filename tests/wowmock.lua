@@ -6,6 +6,11 @@ function TooltipDataProcessor.AddTooltipPostCall(kind, fn)
     TooltipDataProcessor.callbacks[kind] = fn
 end
 function IsShiftKeyDown() return mock.shiftDown == true end
+mock.hooks = {}
+function hooksecurefunc(name, fn)
+    mock.hooks[name] = mock.hooks[name] or {}
+    mock.hooks[name][#mock.hooks[name] + 1] = fn
+end
 mock.prints = {}
 function print(message) mock.prints[#mock.prints + 1] = tostring(message) end
 function CreateFrame(frameType, name, parent, template)
@@ -138,6 +143,7 @@ function mock.setupMinimap()
 end
 DEFAULT_CHAT_FRAME = { messages = {} }
 function DEFAULT_CHAT_FRAME:AddMessage(message) self.messages[#self.messages + 1] = message end
+function ChatEdit_GetActiveWindow() return nil end
 SlashCmdList = {}
 function time() return 123 end
 function GetLocale() return "enUS" end

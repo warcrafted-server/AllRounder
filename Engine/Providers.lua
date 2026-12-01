@@ -285,9 +285,10 @@ function Providers.QuestObjectives(state, data)
     for _, objective in ipairs(state.quests and state.quests.objectives or {}) do
         local known = data.objectives and data.objectives[objective.questID] or {}
         local reasons = {}
-        local points, title = {}, nil
+        local points, title, itemID = {}, nil, nil
         if objective.type == "item" then
             local item = known.i and known.i[objective.index] or {}
+            itemID = tonumber(item.id) or nil
             local missing = (objective.need or 1) - (objective.have or 0)
             title = string.format(AR.L.NOW_QUEST_ITEM, missing, objective.itemName or objective.text or "?")
             if item.drop and #item.drop > 0 then
@@ -320,7 +321,7 @@ function Providers.QuestObjectives(state, data)
         result[#result + 1] = {
             id = "objective:" .. objective.questID .. ":" .. objective.type .. ":" .. objective.index,
             kind = "objective", conf = "CJ", category = "xp", titleText = title, reasons = reasons,
-            location = nearest(points, state), icon = QUEST_ICON,
+            location = nearest(points, state), icon = QUEST_ICON, itemID = itemID,
         }
     end
     return result

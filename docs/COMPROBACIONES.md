@@ -1,5 +1,14 @@
 # Comprobaciones manuales en juego
 
+## 0.30.0
+
+Pendiente de comprobar.
+
+- [ ] «Dónde» en un objetivo de misión de Ahora abre la pestaña con ese objeto.
+- [ ] «Dónde» en un material de Profesiones también.
+- [ ] Mayús+clic en un enlace (bolsas o chat) con la pestaña Dónde abierta lo consulta.
+- [ ] Con el chat escribiendo, Mayús+clic sigue pegando el enlace y no cambia la consulta.
+
 ## 0.29.0
 
 Pendiente de comprobar.

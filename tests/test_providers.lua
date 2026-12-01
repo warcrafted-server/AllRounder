@@ -104,6 +104,7 @@ state.quests.objectives = {
 local objectives = P.QuestObjectives(state, data)
 assert(#objectives == 4)
 assert(objectives[1].titleText == string.format(AR.L.NOW_QUEST_ITEM, 3, "Wolf Pelt"))
+assert(objectives[1].itemID == 2 and objectives[2].itemID == nil, "solo los objetivos de objeto llevan el id del objeto")
 local why = AR.Engine:FormatReasons(objectives[1])
 assert(why[1] == string.format(AR.L.NOW_SOURCE_DROP, "Wolf (40 %), Big wolf"))
 assert(why[2] == string.format(AR.L.NOW_SOURCE_VENDOR, "Giver"))

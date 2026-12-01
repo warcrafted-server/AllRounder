@@ -18,6 +18,15 @@ local function reasons(op)
     return {}
 end
 
+-- Solo las recomendaciones que llevan el objeto consultable (objetivos de misión con objeto).
+local function whereButton(op)
+    local itemID = tonumber(op.itemID)
+    if not itemID then return nil end
+    return { text = AR.L.WHERE_BUTTON, onClick = function()
+        if not inCombat() then AR.UI.Where:Show(itemID) end
+    end }
+end
+
 local function rowFor(op, blocked)
     local title = AR.Engine:FormatTitle(op)
     local why = reasons(op)
@@ -59,6 +68,8 @@ local function rowFor(op, blocked)
             if not inCombat() then AR.Engine:Dismiss(op.id) end
         end } }
     end
+    local where = whereButton(op)
+    if where then row.detail.buttons[#row.detail.buttons + 1] = where end
     return row
 end
 

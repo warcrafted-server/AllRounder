@@ -159,6 +159,7 @@ AR.L._enUS = {
     WHERE_PROGRESS_BLOCK = "Progress", WHERE_ADD_GOAL = "Add to goals", WHERE_REMOVE_GOAL = "Remove from goals",
     WHERE_UNFOCUS = "Stop looking up", WHERE_SHOW = "Show where", WHERE_REMOVE = "Remove",
     WHERE_MARK = "Mark", WHERE_ROUTE = "Route", WHERE_BADGE_HERE = "Here",
+    WHERE_BUTTON = "Where", WHERE_BUTTON_MATERIAL = "Where: %s",
     WHERE_NODE_ZONES = "%d zones", WHERE_NODE_ZONE_ONE = "%d zone",
     WHERE_SOURCE_BLOCK = "Source", WHERE_ZONES_BLOCK = "Zones",
     WHERE_CRAFT_OK = "You can craft it", WHERE_CRAFT_NEED = "You need %s %d", WHERE_CRAFT_PROFESSION = "profession %d",

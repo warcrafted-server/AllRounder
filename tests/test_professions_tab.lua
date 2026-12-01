@@ -96,9 +96,22 @@ assert(materialsBlock.steps[1].sub == string.format(AR.L.PROF_MATERIAL_MISSING, 
     .. string.format(AR.L.PROF_MATERIAL_VENDOR, "Vendor", AR.Engine.Providers.Money(2500)))
 assert(materialsBlock.steps[2].text == string.format(AR.L.PROF_MATERIAL, "Hilo", 10, 10))
 assert(materialsBlock.steps[2].sub == nil)
-assert(#route.detail.buttons == 2)
+assert(#route.detail.buttons == 3)
 assert(route.detail.buttons[1].text == AR.L.PROF_TARGET_10)
 assert(route.detail.buttons[2].text == AR.L.PROF_ROUTE_BUTTON and route.detail.buttons[2].primary == true)
+assert(route.detail.buttons[3].text == string.format(AR.L.WHERE_BUTTON_MATERIAL, "Cuero basto"),
+    "solo el material que falta lleva «Dónde»")
+
+-- «Dónde» en un material consulta ese objeto; en combate no hace nada.
+local whereShown
+AR.UI.Where.Show = function(_, itemID) whereShown = itemID end
+route.detail.buttons[3].onClick()
+assert(whereShown == 100, "«Dónde» consulta el material")
+whereShown = nil
+AR.State.inCombat = true
+route.detail.buttons[3].onClick()
+assert(whereShown == nil, "en combate no consulta")
+AR.State.inCombat = false
 
 -- Ruta al vendedor del primer material que falte.
 local mark
@@ -123,6 +136,27 @@ rows["prof:165:route"].detail.buttons[1].onClick()
 assert(AR.ProfessionRoute.GetTarget(165) == 10)
 rows = rowsOf(list.model.sections)
 assert(rows["prof:165:route"].detail.buttons[1].text == AR.L.PROF_TARGET_10)
+
+-- Hasta tres botones «Dónde»: primero los materiales que más faltan.
+routes[165] = {
+    rank = 100, target = 110, totalCrafts = 15, segments = {},
+    materials = {
+        { itemID = 201, name = "Poco", need = 10, have = 8, missing = 2 },
+        { itemID = 202, name = "Mucho", need = 10, have = 1, missing = 9 },
+        { itemID = 203, name = "Medio", need = 10, have = 4, missing = 6 },
+        { itemID = 204, name = "Completo", need = 10, have = 10, missing = 0 },
+        { itemID = 205, name = "Algo", need = 10, have = 5, missing = 5 },
+    },
+}
+AR.UI.Main.modules.professions:Refresh()
+rows = rowsOf(list.model.sections)
+local limited = rows["prof:165:route"].detail.buttons
+assert(#limited == 4, "el objetivo y como mucho tres materiales")
+assert(limited[2].text == string.format(AR.L.WHERE_BUTTON_MATERIAL, "Mucho"))
+assert(limited[3].text == string.format(AR.L.WHERE_BUTTON_MATERIAL, "Medio"))
+assert(limited[4].text == string.format(AR.L.WHERE_BUTTON_MATERIAL, "Algo"))
+routes[165] = normalRoute
+AR.UI.Main.modules.professions:Refresh()
 
 -- Atasco: aviso y recetas para seguir.
 routes[165] = {

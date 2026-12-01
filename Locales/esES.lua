@@ -159,6 +159,7 @@ AR.L._esES = {
     WHERE_PROGRESS_BLOCK = "Progreso", WHERE_ADD_GOAL = "Añadir a objetivos", WHERE_REMOVE_GOAL = "Quitar de objetivos",
     WHERE_UNFOCUS = "Dejar de consultar", WHERE_SHOW = "Ver dónde", WHERE_REMOVE = "Quitar",
     WHERE_MARK = "Marcar", WHERE_ROUTE = "Ruta", WHERE_BADGE_HERE = "Aquí",
+    WHERE_BUTTON = "Dónde", WHERE_BUTTON_MATERIAL = "Dónde: %s",
     WHERE_NODE_ZONES = "%d zonas", WHERE_NODE_ZONE_ONE = "%d zona",
     WHERE_SOURCE_BLOCK = "Fuente", WHERE_ZONES_BLOCK = "Zonas",
     WHERE_CRAFT_OK = "Puedes fabricarla", WHERE_CRAFT_NEED = "Necesitas %s %d", WHERE_CRAFT_PROFESSION = "profesión %d",

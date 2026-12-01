@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.30.0] - 2026-12-01
+
+### Añadido
+- Botón «Dónde» en los objetos de misión de Ahora y en los materiales de Profesiones.
+- Mayús+clic en un enlace de objeto con la pestaña Dónde abierta lo consulta.
+
 ## [0.29.0] - 2026-12-01
 
 ### Añadido

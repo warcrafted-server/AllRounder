@@ -1,5 +1,9 @@
 # English
 
+## 0.30.0 (2026-12-01)
+
+The **Now** tab adds a **Where** button to quest objectives that are items: it opens the **Where to get it** tab with that item looked up. **Professions** does the same for the materials of a levelling route: each missing material gets a **Where: <name>** button (up to three, the ones you lack the most first). You can also **Shift+click** any item link (bags, chat, tooltips) while the **Where to get it** tab is open to look that item up; if the chat edit box is active, the click still inserts the link as usual.
+
 ## 0.29.0 (2026-12-01)
 
 The **Where to get it** tab now shows the item you look up with its sources: which NPCs drop it and how often, who sells it and for how much, where to gather it and which recipe crafts it. Each source tells you its zone, marks your zone with a badge and adds Mark and Route buttons to send the spot to TomTom. Below, **Your goals** shows the progress of your farming goals and **Missing for your quests** lists the items you still need for the quests in your log; **Show where** switches the item you are looking up. `/ar where <item>` now opens this tab.
@@ -29,6 +33,10 @@ Bag milestones now warn from the first step of the chain and take you to the ste
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.30.0 (2026-12-01)
+
+La pestaña **Ahora** añade un botón **Dónde** a los objetivos de misión de tipo objeto: abre la pestaña **Dónde conseguirlo** con ese objeto consultado. **Profesiones** hace lo mismo con los materiales de la ruta de subida: cada material que falte lleva un botón **Dónde: <nombre>** (hasta tres, primero los que más te faltan). Además, con **Mayús+clic** en un enlace de objeto (bolsas, chat, tooltips) y la pestaña **Dónde conseguirlo** abierta se consulta ese objeto; si estás escribiendo en el chat, el clic sigue pegando el enlace como siempre.
 
 ## 0.29.0 (2026-12-01)
 
