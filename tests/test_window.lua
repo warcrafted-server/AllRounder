@@ -11,10 +11,10 @@ assert(AllRounderDB.window.tab == "now")
 assert(main.modules.now.list.empty.title.text == AR.L.EMPTY_NOW_TITLE)
 assert(main.modules.now.list.empty.hint.text == AR.L.NOW_EMPTY_HINT)
 main:SetTab("where")
-assert(main.empty.title.text == AR.L.EMPTY_WHERE_TITLE and AllRounderDB.window.tab == "where")
+assert(main.modules.where.list.empty.title.text == AR.L.EMPTY_WHERE_TITLE and AllRounderDB.window.tab == "where")
 main:Close()
 main:Open()
-assert(main.selected == "where" and main.empty.title.text == AR.L.EMPTY_WHERE_TITLE)
+assert(main.selected == "where" and main.modules.where.list.empty.title.text == AR.L.EMPTY_WHERE_TITLE)
 
 local builds, refreshes = 0, 0
 main:RegisterTab("class", {

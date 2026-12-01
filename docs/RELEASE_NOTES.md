@@ -1,5 +1,9 @@
 # English
 
+## 0.29.0 (2026-12-01)
+
+The **Where to get it** tab now shows the item you look up with its sources: which NPCs drop it and how often, who sells it and for how much, where to gather it and which recipe crafts it. Each source tells you its zone, marks your zone with a badge and adds Mark and Route buttons to send the spot to TomTom. Below, **Your goals** shows the progress of your farming goals and **Missing for your quests** lists the items you still need for the quests in your log; **Show where** switches the item you are looking up. `/ar where <item>` now opens this tab.
+
 ## 0.28.0 (2026-12-01)
 
 `/ar where <item>` tells you where to get an item: which NPCs drop it and how often, who sells it and for how much, where to gather it and which recipe crafts it, with your zone's sources first. You can also set farming goals with `/ar goal <item> [amount]`, check their progress against what you carry in your bags with `/ar goals` and remove them with `/ar goal remove <item>`; when you reach the amount you asked for, AllRounder warns you once, which can be turned off in Settings.
@@ -25,6 +29,10 @@ Bag milestones now warn from the first step of the chain and take you to the ste
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.29.0 (2026-12-01)
+
+La pestaña **Dónde conseguirlo** muestra ahora el objeto que consultas con sus fuentes: qué PNJ lo sueltan y con qué probabilidad, quién lo vende y a qué precio, dónde recogerlo y qué receta lo fabrica. Cada fuente indica su zona, marca la tuya con una insignia y añade los botones Marcar y Ruta para enviar el sitio a TomTom. Debajo, **Tus objetivos** muestra el progreso de tus objetivos de farmeo y **Te falta para tus misiones** lista los objetos que aún necesitas para las misiones de tu registro; **Ver dónde** cambia el objeto consultado. `/ar where <objeto>` abre ahora esta pestaña.
 
 ## 0.28.0 (2026-12-01)
 

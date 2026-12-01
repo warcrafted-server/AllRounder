@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.29.0
+
+Pendiente de comprobar.
+
+- [ ] `/ar where Paño de lino` abre la pestaña con las secciones Matar y Recoger y las de tu zona primero con «Aquí».
+- [ ] Marcar pone el punto y Ruta añade varios en TomTom.
+- [ ] Añadir y Quitar de objetivos funcionan.
+- [ ] «Tus objetivos» y «Te falta para tus misiones» salen sin objeto consultado.
+- [ ] «Ver dónde» cambia el objeto consultado.
+
 ## 0.28.0
 
 Pendiente de comprobar.

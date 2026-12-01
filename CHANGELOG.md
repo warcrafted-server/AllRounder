@@ -4,6 +4,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.29.0] - 2026-12-01
+
+### Añadido
+- Pestaña Dónde: el objeto que consultas con quién lo suelta, quién lo vende, dónde recogerlo y qué receta lo fabrica, con botones para marcar el sitio; tus objetivos de farmeo y lo que te falta para tus misiones.
+
+### Cambiado
+- `/ar where` abre la pestaña Dónde.
+
 ## [0.28.0] - 2026-12-01
 
 ### Añadido

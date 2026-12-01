@@ -136,7 +136,9 @@ DEFAULT_CHAT_FRAME.messages = {}
 SlashCmdList.ALLROUNDER("goal remove " .. LINK)
 assert(messagesWith("Not one of your goals: Test Potion.") == 1)
 
--- /ar where sin pestaña: las fuentes al chat, con la zona y la probabilidad.
+-- /ar where sin pestaña (la interfaz no está): las fuentes al chat, con la zona y la probabilidad.
+local whereTab = AR.UI.Where
+AR.UI.Where = nil
 DEFAULT_CHAT_FRAME.messages = {}
 SlashCmdList.ALLROUNDER("where " .. LINK)
 assert(#DEFAULT_CHAT_FRAME.messages == 10, "título, los cuatro grupos y sus fuentes")
@@ -152,3 +154,4 @@ DEFAULT_CHAT_FRAME.messages = {}
 SlashCmdList.ALLROUNDER("where item:9999 5")
 assert(messagesWith("Where to get item:9999:") == 1)
 assert(messagesWith(AR.L.WHERE_NONE) == 1, "sin datos se dice, no se inventa")
+AR.UI.Where = whereTab
