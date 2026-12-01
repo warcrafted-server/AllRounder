@@ -1,5 +1,9 @@
 # English
 
+## 0.28.0 (2026-12-01)
+
+`/ar where <item>` tells you where to get an item: which NPCs drop it and how often, who sells it and for how much, where to gather it and which recipe crafts it, with your zone's sources first. You can also set farming goals with `/ar goal <item> [amount]`, check their progress against what you carry in your bags with `/ar goals` and remove them with `/ar goal remove <item>`; when you reach the amount you asked for, AllRounder warns you once, which can be turned off in Settings.
+
 ## 0.27.0 (2026-12-01)
 
 The Class tab adds a "Camp upgrades" section between your branch guide and the trainer. It lists the camp upgrades in the priority order of your branch's guide, marks the ones you can place yourself with a learned profession and warns when a class buff you already have doesn't stack with an upgrade. The ones the guide recommends avoiding go last, without a number. The section only appears from level 5, when camping unlocks, and changes with your branch.
@@ -21,6 +25,10 @@ Bag milestones now warn from the first step of the chain and take you to the ste
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.28.0 (2026-12-01)
+
+`/ar where <objeto>` dice de dónde sale un objeto: qué PNJ lo sueltan y con qué probabilidad, quién lo vende y a qué precio, dónde recogerlo y qué receta lo fabrica, con las fuentes de tu zona primero. También puedes fijar objetivos de farmeo con `/ar goal <objeto> [cantidad]`, ver su progreso con lo que llevas en las bolsas con `/ar goals` y quitarlos con `/ar goal remove <objeto>`; al conseguir la cantidad pedida, AllRounder avisa una vez, algo que se puede desactivar en Ajustes.
 
 ## 0.27.0 (2026-12-01)
 

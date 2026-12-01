@@ -4,6 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.28.0] - 2026-12-01
+
+### Añadido
+- `/ar where <objeto>`: de dónde sale un objeto (quién lo suelta y con qué probabilidad, quién lo vende, dónde recogerlo y qué receta lo fabrica), con las fuentes de tu zona primero.
+- Objetivos de farmeo: `/ar goal <objeto> [cantidad]`, `/ar goal remove <objeto>` y `/ar goals`, con progreso y aviso al completarlos.
+- Datos de las fuentes de reactivos, recetas y objetos de misión.
+
+### Cambiado
+- Datos actualizados con nuevas observaciones del juego.
+
 ## [0.27.0] - 2026-12-01
 
 ### Añadido

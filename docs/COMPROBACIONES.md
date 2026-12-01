@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.28.0
+
+Pendiente de comprobar.
+
+- [ ] `/ar where Paño de lino` y `/ar where` con un enlace de objeto dan fuentes con las de tu zona primero.
+- [ ] `/ar goal <enlace> 5` crea el objetivo y `/ar goals` muestra el progreso.
+- [ ] Al conseguir la cantidad avisa una vez.
+- [ ] `/ar goal remove` lo quita.
+- [ ] El ajuste desactiva el aviso.
+
 ## 0.27.0
 
 Pendiente de comprobar.

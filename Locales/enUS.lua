@@ -1,6 +1,6 @@
 local ADDON, AR = ...
 AR.L._enUS = {
-    HELP = "Commands: /ar opens or closes the window; /ar version | log on|off|status|clear | diag | minimap | reset | help",
+    HELP = "Commands: /ar opens or closes the window; /ar version | log on|off|status|clear | diag | minimap | reset | where <item> | goal <item> [n] | goals | help",
     VERSION = "AllRounder version %s (build %s)",
     LOG_ON = "Debug logging enabled.", LOG_OFF = "Debug logging disabled.",
     LOG_STATUS = "Debug logging is %s.", LOG_CLEAR = "Log cleared.", DEBUG = "Debug logging",
@@ -141,4 +141,14 @@ AR.L._enUS = {
     DUNGEON_BOSSES_BLOCK = "Bosses", DUNGEON_BOSS_LOOT = "Loot: %s", DUNGEON_LOOT_PCT = " (%s %%)",
     DUNGEON_ENTRY = "Entrance", DUNGEON_QUEST = "Quest",
     DUNGEON_EMPTY_HINT = "Level up to see here the dungeons that are right for you.",
+    SETTINGS_SECTION_WHERE = "Where to get it", GOAL_ALERT_SETTING = "Warn when a goal is complete",
+    GOAL_ADDED = "Goal: %d × %s.", GOAL_REMOVED = "Goal removed: %s.",
+    GOAL_NOT_FOUND = "Not one of your goals: %s.", GOAL_LIST_EMPTY = "You have no farming goals.",
+    GOAL_LIST_ITEM = "%s: %d/%d", GOAL_LIST_DONE = "%s: %d/%d (done)",
+    GOAL_DONE = "Goal complete: %s!",
+    GOAL_PARSE = "I don't recognise that item: use a link, item:ID, the number or the name.",
+    GOAL_AMOUNT = "The amount must be a whole number of 1 or more.",
+    WHERE_TITLE = "Where to get %s:", WHERE_NONE = "No data on where to get this item.",
+    WHERE_KILL = "Kill:", WHERE_BUY = "Buy:", WHERE_GATHER = "Gather:", WHERE_CRAFT = "Craft:",
+    WHERE_LINE = "  %s — %s", WHERE_ZONES = "zones: %d", WHERE_PCT = "%s %%", WHERE_PCT_UNSEEN = "~%s %%", WHERE_HERE = "here",
 }

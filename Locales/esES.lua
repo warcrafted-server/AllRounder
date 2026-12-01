@@ -1,6 +1,6 @@
 local ADDON, AR = ...
 AR.L._esES = {
-    HELP = "Comandos: /ar abre o cierra la ventana; /ar version | log on|off|status|clear | diag | minimap | reset | help",
+    HELP = "Comandos: /ar abre o cierra la ventana; /ar version | log on|off|status|clear | diag | minimap | reset | where <objeto> | goal <objeto> [n] | goals | help",
     VERSION = "AllRounder versión %s (compilación %s)",
     LOG_ON = "Registro de depuración activado.", LOG_OFF = "Registro de depuración desactivado.",
     LOG_STATUS = "El registro de depuración está %s.", LOG_CLEAR = "Registro borrado.", DEBUG = "Registro de depuración",
@@ -141,4 +141,14 @@ AR.L._esES = {
     DUNGEON_BOSSES_BLOCK = "Jefes", DUNGEON_BOSS_LOOT = "Botín: %s", DUNGEON_LOOT_PCT = " (%s %%)",
     DUNGEON_ENTRY = "Entrada", DUNGEON_QUEST = "Misión",
     DUNGEON_EMPTY_HINT = "Sube de nivel para ver aquí las mazmorras que te tocan.",
+    SETTINGS_SECTION_WHERE = "Dónde conseguirlo", GOAL_ALERT_SETTING = "Avisar al completar un objetivo",
+    GOAL_ADDED = "Objetivo: %d × %s.", GOAL_REMOVED = "Objetivo quitado: %s.",
+    GOAL_NOT_FOUND = "No está en tus objetivos: %s.", GOAL_LIST_EMPTY = "No tienes objetivos de farmeo.",
+    GOAL_LIST_ITEM = "%s: %d/%d", GOAL_LIST_DONE = "%s: %d/%d (hecho)",
+    GOAL_DONE = "¡Objetivo completado: %s!",
+    GOAL_PARSE = "No reconozco ese objeto: usa un enlace, item:ID, el número o el nombre.",
+    GOAL_AMOUNT = "La cantidad debe ser un número entero de 1 o más.",
+    WHERE_TITLE = "Dónde conseguir %s:", WHERE_NONE = "Sin datos de dónde conseguir este objeto.",
+    WHERE_KILL = "Matar:", WHERE_BUY = "Comprar:", WHERE_GATHER = "Recoger:", WHERE_CRAFT = "Fabricar:",
+    WHERE_LINE = "  %s — %s", WHERE_ZONES = "zonas: %d", WHERE_PCT = "%s %%", WHERE_PCT_UNSEEN = "~%s %%", WHERE_HERE = "aquí",
 }
