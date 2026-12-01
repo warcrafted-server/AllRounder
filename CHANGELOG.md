@@ -7,7 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ## [0.25.0] - 2026-12-01
 
 ### Añadido
-- Destello sobre menas, plantas, tesoros y objetos de misión cercanos, con brillo, alcance y tipos en Ajustes. No toca las placas del juego, para evitar el error de acción bloqueada del destello de FarmAdvisor.
+- Destello sobre menas, plantas, tesoros y objetos de misión cercanos, con brillo y tipos en Ajustes. No toca las placas del juego, para evitar el error de acción bloqueada del destello de FarmAdvisor.
 
 ### Corregido
 - La ventana y los ajustes se pueden cerrar en combate.

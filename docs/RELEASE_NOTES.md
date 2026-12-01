@@ -16,7 +16,7 @@ Fixed four issues: the trainer no longer counts recipes you already know or reci
 
 ## 0.25.0 (2026-12-01)
 
-Un destello marca la mena, planta, tesoro y objeto de misión más cercanos usando el objetivo suave del cliente. El brillo, el alcance y los tipos que destellan se ajustan en Ajustes. Solo lee la placa del juego, así que no la toca ni provoca el error de acción bloqueada del destello de FarmAdvisor. Si el de FarmAdvisor está activo, AllRounder avisa y deja el suyo apagado.
+Un destello marca la mena, planta, tesoro y objeto de misión más cercanos usando el objetivo suave del cliente. El brillo y los tipos que destellan se ajustan en Ajustes; el alcance lo fija el juego (unas 15-20 yardas). Solo lee la placa del juego, así que no la toca ni provoca el error de acción bloqueada del destello de FarmAdvisor. Si el de FarmAdvisor está activo, AllRounder avisa y deja el suyo apagado.
 
 ## 0.24.0 (2026-11-30)
 

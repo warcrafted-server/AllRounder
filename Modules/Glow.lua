@@ -221,7 +221,8 @@ local function desired()
         SoftTargetInteractArc = "2",
         SoftTargetInteractOnlyInRange = "0",
         SoftTargetWorldtextSize = "0",
-        SoftTargetInteractRange = tostring(math.floor((AR.Settings:Get("glow.range") or 30) + 0.5)),
+        -- El motor no busca más allá de unas 14-20 yardas aunque se pida más: no hay ajuste de alcance.
+        SoftTargetInteractRange = "30",
     }
 end
 function Glow:Apply()
@@ -265,7 +266,6 @@ end
 
 AR.Settings:Define({ key = "glow.enabled", type = "toggle", default = false, section = "glow", label = "GLOW_ENABLED", order = 1 })
 AR.Settings:Define({ key = "glow.brightness", type = "number", min = 0.1, max = 1, step = 0.05, percent = true, default = 0.6, section = "glow", label = "GLOW_BRIGHTNESS", order = 2 })
-AR.Settings:Define({ key = "glow.range", type = "number", min = 5, max = 30, step = 1, default = 30, section = "glow", label = "GLOW_RANGE", order = 3 })
 AR.Settings:Define({ key = "glow.herb", type = "toggle", default = true, section = "glow", label = "GLOW_HERB", order = 4 })
 AR.Settings:Define({ key = "glow.ore", type = "toggle", default = true, section = "glow", label = "GLOW_ORE", order = 5 })
 AR.Settings:Define({ key = "glow.chest", type = "toggle", default = true, section = "glow", label = "GLOW_CHEST", order = 6 })
@@ -300,7 +300,7 @@ AR.Modules:Register("glow", {
 
 AR.Settings:OnChange(function(key)
     if type(key) ~= "string" or not key:match("^glow%.") then return end
-    if key == "glow.range" or key == "glow.hideIcon" then
+    if key == "glow.hideIcon" then
         Glow:Apply()
     end
     Glow:Refresh()

@@ -48,9 +48,10 @@ assert(cvars.SoftTargetIconGameObject == "1" and cvars.SoftTargetInteractRange =
 local saved = AllRounderDB.glowSaved
 assert(saved and saved.SoftTargetInteract == "1" and saved.SoftTargetInteractRange == "10", "originales guardados")
 
-AR.Settings:Set("glow.range", 20)
-assert(cvars.SoftTargetInteractRange == "20", "el alcance se aplica al momento")
-assert(AllRounderDB.glowSaved.SoftTargetInteractRange == "10", "los originales se guardan una sola vez")
+AR.Settings:Set("glow.hideIcon", true)
+assert(cvars.SoftTargetIconGameObject == "0", "ocultar el icono se aplica al momento")
+assert(AllRounderDB.glowSaved.SoftTargetIconGameObject == "1", "los originales se guardan una sola vez")
+AR.Settings:Set("glow.hideIcon", false)
 
 glow:Refresh()
 local f = glow.frame
@@ -75,14 +76,15 @@ InCombatLockdown = function() return true end
 mock.event("PLAYER_REGEN_DISABLED")
 assert(not f:IsShown(), "se oculta al entrar en combate")
 local count = #writes
-AR.Settings:Set("glow.range", 15)
+AR.Settings:Set("glow.hideIcon", true)
 glow:Refresh()
 assert(#writes == count, "en combate no se escriben CVars")
 assert(not f:IsShown())
 InCombatLockdown = oldLockdown
 mock.event("PLAYER_REGEN_ENABLED")
-assert(cvars.SoftTargetInteractRange == "15", "al salir de combate se aplica lo pendiente")
+assert(cvars.SoftTargetIconGameObject == "0", "al salir de combate se aplica lo pendiente")
 assert(f:IsShown())
+AR.Settings:Set("glow.hideIcon", false)
 
 -- Un tipo desactivado no destella, aunque el objeto sea de ese tipo.
 AR.Settings:Set("glow.herb", false)
