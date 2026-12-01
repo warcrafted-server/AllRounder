@@ -365,6 +365,41 @@ class GenerarTests(unittest.TestCase):
         self.assertNotIn("Best Leveling Talent Build", contenido)
         self.assertNotIn("Tank leveling guide", contenido)
 
+    def test_campamento(self):
+        extraer = generar_datos.extraer_campamento
+        self.assertEqual([m["item"] for m in extraer(
+            "- [Sharpening Wheel](https://x/item=279944) - Fuerza.\n"
+            "- [Camp Chair](https://x/item=279979) - Crítico.\n")], [279944, 279979],
+            "lista: orden de aparición")
+        self.assertEqual([m["item"] for m in extraer(
+            "- [Sharpening Wheel](https://x/item=279944)\n"
+            "- [Camp Chair](https://x/item=279979)\n"
+            "- [Lodestone](https://x/item=279960)\n\n"
+            "The top 3 recommended camping buffs are [Lodestone](https://x/item=279960), "
+            "[Camp Chair](https://x/item=279979) and [Sharpening Wheel](https://x/item=279944).\n")],
+            [279960, 279979, 279944], "la frase «top N» manda")
+        self.assertEqual([m["item"] for m in extraer(
+            "- **Blacksmithing** (Strength): el mejor.\n"
+            "- **Skinning** (Critical Strike Chance).\n")], [279944, 279979],
+            "profesión en negrita")
+        self.assertEqual([(m["item"], m.get("avoid")) for m in extraer(
+            "- [Camp Tent](https://x/item=279978) - Rested XP.\n"
+            "- [Fish Bowl](https://x/item=279967) - Stats.\n\n"
+            "The campfire addition [Enchanted Lute](https://x/item=279976) conflicts with Mark of the Wild. "
+            "Avoid adding this to your campfire when possible.\n")],
+            [(279978, None), (279967, None), (279976, True)], "avoid va al final")
+        self.assertEqual([m["item"] for m in extraer(
+            "- [Camp Tent](https://x/item=279978)\n\n"
+            "| **Profession** | **Camp Feature** |\n| --- | --- |\n"
+            "| [Alchemy](https://x/skill=171) | [Mana Well](https://x/item=279956) |\n")],
+            [279978], "la tabla genérica se ignora")
+        self.assertEqual([m["item"] for m in extraer("[Greenhouse](https://x/item=279964)")], [279962],
+                         "Greenhouse cuenta como Herboristería")
+        self.assertEqual(extraer("Sin ninguna mejora del campamento."), [])
+        self.assertEqual(len(generar_datos.validar("classGuides", {"HUNTER": {
+            "o": "wowhead", "specs": [{"camp": [{"item": 279979}, {"item": 1, "avoid": "sí"}]}]}})), 1,
+            "solo se admite una mejora conocida con avoid booleano")
+
     def test_recompensas_importantes(self):
         conexion = sqlite3.connect(self.db)
         conexion.executescript("""

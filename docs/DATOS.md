@@ -94,6 +94,10 @@ Clave: token de clase. Es una lista ordenada por nivel e id de `{ id, lvl, rank,
 - Si faltan esas tablas, se usa la entrega (`instructores.json`, `tipo` `clase`, `adquisicion_db2 = 0`), a la que le faltan rangos intermedios.
 - `cost` (en cobre) solo existe si se ha visto en el juego: `obs_instructor_hechizo` por `spell_id` o, si falta, por nombre, pero solo cuando la clase tiene un único hechizo con ese nombre. También se mira `obs_instructor_servicio`.
 
+### `campFeatures` (`CampFeatures.lua`)
+
+Clave: `item_id`. Es la mejora de nivel 1 de cada profesión del campamento, con `{ name, skill, buff, conflicts, o }`: `name` y `buff` en `{ es, en }` y `conflicts` el hechizo de clase con el que no se acumula. La tabla es fija en el generador y sale de la guía de Wowhead `wowhead/camping-overview-unlock-rewards`; los nombres se toman de `ItemSparse` del cliente (el inglés si falta el español) y el origen es `wowhead`.
+
 ### `classGuides` (`ClassGuides.lua`)
 
 Clave: token de clase. Cada entrada lleva `o = "wowhead"`, las especializaciones (`key`, `name`, `context`, `rotation`, `talents`, `stats`, `statsContext`) ordenadas como en `TalentTab.OrderIndex` y, si existe, `spells` con nombres DB2 de los hechizos citados.
@@ -102,6 +106,7 @@ Clave: token de clase. Cada entrada lleva `o = "wowhead"`, las especializaciones
 - Las rotaciones usan el primer contexto disponible entre subida, mazmorra, tanque y curacion. Se agrupan por lista, papel, objetivo, fase, situacion y niveles; los pasos conservan su orden de mencion y los ids alternativos van en `also`.
 - Los talentos vienen de una sola build cuyo titulo indica `level`, preferida por este orden: que no sea de tanque (salvo en Protection), que su titulo diga `talent build`, y despues el orden de seccion y el id. Los nombres salen de `v_talentos` o de los nombres de talento extraidos.
 - Las estadisticas usan el primer contexto disponible entre mazmorra, tanque y curacion; se prefiere la variante sin nombre y la lista menor.
+- `camp` es la prioridad de mejoras del campamento de la especialización, sacada del corpus de Wowhead (`sections` con `heading` «Best Leveling Camping Buffs…» y `guide_key` `wowhead/classes/<clase>/<espec>/<contexto>-leveling-tips`; si hay varias, la de dps). Se anotan las menciones (nombre inglés, `item=<id>` o la profesión en negrita o enlazada) en orden de aparición; lo que la frase «top N … are …» o «best two/three options … are …» recomienda va primero y lo que la guía dice «avoid» al final, y se ignora la tabla genérica que empieza por `**Profession**`. No se copia texto editorial.
 - De las guias de Wowhead se publican solo hechos estructurados (ids, orden, niveles y etiquetas de rol/contexto). No se copian titulos, frases ni notas.
 
 ### `professionSpells` (`ProfessionSpells.lua`)

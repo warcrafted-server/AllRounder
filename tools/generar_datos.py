@@ -49,6 +49,34 @@ PROFESIONES_ES = {"Alquimia": 171, "Herrería": 164, "Encantamiento": 333, "Inge
                   "Primeros auxilios": 129, "Pesca": 356}
 CLASES_EN = ("Warrior", "Paladin", "Hunter", "Rogue", "Priest", "Shaman", "Mage", "Warlock", "Druid")
 OTROS_INSTRUCTORES = {"Pet Trainer": "PET", "Portal Trainer": "PORTAL", "Weapon Master": "WEAPON", "Riding": "RIDING"}
+GUIA_CAMPAMENTO = "Best Leveling Camping Buffs"
+# Mejora de nivel 1 de cada profesión del campamento (item, skill, nombre inglés, beneficio {es, en} y
+# hechizo de clase con el que no se acumula), según la guía «wowhead/camping-overview-unlock-rewards».
+MEJORAS_CAMPAMENTO = (
+    (279956, 171, "Mana Well", ("Regeneración de maná", "Mana regeneration"), 19742),
+    (279944, 164, "Sharpening Wheel", ("Fuerza", "Strength"), 8075),
+    (279976, 333, "Enchanted Lute", ("Armadura, todas las estadísticas y resistencias",
+                                     "Armor, all stats and resistances"), 1126),
+    (279962, 182, "Incense Candle", ("Intelecto", "Intellect"), 1459),
+    (279978, 165, "Camp Tent", ("Experiencia en descanso hasta el 5 % de un nivel",
+                                "Rested XP up to 5% of a level"), None),
+    (279960, 186, "Lodestone", ("Poder de ataque cuerpo a cuerpo", "Melee attack power"), 19740),
+    (279979, 393, "Camp Chair", ("2 % de crítico", "2% critical strike"), 17007),
+    (279972, 197, "Faction Banner", ("Espíritu", "Spirit"), None),
+    (279968, 129, "First Aid Kit", ("Aguante", "Stamina"), 1243),
+    (279967, 356, "Fish Bowl", ("8 % a todas las estadísticas", "8% to all stats"), 20217),
+    (279950, 202, "Reagent Bot", ("Vende componentes", "Sells reagents"), None),
+)
+NOMBRES_CAMPAMENTO = {item: nombre for item, _, nombre, _, _ in MEJORAS_CAMPAMENTO}
+# Profesión (nombre inglés) -> mejora del campamento que desbloquea.
+PROFESIONES_CAMPAMENTO = {"Alchemy": 279956, "Blacksmithing": 279944, "Enchanting": 279976,
+                          "Herbalism": 279962, "Leatherworking": 279978, "Mining": 279960,
+                          "Skinning": 279979, "Tailoring": 279972, "First Aid": 279968,
+                          "Fishing": 279967, "Engineering": 279950}
+# Mejoras de nivel 2/3 de las guías: solo Greenhouse cuenta, como Herboristería.
+OTRAS_MEJORAS_CAMPAMENTO = {"Greenhouse": 279962}
+PATRON_PRIORIDAD_CAMPAMENTO = re.compile(
+    r"\btop \d+\b[^.]*\bare\b|\bbest (?:two|three|four|\d+)\b[^.]*\boptions\b[^.]*\bare\b", re.IGNORECASE)
 
 
 # ---------------------------------------------------------------- Lua
@@ -250,6 +278,87 @@ def publicable(origen):
     return origen in FUENTES_PUBLICABLES
 
 
+# ---------------------------------------------------------------- campamento
+
+def _sin_tabla_generica(texto):
+    """Recorta desde la tabla genérica de profesiones: su encabezado lleva `**Profession**`."""
+    lineas = texto.splitlines()
+    for indice, linea in enumerate(lineas):
+        if linea.lstrip().startswith("|") and "**Profession**" in linea:
+            return "\n".join(lineas[:indice])
+    return texto
+
+
+def _menciones_campamento(texto):
+    """(posición, item) de cada mención de una mejora del campamento, en orden de aparición."""
+    menciones = []
+    for coincidencia in re.finditer(r"item=(\d+)", texto):
+        item = int(coincidencia.group(1))
+        if item in NOMBRES_CAMPAMENTO:
+            menciones.append((coincidencia.start(), item))
+    nombres = {nombre: item for item, nombre in NOMBRES_CAMPAMENTO.items()}
+    nombres.update(OTRAS_MEJORAS_CAMPAMENTO)
+    for nombre, item in nombres.items():
+        patron = re.compile(r"\b" + re.escape(nombre) + r"\b", re.IGNORECASE)
+        menciones.extend((c.start(), item) for c in patron.finditer(texto))
+    # Profesiones en negrita («**Blacksmithing**», «**First Aid's Kit**») o enlazadas con su skill.
+    for coincidencia in re.finditer(r"\*\*(.+?)\*\*", texto):
+        for nombre, item in PROFESIONES_CAMPAMENTO.items():
+            if re.search(r"\b" + re.escape(nombre) + r"\b", coincidencia.group(1), re.IGNORECASE):
+                menciones.append((coincidencia.start(), item))
+    for coincidencia in re.finditer(r"\[([^\]]+)\]\(([^)]*)\)", texto):
+        if "skill=" not in coincidencia.group(2):
+            continue
+        profesion = coincidencia.group(1).strip().lower()
+        for nombre, item in PROFESIONES_CAMPAMENTO.items():
+            if profesion == nombre.lower():
+                menciones.append((coincidencia.start(), item))
+    return sorted(menciones)
+
+
+def _frase_campamento(texto, inicio):
+    """Frase que contiene la mención: el elemento de lista entero o, si no es una viñeta, su párrafo."""
+    fin_linea = texto.find("\n", inicio)
+    fin_linea = len(texto) if fin_linea < 0 else fin_linea
+    linea = texto[texto.rfind("\n", 0, inicio) + 1:fin_linea]
+    if linea.lstrip().startswith("-"):
+        return linea
+    inicio_parrafo = texto.rfind("\n\n", 0, inicio)
+    inicio_parrafo = 0 if inicio_parrafo < 0 else inicio_parrafo + 2
+    fin_parrafo = texto.find("\n\n", inicio)
+    fin_parrafo = len(texto) if fin_parrafo < 0 else fin_parrafo
+    return texto[inicio_parrafo:fin_parrafo]
+
+
+def extraer_campamento(texto):
+    """Mejoras del campamento recomendadas en una sección: { item, avoid } en orden de prioridad.
+
+    La frase «top N … are …» o «best two/three options … are …» pasa delante, en su orden, y las
+    mejoras que la guía dice «avoid» van al final. Sin menciones devuelve una lista vacía.
+    """
+    texto = _sin_tabla_generica(str(texto or ""))
+    menciones = _menciones_campamento(texto)
+    if not menciones:
+        return []
+    aparicion = {}
+    for posicion, item in menciones:
+        aparicion.setdefault(item, posicion)
+    primero = []
+    for coincidencia in PATRON_PRIORIDAD_CAMPAMENTO.finditer(texto):
+        frase = re.split(r"(?<=[.!?])\s+", texto[coincidencia.start():], maxsplit=1)[0]
+        for _, item in _menciones_campamento(frase):
+            if item not in primero:
+                primero.append(item)
+    orden = primero + [item for item in sorted(aparicion, key=aparicion.get) if item not in primero]
+    resultado = []
+    for item in orden:
+        entrada = {"item": item}
+        if "avoid" in _frase_campamento(texto, aparicion[item]).lower():
+            entrada["avoid"] = True
+        resultado.append(entrada)
+    return ([e for e in resultado if not e.get("avoid")] + [e for e in resultado if e.get("avoid")])
+
+
 # ---------------------------------------------------------------- generador
 
 class Generador:
@@ -262,6 +371,7 @@ class Generador:
         self._mapas = None
         self._clases = None
         self._bolsas_guia = None
+        self._secciones_camp = None
         self.npcs_usados = set()
         self.quests_publicadas = set()
         self.objetos_usados = set()
@@ -900,6 +1010,53 @@ class Generador:
             lista.sort(key=lambda e: (e["lvl"], e["id"]))
         return dict(resultado)
 
+    def _secciones_campamento(self):
+        """{(clase, espec): (contexto, texto)} de las guías de campamento del corpus; si hay varias, manda dps."""
+        if self._secciones_camp is not None:
+            return self._secciones_camp
+        self._secciones_camp = {}
+        if self.corpus is None:
+            self.f._nota("Sin `corpus.sqlite`: las mejoras del campamento no se publican.")
+            return self._secciones_camp
+        try:
+            filas = self.corpus.execute("SELECT guide_key, text FROM sections WHERE heading LIKE ?",
+                                        (GUIA_CAMPAMENTO + "%",)).fetchall()
+        except sqlite3.Error as error:
+            self.f._nota(f"`corpus.sqlite` no se pudo leer ({error}): las mejoras del campamento no se publican.")
+            return self._secciones_camp
+        prioridad = {"dps": 0, "tank": 1, "healer": 2}
+        for clave, texto in filas:
+            partes = str(clave or "").split("/")
+            if len(partes) < 5 or not str(partes[4]).endswith("-leveling-tips"):
+                continue
+            clase, espec = partes[2].upper(), partes[3]
+            contexto = str(partes[4])[:-len("-leveling-tips")]
+            guardada = self._secciones_camp.get((clase, espec))
+            if guardada is None or prioridad.get(contexto, 9) < prioridad.get(guardada[0], 9):
+                self._secciones_camp[(clase, espec)] = (contexto, str(texto or ""))
+        if not self._secciones_camp:
+            self.f._nota(f"`corpus.sqlite` no tiene secciones «{GUIA_CAMPAMENTO}»: "
+                         "las mejoras del campamento no se publican.")
+        return self._secciones_camp
+
+    def camp_features(self):
+        """Mejoras de nivel 1 del campamento: nombre del cliente, profesión, beneficio y buffo incompatible."""
+        ids = [item for item, _, _, _, _ in MEJORAS_CAMPAMENTO]
+        fichas = {entero(f["ID"]): f for f in self.f.filas(
+            "ItemSparse", ["ID", "Display_lang", "Display_lang_esES"]) if entero(f["ID"]) in ids}
+        resultado = {}
+        for item, skill, ingles, (beneficio_es, beneficio_en), conflicts in MEJORAS_CAMPAMENTO:
+            ficha = fichas.get(item) or {}
+            nombre_en = str(ficha.get("Display_lang") or ingles)
+            resultado[item] = {
+                "name": {"es": str(ficha.get("Display_lang_esES") or nombre_en), "en": nombre_en},
+                "skill": skill,
+                "buff": {"es": beneficio_es, "en": beneficio_en},
+                "conflicts": conflicts,
+                "o": "wowhead",
+            }
+        return resultado
+
     def class_guides(self):
         """Publica hechos estructurados de las guias de Wowhead, nunca sus textos editoriales."""
         contextos_rotacion = ("subida", "mazmorra", "tanque", "curacion")
@@ -971,6 +1128,8 @@ class Generador:
             specs = []
             for espec in por_clase.get(clase, ()):
                 clave = (clase, espec)
+                seccion = self._secciones_campamento().get(clave)
+                camp = extraer_campamento(seccion[1]) if seccion else []
                 rot = rot_por_clase_espec.get(clave, [])
                 contexto = next((c for c in contextos_rotacion if any(f["contexto"] == c for f in rot)), None)
                 listas = []
@@ -1061,6 +1220,8 @@ class Generador:
                 if stats:
                     spec["stats"] = stats
                     spec["statsContext"] = contexto_stats
+                if camp:
+                    spec["camp"] = camp
                 specs.append((orden_pestana.get(clase.lower(), {}).get(espec, 999), espec, spec))
             if specs:
                 specs.sort(key=lambda item: (item[0], item[1]))
@@ -1665,6 +1826,7 @@ class Generador:
         # El orden importa: npcs va después de todas las tablas que citan PNJ, y objects después de quests.
         return (("quests", "Quests.lua", self.quests),
                 ("classSpells", "ClassSpells.lua", self.class_spells),
+                ("campFeatures", "CampFeatures.lua", self.camp_features),
                 ("classGuides", "ClassGuides.lua", self.class_guides),
                 ("professionSpells", "ProfessionSpells.lua", self.profession_spells),
                 ("professionRecipes", "ProfessionRecipes.lua", self.profession_recipes),
@@ -1715,6 +1877,11 @@ def validar(nombre, datos):
                     if (not isinstance(talento, dict) or not isinstance(talento.get("lvl"), int)
                             or isinstance(talento.get("lvl"), bool) or not 1 <= talento["lvl"] <= 60):
                         errores.append(f"{donde}: nivel de talento fuera de rango")
+                for mejora in spec.get("camp", []):
+                    item = mejora.get("item") if isinstance(mejora, dict) else None
+                    if (not isinstance(item, int) or isinstance(item, bool) or item not in NOMBRES_CAMPAMENTO
+                            or ("avoid" in mejora and not isinstance(mejora["avoid"], bool))):
+                        errores.append(f"{donde}: mejora de campamento no valida")
             continue
         if nombre in TABLAS_LISTA:
             if not isinstance(entrada, list):
