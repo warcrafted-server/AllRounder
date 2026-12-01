@@ -253,6 +253,74 @@ local function buildGuide(rows, class, guide, spec, level)
     end
 end
 
+local function campProfession(skill)
+    if not skill then return nil end
+    local label = AR.L["CLASS_CAMP_SKILL_" .. tostring(skill)]
+    if type(label) == "string" and not label:match("^%[") then return label end
+    return nil
+end
+
+local function campHasProfession(skill)
+    if not skill then return false end
+    local label = campProfession(skill)
+    for _, profession in ipairs(AR.State.professions or {}) do
+        if profession.skillLine == skill then return true end
+        if label and sameSpell(profession.name, label) then return true end
+    end
+    return false
+end
+
+local function spellLabel(id)
+    local function try(fn)
+        if type(fn) ~= "function" then return nil end
+        local ok, result = pcall(fn, id)
+        if ok and type(result) == "string" and result ~= "" then return result end
+        return nil
+    end
+    return try(C_Spell and C_Spell.GetSpellName) or try(C_Spell and C_Spell.GetSpellInfo) or try(GetSpellInfo)
+end
+
+local function auraActive(label)
+    for _, aura in ipairs(AR.State.auras or {}) do
+        if sameSpell(aura.name, label) then return true end
+    end
+    return false
+end
+
+local function buildCamp(rows, spec)
+    local camp = spec.camp or {}
+    local numbered = 0
+    local function add(entry, avoid)
+        local feature = AR.Data.campFeatures and AR.Data.campFeatures[entry.item]
+        if not feature then return end
+        local featureName = name(feature) or tostring(entry.item)
+        local profession = campProfession(feature.skill) or ""
+        local buff = name({ name = feature.buff }) or ""
+        local owned = campHasProfession(feature.skill)
+        local conflict = feature.conflicts and spellLabel(feature.conflicts) or nil
+        local title, subtitle = featureName
+        if avoid then
+            subtitle = AR.L.CLASS_CAMP_AVOID
+        else
+            numbered = numbered + 1
+            title = tostring(numbered) .. ". " .. featureName
+            subtitle = profession .. " · " .. buff
+            if owned then subtitle = subtitle .. " · " .. AR.L.CLASS_CAMP_PLACE end
+            if conflict and auraActive(conflict) then subtitle = subtitle .. string.format(AR.L.CLASS_CAMP_STACKS, conflict) end
+        end
+        local blocks = {
+            { label = AR.L.CLASS_CAMP_BENEFIT, text = buff },
+            { label = AR.L.CLASS_CAMP_PROFESSION, text = profession },
+        }
+        if conflict then blocks[#blocks + 1] = { label = AR.L.CLASS_CAMP_CONFLICT, text = conflict } end
+        blocks[#blocks + 1] = { label = AR.L.CLASS_CAMP_HOW, text = AR.L.CLASS_CAMP_FIXED }
+        rows[#rows + 1] = { key = "class:camp:" .. tostring(entry.item), title = title, subtitle = subtitle, icon = DEFAULT_ICON,
+            dim = avoid or nil, detail = { title = title, subtitle = subtitle, blocks = blocks } }
+    end
+    for _, entry in ipairs(camp) do if not entry.avoid then add(entry, false) end end
+    for _, entry in ipairs(camp) do if entry.avoid then add(entry, true) end end
+end
+
 local function buildTrainers(rows, class, spec)
     local spells = AR.Engine.Providers.TrainableSpells(AR.Data, AR.State) or {}
     local rotationNames = {}
@@ -382,13 +450,18 @@ function ClassTab:Refresh()
         return
     end
     local sections = {}
-    local function section(title, rows)
-        if #rows > 0 then sections[#sections + 1] = { title = title, rows = rows } end
+    local function section(title, rows, intro)
+        if #rows > 0 then sections[#sections + 1] = { title = title, rows = rows, intro = intro } end
     end
     local rows = {}
     if spec then
         buildGuide(rows, class, guide, spec, level)
         section(string.format(AR.L.CLASS_GUIDE, specName(spec)), rows)
+    end
+    if spec and spec.camp and level >= 5 then
+        rows = {}
+        buildCamp(rows, spec)
+        section(AR.L.CLASS_CAMP_SECTION, rows, AR.L.CLASS_CAMP_INTRO)
     end
     rows = {}; buildTrainers(rows, class, spec); section(AR.L.CLASS_TRAINER_SECTION, rows)
     rows = {}; questRows(rows, class, level); section(AR.L.CLASS_QUESTS, rows)

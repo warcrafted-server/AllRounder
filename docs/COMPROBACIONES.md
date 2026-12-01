@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.27.0
+
+Pendiente de comprobar.
+
+- [ ] La pestaña Clase muestra «Mejoras del campamento» con la lista de tu rama.
+- [ ] La mejora de tu profesión sale marcada.
+- [ ] Con un buffo de clase que choca (p. ej. Marca de lo Salvaje) lo indica.
+- [ ] Cambiar de rama cambia la lista.
+- [ ] Por debajo de nivel 5 no sale.
+
 ## 0.26.0
 
 Pendiente de comprobar.

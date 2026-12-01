@@ -129,3 +129,54 @@ assert(not list.empty:IsShown() and list.model.sections[1].rows[1].key == "class
 AR.State.char.class = nil
 AR.UI.Main.modules.class:Refresh()
 assert(list.empty:IsShown() and list.empty.body.text == AR.L.CLASS_EMPTY_BODY)
+
+local function campOf(model)
+    for index, section in ipairs(model.sections) do
+        if section.title == AR.L.CLASS_CAMP_SECTION then return section, index end
+    end
+end
+
+-- Campamentos: pícaro nivel 20, rama combate, con Desuello y el buffo de clase puesto.
+AR.State.char.class = "ROGUE"
+AR.State.char.level = 20
+AllRounderCharDB.spec = "combat"
+AR.State.professions = { { name = "Skinning", skillLine = 393 } }
+AR.State.auras = { { spellId = 17007, name = "Leader of the Pack" } }
+C_Spell.GetSpellName = function(id) if id == 17007 then return "Leader of the Pack" end end
+AR.UI.Main.modules.class:Refresh()
+local camp, campIndex = campOf(list.model)
+assert(camp and campIndex == 2, "el campamento va justo después de la guía de la rama")
+assert(camp.intro == AR.L.CLASS_CAMP_INTRO)
+local chair = AR.Data.campFeatures[279979]
+assert(camp.rows[1].title == "1. " .. AR.Data:Name(chair), camp.rows[1].title)
+assert(camp.rows[1].subtitle:find(AR.L.CLASS_CAMP_PLACE, 1, true), camp.rows[1].subtitle)
+assert(camp.rows[1].subtitle:find(string.format(AR.L.CLASS_CAMP_STACKS, "Leader of the Pack"), 1, true), camp.rows[1].subtitle)
+assert(camp.rows[1].detail.blocks[1].text == AR.Data:Name({ name = chair.buff }))
+assert(camp.rows[1].detail.blocks[2].text == AR.L.CLASS_CAMP_SKILL_393)
+assert(camp.rows[1].detail.blocks[3].text == "Leader of the Pack")
+assert(camp.rows[1].detail.blocks[4].text == AR.L.CLASS_CAMP_FIXED)
+
+-- Druida restauración: el Laúd encantado va el último, sin número y con el aviso de evitarla.
+AR.State.char.class = "DRUID"
+AllRounderCharDB.spec = "restoration"
+AR.State.professions = {}
+AR.State.auras = {}
+AR.UI.Main.modules.class:Refresh()
+camp = campOf(list.model)
+assert(camp, "druida restauración tiene campamento")
+local lute = camp.rows[#camp.rows]
+assert(lute.title == AR.Data:Name(AR.Data.campFeatures[279976]), lute.title)
+assert(lute.subtitle == AR.L.CLASS_CAMP_AVOID and lute.dim == true)
+assert(lute.title:find("^%d+%.") == nil)
+assert(camp.rows[1].subtitle:find(AR.L.CLASS_CAMP_PLACE, 1, true) == nil)
+
+-- Por debajo del nivel 5 no sale la sección.
+AR.State.char.level = 4
+AR.UI.Main.modules.class:Refresh()
+assert(campOf(list.model) == nil)
+
+-- Una rama sin prioridad de campamento no muestra la sección.
+AR.State.char.level = 20
+AllRounderCharDB.spec = "balance"
+AR.UI.Main.modules.class:Refresh()
+assert(campOf(list.model) == nil)

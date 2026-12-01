@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.27.0] - 2026-12-01
+
+### Añadido
+- Clase: mejoras del campamento en orden de prioridad para tu rama, con las que puedes poner tú y las que no se acumulan con tus buffos.
+- Datos de las mejoras del campamento y su prioridad por rama, de las guías de Wowhead.
+
 ## [0.26.0] - 2026-12-01
 
 ### Añadido

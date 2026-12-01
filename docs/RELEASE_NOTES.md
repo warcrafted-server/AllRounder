@@ -1,5 +1,9 @@
 # English
 
+## 0.27.0 (2026-12-01)
+
+The Class tab adds a "Camp upgrades" section between your branch guide and the trainer. It lists the camp upgrades in the priority order of your branch's guide, marks the ones you can place yourself with a learned profession and warns when a class buff you already have doesn't stack with an upgrade. The ones the guide recommends avoiding go last, without a number. The section only appears from level 5, when camping unlocks, and changes with your branch.
+
 ## 0.26.0 (2026-12-01)
 
 If you carry the sleeping bag, a "Well Rested" reminder appears on screen when you don't have its benefit yet or it expires in less than 10 minutes; it only shows up while the bag is off cooldown. While you nap, a timer tells you how long until the next stack of the benefit and how many you have, warns you when you reach all 3 and reminds you that you can get up. The timer goes away when you stand up, enter combat or stop resting. It can be turned off in Settings → On screen.
@@ -17,6 +21,10 @@ Bag milestones now warn from the first step of the chain and take you to the ste
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.27.0 (2026-12-01)
+
+La pestaña Clase añade una sección «Mejoras del campamento» entre la guía de tu rama y el instructor. Muestra las mejoras en el orden de prioridad de la guía de tu rama, marca las que puedes poner tú con una profesión aprendida y avisa cuando un buffo de clase que ya llevas no se acumula con una mejora. Las que la guía recomienda evitar van al final, sin número. La sección solo sale a partir del nivel 5, cuando se desbloquea el campamento, y cambia con tu rama.
 
 ## 0.26.0 (2026-12-01)
 

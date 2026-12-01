@@ -185,7 +185,22 @@ function ListDetail.New(parent)
             if #(section.rows or {}) > 0 then
                 local header = headers:Acquire()
                 header:ClearAllPoints(); header:SetPoint("TOPLEFT", listContent, "TOPLEFT", 0, -y); header:SetWidth(width)
-                y = y + header:SetData(section.title, section.count or #section.rows) + 6
+                local headerHeight = header:SetData(section.title, section.count or #section.rows)
+                if header.intro == nil then
+                    header.intro = W.CreateText(header, "small", Theme.colors.inkSoft)
+                    header.intro:SetWordWrap(true)
+                end
+                if section.intro and section.intro ~= "" then
+                    header.intro:ClearAllPoints()
+                    header.intro:SetPoint("TOPLEFT", header, "TOPLEFT", 0, -headerHeight)
+                    local introHeight = fitText(header.intro, section.intro, width)
+                    header.intro:Show()
+                    headerHeight = headerHeight + introHeight + 4
+                else
+                    header.intro:Hide()
+                end
+                header:SetHeight(headerHeight)
+                y = y + headerHeight + 6
                 for _, rowData in ipairs(section.rows) do
                     local rowKey = rowData.key
                     local row = rows:Acquire()
