@@ -202,6 +202,26 @@ Clave: `questID` (todas las misiones de QuestieDB con objetivos). `{ i = { { id 
 
 Fuentes: `ext_quest_objective_items`, `ext_quest_objective_creatures`, `ext_quest_objective_objects`, `questie_item_drop` y `questie_drop_rate` (origen `questie`). Delante van los PNJ que el colector ha visto soltar el objeto (`obs_wdc_botin` y `obs_botin`, con probabilidad propia a partir de 5 muertes). El addon cruza cada objetivo del registro por su tipo y su posición entre los de ese tipo.
 
+### `itemSources` (`ItemSources.lua`)
+
+Clave: `item_id`. De dónde sale el objeto, con el mismo criterio de fuentes que los objetivos. Entran tres conjuntos acotados: los reactivos de `reagents`, los objetos con los que se aprenden las recetas publicadas (`learn` de `professionRecipes`) y los objetos de `ext_quest_objective_items`.
+
+`{ name = { es, en }, drop = {npc…}, pct = { [npc] = % }, seen = {npc…}, obj = {objeto…}, vendor = {npc…}, o = "questie" }`.
+
+| Campo | Contenido | Fuentes |
+|---|---|---|
+| `name` | `{ es, en }` | los reactivos, el de `reagents`; los demás, `ItemSparse.Display_lang` y `Display_lang_esES` (DB2) |
+| `drop` | PNJ que lo sueltan, hasta 5 | `questie_item_drop` (`source = 'npc'`) y, delante, `obs_wdc_botin` y `obs_botin` |
+| `pct` | probabilidad de cada PNJ de `drop` | lo observado (`veces`/`muertes`) con 5 muertes o más; si no, `questie_drop_rate` (`percent`) |
+| `seen` | PNJ de `drop` que ha visto soltar el colector | `obs_wdc_botin` y `obs_botin` |
+| `obj` | objetos del mundo que lo dan, hasta 5 | `questie_item_drop` (`source = 'object'`) |
+| `vendor` | vendedores que lo venden, hasta 5 | `questie_item_drop` (`source = 'vendor'`) |
+| `o` | origen de la entrada | `questie` |
+
+- El orden de `drop` es: primero lo observado, después por probabilidad de mayor a menor y, a igual probabilidad, por id; cada lista se recorta a `MAX_FUENTES` (5).
+- Los campos vacíos se omiten. Un objeto sin ninguna fuente no entra, salvo los reactivos, que se publican con su nombre para poder buscarlos.
+- Los PNJ y objetos de estas fuentes se añaden a `lugares_usados`, así que `spots` publica sus puntos.
+
 ### `spots` (`Spots.lua`)
 
 Clave: id de PNJ, o id de objeto de mundo en negativo. Son los PNJ y objetos que citan los objetivos: `{ name = { es, en }, pos = hasta 3 { m, x, y } }`, un punto por mapa en los 3 mapas con más apariciones. Ese punto es la aparición real más cercana al centro de las del mapa. Fuentes: `questie_spawn` (se descartan las coordenadas de instancia, que son negativas), `ext_npc_l10n` y `ext_object_l10n`.

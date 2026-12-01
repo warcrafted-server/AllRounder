@@ -378,6 +378,8 @@ class Generador:
         self.lugares_usados = set()
         self.dadores = set()
         self.reactivos_usados = set()
+        self.objetos_receta = set()
+        self._fuentes = None
         self._pnj = None
         self._habilidades = None
 
@@ -1311,6 +1313,7 @@ class Generador:
                 entrada["item"] = entero(fila["objeto_id"])
             if entero(fila["objeto_receta_id"]):
                 entrada["learn"] = entero(fila["objeto_receta_id"])
+                self.objetos_receta.add(entrada["learn"])
             entrada["r"] = [[item, cantidad] for item, cantidad in sorted(reactivos[hechizo].items())]
             nombre = nombre_de({"es": fila["nombre"], "en": fila["nombre_en"]})
             if nombre:
@@ -1607,51 +1610,88 @@ class Generador:
 
     # -- objetivos de misión
 
+    def _fuentes_objetos(self, items):
+        """Por objeto, de dónde sale: `{ drop, pct, seen, obj, vendor }`, con lo observado delante.
+
+        `drop`, `obj` y `vendor` son listas de ids recortadas a MAX_FUENTES; `pct` es la
+        probabilidad de cada PNJ de `drop` y `seen` los PNJ que ha visto soltar el colector.
+        """
+        if self._fuentes is None:
+            tasas = {}
+            for fila in self.f.filas("questie_drop_rate", ["item_id", "npc_id", "percent"]):
+                if entero(fila["item_id"]) and entero(fila["npc_id"]):
+                    tasas[(entero(fila["item_id"]), entero(fila["npc_id"]))] = float(fila["percent"] or 0)
+            fuentes = defaultdict(lambda: defaultdict(list))
+            for fila in self.f.filas("questie_item_drop", ["item_id", "source", "source_id"]):
+                item, ident = entero(fila["item_id"]), entero(fila["source_id"])
+                tipo = {"npc": "drop", "object": "obj", "vendor": "vendor"}.get(fila["source"])
+                if item and ident and tipo:
+                    fuentes[item][tipo].append(ident)
+            observados = defaultdict(set)
+            # Lo que el colector ha visto caer va delante, con su probabilidad si hay muertes suficientes.
+            for tabla in ("obs_wdc_botin", "obs_botin"):
+                for fila in self.f.filas(tabla, ["npc_id", "item_id", "veces", "muertes"]):
+                    item, npc = entero(fila["item_id"]), entero(fila["npc_id"])
+                    if not item or not npc or npc in observados[item]:
+                        continue
+                    observados[item].add(npc)
+                    veces, muertes = entero(fila["veces"]) or 0, entero(fila["muertes"]) or 0
+                    if muertes >= MIN_MUERTES:
+                        tasas[(item, npc)] = round(100.0 * veces / muertes, 1)
+                    else:
+                        tasas.setdefault((item, npc), 0)
+                    fuentes[item]["drop"].append(npc)
+            self._fuentes = (tasas, fuentes, observados)
+        tasas, fuentes, observados = self._fuentes
+        resultado = {}
+        for item in items:
+            entrada = {}
+            for tipo, ids in fuentes[item].items():
+                ids = sorted(set(ids), key=lambda n: (n not in observados[item], -tasas.get((item, n), 0), n))[:MAX_FUENTES]
+                entrada[tipo] = ids
+                if tipo == "drop":
+                    entrada["pct"] = {n: round(tasas[(item, n)], 1) for n in ids if tasas.get((item, n))}
+                    entrada["seen"] = [n for n in ids if n in observados[item]]
+            for campo, vacio in (("drop", []), ("pct", {}), ("seen", []), ("obj", []), ("vendor", [])):
+                entrada.setdefault(campo, vacio)
+            resultado[item] = entrada
+        return resultado
+
+    def _nombres_items(self, items):
+        """`{ item: { es, en } }` con el nombre de ItemSparse (DB2) de los objetos pedidos."""
+        nombres = {}
+        if not items:
+            return nombres
+        for fila in self.f.filas("ItemSparse", ["ID", "Display_lang", "Display_lang_esES"]):
+            item = entero(fila["ID"])
+            nombre = nombre_de({"en": fila["Display_lang"], "es": fila["Display_lang_esES"]})
+            if item in items and nombre:
+                nombres[item] = nombre
+        return nombres
+
+    def _marcar_fuentes(self, fuente):
+        for tipo in ("drop", "obj", "vendor"):
+            self.lugares_usados.update((("object" if tipo == "obj" else "npc"), n) for n in fuente[tipo])
+
     def objectives(self):
         """Por misión, qué hay que conseguir o matar y de quién sale (QuestieDB: tablas questie_* y ext_*).
 
         `i` es la lista de objetos en el orden del juego, cada uno `{ id, drop = {npc}, obj = {objeto}, vendor }`
         con un máximo de MAX_FUENTES fuentes; `k` los PNJ a matar y `o` los objetos de mundo a usar.
         """
-        tasas = {}
-        for fila in self.f.filas("questie_drop_rate", ["item_id", "npc_id", "percent"]):
-            if entero(fila["item_id"]) and entero(fila["npc_id"]):
-                tasas[(entero(fila["item_id"]), entero(fila["npc_id"]))] = float(fila["percent"] or 0)
-        fuentes = defaultdict(lambda: defaultdict(list))
-        observados = defaultdict(set)
-        for fila in self.f.filas("questie_item_drop", ["item_id", "source", "source_id"]):
-            item, ident = entero(fila["item_id"]), entero(fila["source_id"])
-            tipo = {"npc": "drop", "object": "obj", "vendor": "vendor"}.get(fila["source"])
-            if item and ident and tipo:
-                fuentes[item][tipo].append(ident)
-        # Lo que el colector ha visto caer va delante, con su probabilidad si hay muertes suficientes.
-        for tabla in ("obs_wdc_botin", "obs_botin"):
-            for fila in self.f.filas(tabla, ["npc_id", "item_id", "veces", "muertes"]):
-                item, npc = entero(fila["item_id"]), entero(fila["npc_id"])
-                if not item or not npc or npc in observados[item]:
-                    continue
-                observados[item].add(npc)
-                veces, muertes = entero(fila["veces"]) or 0, entero(fila["muertes"]) or 0
-                if muertes >= MIN_MUERTES:
-                    tasas[(item, npc)] = round(100.0 * veces / muertes, 1)
-                else:
-                    tasas.setdefault((item, npc), 0)
-                fuentes[item]["drop"].append(npc)
-        resultado = defaultdict(dict)
         orden = lambda r: (entero(r["quest_id"]) or 0, entero(r["position"]) or 0)
-        for fila in sorted(self.f.filas("ext_quest_objective_items", ["quest_id", "position", "item_id"]), key=orden):
+        filas = sorted(self.f.filas("ext_quest_objective_items", ["quest_id", "position", "item_id"]), key=orden)
+        fuentes = self._fuentes_objetos({entero(f["item_id"]) for f in filas if entero(f["item_id"])})
+        resultado = defaultdict(dict)
+        for fila in filas:
             quest, item = entero(fila["quest_id"]), entero(fila["item_id"])
             if not quest or not item:
                 continue
             entrada = {"id": item}
-            for tipo, ids in fuentes.get(item, {}).items():
-                ids = sorted(set(ids), key=lambda n: (n not in observados[item], -tasas.get((item, n), 0), n))[:MAX_FUENTES]
-                entrada[tipo] = ids
-                if tipo == "drop":
-                    pct = {n: round(tasas[(item, n)], 1) for n in ids if tasas.get((item, n))}
-                    if pct:
-                        entrada["pct"] = pct
-                self.lugares_usados.update((("object" if tipo == "obj" else "npc"), n) for n in ids)
+            for campo, valor in fuentes[item].items():
+                if campo != "seen" and valor:
+                    entrada[campo] = valor
+            self._marcar_fuentes(fuentes[item])
             resultado[quest].setdefault("i", []).append(entrada)
         for tabla, columna, clave, tipo in (("ext_quest_objective_creatures", "npc_id", "k", "npc"),
                                             ("ext_quest_objective_objects", "object_id", "o", "object")):
@@ -1661,6 +1701,33 @@ class Generador:
                     resultado[quest].setdefault(clave, []).append(ident)
                     self.lugares_usados.add((tipo, ident))
         return {q: {**v, "o": "questie"} for q, v in resultado.items()}
+
+    def item_sources(self):
+        """Fuentes de los reactivos, de los objetos que enseñan recetas y de los objetos de objetivos."""
+        reagents = self.reagents()
+        items = set(reagents) | set(self.objetos_receta)
+        items.update(entero(f["item_id"]) for f in self.f.filas("ext_quest_objective_items", ["item_id"])
+                     if entero(f["item_id"]))
+        fuentes = self._fuentes_objetos(items)
+        nombres = self._nombres_items(items - set(reagents))
+        resultado = {}
+        for item in items:
+            fuente = fuentes[item]
+            nombre = reagents[item]["name"] if item in reagents else nombres.get(item)
+            tiene_fuentes = any(fuente[campo] for campo in ("drop", "obj", "vendor"))
+            # Los reactivos se publican aunque no tengan fuentes: se buscan por nombre.
+            if not tiene_fuentes and item not in reagents:
+                continue
+            entrada = {}
+            if nombre:
+                entrada["name"] = nombre
+            for campo in ("drop", "pct", "seen", "obj", "vendor"):
+                if fuente[campo]:
+                    entrada[campo] = fuente[campo]
+            entrada["o"] = "questie"
+            resultado[item] = entrada
+            self._marcar_fuentes(fuente)
+        return resultado
 
     def spots(self):
         """Dónde están los PNJ y objetos de los objetivos: un punto por mapa, en los 3 mapas con más apariciones."""
@@ -1840,6 +1907,7 @@ class Generador:
                 ("bossLoot", "BossLoot.lua", self.boss_loot),
                 ("services", "Services.lua", self.services),
                 ("objectives", "Objectives.lua", self.objectives),
+                ("itemSources", "ItemSources.lua", self.item_sources),
                 ("spots", "Spots.lua", self.spots),
                 ("nodes", "Nodes.lua", self.nodes),
                 ("objects", "Objects.lua", self.objects),

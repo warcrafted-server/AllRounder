@@ -35,6 +35,7 @@ Data/Generated/Recipes.lua
 Data/Generated/Dungeons.lua
 Data/Generated/BossLoot.lua
 Data/Generated/Services.lua
+Data/Generated/ItemSources.lua
 Data/Generated/Objectives.lua
 Data/Generated/Spots.lua
 Data/Generated/Nodes.lua

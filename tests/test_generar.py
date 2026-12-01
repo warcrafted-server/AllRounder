@@ -44,6 +44,10 @@ CREATE TABLE v_receta (profesion_id INTEGER, spell_id INTEGER, habilidad_requeri
     habilidad_amarillo INTEGER, habilidad_gris INTEGER, objeto_id INTEGER, objeto_receta_id INTEGER,
     nombre TEXT, nombre_en TEXT);
 CREATE TABLE v_receta_reactivo (receta_id INTEGER, item_id INTEGER, cantidad INTEGER, objeto TEXT, objeto_en TEXT);
+CREATE TABLE questie_item_drop (item_id INTEGER, source TEXT, source_id INTEGER);
+CREATE TABLE questie_drop_rate (item_id INTEGER, npc_id INTEGER, percent REAL);
+CREATE TABLE obs_botin (npc_id INTEGER, item_id INTEGER, veces INTEGER, muertes INTEGER);
+CREATE TABLE ext_quest_objective_items (quest_id INTEGER, position INTEGER, item_id INTEGER);
 CREATE TABLE ext_wh_profesion_zona (profesion_id INTEGER, habilidad_desde INTEGER, habilidad_hasta INTEGER,
     area_id INTEGER, faccion TEXT);
 CREATE TABLE v_pesca_zona (ui_map_id INTEGER, habilidad_minima_para_pescar INTEGER);
@@ -533,6 +537,68 @@ class GenerarTests(unittest.TestCase):
         hechizos = self.cargar("ProfessionSpells.lua")["professionSpells"][171]
         self.assertEqual(hechizos[1]["skill"], 1, "sin fuentes se queda la habilidad de la entrega")
         self.assertIn("v_entrenador_hechizo", (self.informe / "informe-datos.md").read_text(encoding="utf-8"))
+
+    def test_fuentes_de_objetos(self):
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("""
+            CREATE TABLE ItemSparse (ID INTEGER, Display_lang TEXT, Display_lang_esES TEXT);
+            CREATE TABLE questie_spawn (kind TEXT, entity_id INTEGER, zone_id INTEGER, x REAL, y REAL);
+            CREATE TABLE ext_npc_l10n (npc_id INTEGER, locale TEXT, name TEXT);
+            CREATE TABLE ext_object_l10n (object_id INTEGER, locale TEXT, name TEXT);
+            INSERT INTO ItemSparse VALUES (668, 'Pattern: Taught', 'Patrón: Enseñada'),
+                (5000, 'Linen Cloth', 'Lino'), (5001, 'Quest thing', 'Cosa'),
+                (5002, 'Nameless source', 'Sin fuente');
+            INSERT INTO questie_item_drop VALUES
+                (5000, 'npc', 10), (5000, 'npc', 11), (5000, 'npc', 12), (5000, 'npc', 13),
+                (5000, 'npc', 14), (5000, 'npc', 15), (5000, 'npc', 16),
+                (5001, 'object', 900), (5001, 'vendor', 200),
+                (668, 'npc', 30), (2447, 'object', 2039);
+            INSERT INTO questie_drop_rate VALUES
+                (5000, 10, 10), (5000, 11, 90), (5000, 12, 80), (5000, 13, 70),
+                (5000, 14, 100), (5000, 15, 60), (5000, 16, 20);
+            INSERT INTO obs_botin VALUES (14, 5000, 5, 10), (17, 5000, 1, 2);
+            INSERT INTO ext_quest_objective_items VALUES (300, 1, 5000), (300, 2, 5001), (300, 3, 5555),
+                (300, 4, 5002);
+            INSERT INTO questie_spawn VALUES ('npc', 30, 12, 40, 60);
+            INSERT INTO ext_npc_l10n VALUES (30, 'enUS', 'Recipe keeper');
+        """)
+        conexion.commit()
+
+        generador = generar_datos.Generador(conexion)
+        fuentes = generador._fuentes_objetos([5000, 5001])
+        conexion.close()
+        self.assertEqual(fuentes[5000]["drop"], [14, 17, 11, 12, 13],
+                         "lo observado va delante, después por probabilidad y se recorta a 5")
+        self.assertEqual(fuentes[5000]["pct"], {14: 50.0, 11: 90.0, 12: 80.0, 13: 70.0},
+                         "probabilidad observada con muertes suficientes; sin ellas queda fuera de pct")
+        self.assertEqual(fuentes[5000]["seen"], [14, 17], "seen lista solo los PNJ observados")
+        self.assertEqual((fuentes[5001]["obj"], fuentes[5001]["vendor"]), ([900], [200]))
+        self.assertEqual(fuentes[5001]["drop"], [])
+
+        self.assertEqual(self.generar(), 0)
+        sales = self.cargar("ItemSources.lua")["itemSources"]
+        self.assertEqual(sorted(sales), [668, 2447, 2449, 2840, 5000, 5001],
+                         "reactivos con nombre, objetos learn y objetos de objetivos")
+        self.assertIsNone(sales[5555], "un objetivo sin nombre ni fuentes no entra")
+        self.assertIsNone(sales[5002], "un objeto con nombre pero sin fuentes tampoco entra")
+        self.assertEqual((sales[5000]["name"]["es"], sales[5000]["name"]["en"]), ("Lino", "Linen Cloth"))
+        self.assertEqual(list(sales[5000]["seen"].values()), [14, 17])
+        self.assertEqual([sales[5000]["pct"][n] for n in (14, 11, 12, 13)], [50.0, 90.0, 80.0, 70.0])
+        self.assertEqual(sales[2447]["name"]["es"], "Flor de paz", "el reactivo reutiliza el nombre de Reagents")
+        self.assertIsNone(sales[2447]["drop"])
+        self.assertEqual(list(sales[2447]["obj"].values()), [2039])
+        self.assertEqual(list(sales[668]["drop"].values()), [30], "los objetos learn llevan sus fuentes")
+        self.assertIsNone(sales[668]["seen"])
+        self.assertEqual((list(sales[5001]["obj"].values()), sales[5001]["o"]), ([900], "questie"))
+
+        objetivos = self.cargar("Objectives.lua")["objectives"][300]["i"]
+        self.assertEqual([e["id"] for e in objetivos.values()], [5000, 5001, 5555, 5002])
+        self.assertEqual(list(objetivos[1]["drop"].values()), [14, 17, 11, 12, 13])
+        self.assertIsNone(objetivos[1]["seen"], "objectives no publica seen")
+
+        spots = self.cargar("Spots.lua")["spots"]
+        self.assertEqual((spots[30]["name"]["en"], spots[30]["pos"][1]["m"], spots[30]["pos"][1]["x"]),
+                         ("Recipe keeper", 1429, 0.4), "spots incluye las fuentes nuevas")
 
     def test_zonas_de_pesca(self):
         self.assertEqual(self.generar(), 0)
