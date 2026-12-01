@@ -44,3 +44,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.27.0 | 26236d0 | Clase: mejoras del campamento por rama | no | no |
 | 0.28.0 | e9c1540 | /ar where y objetivos de farmeo | no | no |
 | 0.29.0 | 1c77fb3 | Pestaña Dónde | no | no |
+| 0.30.0 | 08b1a8f | Botones Dónde y Mayús+clic | no | no |
