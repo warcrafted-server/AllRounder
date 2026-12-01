@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.25.0
+
+Pendiente de comprobar.
+
+- [ ] Activar el destello en Ajustes y acercarse a una planta o mena: brilla.
+- [ ] En combate desaparece y no sale ningún error de acción bloqueada.
+- [ ] Desactivarlo devuelve las CVars.
+- [ ] Con FarmAdvisor activo avisa y no se duplica.
+- [ ] `/ar diag` guarda la sección glow.
+
 ## 0.24.0
 
 Pendiente de comprobar.

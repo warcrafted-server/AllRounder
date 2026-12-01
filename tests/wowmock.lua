@@ -184,6 +184,11 @@ OpenWorldMap = function() end
 WorldMapFrame = { SetMapID = function() end }
 C_UnitAuras = { GetAuraDataByIndex = function() return nil end }
 function issecretvalue() return false end
+function UnitGUID() return nil end
+function GetCVar() return nil end
+function SetCVar() end
+C_CVar = {}
+C_NamePlate = { GetNamePlateForUnit = function() return nil end }
 function GetProfessions() return nil end
 function GetProfessionInfo() return nil end
 function IsPlayerSpell() return nil end

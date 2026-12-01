@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.25.0] - 2026-12-01
+
+### Añadido
+- Destello sobre menas, plantas, tesoros y objetos de misión cercanos, con brillo, alcance y tipos en Ajustes. No toca las placas del juego, para evitar el error de acción bloqueada del destello de FarmAdvisor.
+
 ## [0.24.0] - 2026-11-30
 
 ### Añadido
