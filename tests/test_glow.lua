@@ -28,9 +28,9 @@ function icon:GetAtlas() return self.atlas end
 function icon:GetTexture() return self.texture end
 local softTarget = guard({ Icon = icon })
 local unitFrame = guard({ SoftTargetFrame = softTarget })
-local plate = guard({ UnitFrame = unitFrame, centerX = 100, centerY = 200 })
-function plate:GetCenter() return self.centerX, self.centerY end
-function plate:GetEffectiveScale() return 1 end
+local plate = guard({ UnitFrame = unitFrame })
+-- Como en el juego: medir una placa (región restringida) falla.
+function plate:GetCenter() error("Can't measure restricted regions") end
 
 local plates = { softinteract = plate }
 function C_NamePlate.GetNamePlateForUnit(unit) return plates[unit] end
@@ -56,8 +56,7 @@ glow:Refresh()
 local f = glow.frame
 assert(f and f:IsShown() and f.parent == UIParent, "el marco propio se muestra sobre UIParent")
 assert(f.strata == "LOW" or f.strata == "BACKGROUND", "estrato bajo")
-assert(f.point[1] == "CENTER" and f.point[2] == UIParent and f.point[3] == "BOTTOMLEFT", "anclado a UIParent")
-assert(f.point[4] == 100 and f.point[5] == 200, "colocado con GetCenter y las escalas")
+assert(f.point[1] == "CENTER" and f.point[2] == plate and f.point[3] == "CENTER", "anclado al centro de la placa sin medirla")
 assert(glow.kind == "herb" and math.abs(f.alpha - 0.6) < 0.001, "tipo deducido y brillo")
 local texture = glow.textures[1]
 assert(#glow.textures == 2 and texture.texture == "Interface\\Cooldown\\star4" and texture.blend == "ADD", "textura del destello")

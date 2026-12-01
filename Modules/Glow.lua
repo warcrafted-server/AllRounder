@@ -11,7 +11,7 @@ local CVARS = { "SoftTargetInteract", "SoftTargetIconGameObject", "SoftTargetInt
     "SoftTargetInteractOnlyInRange", "SoftTargetWorldtextSize", "SoftTargetInteractRange" }
 local KINDS = { herb = "glow.herb", ore = "glow.ore", chest = "glow.chest", quest = "glow.quest" }
 
-local frame, driver, textures = nil, nil, {}
+local frame, textures = nil, {}
 
 local function global(name)
     return rawget(_G, name)
@@ -176,17 +176,13 @@ end
 local function hide()
     if frame then frame:Hide() end
 end
+-- Las placas son regiones restringidas: GetCenter falla («Can't measure restricted regions»).
+-- Se ancla nuestro marco a la placa; anclar no modifica la placa ni la mide, y el marco la sigue solo.
 local function place(value)
     if not frame then return false end
-    local ok, x, y = pcall(value.GetCenter, value)
-    if not ok or type(x) ~= "number" or type(y) ~= "number" then return false end
-    local gotPlate, plateScale = pcall(value.GetEffectiveScale, value)
-    if not gotPlate or type(plateScale) ~= "number" or plateScale <= 0 then plateScale = 1 end
-    local gotUI, uiScale = pcall(UIParent.GetEffectiveScale, UIParent)
-    if not gotUI or type(uiScale) ~= "number" or uiScale <= 0 then uiScale = 1 end
     frame:ClearAllPoints()
-    frame:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x * plateScale / uiScale, y * plateScale / uiScale)
-    return true
+    local ok = pcall(frame.SetPoint, frame, "CENTER", value, "CENTER", 0, 0)
+    return ok
 end
 function Glow:Refresh()
     if not self.active or self.blocked then hide(); return end
@@ -293,19 +289,10 @@ AR.Modules:Register("glow", {
         Glow.active = true
         makeFrame()
         Glow:Apply()
-        if not driver then driver = CreateFrame("Frame") end
-        driver:SetScript("OnUpdate", function()
-            if not Glow.active or Glow.blocked then return end
-            if inCombat() then hide(); return end
-            if not frame or not frame:IsShown() then return end
-            local value = plate()
-            if not value or not place(value) then hide() end
-        end)
         Glow:Refresh()
     end,
     OnDisable = function()
         Glow.active = false
-        if driver then driver:SetScript("OnUpdate", nil) end
         hide()
         restore()
     end,
