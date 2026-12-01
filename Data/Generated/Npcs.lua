@@ -19,7 +19,7 @@ do local function bloque()
   t[222] = { name = { es = "Nillen Andemar", en = "Nillen Andemar" }, pos = { { m = 1432, x = 0.429, y = 0.099 } }, side = "A", o = "juego" }
   t[225] = { name = { es = "Gavin Nudárbol", en = "Gavin Gnarltree" }, pos = { { m = 1431, x = 0.737, y = 0.492 }, { m = 1431, x = 0.736, y = 0.5 }, { m = 1431, x = 0.744, y = 0.482 } }, side = "A", o = "juego" }
   t[226] = { name = { es = "Morg Tuerzarbol", en = "Morg Gnarltree" }, pos = { { m = 1431, x = 0.741, y = 0.481 }, { m = 1431, x = 0.738, y = 0.485 } }, side = "A", o = "juego" }
-  t[227] = { name = { es = "Mabel Solaj", en = "Mabel Solaj" }, pos = { { m = 1431, x = 0.74, y = 0.447 }, { m = 1431, x = 0.743, y = 0.463 }, { m = 1431, x = 0.747, y = 0.432 } }, side = "A", o = "juego" }
+  t[227] = { name = { es = "Mabel Solaj", en = "Mabel Solaj" }, pos = { { m = 1431, x = 0.74, y = 0.447 }, { m = 1431, x = 0.743, y = 0.463 }, { m = 1431, x = 0.747, y = 0.432 }, { m = 1431, x = 0.739, y = 0.453 } }, side = "A", o = "juego" }
   t[228] = { name = { es = "Avette Bosquevil", en = "Avette Fellwood" }, pos = { { m = 1431, x = 0.73, y = 0.444 } }, side = "A", o = "juego" }
   t[233] = { name = { es = "Granjero Saldean", en = "Farmer Saldean" }, pos = { { m = 1436, x = 0.561, y = 0.313 }, { m = 1436, x = 0.559, y = 0.313 }, { m = 1436, x = 0.548, y = 0.357 } }, side = "A", o = "juego" }
   t[234] = { name = { es = "Gryan Mantorrecio", en = "Gryan Stoutmantle" }, pos = { { m = 1436, x = 0.563, y = 0.476 }, { m = 1436, x = 0.555, y = 0.479 } }, side = "A", o = "juego" }
@@ -40,13 +40,14 @@ do local function bloque()
   t[261] = { name = { es = "Guardia Thomas" }, pos = { { m = 1429, x = 0.739, y = 0.723 }, { m = 1429, x = 0.74, y = 0.723 } }, o = "juego" }
   t[263] = { name = { es = "Lord Ello Cerranegro" }, pos = { { m = 1431, x = 0.719, y = 0.466 } }, o = "juego" }
   t[264] = { name = { es = "Comandante Althea Cerranegro" }, pos = { { m = 1431, x = 0.735, y = 0.467 }, { m = 1431, x = 0.745, y = 0.466 } }, o = "juego" }
-  t[265] = { name = { es = "Lady Eva" }, pos = { { m = 1431, x = 0.759, y = 0.452 }, { m = 1431, x = 0.746, y = 0.465 } }, o = "juego" }
+  t[265] = { name = { es = "Lady Eva" }, pos = { { m = 1431, x = 0.759, y = 0.452 }, { m = 1431, x = 0.746, y = 0.465 }, { m = 1431, x = 0.76, y = 0.453 } }, o = "juego" }
   t[266] = { name = { es = "Wiley el Negro", en = "Wiley the Black" }, pos = { { m = 1433, x = 0.215, y = 0.452 }, { m = 1433, x = 0.246, y = 0.479 } }, side = "A", o = "juego" }
   t[267] = { name = { es = "Dependiente Daltry" }, pos = { { m = 1431, x = 0.729, y = 0.468 } }, o = "juego" }
   t[268] = { name = { es = "Sirra Von'Indi", en = "Sirra Von'Indi" }, pos = { { m = 1431, x = 0.726, y = 0.476 } }, side = "A", o = "juego" }
   t[270] = { name = { es = "Consejero Tallolino", en = "Councilman Millstipe" }, pos = { { m = 1431, x = 0.72, y = 0.477 } }, side = "A", o = "juego" }
   t[272] = { name = { es = "Chef Grual" }, pos = { { m = 1431, x = 0.738, y = 0.435 }, { m = 1431, x = 0.74, y = 0.447 }, { m = 1431, x = 0.739, y = 0.463 } }, o = "juego" }
-  t[274] = { name = { es = "Posadero Hann", en = "Barkeep Hann" }, pos = { { m = 1431, x = 0.738, y = 0.442 } }, side = "A", o = "juego" }
+  t[273] = { name = { es = "Tabernero Smitts" }, pos = { { m = 1431, x = 0.738, y = 0.444 }, { m = 1431, x = 0.74, y = 0.447 } }, o = "juego" }
+  t[274] = { name = { es = "Posadero Hann", en = "Barkeep Hann" }, pos = { { m = 1431, x = 0.738, y = 0.442 }, { m = 1431, x = 0.74, y = 0.446 } }, side = "A", o = "juego" }
   t[276] = { name = { es = "Viktori Prism'Antras" }, pos = { { m = 1431, x = 0.798, y = 0.479 }, { m = 1431, x = 0.798, y = 0.48 } }, o = "juego" }
   t[277] = { name = { es = "Roberto Pupellyverbos", en = "Roberto Pupellyverbos" }, pos = { { m = 1453, x = 0.599, y = 0.769 }, { m = 1453, x = 0.579, y = 0.74 }, { m = 1453, x = 0.587, y = 0.724 } }, side = "A", o = "juego" }
   t[278] = { name = { es = "Sara Timberlain" }, pos = { { m = 1429, x = 0.794, y = 0.686 } }, o = "juego" }
@@ -64,7 +65,7 @@ do local function bloque()
   t[341] = { name = { es = "Supervisor Olento" }, pos = { { m = 1433, x = 0.269, y = 0.485 } }, o = "juego" }
   t[342] = { name = { es = "Martie Jainrose" }, pos = { { m = 1433, x = 0.174, y = 0.463 }, { m = 1433, x = 0.195, y = 0.465 } }, o = "juego" }
   t[343] = { name = { es = "Chef Breanna" }, pos = { { m = 1433, x = 0.176, y = 0.44 }, { m = 1433, x = 0.176, y = 0.439 } }, o = "juego" }
-  t[344] = { name = { es = "Magistrado Salomón", en = "Magistrate Solomon" }, pos = { { m = 1433, x = 0.247, y = 0.444 }, { m = 1433, x = 0.239, y = 0.447 }, { m = 1433, x = 0.224, y = 0.47 } }, side = "A", o = "juego" }
+  t[344] = { name = { es = "Magistrado Salomón", en = "Magistrate Solomon" }, pos = { { m = 1433, x = 0.247, y = 0.444 }, { m = 1433, x = 0.239, y = 0.447 }, { m = 1433, x = 0.224, y = 0.47 }, { m = 1433, x = 0.244, y = 0.461 } }, side = "A", o = "juego" }
   t[346] = { name = { es = "Posadero Daniels" }, pos = { { m = 1433, x = 0.215, y = 0.441 } }, o = "juego" }
   t[352] = { name = { es = "Dungar Tragolargo", en = "Dungar Longdrink" }, pos = { { m = 1453, x = 0.716, y = 0.723 } }, side = "A", o = "juego" }
   t[372] = { name = { es = "Karm Yerropluma", en = "Karm Ironquill" }, pos = { { m = 1432, x = 0.371, y = 0.472 } }, side = "A", o = "juego" }
@@ -118,6 +119,7 @@ do local function bloque()
   t[844] = { name = { es = "Antonio Perelli", en = "Antonio Perelli" }, pos = { { m = 1429, x = 0.781, y = 0.73 } }, side = "A", o = "questie" }
   t[859] = { name = { es = "Guardia Berton", en = "Guard Berton" }, pos = { { m = 1433, x = 0.213, y = 0.471 }, { m = 1433, x = 0.198, y = 0.465 } }, side = "A", o = "juego" }
   t[878] = { name = { es = "Explorador Galiaan" }, pos = { { m = 1436, x = 0.54, y = 0.528 }, { m = 1436, x = 0.536, y = 0.53 } }, o = "juego" }
+  t[888] = { name = { es = "Vigilante Dodds" }, pos = { { m = 1431, x = 0.453, y = 0.668 } }, o = "juego" }
   t[893] = { name = { es = "Lars" }, pos = { { m = 1431, x = 0.077, y = 0.336 }, { m = 1431, x = 0.071, y = 0.378 }, { m = 1431, x = 0.077, y = 0.38 } }, o = "juego" }
   t[894] = { name = { es = "Homer Pedregosa", en = "Homer Stonefield" }, pos = { { m = 1429, x = 0.337, y = 0.829 } }, side = "A", o = "juego" }
   t[895] = { name = { es = "Thorgas Grimson", en = "Thorgas Grimson" }, pos = { { m = 1426, x = 0.292, y = 0.675 } }, side = "A", o = "questie" }
@@ -311,8 +313,8 @@ do local function bloque()
   t[1669] = { name = { es = "Especulador Defias", en = "Defias Profiteer" }, pos = { { m = 1436, x = 0.435, y = 0.669 } }, side = "AH", o = "juego" }
   t[1670] = { name = { es = "Mike Molina", en = "Mike Miller" }, pos = { { m = 1436, x = 0.576, y = 0.541 } }, side = "A", o = "juego" }
   t[1671] = { name = { es = "Lamar Veisilli", en = "Lamar Veisilli" }, pos = { { m = 1433, x = 0.163, y = 0.464 } }, side = "A", o = "juego" }
-  t[1672] = { name = { es = "Lohgan Eva", en = "Lohgan Eva" }, pos = { { m = 1431, x = 0.757, y = 0.446 } }, side = "A", o = "juego" }
-  t[1673] = { name = { es = "Alyssa Eva", en = "Alyssa Eva" }, pos = { { m = 1431, x = 0.763, y = 0.453 } }, side = "A", o = "juego" }
+  t[1672] = { name = { es = "Lohgan Eva", en = "Lohgan Eva" }, pos = { { m = 1431, x = 0.759, y = 0.45 } }, side = "A", o = "juego" }
+  t[1673] = { name = { es = "Alyssa Eva", en = "Alyssa Eva" }, pos = { { m = 1431, x = 0.759, y = 0.453 }, { m = 1431, x = 0.76, y = 0.453 } }, side = "A", o = "juego" }
   t[1678] = { name = { es = "Vernon Sano", en = "Vernon Hale" }, pos = { { m = 1433, x = 0.21, y = 0.469 }, { m = 1433, x = 0.226, y = 0.472 } }, side = "A", o = "juego" }
   t[1680] = { name = { es = "Matías Arero", en = "Matthew Hooper" }, pos = { { m = 1433, x = 0.219, y = 0.508 }, { m = 1433, x = 0.235, y = 0.485 } }, side = "A", o = "juego" }
   t[1681] = { name = { es = "Brock Buscapiedras", en = "Brock Stoneseeker" }, pos = { { m = 1432, x = 0.372, y = 0.469 } }, side = "A", o = "juego" }
@@ -334,7 +336,7 @@ do local function bloque()
   t[1716] = { name = { es = "Bazil Thredd", en = "Bazil Thredd" }, o = "juego" }
   t[1717] = { name = { es = "Hamhock", en = "Hamhock" }, o = "juego" }
   t[1719] = { name = { es = "Alcaide Thelagua", en = "Warden Thelwater" }, pos = { { m = 1453, x = 0.41, y = 0.58 } }, side = "A", o = "juego" }
-  t[1721] = { name = { es = "Nikova Raskol", en = "Nikova Raskol" }, pos = { { m = 1453, x = 0.758, y = 0.609 } }, side = "A", o = "juego" }
+  t[1721] = { name = { es = "Nikova Raskol", en = "Nikova Raskol" }, pos = { { m = 1453, x = 0.758, y = 0.609 }, { m = 1453, x = 0.721, y = 0.608 } }, side = "A", o = "juego" }
   t[1733] = { name = { es = "Zggi", en = "Zggi" }, pos = { { m = 1453, x = 0.402, y = 0.853 } }, side = "A", o = "questie" }
   t[1748] = { name = { es = "Alto Señor Bolvar Fordragon", en = "Highlord Bolvar Fordragon" }, pos = { { m = 1453, x = 0.8, y = 0.386 } }, side = "A", o = "juego" }
   t[1749] = { name = { es = "Lady Katrana Prestor", en = "Lady Katrana Prestor" }, pos = { { m = 1453, x = 0.801, y = 0.382 } }, side = "A", o = "juego" }
@@ -503,10 +505,10 @@ do local function bloque()
   t[2921] = { name = { es = "Lotwil Veriatus", en = "Lotwil Veriatus" }, pos = { { m = 1418, x = 0.25, y = 0.44 }, { m = 1418, x = 0.258, y = 0.45 } }, side = "AH", o = "questie" }
   t[2930] = { name = { es = "Centinela Glynda Nal'Shea" }, pos = { { m = 1439, x = 0.376, y = 0.435 } }, o = "juego" }
   t[2934] = { name = { es = "Vigilante Bel'dugur", en = "Keeper Bel'dugur" }, pos = { { m = 1458, x = 0.53, y = 0.54 } }, side = "H", o = "questie" }
-  t[2941] = { name = { es = "Lanie Reed", en = "Lanie Reed" }, pos = { { m = 1427, x = 0.378, y = 0.306 } }, side = "A", o = "questie" }
-  t[2947] = { name = { es = "Harken Vientótem" }, pos = { { m = 1412, x = 0.476, y = 0.627 } }, o = "juego" }
 end bloque() end
 do local function bloque()
+  t[2941] = { name = { es = "Lanie Reed", en = "Lanie Reed" }, pos = { { m = 1427, x = 0.378, y = 0.306 } }, side = "A", o = "questie" }
+  t[2947] = { name = { es = "Harken Vientótem" }, pos = { { m = 1412, x = 0.476, y = 0.627 } }, o = "juego" }
   t[2948] = { name = { es = "Mull Tronacuerno" }, pos = { { m = 1412, x = 0.474, y = 0.637 } }, o = "juego" }
   t[2980] = { name = { es = "Grull Vientaguilar" }, pos = { { m = 1412, x = 0.445, y = 0.776 } }, o = "juego" }
   t[2981] = { name = { es = "Jefe Vientaguilar" }, pos = { { m = 1412, x = 0.44, y = 0.768 }, { m = 1412, x = 0.439, y = 0.767 }, { m = 1412, x = 0.451, y = 0.781 } }, o = "juego" }
@@ -1005,10 +1007,10 @@ do local function bloque()
   t[4571] = { name = { es = "Morley Bates", en = "Morley Bates" }, pos = { { m = 1458, x = 0.729, y = 0.267 } }, side = "H", o = "questie" }
   t[4573] = { name = { es = "Armand Cromaljibe", en = "Armand Cromwell" }, pos = { { m = 1458, x = 0.808, y = 0.312 } }, side = "H", o = "questie" }
   t[4574] = { name = { es = "Lizbeth Cromaljibe", en = "Lizbeth Cromwell" }, pos = { { m = 1458, x = 0.81, y = 0.308 } }, side = "H", o = "questie" }
-  t[4575] = { name = { es = "Hannah Akeley", en = "Hannah Akeley" }, pos = { { m = 1458, x = 0.828, y = 0.158 } }, side = "H", o = "questie" }
-  t[4576] = { name = { es = "Josef Gregorian", en = "Josef Gregorian" }, pos = { { m = 1458, x = 0.708, y = 0.307 } }, side = "H", o = "questie" }
 end bloque() end
 do local function bloque()
+  t[4575] = { name = { es = "Hannah Akeley", en = "Hannah Akeley" }, pos = { { m = 1458, x = 0.828, y = 0.158 } }, side = "H", o = "questie" }
+  t[4576] = { name = { es = "Josef Gregorian", en = "Josef Gregorian" }, pos = { { m = 1458, x = 0.708, y = 0.307 } }, side = "H", o = "questie" }
   t[4577] = { name = { es = "Millie Gregorian", en = "Millie Gregorian" }, pos = { { m = 1458, x = 0.706, y = 0.301 } }, side = "H", o = "questie" }
   t[4578] = { name = { es = "Josephine Lister", en = "Josephine Lister" }, pos = { { m = 1458, x = 0.867, y = 0.221 } }, side = "H", o = "questie" }
   t[4580] = { name = { es = "Lucille Castleton", en = "Lucille Castleton" }, pos = { { m = 1458, x = 0.712, y = 0.296 } }, side = "H", o = "questie" }
@@ -1507,10 +1509,10 @@ do local function bloque()
   t[8139] = { name = { es = "Jabbey", en = "Jabbey" }, pos = { { m = 1446, x = 0.67, y = 0.22 } }, side = "AH", o = "questie" }
   t[8140] = { name = { es = "Hermano Karman", en = "Brother Karman" }, pos = { { m = 1445, x = 0.674, y = 0.474 } }, side = "A", o = "questie" }
   t[8141] = { name = { es = "Capitán Sempremimbre", en = "Captain Evencane" }, pos = { { m = 1445, x = 0.679, y = 0.484 } }, side = "A", o = "questie" }
-  t[8142] = { name = { es = "Jannos Pezuñaluz", en = "Jannos Lighthoof" }, pos = { { m = 1444, x = 0.76, y = 0.423 } }, side = "H", o = "questie" }
-  t[8143] = { name = { es = "Loorana", en = "Loorana" }, pos = { { m = 1444, x = 0.755, y = 0.439 } }, side = "H", o = "questie" }
 end bloque() end
 do local function bloque()
+  t[8142] = { name = { es = "Jannos Pezuñaluz", en = "Jannos Lighthoof" }, pos = { { m = 1444, x = 0.76, y = 0.423 } }, side = "H", o = "questie" }
+  t[8143] = { name = { es = "Loorana", en = "Loorana" }, pos = { { m = 1444, x = 0.755, y = 0.439 } }, side = "H", o = "questie" }
   t[8144] = { name = { es = "Kulleg Cuernopiedra", en = "Kulleg Stonehorn" }, pos = { { m = 1444, x = 0.744, y = 0.43 } }, side = "H", o = "questie" }
   t[8145] = { name = { es = "Sheendra Pastoalto", en = "Sheendra Tallgrass" }, pos = { { m = 1444, x = 0.745, y = 0.427 } }, side = "H", o = "questie" }
   t[8146] = { name = { es = "Ruw", en = "Ruw" }, pos = { { m = 1444, x = 0.76, y = 0.434 } }, side = "H", o = "questie" }
@@ -1561,8 +1563,8 @@ do local function bloque()
   t[8661] = { name = { es = "Subastador Beardo", en = "Auctioneer Beardo" }, pos = { { m = 1446, x = 0.52, y = 0.297 } }, side = "AH", o = "questie" }
   t[8665] = { name = { es = "Shylenai", en = "Shylenai" }, pos = { { m = 1457, x = 0.696, y = 0.459 } }, side = "A", o = "juego" }
   t[8666] = { name = { es = "Lil Timmy", en = "Lil Timmy" }, pos = { { m = 1453, x = 0.467, y = 0.557 } }, side = "A", o = "juego" }
-  t[8669] = { name = { es = "Subastador Tolon", en = "Auctioneer Tolon" }, pos = { { m = 1457, x = 0.56, y = 0.521 }, { m = 1457, x = 0.591, y = 0.558 }, { m = 1457, x = 0.578, y = 0.543 } }, side = "A", o = "juego" }
-  t[8670] = { name = { es = "Subastador Chilton", en = "Auctioneer Chilton" }, pos = { { m = 1453, x = 0.609, y = 0.71 }, { m = 1453, x = 0.633, y = 0.694 }, { m = 1453, x = 0.622, y = 0.713 } }, side = "A", o = "juego" }
+  t[8669] = { name = { es = "Subastador Tolon", en = "Auctioneer Tolon" }, pos = { { m = 1457, x = 0.56, y = 0.521 }, { m = 1457, x = 0.591, y = 0.558 }, { m = 1457, x = 0.578, y = 0.543 }, { m = 1457, x = 0.607, y = 0.553 }, { m = 1457, x = 0.641, y = 0.53 } }, side = "A", o = "juego" }
+  t[8670] = { name = { es = "Subastador Chilton", en = "Auctioneer Chilton" }, pos = { { m = 1453, x = 0.609, y = 0.71 }, { m = 1453, x = 0.633, y = 0.694 }, { m = 1453, x = 0.622, y = 0.713 }, { m = 1453, x = 0.609, y = 0.699 }, { m = 1453, x = 0.64, y = 0.687 } }, side = "A", o = "juego" }
   t[8671] = { name = { es = "Subastador Buckler", en = "Auctioneer Buckler" }, pos = { { m = 1455, x = 0.238, y = 0.718 } }, side = "A", o = "juego" }
   t[8672] = { name = { es = "Subastadora Leeka", en = "Auctioneer Leeka" }, pos = { { m = 1458, x = 0.676, y = 0.524 } }, side = "H", o = "questie" }
   t[8673] = { name = { es = "Subastador Thathung", en = "Auctioneer Thathung" }, pos = { { m = 1454, x = 0.559, y = 0.627 } }, side = "H", o = "questie" }
@@ -2009,10 +2011,10 @@ do local function bloque()
   t[14358] = { name = { es = "Anciano Shen'dralar", en = "Shen'dralar Ancient" }, side = "AH", o = "questie" }
   t[14368] = { name = { es = "Tradicionalista Lydros", en = "Lorekeeper Lydros" }, side = "AH", o = "questie" }
   t[14371] = { name = { es = "Proveedor Shen'dralar", en = "Shen'dralar Provisioner" }, side = "AH", o = "questie" }
-  t[14373] = { name = { es = "Sabio Korolusk", en = "Sage Korolusk" }, pos = { { m = 1444, x = 0.74, y = 0.43 } }, side = "H", o = "questie" }
-  t[14374] = { name = { es = "Erudito Runaespina", en = "Scholar Runethorn" }, pos = { { m = 1444, x = 0.31, y = 0.43 } }, side = "A", o = "questie" }
 end bloque() end
 do local function bloque()
+  t[14373] = { name = { es = "Sabio Korolusk", en = "Sage Korolusk" }, pos = { { m = 1444, x = 0.74, y = 0.43 } }, side = "H", o = "questie" }
+  t[14374] = { name = { es = "Erudito Runaespina", en = "Scholar Runethorn" }, pos = { { m = 1444, x = 0.31, y = 0.43 } }, side = "A", o = "questie" }
   t[14387] = { name = { es = "Lothos Levantagrietas", en = "Lothos Riftwaker" }, pos = { { m = 1427, x = 0.321, y = 0.947 } }, side = "AH", o = "questie" }
   t[14436] = { name = { es = "Mor'zul Sangredoble", en = "Mor'zul Bloodbringer" }, pos = { { m = 1428, x = 0.127, y = 0.316 } }, side = "AH", o = "juego" }
   t[14437] = { name = { es = "Gorzeeki Ojosalvajes", en = "Gorzeeki Wildeyes" }, pos = { { m = 1428, x = 0.124, y = 0.316 } }, side = "AH", o = "juego" }
@@ -2511,10 +2513,10 @@ do local function bloque()
   t[269127] = { name = { es = "Imagen de la archimaga Modera", en = "Image of Archmage Modera" }, pos = { { m = 1421, x = 0.686, y = 0.451 } }, side = "AH", o = "juego" }
   t[269152] = { name = { es = "Tylana Garrapezuña", en = "Tylana Clawhoof" }, pos = { { m = 1442, x = 0.46, y = 0.598 } }, side = "H", o = "questie" }
   t[269153] = { name = { es = "Montaraz Ylva" }, pos = { { m = 1432, x = 0.318, y = 0.862 } }, o = "juego" }
-  t[269230] = { name = { en = "Kur'gok", es = "Kur'gok" }, o = "juego" }
-  t[269234] = { name = { en = "Ettina Humblerange", es = "Ettina Rangohumilde" }, o = "juego" }
 end bloque() end
 do local function bloque()
+  t[269230] = { name = { en = "Kur'gok", es = "Kur'gok" }, o = "juego" }
+  t[269234] = { name = { en = "Ettina Humblerange", es = "Ettina Rangohumilde" }, o = "juego" }
   t[270263] = { name = { es = "Clarividente Maret Atiendefuego", en = "Farseer Maret Firetend" }, pos = { { m = 1425, x = 0.144, y = 0.426 } }, side = "A", o = "juego" }
   t[270278] = { name = { es = "Bordolf Hachapena", en = "Bordolf Axegrim" }, pos = { { m = 1425, x = 0.144, y = 0.43 } }, side = "A", o = "juego" }
   t[270280] = { name = { es = "Torin Arbolhogar", en = "Torin Treehame" }, pos = { { m = 1425, x = 0.146, y = 0.43 } }, side = "A", o = "juego" }

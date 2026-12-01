@@ -250,6 +250,10 @@ local function placesOf(data, ids, negative, points)
     return points
 end
 
+-- Reutilizables por otros motores (fuentes, rutas): mismo comportamiento que aquí dentro.
+Providers.Nearest = nearest
+Providers.PlacesOf = placesOf
+
 local function placeName(data, id, negative)
     local entry = data.spots and data.spots[negative and -id or id] or (not negative and data.npcs and data.npcs[id])
     if not entry then return nil end

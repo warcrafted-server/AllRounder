@@ -27,6 +27,7 @@ BLOQUE = 500
 MAX_POS = 5
 FACCIONES = {"Alianza": "Alliance", "Horda": "Horde"}
 MAX_FUENTES = 5
+MAX_FUENTES_OBJETO = 15
 MARGEN_PESCA = 95
 MIN_HUECOS_BOLSA = 8
 MAX_ARMAS = 4
@@ -1610,7 +1611,7 @@ class Generador:
 
     # -- objetivos de misión
 
-    def _fuentes_objetos(self, items):
+    def _fuentes_objetos(self, items, maximo=MAX_FUENTES):
         """Por objeto, de dónde sale: `{ drop, pct, seen, obj, vendor }`, con lo observado delante.
 
         `drop`, `obj` y `vendor` son listas de ids recortadas a MAX_FUENTES; `pct` es la
@@ -1647,7 +1648,7 @@ class Generador:
         for item in items:
             entrada = {}
             for tipo, ids in fuentes[item].items():
-                ids = sorted(set(ids), key=lambda n: (n not in observados[item], -tasas.get((item, n), 0), n))[:MAX_FUENTES]
+                ids = sorted(set(ids), key=lambda n: (n not in observados[item], -tasas.get((item, n), 0), n))[:maximo]
                 entrada[tipo] = ids
                 if tipo == "drop":
                     entrada["pct"] = {n: round(tasas[(item, n)], 1) for n in ids if tasas.get((item, n))}
@@ -1708,7 +1709,9 @@ class Generador:
         items = set(reagents) | set(self.objetos_receta)
         items.update(entero(f["item_id"]) for f in self.f.filas("ext_quest_objective_items", ["item_id"])
                      if entero(f["item_id"]))
-        fuentes = self._fuentes_objetos(items)
+        # Más fuentes que en las misiones: el motor elige las de la zona del jugador, que no tienen por
+        # qué estar entre las de mayor probabilidad del mundo.
+        fuentes = self._fuentes_objetos(items, MAX_FUENTES_OBJETO)
         nombres = self._nombres_items(items - set(reagents))
         resultado = {}
         for item in items:
