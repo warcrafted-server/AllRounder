@@ -39,3 +39,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.23.0 | d17fd7e | Pestaña Mazmorras | en parte | sí (2026-11-30, v0.23.0) |
 | 0.23.1 | dba213a | Correcciones de las capturas | no | no |
 | 0.24.0 | 12caac2 | Hitos de bolsa: cadenas, bolsas de Forever y Cartera Pielcorteza | no | no |
+| 0.25.0 | fc5613b | Destello sin tocar las placas del juego | no | no |
