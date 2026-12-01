@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.26.0
+
+Pendiente de comprobar.
+
+- [ ] Con el saco en la bolsa y sin el beneficio, sale el aviso de «Bien descansado».
+- [ ] Usar el saco muestra la cuenta atrás y sube a 1/3, 2/3 y 3/3.
+- [ ] Al completar las 3 cargas avisa y desaparece.
+- [ ] Levantarse o entrar en combate lo quita.
+- [ ] El ajuste de la siesta lo desactiva.
+
 ## 0.25.0
 
 Pendiente de comprobar.

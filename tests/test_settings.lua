@@ -17,7 +17,7 @@ assert(not AR.Settings:Set("test.amount", 6))
 local listed = AR.Settings:List()
 local expected = { "general.debug", "general.minimap", "general.scale", "general.language",
     "glow.enabled", "glow.brightness","glow.herb", "glow.ore", "glow.chest", "glow.quest",
-    "glow.all", "glow.hideIcon", "screen.buffs", "screen.bags", "screen.tooltip", "screen.tooltipCombat", "test.amount" }
+    "glow.all", "glow.hideIcon", "screen.buffs", "screen.bags", "screen.nap", "screen.tooltip", "screen.tooltipCombat", "test.amount" }
 for index, key in ipairs(expected) do assert(listed[index].key == key, key) end
 AllRounderDB.debug = true
 mock.event("ADDON_LOADED", "AllRounder")

@@ -6,7 +6,6 @@
 - Preparar en wowdata y en el sniffer los datos que necesita el addon.
 
 ## Media
-- Saco de dormir: temporizador de la siesta y aviso del beneficio.
 - Refinar el estilo del panel de ajustes (funciona, pero se ve poco cuidado).
 - Pestaña Clase: equipo recomendado.
 - Fase 3: mazmorras al nivel de DungeonJournal, clase completa (rotaciones, estadísticas, equipo), Legado y bucle de huecos de datos.

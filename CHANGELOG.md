@@ -4,6 +4,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.26.0] - 2026-12-01
+
+### Añadido
+- En pantalla: aviso de «Bien descansado» si llevas el saco de dormir y no tienes el beneficio o caduca en menos de 10 minutos.
+- En pantalla: temporizador de la siesta del saco de dormir, con la cuenta atrás de la siguiente carga y aviso al completar las 3.
+
 ## [0.25.0] - 2026-12-01
 
 ### Añadido

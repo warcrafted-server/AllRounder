@@ -1,5 +1,9 @@
 # English
 
+## 0.26.0 (2026-12-01)
+
+If you carry the sleeping bag, a "Well Rested" reminder appears on screen when you don't have its benefit yet or it expires in less than 10 minutes; it only shows up while the bag is off cooldown. While you nap, a timer tells you how long until the next stack of the benefit and how many you have, warns you when you reach all 3 and reminds you that you can get up. The timer goes away when you stand up, enter combat or stop resting. It can be turned off in Settings → On screen.
+
 ## 0.25.0 (2026-12-01)
 
 A glow marks the nearest ore, herb, treasure and quest object using the client's soft target. Brightness, range and the kinds that glow are set in Settings. It only reads the game's nameplate, so it does not touch it and does not cause the blocked action error of FarmAdvisor's glow. If FarmAdvisor's glow is active, AllRounder warns and leaves its own off.
@@ -13,6 +17,10 @@ Bag milestones now warn from the first step of the chain and take you to the ste
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.26.0 (2026-12-01)
+
+Si llevas el saco de dormir, en pantalla aparece un aviso de «Bien descansado» cuando todavía no tienes su beneficio o caduca en menos de 10 minutos; solo sale si el saco no está en reutilización. Mientras duermes, un temporizador indica cuánto falta para la siguiente carga del beneficio y cuántas llevas, avisa al llegar a las 3 y recuerda que ya puedes levantarte. El temporizador desaparece al levantarte, al entrar en combate o al dejar de descansar. Se puede desactivar en Ajustes → En pantalla.
 
 ## 0.25.0 (2026-12-01)
 

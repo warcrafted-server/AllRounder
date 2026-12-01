@@ -8,6 +8,9 @@ AR.BuffWatch = BuffWatch
 local ICON = 26
 local GAP = 4
 local EXPIRING = 120
+local RESTED_EXPIRING = 600
+local RESTED_ITEM = 211527
+local RESTED_SPELL = 429959
 local CAMP_SPELL = 1229741
 local FOOD_SPELL = 19705
 local FOOD_NAMES = { ["Well Fed"] = true, ["Bien alimentado"] = true }
@@ -46,6 +49,25 @@ end
 
 local function now()
     return tonumber(AR.State and AR.State.now) or call(rawget(_G, "GetTime")) or 0
+end
+
+-- Objetos: si la API falla se da por hecho que no hay objeto o que no está en reutilización.
+local function itemCount(id)
+    local api = rawget(_G, "C_Item")
+    local fn = api and api.GetItemCount or rawget(_G, "GetItemCount")
+    local ok, value = pcall(fn, id)
+    if ok and tonumber(value) then return tonumber(value) end
+    return 0
+end
+
+local function onCooldown(id, at)
+    local api = rawget(_G, "C_Container")
+    local fn = api and api.GetItemCooldown or rawget(_G, "GetItemCooldown")
+    if type(fn) ~= "function" then return false end
+    local ok, start, duration = pcall(fn, id)
+    if not ok then return false end
+    start, duration = tonumber(start), tonumber(duration)
+    return start ~= nil and duration ~= nil and start > 0 and start + duration > at
 end
 
 -- Hechizos del mismo nombre (todos los rangos) según los datos de clase, para saber si lo conoce.
@@ -110,6 +132,19 @@ function BuffWatch:Items(state)
             end
         end
         if known then check("class" .. index, active, known.name, spellIcon(known.id)) end
+    end
+    -- Saco de dormir: solo con el objeto en la bolsa y fuera de reutilización; su beneficio caduca pronto.
+    local level = tonumber(char.level) or 0
+    if char.level ~= nil and level < 60 and itemCount(RESTED_ITEM) > 0 and not onCooldown(RESTED_ITEM, now()) then
+        local rested = bySpell[RESTED_SPELL]
+        if not rested then
+            items[#items + 1] = { key = "rested", name = AR.L.BUFF_RESTED, icon = spellIcon(RESTED_SPELL), missing = true }
+        elseif rested.expirationTime and rested.expirationTime > 0 then
+            local remaining = rested.expirationTime - now()
+            if remaining > 0 and remaining <= RESTED_EXPIRING then
+                items[#items + 1] = { key = "rested", name = AR.L.BUFF_RESTED, icon = spellIcon(RESTED_SPELL), remaining = remaining }
+            end
+        end
     end
     return items
 end
