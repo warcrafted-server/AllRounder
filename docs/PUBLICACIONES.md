@@ -41,3 +41,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag sobre su 
 | 0.24.0 | 12caac2 | Hitos de bolsa: cadenas, bolsas de Forever y Cartera Pielcorteza | no | no |
 | 0.25.0 | fc5613b | Destello sin tocar las placas del juego | no | no |
 | 0.26.0 | daac320 | Saco de dormir: temporizador de la siesta y aviso del beneficio | no | no |
+| 0.27.0 | 26236d0 | Clase: mejoras del campamento por rama | no | no |
