@@ -100,6 +100,7 @@ local function create()
     frame.title:SetText(AR.L.SETTINGS_TITLE)
     frame.title:SetJustifyH("CENTER")
     local close = W.CreateButton(frame, "X", 22, 22, function() Panel:Close() end)
+    close.combatSafe = true
     close:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -4, -4)
     local drag = W.TryCreateFrame("Frame", nil, frame)
     drag:SetPoint("TOPLEFT", frame, "TOPLEFT", 30, 0)
@@ -185,15 +186,16 @@ function Panel:Open()
     frame:Show()
 end
 
+-- Cerrar se permite en combate: el panel es un marco propio sin partes protegidas.
 function Panel:Close()
-    if inCombat() then return end
     self.pending = false
     if self.frame then self.frame:Hide() end
 end
 
 function Panel:Toggle()
-    if inCombat() then self.pending = true; return end
-    if self.frame and self.frame:IsShown() then self:Close() else self:Open() end
+    if self.frame and self.frame:IsShown() then self:Close(); return end
+    if inCombat() then self.pending = not self.pending; return end
+    self:Open()
 end
 
 AR.UI.OpenSettings = function() Panel:Toggle() end

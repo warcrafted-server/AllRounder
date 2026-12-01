@@ -335,17 +335,16 @@ function Main:Open()
     self:_renderTab(self.selected)
 end
 
+-- Cerrar se permite en combate: la ventana es un marco propio sin partes protegidas.
 function Main:Close()
-    if inCombat() then self.pending = false; return end
+    self.pending = nil
     if self.frame then self.frame:Hide() end
 end
 
 function Main:Toggle()
-    if inCombat() then
-        self.pending = not (self.pending == nil and self:IsShown() or self.pending)
-        return
-    end
-    if self:IsShown() then self:Close() else self:Open() end
+    if self:IsShown() then self:Close(); return end
+    if inCombat() then self.pending = not self.pending; return end
+    self:Open()
 end
 
 function Main:IsShown()
