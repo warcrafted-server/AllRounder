@@ -1,4 +1,4 @@
--- Generado por tools/generar_datos.py desde wowdata 0.62.1. No editar a mano.
+-- Generado por tools/generar_datos.py desde wowdata 0.64.1. No editar a mano.
 -- Datos de juego de World of Warcraft (c) Blizzard Entertainment.
 local ADDON, AR = ...
 AR.Data = AR.Data or {}
@@ -28,55 +28,55 @@ do local function bloque()
   t[306] = { min = 58, max = 60, dungeon = true, name = { es = "Scholomance", en = "Scholomance" }, o = "deducido" }
   t[310] = { min = 19, max = 25, faction = "Horde", dungeon = true, name = { es = "Castillo de Colmillo Oscuro", en = "Shadowfang Keep" }, o = "deducido" }
   t[317] = { min = 56, max = 60, dungeon = true, name = { es = "Stratholme", en = "Stratholme" }, o = "deducido" }
-  t[1411] = { min = 4, max = 30, faction = "Horde", name = { es = "Durotar", en = "Durotar" }, o = "deducido" }
-  t[1412] = { min = 4, max = 29, faction = "Horde", name = { es = "Mulgore", en = "Mulgore" }, o = "deducido" }
-  t[1413] = { min = 12, max = 34, faction = "Horde", name = { es = "Los Baldíos", en = "The Barrens" }, o = "deducido" }
+  t[1411] = { min = 4, max = 11, faction = "Horde", name = { es = "Durotar", en = "Durotar" }, o = "deducido" }
+  t[1412] = { min = 4, max = 11, faction = "Horde", name = { es = "Mulgore", en = "Mulgore" }, o = "deducido" }
+  t[1413] = { min = 12, max = 23, faction = "Horde", name = { es = "Los Baldíos", en = "The Barrens" }, o = "deducido" }
   t[1416] = { min = 5, max = 40, name = { es = "Montañas de Alterac", en = "Alterac Mountains" }, o = "deducido" }
   t[1417] = { min = 31, max = 40, name = { es = "Tierras Altas de Arathi", en = "Arathi Highlands" }, o = "deducido" }
   t[1418] = { min = 36, max = 44, name = { es = "Tierras Inhóspitas", en = "Badlands" }, o = "deducido" }
   t[1419] = { min = 48, max = 60, name = { es = "Las Tierras Devastadas", en = "Blasted Lands" }, o = "deducido" }
-  t[1420] = { min = 4, max = 30, faction = "Horde", name = { es = "Claros de Tirisfal", en = "Tirisfal Glades" }, o = "deducido" }
-  t[1421] = { min = 12, max = 25, faction = "Horde", name = { es = "Bosque de Argénteos", en = "Silverpine Forest" }, o = "deducido" }
+  t[1420] = { min = 4, max = 12, faction = "Horde", name = { es = "Claros de Tirisfal", en = "Tirisfal Glades" }, o = "deducido" }
+  t[1421] = { min = 11, max = 25, faction = "Horde", name = { es = "Bosque de Argénteos", en = "Silverpine Forest" }, o = "deducido" }
   t[1422] = { min = 51, max = 59, name = { es = "Tierras de la Peste del Oeste", en = "Western Plaguelands" }, o = "deducido" }
   t[1423] = { min = 54, max = 60, name = { es = "Tierras de la Peste del Este", en = "Eastern Plaguelands" }, o = "deducido" }
   t[1424] = { min = 21, max = 32, name = { es = "Laderas de Trabalomas", en = "Hillsbrad Foothills" }, o = "deducido" }
   t[1425] = { min = 43, max = 51, name = { es = "Tierras del Interior", en = "The Hinterlands" }, o = "deducido" }
   t[1426] = { min = 1, max = 8, faction = "Alliance", name = { es = "Dun Morogh", en = "Dun Morogh" }, o = "deducido" }
-  t[1427] = { min = 46, max = 60, name = { es = "La Garganta de Fuego", en = "Searing Gorge" }, o = "deducido" }
+  t[1427] = { min = 45, max = 60, name = { es = "La Garganta de Fuego", en = "Searing Gorge" }, o = "deducido" }
   t[1428] = { min = 52, max = 60, name = { es = "Las Estepas Ardientes", en = "Burning Steppes" }, o = "deducido" }
   t[1429] = { min = 3, max = 15, faction = "Alliance", name = { es = "Bosque de Elwynn", en = "Elwynn Forest" }, o = "deducido" }
   t[1430] = { min = 41, max = 60, name = { es = "Paso de la Muerte", en = "Deadwind Pass" }, o = "deducido" }
-  t[1431] = { min = 21, max = 30, name = { es = "Bosque del Ocaso", en = "Duskwood" }, o = "deducido" }
+  t[1431] = { min = 20, max = 30, name = { es = "Bosque del Ocaso", en = "Duskwood" }, o = "deducido" }
   t[1432] = { min = 11, max = 20, faction = "Alliance", name = { es = "Loch Modan", en = "Loch Modan" }, o = "deducido" }
   t[1433] = { min = 16, max = 26, name = { es = "Montañas Crestagrana", en = "Redridge Mountains" }, o = "deducido" }
-  t[1434] = { min = 31, max = 45, name = { es = "Vega de Tuercespina", en = "Stranglethorn Vale" }, o = "deducido" }
-  t[1435] = { min = 36, max = 60, name = { es = "Pantano de las Penas", en = "Swamp of Sorrows" }, o = "deducido" }
-  t[1436] = { min = 11, max = 60, faction = "Alliance", name = { es = "Páramos de Poniente", en = "Westfall" }, o = "deducido" }
-  t[1437] = { min = 22, max = 32, name = { es = "Los Humedales", en = "Wetlands" }, o = "deducido" }
+  t[1434] = { min = 32, max = 44, name = { es = "Vega de Tuercespina", en = "Stranglethorn Vale" }, o = "deducido" }
+  t[1435] = { min = 36, max = 45, name = { es = "Pantano de las Penas", en = "Swamp of Sorrows" }, o = "deducido" }
+  t[1436] = { min = 11, max = 20, faction = "Alliance", name = { es = "Páramos de Poniente", en = "Westfall" }, o = "deducido" }
+  t[1437] = { min = 21, max = 32, name = { es = "Los Humedales", en = "Wetlands" }, o = "deducido" }
   t[1438] = { min = 4, max = 11, faction = "Alliance", name = { es = "Teldrassil", en = "Teldrassil" }, o = "deducido" }
   t[1439] = { min = 11, max = 21, faction = "Alliance", name = { es = "Costa Oscura", en = "Darkshore" }, o = "deducido" }
-  t[1440] = { min = 20, max = 41, name = { es = "Vallefresno", en = "Ashenvale" }, o = "deducido" }
-  t[1441] = { min = 25, max = 40, name = { es = "Las Mil Agujas", en = "Thousand Needles" }, o = "deducido" }
+  t[1440] = { min = 20, max = 34, name = { es = "Vallefresno", en = "Ashenvale" }, o = "deducido" }
+  t[1441] = { min = 25, max = 38, name = { es = "Las Mil Agujas", en = "Thousand Needles" }, o = "deducido" }
   t[1442] = { min = 15, max = 27, name = { es = "Sierra Espolón", en = "Stonetalon Mountains" }, o = "deducido" }
   t[1443] = { min = 31, max = 41, name = { es = "Desolace", en = "Desolace" }, o = "deducido" }
   t[1444] = { min = 41, max = 60, name = { es = "Feralas", en = "Feralas" }, o = "deducido" }
   t[1445] = { min = 36, max = 44, name = { es = "Marjal Revolcafango", en = "Dustwallow Marsh" }, o = "deducido" }
-  t[1446] = { min = 41, max = 50, name = { es = "Tanaris", en = "Tanaris" }, o = "deducido" }
+  t[1446] = { min = 42, max = 50, name = { es = "Tanaris", en = "Tanaris" }, o = "deducido" }
   t[1447] = { min = 47, max = 55, name = { es = "Azshara", en = "Azshara" }, o = "deducido" }
-  t[1448] = { min = 48, max = 56, name = { es = "Frondavil", en = "Felwood" }, o = "deducido" }
+  t[1448] = { min = 48, max = 59, name = { es = "Frondavil", en = "Felwood" }, o = "deducido" }
   t[1449] = { min = 50, max = 55, name = { es = "Cráter de Un'Goro", en = "Un'Goro Crater" }, o = "deducido" }
-  t[1450] = { min = 23, max = 60, name = { es = "Claro de la Luna", en = "Moonglade" }, o = "deducido" }
+  t[1450] = { min = 23, max = 42, name = { es = "Claro de la Luna", en = "Moonglade" }, o = "deducido" }
   t[1451] = { min = 56, max = 60, name = { es = "Silithus", en = "Silithus" }, o = "deducido" }
   t[1452] = { min = 54, max = 60, name = { es = "Cuna del Invierno", en = "Winterspring" }, o = "deducido" }
-  t[1453] = { min = 1, max = 60, faction = "Alliance", name = { es = "Ciudad de Ventormenta", en = "Stormwind City" }, o = "deducido" }
-  t[1454] = { min = 1, max = 55, faction = "Horde", name = { es = "Orgrimmar", en = "Orgrimmar" }, o = "deducido" }
-  t[1455] = { min = 23, max = 53, faction = "Alliance", name = { es = "Forjaz", en = "Ironforge" }, o = "deducido" }
-  t[1456] = { min = 8, max = 47, faction = "Horde", name = { es = "Cima del Trueno", en = "Thunder Bluff" }, o = "deducido" }
-  t[1457] = { min = 20, max = 40, faction = "Alliance", name = { es = "Darnassus", en = "Darnassus" }, o = "deducido" }
-  t[1458] = { min = 7, max = 52, faction = "Horde", name = { es = "Entrañas", en = "Undercity" }, o = "deducido" }
+  t[1453] = { min = 1, max = 26, faction = "Alliance", name = { es = "Ciudad de Ventormenta", en = "Stormwind City" }, o = "deducido" }
+  t[1454] = { min = 1, max = 10, faction = "Horde", name = { es = "Orgrimmar", en = "Orgrimmar" }, o = "deducido" }
+  t[1455] = { min = 23, max = 41, faction = "Alliance", name = { es = "Forjaz", en = "Ironforge" }, o = "deducido" }
+  t[1456] = { min = 8, max = 42, faction = "Horde", name = { es = "Cima del Trueno", en = "Thunder Bluff" }, o = "deducido" }
+  t[1457] = { min = 2, max = 31, faction = "Alliance", name = { es = "Darnassus", en = "Darnassus" }, o = "deducido" }
+  t[1458] = { min = 5, max = 35, faction = "Horde", name = { es = "Entrañas", en = "Undercity" }, o = "deducido" }
   t[1459] = { min = 53, max = 58, dungeon = true, name = { es = "Valle de Alterac", en = "Alterac Valley" }, o = "deducido" }
   t[2482] = { min = 56, max = 60, name = { es = "Monte Hyjal", en = "Mount Hyjal" }, o = "deducido" }
   t[2521] = { min = 4, max = 11, name = { es = "Isla de Zephras", en = "Zephras Isle" }, o = "deducido" }
-  t[2548] = { min = 37, max = 45, name = { es = "Clarofluvial", en = "Riverglades" }, o = "deducido" }
-  t[2652] = { min = 41, max = 45, name = { es = "Shen'dralas", en = "Shen'dralas" }, o = "deducido" }
+  t[2548] = { min = 36, max = 45, name = { es = "Clarofluvial", en = "Riverglades" }, o = "deducido" }
+  t[2652] = { min = 38, max = 45, name = { es = "Shen'dralas", en = "Shen'dralas" }, o = "deducido" }
 end bloque() end

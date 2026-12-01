@@ -10,6 +10,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - En pantalla: aviso de «Bien descansado» si llevas el saco de dormir y no tienes el beneficio o caduca en menos de 10 minutos.
 - En pantalla: temporizador de la siesta del saco de dormir, con la cuenta atrás de la siguiente carga y aviso al completar las 3.
 
+### Cambiado
+- Datos actualizados desde wowdata 0.64.1: niveles de zona más ajustados (por ejemplo, Durotar 4-11 en lugar de 4-30).
+
 ## [0.25.0] - 2026-12-01
 
 ### Añadido
