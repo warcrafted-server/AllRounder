@@ -87,3 +87,69 @@ found = Needs.ForNpc(702, state, data, { goals = deps.goals, routes = deps.route
     totals = totals({ ["702:506"] = { 4, 1 } }) })
 assert(#found == 1 and found[1].itemID == 506, "lo observado también cuenta")
 assert(close(found[1].rate.p, 1.5 / 5) and found[1].rate.observed == true)
+
+-- ForItem: misión, objetivo, material, reactivo, libro y mejor fuente.
+state.char = { faction = "Alliance" }
+state.library = { ownedCount = 3, total = 40 }
+data.books = {
+    [600] = { quests = { { quest = 20 } } },
+    [601] = { quests = { { quest = 21 } } },
+}
+data.quests = {
+    [20] = { turnin = { 800, 801 } },
+    [21] = { turnin = { 803 } },
+}
+data.npcs = {
+    [800] = { name = { en = "Horde turn-in" }, side = "H", pos = { { m = 5 } } },
+    [801] = { name = { en = "Alliance turn-in" }, side = "A", pos = { { m = 6 } } },
+    [803] = { name = { en = "No zone" }, side = "A", pos = { { m = 999 } } },
+}
+data.zones = {
+    [5] = { name = { en = "Horde zone" } },
+    [6] = { name = { en = "Alliance zone" } },
+}
+local itemDeps = {
+    goals = deps.goals,
+    routes = deps.routes,
+    isReagent = function(itemID) return itemID == 508 end,
+    bestKill = function(itemID)
+        if itemID == 501 then return { name = "Wolf", rate = { p = 0.25, observed = false } } end
+        if itemID == 504 then return { name = "Boar", rate = nil } end
+        return nil
+    end,
+}
+
+local lines = Needs.ForItem(501, state, data, itemDeps)
+assert(#lines == 2, "misión y mejor fuente")
+assert(lines[1].text == string.format(AR.L.TOOLTIP_ITEM_QUEST, "Quest A", 1, 3))
+assert(lines[1].color[1] == 1 and lines[1].color[2] == 0.82 and lines[1].color[3] == 0)
+assert(lines[2].text == string.format(AR.L.TOOLTIP_ITEM_SOURCE, "Wolf", string.format(AR.L.WHERE_PCT_UNSEEN, 25)))
+
+lines = Needs.ForItem(504, state, data, itemDeps)
+assert(#lines == 2 and lines[1].text == string.format(AR.L.TOOLTIP_ITEM_GOAL, 0, 1))
+assert(lines[2].text == string.format(AR.L.TOOLTIP_ITEM_SOURCE_PLAIN, "Boar"), "sin probabilidad, la fuente va sin porcentaje")
+
+lines = Needs.ForItem(506, state, data, itemDeps)
+assert(#lines == 1, "material de la ruta")
+assert(lines[1].text == string.format(AR.L.TOOLTIP_ITEM_MATERIAL, "Minería", 1))
+
+lines = Needs.ForItem(508, state, data, itemDeps)
+assert(#lines == 1 and lines[1].text == AR.L.TOOLTIP_ITEM_REAGENT, "reactivo de tus recetas")
+assert(lines[1].color[1] == 0.6 and lines[1].color[2] == 0.6 and lines[1].color[3] == 0.6, "el reactivo va en gris")
+
+-- El libro elige el PNJ de tu facción y la zona de su primera posición.
+lines = Needs.ForItem(600, state, data, itemDeps)
+assert(#lines == 2, "libro y entrega")
+assert(lines[1].text == string.format(AR.L.TOOLTIP_ITEM_BOOK, 3, 40))
+assert(lines[2].text == string.format(AR.L.TOOLTIP_ITEM_TURNIN, "Alliance turn-in", "Alliance zone"))
+state.char.faction = "Horde"
+lines = Needs.ForItem(600, state, data, itemDeps)
+assert(lines[2].text == string.format(AR.L.TOOLTIP_ITEM_TURNIN, "Horde turn-in", "Horde zone"))
+state.char.faction = "Alliance"
+
+-- Sin zona del PNJ, la línea de entrega no sale.
+lines = Needs.ForItem(601, state, data, itemDeps)
+assert(#lines == 1 and lines[1].text == string.format(AR.L.TOOLTIP_ITEM_BOOK, 3, 40))
+
+-- Un objeto que no te sirve no da ninguna línea.
+assert(#Needs.ForItem(9999, state, data, itemDeps) == 0)

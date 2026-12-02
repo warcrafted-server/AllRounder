@@ -4,6 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.32.0] - 2026-12-02
+
+### Añadido
+- Tooltip de objeto: para qué misión, objetivo o material de tu ruta lo necesitas, si es reactivo de tus recetas o un libro de la biblioteca (con dónde se entrega), y la mejor fuente si te hace falta.
+
 ## [0.31.0] - 2026-12-02
 
 ### Añadido

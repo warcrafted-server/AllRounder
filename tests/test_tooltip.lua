@@ -1,5 +1,6 @@
 local mock = dofile("tests/wowmock.lua")
 local AR = mock.loadAddon("AllRounder")
+Enum.TooltipDataType.Item = 2
 mock.event("ADDON_LOADED", "AllRounder")
 mock.event("PLAYER_LOGIN")
 
@@ -81,7 +82,7 @@ assert(#show("Creature-0-3-0-1-299-00001") == 0, "oculto en combate según el aj
 AR.Settings:Set("screen.tooltipCombat", true)
 assert(#show("Creature-0-3-0-1-299-00001") == 4, "visible en combate si se activa")
 AR.State.inCombat = false
-assert(TooltipDataProcessor.registrations == 1, "el hook se registra una sola vez")
+assert(TooltipDataProcessor.registrations == 2, "los dos hooks se registran una sola vez")
 
 local wasSecret = issecretvalue
 issecretvalue = function(value) return value == "secret" end
@@ -106,3 +107,46 @@ assert(#AR.Tooltip.Lines(299, AR.State, materialData) == 0, "el ajuste quita el 
 assert(AR.Settings:Set("tooltip.materials", true))
 assert(#AR.Tooltip.Lines(299, AR.State, materialData) == 1, "al reactivarlo vuelve")
 AR.Goals.List, AR.ProfessionRoute.Query, AR.State.professions = savedGoals, savedQuery, savedProfessions
+
+-- Tooltip de objeto: para qué te sirve y su mejor fuente.
+local itemCallback = TooltipDataProcessor.callbacks[Enum.TooltipDataType.Item]
+assert(type(itemCallback) == "function", "enganche de tooltip de objeto registrado")
+local function showItem(id)
+    local tooltip = { lines = {} }
+    function tooltip:AddLine(text, r, g, b) self.lines[#self.lines + 1] = { text, r, g, b } end
+    itemCallback(tooltip, { id = id })
+    return tooltip.lines
+end
+
+local savedFaction = AR.State.char.faction
+AR.State.char.faction = "Alliance"
+AR.State.quests.objectives = {
+    { questID = 40, questTitle = "Pelt quest", type = "item", index = 1, itemName = "Quest thing", have = 1, need = 3 },
+}
+AR.Data.objectives[40] = { i = { { id = 9001 } } }
+AR.Data.itemSources[9001] = { drop = { 9002 }, pct = { [9002] = 40 } }
+AR.Data.npcs[9002] = { name = { en = "Source beast" }, side = "A" }
+
+local paintedItem = showItem(9001)
+assert(#paintedItem == 2, "misión y mejor fuente en el tooltip de objeto")
+assert(paintedItem[1][1] == AR.L.TOOLTIP_PREFIX .. string.format(AR.L.TOOLTIP_ITEM_QUEST, "Pelt quest", 1, 3))
+assert(paintedItem[2][1] == string.format(AR.L.TOOLTIP_ITEM_SOURCE, "Source beast",
+    string.format(AR.L.WHERE_PCT_UNSEEN, 40)))
+assert(#showItem(9003) == 0, "un objeto que no te sirve no añade nada")
+
+AR.Settings:Set("tooltip.items", false)
+assert(#showItem(9001) == 0, "el ajuste quita el tooltip de objeto")
+AR.Settings:Set("tooltip.items", true)
+assert(#showItem(9001) == 2, "al reactivarlo vuelve")
+
+-- La caché de 5 s evita recalcular y caduca sola.
+AR.State.quests.objectives[1].have = 2
+assert(showItem(9001)[1][1]:find("1/3", 1, true) ~= nil, "la caché evita recalcular")
+mock.now = mock.now + 10
+assert(showItem(9001)[1][1]:find("2/3", 1, true) ~= nil, "la caché caduca a los 5 s")
+
+issecretvalue = function(value) return value == "secret" end
+assert(#showItem("secret") == 0, "id secreto ignorado")
+assert(#showItem("9001") == 0, "id que no es un número ignorado")
+issecretvalue = wasSecret
+AR.State.quests.objectives, AR.State.char.faction = {}, savedFaction

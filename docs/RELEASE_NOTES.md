@@ -1,5 +1,9 @@
 # English
 
+## 0.32.0 (2026-12-02)
+
+Item tooltips now tell you what the item is for: the quest, farming goal or profession route material it covers and how much is missing, whether it is a reagent for your recipes (in grey) or a library book (with how many you have and where to hand it in). If you still need it, the tooltip also shows the best NPC to get it from, with the drop chance mixed with your own loot record. You can turn item tooltips off under **Tooltip and loot**.
+
 ## 0.31.0 (2026-12-02)
 
 AllRounder now records the NPCs you kill and what they drop (shared by the account, and it imports FarmAdvisor's record once), so `/ar loot` shows what the NPC you are targeting has dropped. The tooltip of an NPC also lists the items you still need for your quests, your farming goals and the materials missing for your professions' levelling routes. Its drop chances mix the collected data with what you have seen yourself, and a «~» marks the chances you have not observed. The tooltip settings now live under **Tooltip and loot**, where you can turn profession materials off.
@@ -37,6 +41,10 @@ Bag milestones now warn from the first step of the chain and take you to the ste
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.32.0 (2026-12-02)
+
+El tooltip de un objeto dice ahora para qué te sirve: la misión, el objetivo de farmeo o el material de la ruta de tu profesión al que corresponde y cuánto te falta, si es un reactivo de tus recetas (en gris) o un libro de la biblioteca (con cuántos llevas y dónde se entrega). Si aún te hace falta, el tooltip muestra también el mejor PNJ del que conseguirlo, con la probabilidad mezclada con tu registro de botín. Puedes desactivar el tooltip de objeto en **Tooltip y botín**.
 
 ## 0.31.0 (2026-12-02)
 

@@ -18,16 +18,6 @@ local function itemName(objective)
     return objective.itemName or objective.text or "?"
 end
 
--- Porcentaje ya formateado: «25 %», y «~25 %» si lo observado no lo confirma.
-local function percentage(rate)
-    if type(rate) ~= "table" or type(rate.p) ~= "number" then return nil end
-    local value = math.floor(rate.p * 100 + 0.5)
-    if rate.observed == false then
-        return string.format(AR.L.WHERE_PCT_UNSEEN, value)
-    end
-    return string.format(AR.L.WHERE_PCT, value)
-end
-
 function Tooltip.Lines(npcID, state, data, deps)
     local lines, seen = {}, {}
     local function add(text)
@@ -51,7 +41,7 @@ function Tooltip.Lines(npcID, state, data, deps)
     local needs = AR.Engine.Needs
     if needs then
         for _, row in ipairs(needs.ForNpc(npcID, state, data, deps or needs.Deps())) do
-            local pct = percentage(row.rate)
+            local pct = needs.Percent(row.rate)
             local name = row.name or ("item:" .. tostring(row.itemID))
             if row.kind == "quest" then
                 if pct then
@@ -123,12 +113,13 @@ local function npcID(guid)
     return tonumber(id)
 end
 
-local function addLines(tooltip, data)
-    if AR.Settings:Get("screen.tooltip") == false then return end
-    if AR.Screen.InCombat() and AR.Settings:Get("screen.tooltipCombat") == false then return end
-    local id = npcID(data and data.guid)
-    if not id then return end
-    local lines = Tooltip.Lines(id, AR.State, AR.Data)
+local function hidden()
+    if AR.Settings:Get("screen.tooltip") == false then return true end
+    return AR.Screen.InCombat() and AR.Settings:Get("screen.tooltipCombat") == false
+end
+
+-- Regla común de los dos tooltips: 3 líneas como máximo y Mayús para verlas todas.
+local function paint(tooltip, lines)
     if #lines == 0 then return end
     local shift = type(IsShiftKeyDown) == "function" and IsShiftKeyDown() == true
     local shown = shift and #lines or math.min(3, #lines)
@@ -143,19 +134,56 @@ local function addLines(tooltip, data)
     end
 end
 
+local function addLines(tooltip, data)
+    if hidden() then return end
+    local id = npcID(data and data.guid)
+    if not id then return end
+    paint(tooltip, Tooltip.Lines(id, AR.State, AR.Data))
+end
+
+-- Caché de 5 s por objeto: solo las líneas; la regla de 3 se aplica al pintar.
+local CACHE_SECONDS = 5
+local itemCache = {}
+
+local function itemLines(itemID)
+    local now = type(GetTime) == "function" and GetTime() or 0
+    local cached = itemCache[itemID]
+    if cached and now - cached.time <= CACHE_SECONDS then return cached.lines end
+    local lines = AR.Engine.Needs.ForItem(itemID, AR.State, AR.Data, AR.Engine.Needs.Deps())
+    itemCache[itemID] = { time = now, lines = lines }
+    return lines
+end
+
+local function addItemLines(tooltip, data)
+    if AR.Settings:Get("tooltip.items") == false then return end
+    if hidden() then return end
+    local id = data and data.id
+    if secret(id) or type(id) ~= "number" then return end
+    paint(tooltip, itemLines(id))
+end
+
+local function hook(processor, dataType, handler)
+    local ok, err = pcall(processor.AddTooltipPostCall, dataType, function(tooltip, data)
+        local success, failure = pcall(handler, tooltip, data)
+        if not success then report(failure) end
+    end)
+    if not ok then report(err) end
+    return ok
+end
+
 local function register()
     if registered then return end
     local processor, enum = rawget(_G, "TooltipDataProcessor"), rawget(_G, "Enum")
     if type(processor) ~= "table" or type(processor.AddTooltipPostCall) ~= "function"
         or type(enum) ~= "table" or type(enum.TooltipDataType) ~= "table" or enum.TooltipDataType.Unit == nil then return end
-    local ok, err = pcall(processor.AddTooltipPostCall, enum.TooltipDataType.Unit, function(tooltip, data)
-        local success, failure = pcall(addLines, tooltip, data)
-        if not success then report(failure) end
-    end)
-    if ok then registered = true else report(err) end
+    local types = enum.TooltipDataType
+    local ok = hook(processor, types.Unit, addLines)
+    if types.Item ~= nil then hook(processor, types.Item, addItemLines) end
+    if ok then registered = true end
 end
 
 AR.Settings:Define({ key = "screen.tooltip", type = "toggle", default = true, section = "tooltip", label = "SCREEN_TOOLTIP", order = 1 })
 AR.Settings:Define({ key = "screen.tooltipCombat", type = "toggle", default = true, section = "tooltip", label = "SCREEN_TOOLTIP_COMBAT", order = 2 })
 AR.Settings:Define({ key = "tooltip.materials", type = "toggle", default = true, section = "tooltip", label = "TOOLTIP_MATERIALS", order = 3 })
+AR.Settings:Define({ key = "tooltip.items", type = "toggle", default = true, section = "tooltip", label = "TOOLTIP_ITEMS", order = 4 })
 AR.Modules:Register("tooltip", { setting = "screen.tooltip", OnEnable = register })

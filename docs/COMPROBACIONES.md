@@ -1,5 +1,17 @@
 # Comprobaciones manuales en juego
 
+## 0.32.0
+
+Pendiente de comprobar.
+
+- [ ] Un objeto de misión en las bolsas dice la misión y cuánto falta.
+- [ ] Un objeto de un objetivo de farmeo dice el progreso y la mejor fuente.
+- [ ] Un material de la ruta dice cuánto falta.
+- [ ] Un reactivo de tus recetas sale en gris.
+- [ ] Un libro de la biblioteca dice cuántos llevas y dónde se entrega.
+- [ ] Un objeto cualquiera no añade nada.
+- [ ] Desactivar «Para qué sirve un objeto» lo quita.
+
 ## 0.31.0
 
 Pendiente de comprobar.
