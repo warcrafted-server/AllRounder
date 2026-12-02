@@ -24,6 +24,24 @@ end
 
 local WHERE_GROUPS = { "kill", "buy", "gather", "craft" }
 
+local function secret(value)
+    local fn = rawget(_G, "issecretvalue")
+    if type(fn) ~= "function" then return false end
+    local ok, result = pcall(fn, value)
+    return ok and result == true
+end
+
+-- PNJ del objetivo, con la misma forma de GUID que usa el tooltip.
+local function targetNpcID()
+    local get = rawget(_G, "UnitGUID")
+    if type(get) ~= "function" then return nil end
+    local ok, guid = pcall(get, "target")
+    if not ok or secret(guid) or type(guid) ~= "string" then return nil end
+    local kind, id = guid:match("^([^-]+)%-[^-]+%-[^-]+%-[^-]+%-[^-]+%-(%d+)%-")
+    if kind ~= "Creature" and kind ~= "Vehicle" then return nil end
+    return tonumber(id)
+end
+
 local function zoneOf(source)
     local zones = AR.Data and AR.Data.zones
     if source.map and zones and zones[source.map] then
@@ -62,6 +80,36 @@ local function whereChat(itemID)
             say(L["WHERE_" .. string.upper(kind)])
             for _, source in ipairs(list) do say(whereLine(source)) end
         end
+    end
+end
+
+-- Botín propio del PNJ objetivo: muertes y hasta 10 objetos, los más frecuentes primero.
+local function lootChat()
+    local npc = targetNpcID()
+    local k = npc and AR.Loot:Totals(npc) or 0
+    if not npc or k == 0 then
+        say(L.LOOT_EMPTY)
+        return
+    end
+    local name = tostring(npc)
+    local getName = rawget(_G, "UnitName")
+    if type(getName) == "function" then
+        local ok, value = pcall(getName, "target")
+        if ok and not secret(value) and type(value) == "string" and value ~= "" then name = value end
+    end
+    say(string.format(L.LOOT_TITLE, name, k))
+    local list = {}
+    for item, count in pairs(AR.Loot:Items(npc)) do
+        list[#list + 1] = { item = item, count = count }
+    end
+    table.sort(list, function(a, b)
+        if a.count ~= b.count then return a.count > b.count end
+        return a.item < b.item
+    end)
+    for index = 1, math.min(10, #list) do
+        local row = list[index]
+        local pct = math.floor(row.count / k * 100 + 0.5)
+        say(string.format(L.LOOT_LINE, AR.Goals:Name(row.item), row.count, pct))
     end
 end
 
@@ -133,6 +181,7 @@ local function command(input)
                 say(string.format(goal.done and L.GOAL_LIST_DONE or L.GOAL_LIST_ITEM, goal.name, goal.have, goal.count))
             end
         end
+    elseif action == "loot" then lootChat()
     elseif action == "help" then help()
     elseif action == nil then
         if type(AR.UI.Toggle) == "function" then AR.UI.Toggle() else help() end

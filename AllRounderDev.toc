@@ -55,10 +55,12 @@ State/Gear.lua
 State/Spells.lua
 State/Library.lua
 State/Goals.lua
+State/Loot.lua
 Engine/Weights.lua
 Engine/Engine.lua
 Engine/Providers.lua
 Engine/Sources.lua
+Engine/Blend.lua
 Engine/Milestones.lua
 Engine/Library.lua
 Engine/ProfessionRoute.lua

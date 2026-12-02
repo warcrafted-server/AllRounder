@@ -19,6 +19,7 @@ local expected = { "general.debug", "general.minimap", "general.scale", "general
     "glow.enabled", "glow.brightness","glow.herb", "glow.ore", "glow.chest", "glow.quest",
     "glow.all", "glow.hideIcon", "screen.buffs", "screen.bags", "screen.nap", "screen.tooltip", "screen.tooltipCombat", "test.amount", "test.choice",
     "threat.enabled", "threat.style", "threat.view", "threat.solo", "threat.warn", "threat.sound", "threat.scale",
+    "loot.record",
     "where.goalAlert" }
 for index, key in ipairs(expected) do assert(listed[index].key == key, key) end
 AllRounderDB.debug = true
