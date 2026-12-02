@@ -18,7 +18,17 @@ local function itemName(objective)
     return objective.itemName or objective.text or "?"
 end
 
-function Tooltip.Lines(npcID, state, data)
+-- Porcentaje ya formateado: «25 %», y «~25 %» si lo observado no lo confirma.
+local function percentage(rate)
+    if type(rate) ~= "table" or type(rate.p) ~= "number" then return nil end
+    local value = math.floor(rate.p * 100 + 0.5)
+    if rate.observed == false then
+        return string.format(AR.L.WHERE_PCT_UNSEEN, value)
+    end
+    return string.format(AR.L.WHERE_PCT, value)
+end
+
+function Tooltip.Lines(npcID, state, data, deps)
     local lines, seen = {}, {}
     local function add(text)
         if not seen[text] then
@@ -27,21 +37,49 @@ function Tooltip.Lines(npcID, state, data)
         end
     end
     local objectives = state and state.quests and state.quests.objectives or {}
+
+    -- 1) objetivo de matar.
     for _, objective in ipairs(objectives) do
         local known = data and data.objectives and data.objectives[objective.questID] or {}
-        local item = known.i and known.i[objective.index] or {}
         if objective.type == "monster" and known.k and known.k[objective.index] == npcID then
             add(string.format(AR.L.TOOLTIP_QUEST_TARGET, objective.questTitle or tostring(objective.questID),
                 objective.have or 0, objective.need or 1))
-        elseif objective.type == "item" then
-            local pct = item.pct and item.pct[npcID]
-            if contains(item.drop, npcID) then
-                if pct ~= nil then
-                    add(string.format(AR.L.TOOLTIP_DROP_PCT, itemName(objective), pct, objective.have or 0, objective.need or 1))
+        end
+    end
+
+    -- 2, 3 y 4) lo que suelta y te hace falta: misión, objetivo de farmeo y material.
+    local needs = AR.Engine.Needs
+    if needs then
+        for _, row in ipairs(needs.ForNpc(npcID, state, data, deps or needs.Deps())) do
+            local pct = percentage(row.rate)
+            local name = row.name or ("item:" .. tostring(row.itemID))
+            if row.kind == "quest" then
+                if pct then
+                    add(string.format(AR.L.TOOLTIP_DROP_PCT, name, pct, row.have, row.need))
                 else
-                    add(string.format(AR.L.TOOLTIP_DROP, itemName(objective), objective.have or 0, objective.need or 1))
+                    add(string.format(AR.L.TOOLTIP_DROP, name, row.have, row.need))
+                end
+            elseif row.kind == "goal" then
+                if pct then
+                    add(string.format(AR.L.TOOLTIP_DROP_GOAL, name, pct, row.have, row.need))
+                else
+                    add(string.format(AR.L.TOOLTIP_DROP_GOAL_PLAIN, name, row.have, row.need))
+                end
+            elseif row.kind == "material" then
+                if pct then
+                    add(string.format(AR.L.TOOLTIP_DROP_MATERIAL, name, pct, row.label or "?", row.missing))
+                else
+                    add(string.format(AR.L.TOOLTIP_DROP_MATERIAL_PLAIN, name, row.label or "?", row.missing))
                 end
             end
+        end
+    end
+
+    -- 5) vendedor de un objeto de misión.
+    for _, objective in ipairs(objectives) do
+        if objective.type == "item" then
+            local known = data and data.objectives and data.objectives[objective.questID] or {}
+            local item = known.i and known.i[objective.index] or {}
             local vendor = contains(item.vendor, npcID)
             if not vendor then
                 for _, offered in ipairs(data and data.vendors and data.vendors[npcID] and data.vendors[npcID].items or {}) do
@@ -53,6 +91,8 @@ function Tooltip.Lines(npcID, state, data)
             end
         end
     end
+
+    -- 6) instructor.
     local class = state and state.char and state.char.class
     if class and contains(data and data.trainers and data.trainers[class], npcID) then
         local trainable = AR.Engine.Providers.TrainableSpells(data, state)
@@ -115,6 +155,7 @@ local function register()
     if ok then registered = true else report(err) end
 end
 
-AR.Settings:Define({ key = "screen.tooltip", type = "toggle", default = true, section = "screen", label = "SCREEN_TOOLTIP", order = 6 })
-AR.Settings:Define({ key = "screen.tooltipCombat", type = "toggle", default = true, section = "screen", label = "SCREEN_TOOLTIP_COMBAT", order = 7 })
+AR.Settings:Define({ key = "screen.tooltip", type = "toggle", default = true, section = "tooltip", label = "SCREEN_TOOLTIP", order = 1 })
+AR.Settings:Define({ key = "screen.tooltipCombat", type = "toggle", default = true, section = "tooltip", label = "SCREEN_TOOLTIP_COMBAT", order = 2 })
+AR.Settings:Define({ key = "tooltip.materials", type = "toggle", default = true, section = "tooltip", label = "TOOLTIP_MATERIALS", order = 3 })
 AR.Modules:Register("tooltip", { setting = "screen.tooltip", OnEnable = register })

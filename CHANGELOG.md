@@ -4,6 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [0.31.0] - 2026-12-02
+
+### Añadido
+- Registro de tus muertes y botín por PNJ (compartido por la cuenta; importa el de FarmAdvisor una vez) y comando `/ar loot` con lo registrado del objetivo.
+- El tooltip de un PNJ muestra también tus objetivos de farmeo y los materiales que te faltan para la ruta de tus profesiones.
+- La probabilidad del tooltip mezcla los datos con lo que has visto tú; «~» marca la no observada.
+
+### Cambiado
+- Los ajustes del tooltip pasan a la sección «Tooltip y botín».
+
 ## [0.30.0] - 2026-12-01
 
 ### Añadido

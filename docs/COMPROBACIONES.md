@@ -1,5 +1,15 @@
 # Comprobaciones manuales en juego
 
+## 0.31.0
+
+Pendiente de comprobar.
+
+- [ ] Matar un PNJ suma una muerte en /ar loot y saquearlo suma sus objetos.
+- [ ] Reabrir el cadáver no suma.
+- [ ] El tooltip de un PNJ que suelta un objetivo de farmeo lo muestra con porcentaje.
+- [ ] Con una ruta de profesión con materiales que faltan, el PNJ que los suelta los muestra.
+- [ ] Ajustes > Tooltip y botín tiene los cuatro ajustes y desactivar materiales los quita.
+
 ## 0.30.0
 
 Pendiente de comprobar.

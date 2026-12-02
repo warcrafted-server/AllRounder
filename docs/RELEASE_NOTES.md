@@ -1,5 +1,9 @@
 # English
 
+## 0.31.0 (2026-12-02)
+
+AllRounder now records the NPCs you kill and what they drop (shared by the account, and it imports FarmAdvisor's record once), so `/ar loot` shows what the NPC you are targeting has dropped. The tooltip of an NPC also lists the items you still need for your quests, your farming goals and the materials missing for your professions' levelling routes. Its drop chances mix the collected data with what you have seen yourself, and a «~» marks the chances you have not observed. The tooltip settings now live under **Tooltip and loot**, where you can turn profession materials off.
+
 ## 0.30.0 (2026-12-01)
 
 The **Now** tab adds a **Where** button to quest objectives that are items: it opens the **Where to get it** tab with that item looked up. **Professions** does the same for the materials of a levelling route: each missing material gets a **Where: <name>** button (up to three, the ones you lack the most first). You can also **Shift+click** any item link (bags, chat, tooltips) while the **Where to get it** tab is open to look that item up; if the chat edit box is active, the click still inserts the link as usual.
@@ -33,6 +37,10 @@ Bag milestones now warn from the first step of the chain and take you to the ste
 Fixed four issues: the trainer no longer counts recipes you already know or recipes that need more skill than you have, world objects without a Spanish name show their zone instead of the English name, dungeon bosses show their loot once item data loads and include green items, and the tooltip text in Settings no longer overflows.
 
 # Español
+
+## 0.31.0 (2026-12-02)
+
+AllRounder registra ahora los PNJ que matas y lo que sueltan (por cuenta, e importa una vez el registro de FarmAdvisor), así que `/ar loot` muestra lo que ha soltado el PNJ que tienes como objetivo. El tooltip de un PNJ muestra además los objetos que te faltan para tus misiones, tus objetivos de farmeo y los materiales que te faltan para la ruta de tus profesiones. Sus probabilidades mezclan los datos recogidos con lo que has visto tú, y «~» marca las que no has observado. Los ajustes del tooltip están ahora en **Tooltip y botín**, donde puedes desactivar los materiales de profesión.
 
 ## 0.30.0 (2026-12-01)
 
