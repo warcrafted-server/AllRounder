@@ -4,6 +4,8 @@ AR.Threat = Threat
 
 local units = { "player", "pet", "party1", "party2", "party3", "party4" }
 local colors = { aggro = { 0.9, 0.18, 0.16 }, high = { 1, 0.55, 0.12 }, safe = { 0.25, 0.78, 0.35 }, neutral = { 0.58, 0.62, 0.68 }, number = { 1, 0.82, 0 } }
+local FADE_SPELL = 586
+local FADE_GCD = 1.5
 local frame, numberFrame, preview, active = nil, nil, false, false
 local function api(name, ...)
     local fn = rawget(_G, name)
@@ -14,6 +16,71 @@ local function secret(value)
     local ok, result = api("issecretvalue", value)
     return ok and result == true
 end
+local function spellName(id)
+    local spellApi = rawget(_G, "C_Spell")
+    local fn = spellApi and spellApi.GetSpellName or rawget(_G, "GetSpellInfo")
+    if type(fn) ~= "function" then return nil end
+    local ok, value = pcall(fn, id)
+    if ok then return value end
+end
+-- El sacerdote conoce Desvanecer si tiene el 586 o cualquier rango del mismo nombre.
+local function knowsFade()
+    local char = AR.State and AR.State.char or {}
+    if char.class ~= "PRIEST" then return false end
+    local isKnown = AR.State.spells and AR.State.spells.isKnown
+    if type(isKnown) ~= "function" then return false end
+    local name = spellName(FADE_SPELL)
+    local ids = { FADE_SPELL }
+    for _, spell in ipairs(AR.Data and AR.Data.classSpells and AR.Data.classSpells.PRIEST or {}) do
+        if name and spell.name and (spell.name.en == name or spell.name.es == name) then ids[#ids + 1] = spell.id end
+    end
+    for _, id in ipairs(ids) do
+        local ok, known = pcall(isKnown, id)
+        if ok and known == true then return true end
+    end
+    return false
+end
+local function field(tbl, key)
+    local ok, value = pcall(function() return tbl[key] end)
+    if ok then return value end
+end
+local function clock()
+    local ok, value = api("GetTime")
+    local fine, seconds = pcall(tonumber, value)
+    if ok and fine and seconds then return seconds end
+    return tonumber(AR.State and AR.State.now) or 0
+end
+-- Desvanecer listo: sin hechizo, sin datos legibles o en reutilización no se muestra.
+local function fadeReady()
+    if not knowsFade() then return false end
+    local spellApi = rawget(_G, "C_Spell")
+    local fn = spellApi and spellApi.GetSpellCooldown
+    local ok, first, second
+    if type(fn) == "function" then
+        ok, first, second = pcall(fn, FADE_SPELL)
+        if not ok then return false end
+        if type(first) == "table" then
+            first, second = field(first, "startTime"), field(first, "duration")
+        end
+    else
+        fn = rawget(_G, "GetSpellCooldown")
+        if type(fn) ~= "function" then return false end
+        ok, first, second = pcall(fn, FADE_SPELL)
+        if not ok then return false end
+    end
+    if secret(first) or secret(second) then return false end
+    local fine, ready = pcall(function()
+        local start, duration = tonumber(first), tonumber(second)
+        if not start or not duration then return false end
+        if duration <= FADE_GCD or start <= 0 then return true end
+        return start + duration <= clock()
+    end)
+    return fine and ready == true
+end
+local function hideFade()
+    if numberFrame and numberFrame.fade then numberFrame.fade:Hide() end
+    if frame and frame.fade then frame.fade:Hide() end
+end
 local function exists(unit)
     local ok, value = api("UnitExists", unit)
     return ok and value == true
@@ -22,7 +89,19 @@ local function name(unit)
     local ok, value = api("UnitName", unit)
     if ok then return value end
 end
-local function defaultPosition(target) target:SetPoint("CENTER", UIParent, "CENTER", 280, -120) end
+-- Junto al marco del objetivo, a su derecha: se mira a la vez que la vida del enemigo y no tapa
+-- el centro de la pantalla.
+local ROW_HEIGHT = 14
+local keepOnScreen
+local TOOLTIP_BORDER = { 0.6, 0.6, 0.6, 1 }
+local function defaultPosition(target)
+    local anchor = rawget(_G, "TargetFrame")
+    if anchor then
+        target:SetPoint("TOPLEFT", anchor, "TOPRIGHT", -4, -6)
+    else
+        target:SetPoint("CENTER", UIParent, "CENTER", 280, -120)
+    end
+end
 local function defaultNumberPosition(target)
     local anchor = rawget(_G, "TargetFrame")
     if anchor then
@@ -37,15 +116,21 @@ local function makeNumber()
     numberFrame:SetSize(64, 26); numberFrame:SetFrameStrata("HIGH")
     numberFrame.text = numberFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalHuge")
     numberFrame.text:SetPoint("CENTER", numberFrame, "CENTER", 0, 0)
+    numberFrame.fade = numberFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    numberFrame.fade:SetPoint("LEFT", numberFrame, "RIGHT", 6, 0)
+    numberFrame.fade:SetTextColor(colors.number[1], colors.number[2], colors.number[3])
+    numberFrame.fade:SetText(AR.L.THREAT_FADE)
+    numberFrame.fade:Hide()
     local font = rawget(_G, "STANDARD_TEXT_FONT")
     if font and numberFrame.text.SetFont then pcall(numberFrame.text.SetFont, numberFrame.text, font, 22, "OUTLINE") end
-    AR.Screen:Register("threatNumber", numberFrame, defaultNumberPosition)
+    AR.Screen:Register("threatNumber", numberFrame, defaultNumberPosition, { combatDrag = true })
     numberFrame:Hide()
     Threat.numberFrame = numberFrame
 end
 local function hide()
     if frame then frame:Hide() end
     if numberFrame then numberFrame:Hide() end
+    hideFade()
 end
 local function updateNumber(item, hidden, warning)
     if not item then numberFrame:Hide(); return end
@@ -63,17 +148,60 @@ local function makeFrame()
     if frame then return frame end
     if type(CreateFrame) ~= "function" then return nil end
     frame = AR.UI.Widgets.TryCreateFrame("Frame", nil, UIParent, "BackdropTemplate") or CreateFrame("Frame", nil, UIParent)
-    frame:SetSize(220, 54); frame:SetFrameStrata("MEDIUM")
-    AR.UI.Widgets.SetBackdrop(frame, { 0, 0, 0, 0.7 }, AR.UI.Theme.colors.border)
-    frame.title = AR.UI.Widgets.CreateText(frame, "small", AR.UI.Theme.colors.gold)
-    frame.title:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, -6); frame.title:SetText(AR.L.THREAT_TITLE)
-    frame.enemy = AR.UI.Widgets.CreateText(frame, "small", AR.UI.Theme.colors.textDim)
-    frame.enemy:SetPoint("TOPLEFT", frame.title, "BOTTOMLEFT", 0, -2)
+    frame:SetSize(190, 54); frame:SetFrameStrata("MEDIUM")
+    -- Fondo, borde y fuentes de los tooltips del juego, como la barra secundaria.
+    if frame.SetBackdrop then
+        frame:SetBackdrop({
+            bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            tile = true, tileSize = 16, edgeSize = 16,
+            insets = { left = 4, right = 4, top = 4, bottom = 4 },
+        })
+        frame:SetBackdropColor(0.09, 0.09, 0.19, 0.85)
+        frame:SetBackdropBorderColor(0.6, 0.6, 0.6, 1)
+    end
+    frame.title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    frame.title:SetPoint("TOPLEFT", frame, "TOPLEFT", 9, -8); frame.title:SetText(AR.L.THREAT_TITLE)
+    frame.enemy = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    frame.enemy:SetPoint("LEFT", frame.title, "RIGHT", 6, 0)
+    frame.enemy:SetPoint("RIGHT", frame, "RIGHT", -9, 0)
+    frame.enemy:SetJustifyH("LEFT"); frame.enemy:SetWordWrap(false)
+    frame.fade = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    frame.fade:SetTextColor(unpack(colors.number))
+    frame.fade:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -9, -8)
+    frame.fade:SetText(AR.L.THREAT_FADE)
+    frame.fade:Hide()
     frame.rows = {}
-    AR.Screen:Register("threat", frame, defaultPosition)
+    -- El sitio por defecto ha cambiado (junto al objetivo): se olvida una vez el guardado antes.
+    AllRounderDB = type(AllRounderDB) == "table" and AllRounderDB or {}
+    if not AllRounderDB.threatBesideTarget then
+        AllRounderDB.threatBesideTarget = true
+        if type(AllRounderDB.positions) == "table" then AllRounderDB.positions.threat = nil end
+    end
+    -- Arrastrarlo guardaba la distancia al marco del objetivo como si fuera a la pantalla.
+    if not AllRounderDB.threatDragFix then
+        AllRounderDB.threatDragFix = true
+        local positions = AllRounderDB.positions
+        if type(positions) == "table" then positions.threat = nil; positions.threatNumber = nil end
+    end
+    AR.Screen:Register("threat", frame, defaultPosition, { combatDrag = true })
     frame:Hide()
     Threat.frame = frame
     return frame
+end
+-- Si el marco del objetivo está fuera de la pantalla (otro addon lo esconde o lo mueve), el
+-- cuadro anclado a él también: entonces vuelve al sitio de antes, a la derecha del centro.
+function keepOnScreen()
+    if AR.Screen.InCombat() then return end
+    local left, top = frame:GetLeft(), frame:GetTop()
+    local width, height = UIParent:GetWidth(), UIParent:GetHeight()
+    local off = not left or not top or left < -10 or top < 20 or left > width - 20 or top > height + 10
+    local target = rawget(_G, "TargetFrame")
+    local _, relative = frame:GetPoint(1)
+    if off or (relative == target and target and not target:IsVisible()) then
+        frame:ClearAllPoints()
+        frame:SetPoint("CENTER", UIParent, "CENTER", 280, -120)
+    end
 end
 -- W.SetBackdrop no hace nada en combate, que es justo cuando se necesita el aviso.
 local function setBorder(color)
@@ -84,12 +212,17 @@ local function setBorder(color)
 end
 local function rowAt(index)
     if frame.rows[index] then return frame.rows[index] end
-    local row = CreateFrame("Frame", nil, frame); row:SetSize(204, 20)
-    row.bar = AR.UI.Widgets.CreateStatusBar(row, colors.neutral, 7)
-    row.bar:SetMinMaxValues(0, 100); row.bar:SetPoint("BOTTOMLEFT", row, "BOTTOMLEFT", 0, 1); row.bar:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", 0, 1)
-    row.label = AR.UI.Widgets.CreateText(row, "small", AR.UI.Theme.colors.text); row.label:SetPoint("TOPLEFT", row, "TOPLEFT", 0, 0)
-    row.mark = AR.UI.Widgets.CreateText(row, "small", colors.aggro); row.mark:SetPoint("LEFT", row.label, "RIGHT", 6, 0)
-    row.percent = AR.UI.Widgets.CreateText(row, "small", AR.UI.Theme.colors.text); row.percent:SetJustifyH("RIGHT"); row.percent:SetPoint("TOPRIGHT", row, "TOPRIGHT", 0, 0)
+    -- Barra como las de vida de Blizzard, con el nombre y el porcentaje encima.
+    local row = CreateFrame("Frame", nil, frame); row:SetSize(172, ROW_HEIGHT)
+    row.bar = AR.UI.Widgets.CreateStatusBar(row, colors.neutral, ROW_HEIGHT)
+    row.bar:SetMinMaxValues(0, 100); row.bar:SetAllPoints(row)
+    row.back = row.bar:CreateTexture(nil, "BACKGROUND")
+    row.back:SetAllPoints(row.bar); row.back:SetColorTexture(0, 0, 0, 0.5)
+    row.label = row.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.label:SetPoint("LEFT", row.bar, "LEFT", 4, 0)
+    row.mark = row.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.mark:SetTextColor(1, 0.25, 0.2)
+    row.mark:SetPoint("LEFT", row.label, "RIGHT", 6, 0)
+    row.percent = row.bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall"); row.percent:SetJustifyH("RIGHT")
+    row.percent:SetPoint("RIGHT", row.bar, "RIGHT", -4, 0)
     frame.rows[index] = row; return row
 end
 local function collect()
@@ -146,7 +279,7 @@ function Threat:Refresh()
     local warning = false
     local threshold = tonumber(AR.Settings:Get("threat.warn"))
     for i, item in ipairs(rows) do
-        local row = rowAt(i); row:ClearAllPoints(); row:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, -34 - (i - 1) * 20); row:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -8, -34 - (i - 1) * 20)
+        local row = rowAt(i); row:ClearAllPoints(); row:SetPoint("TOPLEFT", frame, "TOPLEFT", 9, -24 - (i - 1) * (ROW_HEIGHT + 2)); row:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -9, -24 - (i - 1) * (ROW_HEIGHT + 2))
         row.label:SetText(item.name)
         row.mark:SetText(AR.L.THREAT_AGGRO)
         if not hidden and item.tanking == true then row.mark:Show() else row.mark:Hide() end
@@ -158,16 +291,43 @@ function Threat:Refresh()
         if item.unit == "player" and threshold and not hidden and (item.tanking == true or item.scaled >= threshold) then warning = true end
     end
     for i = #rows + 1, #frame.rows do frame.rows[i]:Hide() end
-    frame:SetHeight(40 + #rows * 20); frame:SetScale(AR.Settings:Get("threat.scale") or 1)
+    frame:SetHeight(32 + #rows * (ROW_HEIGHT + 2)); frame:SetScale(AR.Settings:Get("threat.scale") or 1)
     local showWarning = warning and others and not hidden
-    setBorder(showWarning and colors.aggro or AR.UI.Theme.colors.border)
+    setBorder(showWarning and colors.aggro or TOOLTIP_BORDER)
     if showWarning and not self.warned and AR.Settings:Get("threat.sound") and rawget(_G, "SOUNDKIT") and SOUNDKIT.RAID_WARNING and type(PlaySound) == "function" then pcall(PlaySound, SOUNDKIT.RAID_WARNING) end
     self.warned = showWarning
     local style = AR.Settings:Get("threat.style")
     if style == "bars" then numberFrame:Hide() else updateNumber(own, hidden, showWarning) end
-    if style == "number" then frame:Hide() else frame:Show() end
+    if style == "number" then frame:Hide() else frame:Show(); keepOnScreen() end
+    local fade = showWarning and fadeReady()
+    if fade and style ~= "bars" and not numberFrame:IsShown() then fade = false end
+    if numberFrame.fade then
+        if fade and style ~= "bars" then numberFrame.fade:Show() else numberFrame.fade:Hide() end
+    end
+    if frame.fade then
+        if fade and style == "bars" then frame.fade:Show() else frame.fade:Hide() end
+    end
 end
-function Threat:Diagnostics() return { available = AR.Compat:has("UnitDetailedThreatSituation"), secret = self.secret, rows = self.rows } end
+function Threat:Diagnostics()
+    local info = { available = AR.Compat:has("UnitDetailedThreatSituation"), secret = self.secret, rows = self.rows }
+    if frame then
+        info.shown, info.visible = frame:IsShown(), frame:IsVisible()
+        info.left, info.top, info.scale = frame:GetLeft(), frame:GetTop(), frame:GetEffectiveScale()
+        local point, relative, relativePoint, x, y = frame:GetPoint(1)
+        info.point = tostring(point) .. " " .. tostring(relative and relative.GetName and relative:GetName() or relative)
+            .. " " .. tostring(relativePoint) .. " " .. tostring(x) .. "," .. tostring(y)
+    end
+    info.combat = AR.Screen.InCombat()
+    local _, enemy = collect()
+    info.enemy = enemy
+    if enemy then
+        local ok, tanking, status, scaled, raw = api("UnitDetailedThreatSituation", "player", enemy)
+        info.raw = tostring(ok) .. " " .. type(tanking) .. " " .. type(status) .. " " .. type(scaled) .. " " .. type(raw)
+    end
+    local target = rawget(_G, "TargetFrame")
+    if target then info.targetFrame = { shown = target:IsShown(), left = target:GetLeft(), top = target:GetTop() } end
+    return info
+end
 local events = { "UNIT_THREAT_LIST_UPDATE", "UNIT_THREAT_SITUATION_UPDATE", "PLAYER_TARGET_CHANGED", "UNIT_TARGET", "GROUP_ROSTER_UPDATE", "UNIT_PET", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }
 local driver
 local function refresh() Threat:Refresh() end
@@ -197,4 +357,4 @@ end, OnDisable=function()
     hide()
 end })
 AR.Settings:OnChange(function(key) if key:match("^threat%.") then Threat:Refresh() end end)
-if AR.UI.SettingsPanel then AR.UI.SettingsPanel:RegisterPreview(function(value) preview=value; Threat:Refresh() end) end
+AR.Listen("PREVIEW_CHANGED", function(value) preview=value; Threat:Refresh() end)

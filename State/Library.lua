@@ -1,6 +1,6 @@
 local ADDON, AR = ...
 
-AR.State.library = { owned = {}, bags = {}, ownedCount = 0, bagCount = 0, total = 0 }
+AR.State.library = { owned = {}, bags = {}, turnedIn = {}, ownedCount = 0, bagCount = 0, turnedInCount = 0, total = 0 }
 
 local function secret(value)
     if AR.Compat:has("issecretvalue") then
@@ -16,7 +16,21 @@ local function countKeys(entries)
     return count
 end
 
--- Los libros entregados desaparecen de la bolsa, así que se recuerda lo que se ha tenido alguna vez.
+local function questCompleted(questID)
+    if not questID then return false end
+    local api
+    if AR.Compat:has("C_QuestLog.IsQuestFlaggedCompleted") then
+        api = C_QuestLog.IsQuestFlaggedCompleted
+    elseif AR.Compat:has("IsQuestFlaggedCompleted") then
+        api = IsQuestFlaggedCompleted
+    end
+    if not api then return false end
+    local ok, value = AR.Compat:call(api, questID)
+    return ok and value == true
+end
+
+-- Cada libro tiene su misión de entrega: si está completada, el libro ya está en la biblioteca aunque se
+-- entregara antes de instalar el addon. Además se recuerda lo que se ha tenido alguna vez en la bolsa.
 local function collect(state)
     local books = AR.Data and AR.Data.books or {}
     AllRounderCharDB = type(AllRounderCharDB) == "table" and AllRounderCharDB or {}
@@ -32,8 +46,8 @@ local function collect(state)
         api = GetItemCount
     end
 
-    local owned, bags, total = {}, {}, 0
-    for itemID in pairs(books) do
+    local owned, bags, turnedIn, total = {}, {}, {}, 0
+    for itemID, book in pairs(books) do
         total = total + 1
         local count = 0
         if api then
@@ -46,6 +60,10 @@ local function collect(state)
             remembered[itemID] = true
             bags[itemID] = true
         end
+        if questCompleted(tonumber(type(book) == "table" and book.turnin)) then
+            turnedIn[itemID] = true
+            remembered[itemID] = true
+        end
         if remembered[itemID] == true then
             owned[itemID] = true
         end
@@ -54,10 +72,12 @@ local function collect(state)
     state.library = {
         owned = owned,
         bags = bags,
+        turnedIn = turnedIn,
         ownedCount = countKeys(owned),
         bagCount = countKeys(bags),
+        turnedInCount = countKeys(turnedIn),
         total = total,
     }
 end
 
-AR.StateManager:Register("library", collect, { "BAG_UPDATE_DELAYED", "PLAYER_ENTERING_WORLD" })
+AR.StateManager:Register("library", collect, { "BAG_UPDATE_DELAYED", "PLAYER_ENTERING_WORLD", "QUEST_TURNED_IN" })

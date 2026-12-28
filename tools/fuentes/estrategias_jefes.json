@@ -1,0 +1,768 @@
+{
+ "639": {
+  "es": "Controla a uno de los dos Defias Blackguard, marca el otro con calavera y elimínalo antes que a VanCleef. Al 50% invoca dos esbirros; si lo aturdes entre el 51 y el 55%, no aparecen.",
+  "en": "CC one of the two Defias Blackguards, skull-mark the other and kill it before VanCleef. At 50% he summons 2 adds; stun him at 51-55% and they won't spawn."
+ },
+ "643": {
+  "es": "Antes de pelear con Sneed, limpia los goblins de la sala: su trituradora tiene un miedo en área. Los tanques deben vigilar Disarm, que les impide mantener la amenaza.",
+  "en": "Clear the goblins in the room before engaging, since the shredder has an area fear. Tanks should watch Disarm, which can stop them keeping threat."
+ },
+ "644": {
+  "es": "Dos Vigías Defias lo flanquean y se pueden atraer sin activarlo. Si la atracción sale mal, controla uno con CC y vigila a los élites patrullando.",
+  "en": "Two Defias Watchmen flank him and can be pulled without him. If the pull goes badly, CC one and watch for patrolling elites."
+ },
+ "645": {
+  "es": "Cuidado con el salto desde el barco: los élites de la cubierta inferior se activan con facilidad. Interrumpe Cookie's Cooking, que le cura bastante; el resto es tanque y pegar.",
+  "en": "Time the jump from the ship carefully, since elites on the bottom deck aggro easily. Interrupt Cookie's Cooking, which heals him a fair amount; the rest is tank and spank."
+ },
+ "646": {
+  "es": "Mata a los dos Guardias negros invisibles antes de que el jefe llegue al 66 %: a ese porcentaje y al 33 % lanza Pisotón de Smite, que aturde al grupo 10 s. Tras el 33 %, mantén al tanque con vida.",
+  "en": "Kill the two invisible Blackguards before he reaches 66%: Smite Stomp stuns the group for 10 seconds at 66% and 33%. After 33%, keep the tank topped up."
+ },
+ "647": {
+  "es": "Antes de empezar, controla un defias cercano, mejor el Squallshaper por su Nova de escarcha. Mata primero al compañero y al pirata, luego al capitán, encarado lejos del grupo por su barrido.",
+  "en": "Control a nearby Defias before the pull, ideally the Squallshaper because of its frost nova. Kill the companion and pirate first, then Greenskin, positioned away from the group due to his cleave."
+ },
+ "1663": {
+  "es": "Limpia antes todos los esbirros del pasillo. Si se arrastran defensas extra, controlalos y mata primero a Dextren: su Grito intimidante puede ser muy peligroso.",
+  "en": "Clear all adds in the corridors first. If extra Defias get pulled, control them and kill Dextren first, since his Intimidating Shout is very punishing."
+ },
+ "1666": {
+  "es": "Controla con CC a un Defias antes de pelear. El tanque toma al otro esbirro y a Kam, lejos del controlado. Matad primero el esbirro libre, luego a Kam y por último el controlado.",
+  "en": "CC one Defias before engaging. The tank takes the other add and Kam, away from the CC'd one. Kill the free add first, then Kam, then the CC'd add."
+ },
+ "1696": {
+  "es": "Controla a un defias antes de empezar y separa a Targorr de él. El tanque se encarga del resto; el grupo mata primero el defias libre, luego al jefe y al último, el controlado.",
+  "en": "Control at least one of the Defias around Targorr before pulling. Tank the rest away from the controlled one, kill the free add first, then the boss, and finish the controlled add last."
+ },
+ "1716": {
+  "es": "Pelea de tanque y golpear, pero con mucho daño a un solo objetivo. Mantén al tanque con vida durante el aturdimiento de Bomba de humo; los híbridos apoyan al sanador curando al tanque cuando haga falta.",
+  "en": "A tank-and-spank with heavy single-target damage. Keep the tank topped off through Smoke Bomb's stun, and have hybrid DPS support the healer by spot-healing the tank when needed."
+ },
+ "1717": {
+  "es": "Controla (CC) a un Defias antes de pelear. El tanque se lleva al otro y a Hamhock, lejos del controlado; mata primero ese esbirro y dispersaos contra Cadena de relámpagos.",
+  "en": "CC one Defias before engaging. The tank takes the other add and Hamhock, away from the CC'd one; kill that add first and spread out against Chain Lightning."
+ },
+ "1763": {
+  "es": "Controla al ingeniero goblin antes de tirar, porque puede invocar un robot inmune. Si aparece, mata al ingeniero que lo invocó: el robot desaparece con él.",
+  "en": "CC the goblin engineer before the pull, since he can summon an immune robot. If one appears, kill its summoner; the robot despawns with it."
+ },
+ "1853": {
+  "es": "Tanque en el centro y distancia en la escalera. Interrumpe Misiles arcanos y haz que un mago o druida disipe Improved Shadow Bolt cuanto antes. Si teletransporta a alguien, prevé cómo resolverlo.",
+  "en": "Tank in the middle, casters on the stairs. Interrupt Arcane Missiles and dispel Improved Shadow Bolt fast; be ready if he teleports someone."
+ },
+ "2748": {
+  "es": "Mucha vida y esbirros constantes: mátalos rápido. Al 20% invoca 4 élites que mueren con él. Es un combate largo que exige pociones y tiempos de reutilización de todo el grupo.",
+  "en": "Lots of HP and constant adds: kill adds fast. At 20% he summons 4 elites that die with him. Long fight; use potions and cooldowns."
+ },
+ "3586": {
+  "es": "Es un minero defias con algo más de vida, rodeado de mineros normales que son fáciles de matar. Aparece solo a veces.",
+  "en": "Rare spawn, not always present: a tougher Defias miner with a few weak miners around him."
+ },
+ "3653": {
+  "es": "Pelea directa de tanque y golpeo: su única habilidad aturde al objetivo de forma ocasional. Tiene mucha armadura, así que el combate se alarga y el sanador sufre algo de desgaste.",
+  "en": "Straight tank-and-spank; its only ability occasionally dazes the target. High armor makes the fight drag on, so expect some healer strain."
+ },
+ "3654": {
+  "es": "Llega en la tercera oleada del ritual del Discípulo, tras escoltarlo sin que lo ataquen. Aléjate de su cuerpo a cuerpo por Thundercrack en área, y prepárate para su miedo y su sueño.",
+  "en": "He arrives in the third wave after you escort the Disciple, who must not be attacked. Stay out of melee range because of Thundercrack, and be ready for his AoE fear and sleep."
+ },
+ "3669": {
+  "es": "Antes de pelear, mata primero los 3 pitones desviados: son fáciles con AoE. Interrumpe Sueño de inmediato, sobre todo si va a tu sanador. En forma serpiente pega más y ataca más rápido.",
+  "en": "Kill the 3 Deviate Pythons first; they die easily to AoE. Interrupt Sleep immediately, especially on your healer. In serpent form he hits harder and attacks faster."
+ },
+ "3670": {
+  "es": "Interrumpe a Pythas cada vez que lance Sueño y controla al druida que lo acompaña. Mata antes el Deviate Shambler y deja a un tanque o cuerpo a cuerpo atacando a Pythas para poder interrumpirlo.",
+  "en": "Interrupt Pythas whenever he casts Sleep and CC the Druid of the Fang beside him. Kill the Deviate Shambler first, keeping a tank or melee on Pythas so his Sleep gets interrupted."
+ },
+ "3671": {
+  "es": "Es peligrosa sobre todo si atraes patrullas junto a ella. Si ocurre, controla a la patrulla con CC y mata primero a Anacondra. Por sí sola, su Toque sanador es lo más molesto.",
+  "en": "Mainly dangerous if you pull patrols along with her. If that happens, CC the patrol and kill Anacondra first. Alone, her Healing Touch is the main nuisance."
+ },
+ "3673": {
+  "es": "Interrumpe Sueño, su única habilidad peligrosa. A diferencia de los otros druidas, puede atraerse sin trash adicional, así que el combate es más fácil.",
+  "en": "Interrupt Sleep, his only dangerous ability. Unlike the other druids he can be pulled without extra trash, which makes the fight easier."
+ },
+ "3674": {
+  "es": "Combate sencillo de tanque y golpeo. Su única habilidad importante, Rayo encadenado, golpea a cuerpo a cuerpo agrupados: dispersad a los melés. Es opcional, pero vale por el botín.",
+  "en": "Simple tank-and-spank. Its one significant ability, Chained Bolt, hits melee units standing close together, so spread out. Optional, but worth it for the loot."
+ },
+ "3886": {
+  "es": "Combate sencillo de tanque y golpeo. Limpia la sala y las patrullas cercanas antes de atraerlo; sus habilidades no son peligrosas.",
+  "en": "Simple tank-and-spank. Clear the room and nearby patrols before pulling him; his abilities are minor."
+ },
+ "3887": {
+  "es": "Veil of Shadow reduce un 75 % la curación recibida por el objetivo; los híbridos deben ayudar al sanador a curar al tanque. Por lo demás, es tanque y pegar.",
+  "en": "Veil of Shadow cuts healing on the target by 75%; hybrid classes should help the healer keep the tank alive. Otherwise it is a plain tank and spank."
+ },
+ "3914": {
+  "es": "Pelea de tanque y golpear sin mecánicas peligrosas. Trae dos de los enemigos cercanos antes de empezar y elimina primero el huargo que queda, con polimorfia o daño, antes de cambiar al jefe.",
+  "en": "A straightforward tank-and-spank with few dangers. Pull two of the nearby mobs before starting, then remove the remaining worg with polymorph or damage before switching to the boss."
+ },
+ "3927": {
+  "es": "Mata antes los cuatro huargos del establo, y elimina al instante los que invoque durante el combate. Prioriza siempre los esbirros sobre el maestro.",
+  "en": "Kill the four Worgs in the barn before engaging him, and instantly kill any Worgs he summons later. Always prioritize the adds."
+ },
+ "3974": {
+  "es": "Va con tres sabuesos de élite: controla a uno con algo que afecte a bestias, como Polimorfia. El tanque mantiene a Loksey ocupado mientras el grupo mata los demás; después, céntrate en él, que usará Ansia de sangre con poca vida.",
+  "en": "Accompanied by three elite Scarlet Tracking Hounds. Control one with a beast-affecting spell such as Polymorph, tank Loksey while DPS kill the hounds, then focus him; he uses Bloodlust at low health.",
+  "wing": "library"
+ },
+ "3977": {
+  "es": "Quítale vida antes de su Sueño profundo grupal. Después resucita a Mograine: el tanque lleva a Mograine, mata primero a Whitemane y luego a Mograine. Si la matas antes, no podrás saquearlo.",
+  "en": "Her unavoidable group Sleep comes before Scarlet Resurrection on Mograine. Tank Mograine, burn Whitemane, then kill Mograine. Killing her first means no loot from Mograine.",
+  "wing": "cathedral"
+ },
+ "3983": {
+  "es": "Hay poca estrategia: sale con un humanoide extra. Si no se atrae más enemigos, es un tanque y golpeo sencillo. Vigila sus daños sobre el tiempo, como Inmolar.",
+  "en": "Little strategy: one extra humanoid pulls with him. Keep other mobs off and it's a simple tank-and-spank. Watch his damage-over-time spells like Immolate.",
+  "wing": "graveyard"
+ },
+ "4274": {
+  "es": "Combate directo de tanque y golpeo. Su única habilidad destacable es un daño en el tiempo por Saliva tóxica.",
+  "en": "Straightforward tank-and-spank. Its only notable ability is a damage-over-time effect from Toxic Saliva."
+ },
+ "4275": {
+  "es": "Es el jefe más duro. Los DPS a distancia se colocan en la plataforma desde que entran; los cuerpo a cuerpo esperan allí su teletransporte para no quedarse lejos del sanador.",
+  "en": "Hardest boss. Ranged DPS stand on the platform from the start; melee wait there for his teleport so they don't run far from the healer."
+ },
+ "4278": {
+  "es": "Mata primero al esbirro Servidor embrujado. Después céntrate en Vallefont e interrumpe sus curaciones. El Guardia que aúlla silencia en área: llévalo lejos del grupo con una mascota o un tanque secundario.",
+  "en": "Burn the Haunted Servitor first, then focus Springvale and interrupt his heals. The Wailing Guardsman casts a silencing AoE: pull it away from the group with a pet or an offtank."
+ },
+ "4279": {
+  "es": "Los dos murciélagos llegan con Odo y usan desarme y golpe en área. Haz que el tanque los encare lejos del grupo, usa polimorfia si hay mago y mata primero los murciélagos.",
+  "en": "Two vile bats join Odo and use disarm and cleave. Have the tank face them away from the group, polymorph one if you have a mage, and kill the bats before switching to Odo."
+ },
+ "4420": {
+  "es": "Ramtusk pega fuerte a un solo objetivo y los dos Pugilist Bracers de su lado son letales con Whirling Barrage. Controla ambos spearhides si puedes y luego céntrate en Ramtusk.",
+  "en": "Ramtusk hits hard on a single target, and two Pugilist Bracers flank him with a deadly Whirling Barrage. CC both spearhides if you can, then focus Ramtusk down."
+ },
+ "4421": {
+  "es": "Bájala de su cabaña y tanquéala en la plataforma inferior. Interrumpe sus lanzamientos y dispersaos. Cada cierto tiempo se vuelve inmune y se cura, alargando el combate.",
+  "en": "Lure her down from the hut and fight on the lower platform. Interrupt, stay spread, and expect a longer fight when she turns immune and heals."
+ },
+ "4422": {
+  "es": "Daño masivo a un solo objetivo, sin mecánicas complicadas. La clave es mantener vivo al tanque, tarea de los sanadores y de los DPS híbridos.",
+  "en": "Massive single-target damage with no complex mechanics. The main job is keeping the tank alive, which falls to healers and hybrid DPS."
+ },
+ "4424": {
+  "es": "Es tanque y pegar, pero cuando invoque al espíritu jabalí, mátalo antes de volver a Aggem.",
+  "en": "A tank and spank, but when he summons the boar spirit, kill it before switching back to Aggem."
+ },
+ "4428": {
+  "es": "Controla al menos a uno de los dos lanzadores junto a él, idealmente a ambos. Mata a Jargba rápido para acabar con Dominar mente y después termina a los lanzadores.",
+  "en": "CC at least one of the two casters beside him, ideally both. Kill Jargba quickly to stop Dominate Mind, then finish the casters."
+ },
+ "4542": {
+  "es": "Pelea sencilla: disipa Curse of Blood con un mago o druida e interrumpe su curación. Vigila sus Miedo y Sueño sobre el grupo y su Power Word: Shield.",
+  "en": "Simple fight: dispel Curse of Blood with a Mage or Druid and interrupt his Heal. Watch for Fear and Sleep on party members and his Power Word: Shield.",
+  "wing": "cathedral"
+ },
+ "4543": {
+  "es": "Lanza sobre todo hechizos de magia con área cercana. Los de distancia deben alejarse de él y los sanadores vigilar de cerca al tanque y a los cuerpo a cuerpo.",
+  "en": "Mostly casts magic spells with close-range AoE, so ranged should keep their distance and healers should watch the tank and melee closely.",
+  "wing": "graveyard"
+ },
+ "4829": {
+  "es": "Combate de tanque y golpeo con mucho daño a un objetivo por Furia frenética. Aléjate de la Nube venenosa para que el sanador se centre en el tanque. Si vais justos de nivel, ralentízalo y kitea.",
+  "en": "Tank-and-spank with heavy single-target damage from Frenzied Rage. Stay out of Poison Cloud so the healer can focus the tank. If underleveled, slow him and kite."
+ },
+ "4830": {
+  "es": "Botín opcional sin habilidades reales. Lo único que importa es el aliento bajo el agua; un brujo con Respiración infinita ayuda mucho.",
+  "en": "Optional loot piñata with no real abilities. Only watch your breath underwater; a warlock's Unending Breath helps a lot."
+ },
+ "4831": {
+  "es": "Va con dos guardaespaldas nagas: despeja la cueva antes de atraerla y controla al menos uno. Mata primero el guardaespaldas sin control y después a Sarevess. La entrada a su cueva está oculta y hay que nadar.",
+  "en": "Clear the cave first and CC at least one of her two Naga bodyguards. Kill the uncontrolled add, then Sarevess. Her cave entrance is hidden on the right of Ghamoo-ra's room and requires swimming."
+ },
+ "4832": {
+  "es": "No es peligroso, pero su Sueño puede pillar a tu sanador desprevenido. Mantén al tanque alto y, si el sanador duerme, que los híbridos curen al tanque.",
+  "en": "Not very dangerous, but his Sleep can catch your healer off guard. Keep the tank topped off, and if the healer is asleep, have hybrid classes heal the tank."
+ },
+ "4854": {
+  "es": "Mata a Grimlok rápido, antes de que lance su Shrink de grupo, mientras controlas a uno de los esbirros. Después, mata al Stonevault Geomancer y luego a los otros dos.",
+  "en": "Burn Grimlok fast, before he casts his group Shrink, while CCing one add. Then kill the Stonevault Geomancer, followed by the remaining two adds."
+ },
+ "4887": {
+  "es": "Pelea de tanque y golpeo con mucha armadura y poco daño recibido. Cada cierto tiempo lanza Pisoteo, así que el grupo debe mantenerse repartido.",
+  "en": "Tank-and-spank with heavy armor and reduced damage taken. Every so often he casts Trample, so keep the group spread out."
+ },
+ "5775": {
+  "es": "Enraíza a todos a menos de 10 metros durante 10 s y los derriba. Los DPS a distancia deben ponerse a máximo alcance. Hay que matarlo para abrir el atajo de la cascada.",
+  "en": "Roots everyone within 10 yards for 10 s and knocks them down. Ranged DPS stay at max range. Kill him to unlock the waterfall shortcut behind him."
+ },
+ "6168": {
+  "es": "Opcional. Limpia la zona y controla con CC a los enemigos cercanos antes de atraer. Si hay brujo, usa Desterrar sobre el elemental de su lado para reducir el daño al tanque.",
+  "en": "Optional. Clear the area and CC nearby mobs before pulling. If you have a warlock, Banish the elemental at his side to reduce damage on the tank."
+ },
+ "6229": {
+  "es": "Se encuentra en los laboratorios de ingeniería, en el saliente sur superior. Sus habilidades son Golpe de arco, Aporreo de multitud y Pisotón.",
+  "en": "Found in the Engineering Labs on the upper southern ledge. Its abilities are Arcing Smash, Crowd Pummel and Trample."
+ },
+ "6235": {
+  "es": "Está en la plataforma de lanzamiento, suspendido sobre el pasillo circular. Usa Chain Bolt y Megavolt Shock. Su botín es la Llave del taller.",
+  "en": "Sits on the elevated launch pad above the circular walkway. Uses Chain Bolt and Megavolt Shock. Drops the Workshop Key."
+ },
+ "6243": {
+  "es": "Limpia los murlocs de su sala antes de atraerlo. Su Red puede dejar al tanque en mala posición para atraer más enemigos. Tras morir, activa el altar de detrás para un beneficio.",
+  "en": "Clear the murlocs in his room before pulling him. His Net can leave the tank in a bad spot for pulling more mobs. Once he dies, click the altar behind him for a buff."
+ },
+ "6487": {
+  "es": "El tanque lo lleva al centro y los de distancia se reparten por los bordes. Con Detonación, todos corren a los bordes; los sanadores curan al grupo ante Explosión arcana y vigilan su Silencio.",
+  "en": "Tank him in the middle and spread ranged to the edges. When he casts Detonation, everyone runs to the edges; healers keep the group up through Arcane Explosion and watch his Silence.",
+  "wing": "library"
+ },
+ "6910": {
+  "es": "Al atraerlo se unen dos Stonevault Rockchewer: controla a uno si puedes y mata a Revelosh rápido. Interrumpe Chain Lightning, que hace mucho daño al grupo.",
+  "en": "Two Stonevault Rockchewer join when you pull him: CC one if you can and burn Revelosh quickly. Interrupt Chain Lightning, which deals heavy damage to the group."
+ },
+ "7023": {
+  "es": "Golem elite de nivel 44 con mucha armadura y vida, inmune a daño en el tiempo. Al 66 % y al 33 % de vida invoca dos fragmentos de obsidiana; mátalos antes de volver al jefe.",
+  "en": "Level 44 elite golem with high armor and HP, immune to DoT. At 66% and 33% health it summons two Obsidian Shards; kill them first, then return to the boss."
+ },
+ "7079": {
+  "es": "Limpia antes los monstruos de alrededor en la Sala de engranajes, para poder atraerlo sin esbirros.",
+  "en": "Clear the trash around it in the Hall of Gears first, so you can pull him without adds."
+ },
+ "7206": {
+  "es": "Golem elite de nivel 44 con mucha armadura y vida, inmune a daño en el tiempo. Sus Tormentas de arena ralentizan y silencian en área.",
+  "en": "Level 44 elite golem with high armor and HP, immune to damage over time, whose Sand Storms slow and silence in an area."
+ },
+ "7228": {
+  "es": "El tanque la encara lejos del grupo para evitar Golpe arqueado. Es inmune a daño sobre el tiempo y puede empujar, así que los DPS a distancia deben repartirse.",
+  "en": "Tank faces her away from the group to avoid Arcing Smash. She is immune to damage-over-time and can knock back, so ranged should spread out."
+ },
+ "7267": {
+  "es": "Orientadlos de espaldas al grupo y que los cuerpo a cuerpo se queden detrás para evitar Hendedura. Matad primero a Ruuzlu.",
+  "en": "Turn both bosses away from the party with melee behind them to dodge the cleave, and kill Ruuzlu first."
+ },
+ "7271": {
+  "es": "Exige mucho a los sanadores. Interrumpe su Ráfaga de descarga de sombra, cambia de inmediato a los zombis que invoca de las tumbas y prioriza cualquier tótem que aparezca.",
+  "en": "Heavy on healers. Interrupt his Shadow Bolt Volley, switch immediately to the zombies he raises from graves, and prioritize any totem he spawns."
+ },
+ "7272": {
+  "es": "Mini jefe de misión en la sala de escarabajos. Al 30% es inmune a daño físico y de sombra durante 30 s, así que los magos ayudan. Mátalo antes que a los escarabajos que llama.",
+  "en": "Quest mini-boss in the scarab room. At 30% he is immune to physical and shadow damage for 30 s, so mages help. Kill him before the scarabs he calls in."
+ },
+ "7273": {
+  "es": "Despeja la sala de donde sale. Tanquéalo con la espalda contra una pared y agrupaos tras el tanque para que no os lance por los aires. El resto es tanque y pegar.",
+  "en": "Clear the room where he is summoned. Tank him with his back to a wall and stack on the tank so he cannot throw you into the air. The rest is tank and spank."
+ },
+ "7291": {
+  "es": "El tanque aparta al Orbe infernal del grupo, de espaldas al grupo. Controla con CC a un Geólogo, mata al otro y luego al controlado. Después, centraos en el Orbe y disipad sus mejoras de fuego.",
+  "en": "The tank pulls Infernal Orb away from the group, facing him away. CC one Geologist, kill the other, then the CC'd one. Then focus Infernal Orb and dispel his fire buffs."
+ },
+ "7355": {
+  "es": "Se invoca con el gong de RFD tras limpiar oleadas de arañas. El tanque lo encara fuera del grupo para evitar la Rociada de telarañas; el resto de habilidades son menores.",
+  "en": "Summon him with the gong after clearing spider waves. Tank faces him away from the group to avoid Web Spray; his other abilities are minor."
+ },
+ "7357": {
+  "es": "Tiene poca armadura y los cuerpo a cuerpo lo tumban rápido. Limpia primero los esqueletos junto a la pila de huesos, porque el último grupo lo activa; interrumpe su Bola de fuego.",
+  "en": "Low armor, so melee DPS can burst it down. Clear the skeletons beside the bone pile first, since the last pack pulls him; AoE them quickly and interrupt his Fireball."
+ },
+ "7358": {
+  "es": "Tanquéalo de cara a su tienda para neutralizar Amnennar's Wrath. Agrupaos tras el tanque contra Frost Nova, mata el espectro en cuanto aparezca e interrumpe Frostbolt.",
+  "en": "Tank him facing the tent to neutralize Amnennar's Wrath. Stack on the tank against Frost Nova, kill the spirit as soon as it spawns, and interrupt Frostbolt."
+ },
+ "7361": {
+  "es": "Habla con Blastmaster Emi Shortfuse para iniciar el evento. Aparecen enemigos desde la cueva y después Grubbis desde la segunda cueva, antes de que las explosiones la cierren.",
+  "en": "Speak to Blastmaster Emi Shortfuse to start the event. Mobs spawn from the cave, then Grubbis appears from the second cave before the explosives seal it."
+ },
+ "7795": {
+  "es": "Atráela sola: la sala está llena de trols Sandfury élite. Una vez atraída con seguridad, interrumpe sus lanzamientos.",
+  "en": "Pull her alone; the room is full of elite Sandfury trolls. Once she is pulled safely, interrupt her casts."
+ },
+ "7800": {
+  "es": "De los seis dispensadores salen Bombas andantes. Matad las bombas antes de que lleguen al grupo o asignad a alguien para desactivar los dispensadores con su botón.",
+  "en": "Six dispensers keep releasing Walking Bombs: destroy the bombs before they reach you or have one player use the dispenser buttons."
+ },
+ "8443": {
+  "es": "Élite de nivel 48 que solo se puede invocar con el Huevo de Hakkar, tras completar la cadena de misiones de Hakkar.",
+  "en": "Level 48 elite that can only be summoned with the Egg of Hakkar, after completing the quest chain for The God Hakkar."
+ },
+ "8567": {
+  "es": "Combate sencillo de tanque y golpeo. Evita las Nubes de enfermedad y prepárate para curar al tanque cuando lance Enfurecimiento.",
+  "en": "Straightforward fight: avoid his Disease Clouds and save healing for the tank when he enrages."
+ },
+ "8983": {
+  "es": "Es difícil por Cadena de rayos: mantén al grupo separado para que el rayo no salte libremente de objetivo en objetivo. Esa es la clave de la pelea.",
+  "en": "Hard because of Chain Lightning. Stay spread out so it cannot bounce freely between targets; that's the main mechanic."
+ },
+ "9016": {
+  "es": "Opcional. Aparecen esbirros que hay que matar, y el tanque debe orientarlo lejos del grupo. La salpicadura de magma es poco peligrosa si se cumple eso.",
+  "en": "Optional. Spawned adds must be killed, and the tank should face him away from the group. Magma Splash is minor if that is done."
+ },
+ "9017": {
+  "es": "Pelea sencilla, pero tanque y grupo no deben caer de la plataforma: no hay forma de volver a subir. Vigila Tormenta de fuego y Golpe poderoso.",
+  "en": "Simple fight, but tank and group must not get knocked off the platform: there is no way back up. Watch Fire Storm and Mighty Blow."
+ },
+ "9018": {
+  "es": "Su Grito psíquico asusta y puede arrastrar más grupos: los chamanes horda usan Tremor y los sacerdotes enanos alianza, Protección contra el miedo. Interrumpe Combustión de maná y disipa Dolor de palabra de las sombras.",
+  "en": "Psychic Scream fears and can pull other packs: Horde shamans use Tremor, Alliance dwarf priests use Fear Ward. Interrupt Mana Burn and dispel Shadow Word: Pain."
+ },
+ "9019": {
+  "es": "Es el combate más difícil del dungeon. Si salvas a Moira Bronzebeard, ocúpala con un tanque secundario o interrumpe sus lanzamientos, porque ayuda al emperador hasta que él muera.",
+  "en": "The hardest fight in the dungeon. If you save Moira Bronzebeard, keep her busy with an off-tank or interrupt her casts, since she helps the emperor until he dies."
+ },
+ "9024": {
+  "es": "Jefe opcional y muy fácil: basta con destruir el tótem que invoca.",
+  "en": "Optional and very easy: just destroy the totem he summons."
+ },
+ "9025": {
+  "es": "Es muy fácil: lo único que importa es interrumpir Choque de tierra. Su otra habilidad es Choque de llamas.",
+  "en": "Very easy: the only real concern is interrupting Earth Shock. Its other ability is Flame Shock."
+ },
+ "9033": {
+  "es": "Opcional; la dificultad está en los esbirros. Quema primero a General Forjainquina y usa AoE cuando aparezcan, ya que tienen poca vida.",
+  "en": "Optional; the adds make it harder. Burn General Angerforge first and AoE the adds when they appear, since they have low health."
+ },
+ "9056": {
+  "es": "Pega muy fuerte y se cura. Interrumpe su curación y que los sanadores lancen curas por adelantado. Si vas mal equipado, elimina todos los enemigos del camino para no atraer aggro por accidente.",
+  "en": "Hits very hard and has a self-heal. Interrupt the heal, have healers pre-cast, and clear the adds along the path so nothing pulls by accident."
+ },
+ "9156": {
+  "es": "Los enemigos invocados corren hacia él y le dan una mejora si llegan. Mátalos lejos del jefe y mantén sus acumulaciones bajas.",
+  "en": "Adds spawn continuously and rush the boss; if they reach him he gains a buff. Kill them away from him and keep his stacks low."
+ },
+ "9196": {
+  "es": "Controla a uno de los dos ogros acompañantes mientras el tanque lleva a Omokk lejos del grupo, con la espalda contra una pared por Knock Away. Vigila la vida del tanque por su Enrage.",
+  "en": "CC one of the two ogre adds while the tank holds Omokk away from the group with his back to a wall, due to Knock Away. Watch the tank's health because of his Enrage."
+ },
+ "9236": {
+  "es": "Sale con dos Sacerdotes de las Sombras Smolderthorn. Aleja a Vosh'gajin del grupo por su Gafe, que afecta a varios: mata primero a los dos sacerdotes. Un mago o druida puede purificar su Maldición de sangre.",
+  "en": "Two Smolderthorn Shadow Priests accompany her. Pull her away from the group because of Hex, which can hit several players. Kill both priests first. A mage or druid can cleanse her Curse of Blood."
+ },
+ "9237": {
+  "es": "Pega muy fuerte y no tiene guardias. No ataques hasta que el tanque tenga amenaza suficiente; el tanque lo atrae cerca de una pared y se pone con la espalda pegada a ella.",
+  "en": "No bodyguards but heavy melee damage. Let the tank build threat first, then fight him with your back to a wall."
+ },
+ "9319": {
+  "es": "Dos manadas de perros rodean su patrulla. Mata la manada opuesta a su ruta y, cuando regrese, la otra.",
+  "en": "Two hound packs flank his patrol route. Kill the pack opposite his path, then the other one when he patrols back."
+ },
+ "9568": {
+  "es": "El tanque lo encara lejos del grupo, con la espalda contra una pared. Al 50 % de vida invoca esbirros: controla a los esbirros y mata primero a Wyrmthalak.",
+  "en": "Tank him facing away from the group with his back to a wall. At 50% health he summons adds: CC them and burn Wyrmthalak first."
+ },
+ "9736": {
+  "es": "Se llega tras matar a Urok Doomhowl, limpiando antes los escorpidos y escarabajos escondidos en las paredes. Patrulla la sala: despeja todo antes de atraer al siguiente jefe.",
+  "en": "Reach him after killing Urok Doomhowl, clearing the scorpids and scarabs hidden in the walls. He patrols the room; clear everything before pulling the next boss."
+ },
+ "9938": {
+  "es": "Dos filas de golems que escupen fuego flanquean la sala. El tanque debe colocar a Magmus para que las llamas no alcancen al grupo; la clave es el posicionamiento.",
+  "en": "Fire-belching golems line both sides of the chamber. The tank must position Magmus so the flames miss the group; positioning is the whole fight."
+ },
+ "10220": {
+  "es": "El tanque la toma mientras el grupo mata antes a los cachorros worg. Luego centraos en Halycon; sus ataques cuerpo a cuerpo son manejables. Tras morir, recuperad vida y maná: llega Gizrul.",
+  "en": "Tanks pick her up while the group kills the Worg Pup adds first. Then focus Halycon; her melee attacks are manageable. Recover health and mana after she dies, since Gizrul comes next."
+ },
+ "10268": {
+  "es": "Su Mordedura fatal le cura a él mismo y la Mordedura infectada causa daño en el tiempo. Deja que el tanque genere amenaza antes de atacar y no luches en los puentes: algunos enemigos empujan.",
+  "en": "Fatal Bite heals him and Infected Bite is a nature DoT. Let the tank build threat before DPS attacks. Avoid fighting packs on the bridges, since some mobs knock back."
+ },
+ "10363": {
+  "es": "Opción de kiteo: el cazador lo lleva a la sala de la Bestia y finge la muerte mientras los tanques queman a los Guardias élite cromáticos. Orientadlo lejos del grupo por Aliento de llama.",
+  "en": "Kite option: a hunter leads him to the Beast room and feigns death while tanks burn the Chromatic Elite Guards. Face him away from the raid for Flame Breath."
+ },
+ "10429": {
+  "es": "Jefe de guerra del Pico de Roca Negra. La fuente solo detalla su botín, sin mecánicas de combate.",
+  "en": "Warchief of Blackrock Spire. The source only lists his loot, with no combat mechanics."
+ },
+ "10430": {
+  "es": "Su carga es inevitable y lo devuelve al objetivo con más amenaza, así que el tanque debe tenerla. El grupo, a máxima distancia y separado, evita el Miedo y la Llamarada; los tanques, de espaldas a una pared.",
+  "en": "Its unavoidable charge returns it to the highest-threat target, so the tank must hold the most threat. Stay at max range and spread out to avoid Fear and Flamebreak; tanks should stand with their back to a wall."
+ },
+ "10432": {
+  "es": "Lanzador frágil de fuego. Evita quedarte en el fuego de sus AoE y mátalo rápido a daño.",
+  "en": "Fragile fire-based caster. Avoid standing in fire from his AoEs and DPS him down quickly."
+ },
+ "10433": {
+  "es": "Los tanques lo sujetan mientras los a distancia se mantienen atrás por Defiling Aura. Los cuerpo a cuerpo vigilan Shadow Shield: les daña cada vez que atacan.",
+  "en": "Tanks hold him while ranged stay back to avoid Defiling Aura. Melee should watch Shadow Shield, which damages them each time they attack it."
+ },
+ "10435": {
+  "es": "Al tanquearlo, pon la espalda contra una pared: Mighty Blow te lanza hacia arriba en vez de hacia atrás, y así no empujas a más monstruos.",
+  "en": "When tanking him, put your back to a wall: Mighty Blow knocks you straight up instead of back into more mobs."
+ },
+ "10436": {
+  "es": "Lanza Poseer sobre jugadores; se rompe llevando al poseído al 50% de vida. Silencia lanzadores y maldice para bajar el acierto. Tras matarla, elimina a los acólitos thuzadin de la sala de atrás.",
+  "en": "Possess takes over a player until they drop to half health; she also silences casters and curses your hit chance. Clear the Thuzadin Acolytes behind her afterwards."
+ },
+ "10437": {
+  "es": "Limpia con daño en área los escarabajos que invoca. Tanques y sanadores deben vigilar Perforar armadura y coordinar defensivas. Después, mata a los acólitos thuzadin de la sala de atrás.",
+  "en": "Cleave down the scarabs he spawns and coordinate healers and tanks for Pierce Armor. After killing him, clear the Thuzadin Acolytes in the room behind him to open a gate."
+ },
+ "10438": {
+  "es": "Su Tumba de hielo encierra al tanque 6 s; durante ese tiempo, sanadores y DPS no deben atraer el odio. Después, mata a los Acólitos thuzadin de la sala de atrás para abrir una puerta.",
+  "en": "Ice Tomb entombs the tank for 6 seconds; healers and DPS must not pull aggro meanwhile. Afterwards, kill the Thuzadin Acolytes in the room behind him to open a gate."
+ },
+ "10439": {
+  "es": "Tanque y golpeo con cambios de agro: Knockout sobre el tanque y Trample hacen cambiar el objetivo. Atrae a los parches de uno en uno y cura a los DPS que reciban daño.",
+  "en": "Tank-and-spank with aggro swaps: Knockout hits the tank and Trample swaps aggro. Pull the patchwork mobs one at a time and heal DPS who take damage."
+ },
+ "10440": {
+  "es": "El tanque atrae a Rivendare a la derecha; los de distancia y sanadores van a la izquierda, sobre las pilas de huesos, fuera del aura. Los cuerpo a cuerpo se quedan detrás del jefe.",
+  "en": "Tank pulls right, ranged and healers stand left on the bone piles to stay out of Unholy Aura. Melee stays behind the boss to avoid Cleave; kill the skeletons first as DPS."
+ },
+ "10502": {
+  "es": "Aturde o controla a quien sufra Dominar mente, que es control mental. Antes de pelear, limpia toda la zona: también lanza Silencio y Miedo en área.",
+  "en": "Stun or CC whoever has Dominate Mind (mind control). Clear the whole area first: she also casts an AoE Silence and Fear."
+ },
+ "10503": {
+  "es": "Sus ilusiones no admiten AoE: mátalas una a una o ignóralas y céntrate en ella. Disipa Curse of Blood con un mago o druida.",
+  "en": "Her illusions cannot be AoE'd, so kill them one by one or ignore them and focus Jandice. Dispel Curse of Blood with a Mage or Druid."
+ },
+ "10504": {
+  "es": "Atrae a Barov desde máxima distancia para que su aura no alcance al grupo. Limpia el Velo de sombras con mago o druida, controla a los guardaespaldas y evita el suelo tóxico.",
+  "en": "Pull Barov from max range so Unholy Aura stays off the group. Cleanse Veil of Shadow with a Mage or Druid, control the skeletal guards and avoid the toxic floor."
+ },
+ "10505": {
+  "es": "Organizad una rotación de interrupciones para limitar sus curaciones. Un mago y un druida disipan Llamada de la tumba y después la matáis a daño.",
+  "en": "Rotate interrupts to limit her heals. A mage and a druid dispel Call of the Grave, then DPS her down."
+ },
+ "10507": {
+  "es": "Pelea cuerpo a cuerpo, con el tanque contra una pared y de cara a la pared, lejos del grupo. Pega fuerte y rápido; vigila sus AoE y que el tanque tenga amenaza antes de empezar.",
+  "en": "Melee-focused and hits hard and fast. Have the tank hold it against a wall facing away from the group, and watch its AoE abilities."
+ },
+ "10516": {
+  "es": "Aparece en el pasillo 4 con esbirros no élite; no entres con enemigos encima ni con poca vida o maná. Sin más mecánicas que esos extras y un hechizo de sombra que ralentiza.",
+  "en": "Spawns in corridor 4 with extra non-elite adds; don't enter with mobs on you or low health and mana. No mechanics beyond the adds and a slowing shadow spell."
+ },
+ "10584": {
+  "es": "Invócalo colocando la cabeza de Omokk con Roughshod Pike en la pila de tributos. Cada 30 s haz clic en la pica sobre un ogro para eliminarlo; usa también control. Aparecerá tras unos 10.",
+  "en": "Summon him by placing Omokk's Head with Roughshod Pike on the Tribute Pile. Every 30 s click the pike on an ogre to kill it, and use CC too. Urok appears after about 10 ogres."
+ },
+ "10596": {
+  "es": "Orientadla lejos del grupo: Cristalizar es un cono frontal que aturde. Leche materna es un veneno que aturde al objetivo y a los cercanos; vigilad ambas habilidades.",
+  "en": "Face her away from the group, since Crystallize is a frontal cone stun. Mother's Milk is a poison that stuns its target and nearby players; watch both abilities."
+ },
+ "10808": {
+  "es": "Sin mecánicas: es un simple tanque y golpear. Vigila Garra voraz y Enfurecimiento.",
+  "en": "No mechanics: a simple tank-and-spank. Watch its Ravenous Claw and Enrage."
+ },
+ "10811": {
+  "es": "Cuidado con Burning Winds sobre el tanque, porque puede hacerle cambiar de objetivo. Fire Nova golpea a varios y pesa a los sanadores. Si haces la misión, saquea Of Love and Family antes de quemar la sala.",
+  "en": "Burning Winds on the tank can make him swap targets, so watch it. Fire Nova hits several people, which strains healers. If doing the quest, loot Of Love and Family before burning the room."
+ },
+ "10901": {
+  "es": "Sus AoE tóxicos dañan si estás cerca. Atráelo al piso inferior, donde lo toma el tanque, y los de distancia lo atacan desde arriba. Quien tenga Infección volátil debe separarse del grupo.",
+  "en": "Its toxic AoEs hurt when nearby. Pull him to the lower level for the tank, and ranged attack from above. Anyone infected with Volatile Infection should spread out."
+ },
+ "10997": {
+  "es": "Durante el combate aparecen esbirros a distancia: mátalos cambiando de objetivo o usa una bala de cañón cercana sobre un cañón. Tiene una interrupción; el resto es sencillo si los esbirros caen.",
+  "en": "Ranged adds spawn during the fight. Kill them by switching targets, or use a nearby cannonball on a cannon. He has one interrupt; otherwise simple once the adds are dead."
+ },
+ "11058": {
+  "es": "Se invoca haciendo clic en la caja de tabaco de madera. Tiene fuego en área y aturdimiento en área, así que repartíos. Mata los esbirros y extras cercanos; tras un wipe no se vuelve a invocar hasta reiniciar.",
+  "en": "Summoned by clicking the wooden tobacco box. Has AoE fire and AoE stun, so spread out. Kill his adds and nearby extras; after a wipe he won't resummon until reset."
+ },
+ "11120": {
+  "es": "Se invoca al pulsar los planos de herrería del suelo. Es un combate sencillo de tanque y pegar.",
+  "en": "Summoned by clicking the blacksmithing plans on the floor. A simple tank and spank fight."
+ },
+ "11121": {
+  "es": "Minijefe invocado desde los planos de herrería a la derecha de Anastari. No tiene mecánicas; en esta versión también suelta equipo raro.",
+  "en": "Mini-boss summoned from the blacksmithing plans to the right of Anastari. No mechanics; in this version it also drops some rare gear."
+ },
+ "11143": {
+  "es": "Controla a los tres no-muertos de élite o haz que un mago o un sanador disipe la maldición del tanque. Antes de pelear despeja la zona: tiene miedo y puede arrastrar enemigos extra.",
+  "en": "CC the three elite Undead Postmen or have a Mage or healer Dispel the Curse from the tank. Clear the area first, since he has a fear that can drag in extra mobs."
+ },
+ "11261": {
+  "es": "Élite de nivel 60 con solo habilidades cuerpo a cuerpo. El tanque lo atrae con la espalda a una pared; a partir del 50 % su velocidad de ataque sube, así que usa defensivas y curaciones entonces.",
+  "en": "Level 60 elite with melee-only abilities. Have the tank pull with its back to a wall; at 50% his attack speed jumps, so use defensive and healing cooldowns then."
+ },
+ "11486": {
+  "es": "Atráelo a una esquina para evitar el empuje de Explosión arcana. Tras ese lanzamiento se resetea el odio: parad el daño hasta que el tanque lo recupere y luego matadlo rápido.",
+  "en": "Tank him in a corner to avoid the Arcane Blast knockback. After it, his aggro resets: stop damage until the tank regains him, then burn him fast."
+ },
+ "11487": {
+  "es": "Trátalo como a un sacerdote de las sombras: interrumpe sus lanzamientos, disipa la magia y usa resistencia a las sombras antes de quemarlo.",
+  "en": "Treat him like a shadow priest: interrupt his spells, dispel magic, use a shadow resistance buff and burn him down."
+ },
+ "11488": {
+  "es": "Sus ataques, salvo Trampa de inmolación, se evitan estando cuerpo a cuerpo, como con un cazador. Matad primero a Illyanna y luego al oso Ferra. Cuidado con las patrullas de la prisión.",
+  "en": "Her attacks, except Immolation Trap, are avoided by staying in melee range, like a hunter. Kill Illyanna first, then the bear Ferra. Be careful with prison patrols."
+ },
+ "11489": {
+  "es": "Limpia antes los ancianos de la zona o se activarán todos al atraerlo. Aléjate del Pisotón en área si eres a distancia; Enredar se puede disipar. Cuidado con los espíritus invisibles.",
+  "en": "Clear the ancients first or they all aggro. Ranged step back from Trample's AoE knockdown, Entangle can be dispelled, and the Eldreth Spirits are invisible, so detect invisibility helps."
+ },
+ "11490": {
+  "es": "Teletransporta a un miembro del grupo a su altar para lanzar Sacrificio; ese jugador necesita curaciones grandes. Dolor intenso es un AoE disipable: los de distancia se alejan al máximo.",
+  "en": "He teleports a party member to his altar for Sacrifice, who needs big heals. Intense Pain is a dispellable AoE; ranged stay at max distance from it."
+ },
+ "11492": {
+  "es": "Limpia todo el trash antes de engancharlo o los enemigos se activarán en plena pelea. Alterna entre formas de sátiro, oso y lobo temible, cada una con habilidades distintas.",
+  "en": "Clear all trash first or it aggroes mid-fight. Alzzin changes between Satyr, Bear and Dire Wolf forms, each with different abilities such as Disarm in Bear form and Mangle in Wolf form."
+ },
+ "11496": {
+  "es": "Asigna a alguien, mejor a distancia, para destruir los ojos que invoca. Al 50% se enfurece: los sanadores preparan curas grandes para el tanque. También teletransporta jugadores al centro.",
+  "en": "Assign someone, ideally ranged, to kill the eyes he summons. He enrages at 50%: healers prepare big tank heals. He also teleports players to the middle of the room."
+ },
+ "11501": {
+  "es": "En carrera de tributo, los guardias no dan botín. No bajes a la zona de Mol'dar: su llave abre la puerta interior de Dire Maul Norte y se puede abrir con ganzúa, explosivo de ingeniero o llave de forja.",
+  "en": "On a full tribute run the guards give no loot. Skip Mol'dar's area: his key opens the inner door of Dire Maul North, which Rogues can pick, Engineers can open with a charge, or Blacksmiths with a key."
+ },
+ "11517": {
+  "es": "Dos trogg lo flanquean. Controla a uno con CC, el tanque sujeta al otro y orienta a Ogglesílex lejos del grupo por Hendedura. Matad primero el esbirro libre, luego al jefe y después al controlado.",
+  "en": "Two troggs flank him. CC one, the tank holds the other and faces Oggleflint away from the group for the cleave. Kill the free add, then the boss, then the CC'd one."
+ },
+ "11518": {
+  "es": "Controla a uno de los dos mobs de su lado y mata el otro antes de pasar a Jergosh. Lanza Inmolar y Maldición de debilidad: el tanque debe ganar amenaza y el sanador vigilar su vida.",
+  "en": "Crowd-control one of his two guards and kill the other first. Immolate and Curse of Weakness hurt the tank's threat and stress the healer."
+ },
+ "11519": {
+  "es": "Puedes atraer el enemigo de su derecha sin pelear con el jefe. El otro debe controlarse mientras el grupo mata a Bazzalan cuanto antes, porque hace mucho daño a un solo objetivo.",
+  "en": "The add on his right can be pulled without engaging the boss. CC the other while the group kills Bazzalan quickly, since he deals heavy single-target damage."
+ },
+ "11520": {
+  "es": "Tanquéalo lejos de los bordes de la plataforma, para que Uppercut no lo tire. Los a distancia se sitúan al máximo alcance para recibir menos daño de Fire Nova.",
+  "en": "Tank him away from the platform edges so Uppercut cannot knock him off. Ranged stand at max range to take less Fire Nova damage."
+ },
+ "11622": {
+  "es": "Atráelo con la zona limpia. Es cuerpo a cuerpo y pega fuerte: DPS a distancia atrás y el tanque lo encara de espaldas al grupo. Reducir armadura, como Desgarrar armadura o Exponer armadura, ayuda.",
+  "en": "Pull once the area is clear. Melee-focused and hits hard: ranged back, tank faces him away from the group. Armor reduction like Sunder Armor or Expose Armor helps."
+ },
+ "12201": {
+  "es": "Mirada repulsiva causa miedo en grupo y Campo de polvo empuja. Pelea al fondo de la caverna para tener espacio, y usa protección contra miedo o Tótem de temblor.",
+  "en": "Repulsive Gaze is a group fear and Dust Field is a group knockback. Fight at the back of her cavern for space; Fear Ward and Tremor Totem help against the fear."
+ },
+ "12203": {
+  "es": "Mantenlo cerca de su zona, con el tanque de espaldas a una pared. Los de distancia se alejan al máximo de los Fragmentos theradrim, que desaparecen al morir Derrumblo.",
+  "en": "Keep him near his spot, with the tank backed against a wall. Ranged stay at max distance from the Theradrim Shardlings, who vanish when Landslide dies."
+ },
+ "12225": {
+  "es": "Invoca sin parar Fuerza de la naturaleza corrupta. Interrumpe su Ira con la mayor frecuencia posible y ataca primero a Celebras antes de limpiar las invocaciones.",
+  "en": "Spawns Corrupt Force of Nature continuously; interrupt Wrath as often as possible and focus Celebras before the remaining Forces."
+ },
+ "12236": {
+  "es": "Agrupa a todo el grupo sobre el tanque para anular Disparo automático y Disparo múltiple. Cuando usa Parpadeo, reagrúpate rápido. Mátalo primero y luego a sus dos guardias.",
+  "en": "Stack everyone on the tank to negate Auto Shot and Multi-Shot. When he Blinks away, regroup fast. Kill him first, then his two guards."
+ },
+ "12258": {
+  "es": "Opcional. Puncture causa daño sobre el tiempo durante 10 s y Cleave golpea a los cuerpo a cuerpo; los a distancia deben atacar desde el máximo alcance.",
+  "en": "Optional. Puncture applies a 10-second damage over time and Cleave hits melee; ranged should attack from max range."
+ },
+ "12902": {
+  "es": "Su Lightning Shield daña a los cuerpo a cuerpo mientras dura; quítaselo con una disipación ofensiva, como Purge. Sin ella, evita los golpes cuerpo a cuerpo y no atraigas nagas ni sátiros extra.",
+  "en": "His Lightning Shield damages melee attackers while it lasts; remove it with an offensive dispel such as Purge. Without one, avoid melee hits while it is up, and do not pull extra nagas or satyrs."
+ },
+ "13280": {
+  "es": "Puedes quemarlo ignorando los Hydroling, o limpiarlos primero con AoE. Como los Hydroling suelen pegar más que él, interrumpe lanzamientos y vigila a los sanadores.",
+  "en": "Either burn him and ignore the Hydrolings, or AoE the Hydrolings first. Hydrolings often hit harder than him, so interrupt spells when you can and watch your healers."
+ },
+ "13282": {
+  "es": "Tiene Ráfaga tóxica en área y Uppercut, un empuje. Se divide en copias más pequeñas que se reforman al morir. Algunos grupos lo sacan de la charca para matar a los esbirros.",
+  "en": "Toxic Volley is an AoE and Uppercut a knockback. He splits into smaller copies that reform once they die. Some groups pull him out of the pool to kill the adds."
+ },
+ "13596": {
+  "es": "Pega muy fuerte: el tanque debe tener aggro antes de que el resto ataque. Los sanadores mantienen tanque y grupo llenos de vida. Limpia las hidras del agua antes de engancharlo.",
+  "en": "Hits hard: tank must hold aggro before others pull. Healers keep tank and group topped off. Clear the hydras in the water before engaging."
+ },
+ "13601": {
+  "es": "Los tanques lo encaran lejos del grupo para evitar el daño de Goblin Dragon Gun. El resto se agrupa cuerpo a cuerpo, lo que le impide usar sus habilidades a distancia.",
+  "en": "Tanks face him away from the group to avoid Goblin Dragon Gun damage. Everyone else stacks together in melee range, which stops his ranged abilities."
+ },
+ "14321": {
+  "es": "En carrera de tributo no lo mates: colócate sin ser visto y saca el cofre con un pícaro o druida, o con movilidad como Aspecto del guepardo mientras patrulla. En carrera normal, mátalo y abre el cofre.",
+  "en": "In a tribute run, don't kill him: sneak to the chest with a Rogue or Druid, or use movement speed like Aspect of the Cheetah while he patrols away. In a normal run, kill him and loot the chest."
+ },
+ "14322": {
+  "es": "Su Escupitajo de licor emborracha al grupo y reduce el acierto un 75%: vigílalo. Es tanque y golpeo cuerpo a cuerpo. En la ruta de tributo no lo mates; espera a que duerma y pasa de largo.",
+  "en": "His Booze Spit makes everyone drunk and cuts hit chance by 75%: watch for it. Simple melee tank-and-spank. On the tribute run, don't kill him; wait for him to sleep and sneak past."
+ },
+ "14323": {
+  "es": "Recorrido de tributo: no lo matéis; cuando pase, congelad con Aceite gélido la trampa rota. Recorrido normal: matadlo y eliminad el Ojo de Kilrogg antes de que invoque Caminantes del vacío.",
+  "en": "For the tribute, leave him alive: freeze him in the broken trap with the Thorium Widget and Frost Oil. Otherwise kill him, and the Eye of Kilrogg before it calls Netherwalkers."
+ },
+ "14324": {
+  "es": "Ruta de tributo: pasa de Mol'dar y Kreeg sin acercarte. Mol'dar suelta la llave de la puerta interior de Gordok; pícaros, ingenieros y herreros tienen métodos distintos para abrirla.",
+  "en": "Tribute run: skip Mol'dar and Kreeg without getting close. Mol'dar drops the Gordok Inner Door Key; rogues, engineers and blacksmiths each have a way to open that door."
+ },
+ "14325": {
+  "es": "Pega muy fuerte y puede asustar a miembros del grupo con Intimidating Shout.",
+  "en": "Hits very hard and can fear party members with Intimidating Shout."
+ },
+ "14326": {
+  "es": "Ogro de combate cuerpo a cuerpo: que el tanque tenga la amenaza y los a distancia se aparten para evitar Knock Away y Shield Charge. En la ruta de tributo, no lo mates.",
+  "en": "Melee-focused ogre: make sure the tank holds aggro and ranged stay back to avoid Knock Away and Shield Charge. On the tribute run, do not kill him."
+ },
+ "14327": {
+  "es": "Interrumpe Descarga del Vacío (lanzamiento de 4 s) y casi todos sus hechizos. Un mago o druida debe desmaldecir al grupo. Mata antes a su imp Pimgib, que tiene un tercio de su vida.",
+  "en": "Interrupt Void Bolt (4 s cast) and most casts. Have a mage or druid decurse the group. Kill her imp Pimgib first; it has about a third of her HP."
+ },
+ "14354": {
+  "es": "Invoca cuatro diablillos; cuando el tanque lo tenga, usad AoE contra ellos. Interrumpid sus hechizos de fuego. Los lanzadores vigilen Espíritu de Runn Tum, que refleja hechizos.",
+  "en": "He summons four Wildspawn Imps; once the tank has him, AoE the imps. Interrupt his fire casts. Casters should watch Spirit of Runn Tum, which reflects spells."
+ },
+ "16118": {
+  "es": "Se invoca en la sala de Ras Frostwhisper con un brasero que dan las misiones.",
+  "en": "Summoned in Ras Frostwhisper's room with a brazier given by the quests."
+ },
+ "245999": {
+  "es": "Evita Focal Blast, un corte arcano que gira en sentido antihorario por la sala, o morirás. Quédate dentro del círculo de la plataforma para no atraer a los esbirros pequeños.",
+  "en": "Avoid Focal Blast, an arcane sweep that rotates counterclockwise across the room, or you will die. Stay inside the platform circle so you don't pull the small adds."
+ },
+ "246003": {
+  "es": "Enredar inmoviliza a 2 objetivos con daño sobre el tiempo, y Fel Timbers deja charcos dañinos. Si se solapan, sal con Bendición de libertad o Escape Artist. Se puede pelear sin matar jefes previos.",
+  "en": "Entangle roots 2 targets with DoT, and Fel Timbers leaves damaging pools. If they overlap, clear it with Blessing of Freedom or Escape Artist. Reachable without killing earlier bosses."
+ },
+ "246008": {
+  "es": "Cada poco lanza Debilitar en área, que drena 200 de maná a todos, y drena vitalidad con daño arcano. Es inmune a hechizos arcanos; limpia antes los enemigos del área y mátalo rápido.",
+  "en": "Periodically casts Debilitate, an area blast that drains 200 mana, and Drain Vitality with arcane damage over time. It's immune to arcane spells, so clear trash first and kill it fast."
+ },
+ "246017": {
+  "es": "Mal funcionamiento tiene una breve preparación antes de un AoE pesado en 25 metros. Los de distancia se mantienen al máximo; los cuerpo a cuerpo salen al verla. Matad antes los Tomos furiosos.",
+  "en": "Malfunction has a short wind-up before heavy AoE within 25 yards. Ranged stay at max range; melee leave on the wind-up. Kill the Angry Tomes before the fight."
+ },
+ "246020": {
+  "es": "Dispérsate para que el boomerang de Bounding Mana solo alcance a una persona, y los a distancia se mantienen al máximo alcance por Arcane Explosion. No lo saques de su sala: se reinicia por completo.",
+  "en": "Spread out so Bounding Mana's boomerang hits only one person, and ranged stay at max range for Arcane Explosion. Don't pull him out of his room, since he fully resets."
+ },
+ "247032": {
+  "es": "Jefe secreto en las alcantarillas. Maldición de espinas hace que tus golpes te dañen, sobre todo a pícaros y cuerpo a cuerpo: disípala. Alzar muertos invoca dos esqueletos.",
+  "en": "Secret boss in the sewers. Curse of Thorns makes your attacks damage you, hurting melee (rogues most): dispel it. Raise Dead summons two skeletons."
+ },
+ "247126": {
+  "es": "Invoca esqueletos que hay que eliminar. Solo se muere por AoE fuerte antes de que el tanque tenga amenaza; el tanque debe usar escudo y vigilar el Desarme periódico.",
+  "en": "Summons skeletons to kill. The only deadly mistake is heavy AoE before the tank has threat; the tank should use a shield and watch for periodic Disarm."
+ },
+ "247195": {
+  "es": "Aparecen Gusanos de carne sin parar: matadlos rápido. Si hay chamán, coloca Tótem de temblor; un sacerdote pone Protección contra miedo al sanador durante el Rugido intimidante.",
+  "en": "Flesh Maggots spawn constantly; kill them fast. With a shaman, drop Tremor Totem; a priest casts Fear Ward on the healer during Intimidating Roar."
+ },
+ "247198": {
+  "es": "Cuatro cargas de Baluarte profano lo hacen inmune. Mata a los cuatro Ritualistas Legashi que canalizan Desecración; cada uno quita un 25% del escudo. Luego, DPS a distancia y sanador fuera de melee.",
+  "en": "Four Profane Bulwark stacks make him immune. Kill the four Legashi Ritualists channeling Desecration; each removes 25% of the shield. Then keep ranged DPS and healer out of melee range."
+ },
+ "247206": {
+  "es": "Al lanzar Imps!, aparecen tres diablillos que le dan un 99 % de reducción de daño: mátalos antes de atacar al jefe. Limpia la zona antes de atraerlo.",
+  "en": "When he casts Imps!, three imps appear that give him 99% damage reduction: kill them before attacking the boss. Clear an empty area before pulling him."
+ },
+ "247209": {
+  "es": "Invoca dos espíritus feroces al inicio y quita buffs mágicos con Purga. Mata primero al jefe; los espíritus no desaparecen al morir él, así que hay que eliminarlos después.",
+  "en": "Summons two Feral Spirits at the start and Purges magic buffs. Kill the boss first; the adds don't despawn when he dies, so clear them afterward."
+ },
+ "247231": {
+  "es": "Fase 1: centra el daño en los 3 tótems profanos mientras el tanque controla a las Ethereal Beasts. Fase 2: el jefe tiene poca vida; cuidado con Fireball y Fire Nova.",
+  "en": "Phase 1: focus the 3 Profane Totems while the tank holds the Ethereal Beasts. Phase 2 starts when all totems fall; the boss has low health, but watch Fireball and Fire Nova."
+ },
+ "247234": {
+  "es": "Detonación de pesadilla arrastra a un jugador aleatorio hacia el jefe y luego estalla; los afectados se alejan y el tanque mueve al jefe si el charco Crimson Wrest queda cerca.",
+  "en": "Nightmare Detonation drags a random player to the boss, then explodes; targets move away, and the tank moves the boss if the Crimson Wrest pool gets near melee."
+ },
+ "250483": {
+  "es": "Mata cuanto antes las dos arañas que lo acompañan y usa aturdimientos. Quita Leech Poison del tanque en cuanto le caiga.",
+  "en": "Kill the two spider adds ASAP and use stuns to ease the fight. Cleanse Leech Poison from the tank as soon as it is applied."
+ },
+ "250631": {
+  "es": "Tras tres oleadas de enemigos, lanza Nova de escarcha, enfría a quien lo golpea cuerpo a cuerpo y drena la vida del tanque. Mantén al tanque con vida durante toda la pelea.",
+  "en": "After three waves of adds, he uses Frost Nova, chills players who hit him physically, and casts Drain Life on the tank. Keep the tank healthy throughout the fight."
+ },
+ "250657": {
+  "es": "Su única habilidad es Llamarada, que cae donde estaba el tanque al empezar el lanzamiento. Sal del área en cuanto canalice, o aturdelo para evitarla.",
+  "en": "Only ability: Flamestrike, cast where the tank stood when it began. Move out as soon as he channels, or stun him to prevent it."
+ },
+ "253201": {
+  "es": "Patrulla de ida y vuelta por el camino. Atráelo en una zona despejada, porque Golpe poderoso puede empujar al tanque a otros grupos. Su otra habilidad es Rugido aterrador.",
+  "en": "Patrols the path back and forth. Pull it in a cleared area so Mighty Blow's knockback doesn't drag the tank into other packs; Terrifying Roar is the only other ability."
+ },
+ "255391": {
+  "es": "Si lo atraes, se unen los esbirros de las tres celdas cercanas: pasa sigiloso y limpia las tres antes. Su única habilidad es Golpe mortal, aunque al inicio usa Grito de batalla.",
+  "en": "If you aggro Wrex, adds from the three nearby cells join. Sneak past and clear all three first. His only ability is Mortal Strike (-50% healing for 5 s); he also casts Battle Shout."
+ },
+ "255699": {
+  "es": "Solo lo pueden matar jugadores de la Horda. Combate sencillo de tanque y golpeo; el peligro es su larga ruta de patrulla y los enemigos de su zona.",
+  "en": "Only Horde characters can kill it. Simple tank-and-spank; the danger is its long patrol route and the mobs around its area."
+ },
+ "255997": {
+  "es": "Va con dos encantadoras Strashaz: elimínalas o controlalas y céntrate en ella. Sácala de Ventisca y que paladines y sacerdotes disipen Nova de escarcha para que nadie quede atrapado.",
+  "en": "Accompanied by two Strashaz Enchantresses; kill them or CC them and focus the boss. Move her out of Blizzard, and have Paladins and Priests dispel Frost Nova so players aren't stuck."
+ },
+ "256035": {
+  "es": "Antes de pelear, limpia 5 oleadas de esbirros. Solo tiene golpes cuerpo a cuerpo y Leech Poison, así que deja que el tanque tome la amenaza primero.",
+  "en": "Clear 5 waves of adds before fighting him. He only has melee swings and Leech Poison, so let the tank pick him up first."
+ },
+ "256097": {
+  "es": "Su única habilidad es un Escudo antimagia muy breve que desaparece pronto. Es un tanque y golpeo rápido.",
+  "en": "Only one short ability, Anti-Magic Shield, which fades quickly. A very quick tank-and-spank."
+ },
+ "256236": {
+  "es": "No lo matéis antes de limpiar el resto de la mazmorra. Atraed algunos esbirros antes que a él. Paladines y sacerdotes pueden disipar Drenar vida; por lo demás, es sencillo.",
+  "en": "Do not kill him before clearing the rest of the dungeon. Pull some adds before him. Paladins and priests can dispel Drain Life; otherwise it is simple."
+ },
+ "257016": {
+  "es": "Controla a los dos capellanes con Polymorph, Sap o Miedo; si no puedes, mátalos primero. Disipa Deadly Poison del objetivo principal cuanto antes.",
+  "en": "CC the two Alcaz Chaplains with Polymorph, Sap or Fear; if you can't, kill them first. Dispel Deadly Poison from the main threat target as soon as possible."
+ },
+ "258964": {
+  "es": "Controla a los esbirros con Polimorfia, Sap o Miedo, o mátalos primero. Si un jugador queda Convertido, bájalo al 50 % de vida para romperlo; luego, matad al jefe.",
+  "en": "Crowd-control the adds with Polymorph, Sap or Fear, or kill them first. A converted player must be taken to 50% health to break it; then kill the boss."
+ },
+ "258966": {
+  "es": "Despeja antes los gnoles de su zona. Mata primero los prisioneros que invoca con Force Compliance, que tienen poca vida; luego céntrate en él, con cuidado con Knockdown.",
+  "en": "Clear the gnolls in the area first. Kill the prisoners he calls with Force Compliance first, since they have low health, then focus him, watching Knockdown."
+ },
+ "258972": {
+  "es": "Limpia antes los esbirros del Martillo Crepuscular para tirar sin adds, porque hay mucho daño en área. Golpe va al tanque; Torbellino desgarrador daña a todos a menos de 8 metros.",
+  "en": "Clear the Twilight's Hammer trash first so you pull without adds; the fight has heavy raid-wide damage. Strike hits the tank, Rending Whirl hits everyone within 8 yards."
+ },
+ "260322": {
+  "es": "Limpia antes los esbirros cercanos. Desgarro de tendón ralentiza mucho al tanque pero no cambia cómo se juega. Tormenta de polvo reduce el acierto a 10 metros: los lanzadores no deben estar en cuerpo a cuerpo.",
+  "en": "Clear nearby mobs first. Tendon Rip is a heavy slow on the tank but doesn't change play. Dust Storm within 10 yards cuts attacks' hit chance by 25%; casters shouldn't stand in melee."
+ },
+ "260325": {
+  "es": "Lo acompañan dos cazadores de matorral: disipa su Herida infectada cuanto antes y mantén a los adds controlados mientras lo atacas. Pelea en la cala de cocodrilos, donde los cazadores no pueden nadar.",
+  "en": "Two Thicket Hunters join; dispel their Infected Wound fast and keep them CC'd. Fight Shadetooth in the crocodile cove, since hunters can't swim there. Slow or stun him at his 30% Enrage."
+ },
+ "260326": {
+  "es": "Exige equipo y nivel; Trueno de Thunderclap ralentiza a quien esté a 10 metros. El tanque recibe empujones y a veces aturdimiento de 5 s. Usad control y ralentizaciones.",
+  "en": "Checks gear and level; Thunderclap slows and damages anyone within 10 yards. The tank is knocked back and sometimes stunned for 5 seconds. Use CC and slows."
+ },
+ "261306": {
+  "es": "Despeja los enfurecidos fantasmales de la sala antes de atraerlo. Interrumpe Explosión mental; la Maldición de Anvilmar reduce la velocidad de ataque del tanque principal.",
+  "en": "Clear the Enraged Apparitions in the room before pulling him. Interrupt his Mind Blast, and expect Anvilmar's Curse, which slows the main tank's attack speed."
+ },
+ "261311": {
+  "es": "Tiene un empuje: colócalo para que no atraiga más enemigos, por ejemplo llevándolo a la sala anterior.",
+  "en": "Has one knockback. Position him so it does not pull extra mobs, for example by bringing him to the previous room."
+ },
+ "261319": {
+  "es": "Limpia primero los Dark Iron de sus alrededores. El tanque debe sacar a los dos Lesser Stone Golem antes de dañar a Durgen, porque tiene miedo en área y Rend.",
+  "en": "Clean the Dark Iron mobs around his room first. The tank takes out the two Lesser Stone Golems before you damage Durgen, since he has an AoE Fear and Rend."
+ },
+ "261809": {
+  "es": "Último jefe. Según el cristal que absorba gana Nube venenosa, Onda de choque, Cadena de rayos o Ventisca. El tanque la encara fuera del grupo por Grito sónico; sal de los AoE y repártete.",
+  "en": "Final boss. She absorbs one Power Crystal and gains a matching spell (Poison Cloud, Blast Wave, Chain Lightning or Blizzard). Tank faces her away due to Sonic Screech; leave AoE, spread for Chain Lightning."
+ },
+ "261812": {
+  "es": "Golpes de Choque al tanque, Cadena de rayos a cuatro objetivos y Trueno que ralentiza. Separad el grupo y que el tanque mueva al jefe cada vez que aparezca una Nube de rayos.",
+  "en": "Tank takes Shock; Chain Lightning jumps to four players and Thunderclap slows. Spread out and move the boss out of each Lightning Cloud."
+ },
+ "261813": {
+  "es": "Quien pueda disipar debe quitar Poison Bolt Volley enseguida: causa daño sobre el tiempo cada 3 s y puede saturar al grupo. Tendon Rip solo ralentiza.",
+  "en": "Anyone who can dispel should remove Poison Bolt Volley at once, since it ticks every 3 seconds and can overwhelm the group. Tendon Rip is only a slow."
+ },
+ "261974": {
+  "es": "Aparece al depositar 15 cristales rojos. Su Conflagración deja al objetivo principal aturdido 4 s y pasa el ataque al segundo en amenaza; los de distancia a máximo rango y el sanador cura al nuevo objetivo.",
+  "en": "Spawns after 15 Red Power Crystals are deposited. Conflagration incapacitates the top-threat target for 4 seconds and redirects him to the second; ranged stay at max range and the healer covers the new target."
+ },
+ "262081": {
+  "es": "Combate rápido de daño en área. Los de distancia y el sanador deben quedarse fuera del alcance cuerpo a cuerpo y de la Cadena de rayos. Depositad 15 cristales amarillos para invocarlo.",
+  "en": "Spawned by handing in 15 Yellow Power Crystals. Heavy AoE: ranged and healer stay far from melee and from Chain Lightning."
+ },
+ "262127": {
+  "es": "Nadie se pone detrás de la matriarca por Tail Lash. Los no tanques se colocan a izquierda o derecha, a menos de 10 yardas, para que no los cargue. Mátala antes de que Puncture acumule demasiado.",
+  "en": "Nobody stands behind the matriarch because of Tail Lash. Keep non-tanks left or right of her within 10 yards so she won't charge anyone. Kill her before Puncture stacks get too high."
+ },
+ "262297": {
+  "es": "Aparece tras depositar 15 cristales azules. Los DPS a distancia no deben estar en cuerpo a cuerpo por Frost Nova, que enraíza. Howling Blast daña a 8 metros: prioriza que el tanque no muera.",
+  "en": "Spawns after depositing 15 blue crystals. Ranged DPS stay out of melee: Frost Nova roots. Howling Blast hits within 8 yards: keep the tank alive first."
+ },
+ "272561": {
+  "es": "Aparece al depositar 15 cristales verdes. Poison Shock quita unos 2000 de vida a quien esté cerca: encara al jefe lejos del grupo y mantén al tanque casi lleno, porque Leech Poison le roba vida.",
+  "en": "Spawns after 15 Green Power Crystals. Poison Shock hits for roughly 2000 HP to those nearby, so face him away from the group, keep the tank near full, and watch Leech Poison which steals health."
+ }
+}

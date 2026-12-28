@@ -2,7 +2,115 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.68.0] - 2026-12-28
+
+Menor: AllRounder se queda con tu personaje. Reúne también lo preparado en las versiones 0.33.0 a 0.67.4, que no se publicaron.
+
+### Añadido
+- **Colección:** todas las monturas y mascotas, cómo se consigue cada una, cuáles puede tener aún tu personaje, y los 40 libros de la biblioteca con su marca en el mapa.
+- **Hechizos:** todo lo que enseña tu instructor, con su precio, separado en lo que toca ahora, lo que puedes saltarte y lo que viene. El botón «Entrenar todo» deja fuera lo que la guía de tu rama no pide.
+- **Talentos:** el catálogo completo de cada clase y los puntos que deberías llevar a tu nivel.
+- **Mazmorras como un diario:** los jefes en orden, cómo se luchan, sus habilidades, los enemigos peligrosos, cada misión con sus pasos y el botín que te conviene.
+- **Plan de oro y consumibles recomendados** en Clase.
+- **Colocar los elementos en pantalla:** los enseña todos con datos de muestra para que los arrastres a su sitio.
+
+### Cambiado
+- **Ventana nueva**, con el aspecto de la ventana de profesiones del juego y pestañas laterales.
+- **Ahora** enseña una fila por tema: hasta cinco cosas que hacer ya y el resto debajo. Lo que ocultes se recupera desde las opciones.
+- Las opciones están en las del juego: Esc → Opciones → AddOns → AllRounder.
+- Usa mucha menos memoria.
+
+### Eliminado
+- Profesiones, recetas y materiales: ahora tienen su propio addon, ProfessionWise. Un aviso lo explica la primera vez que entras y deja copiar el nombre para buscarlo. También se van los objetivos de farmeo y la pestaña «Dónde conseguirlo».
+
+### Corregido
+- Tirones al pasar el ratón por objetos y criaturas.
+- Misiones, instructores y criaturas que salían sin nombre o en otro idioma.
+- Misiones que nunca llegaron al juego y hechizos que solo aprenden otras razas.
+- Faltaba el botín más conocido de los jefes, como el Devastador de Herod.
+- Hechizos que piden un talento que no tienes ya no salen como disponibles.
+
+## [0.32.0] - 2026-12-02
+
+### Añadido
+- Tooltip de objeto: para qué misión, objetivo o material de tu ruta lo necesitas, si es reactivo de tus recetas o un libro de la biblioteca (con dónde se entrega), y la mejor fuente si te hace falta.
+
+## [0.31.0] - 2026-12-02
+
+### Añadido
+- Registro de tus muertes y botín por PNJ (compartido por la cuenta; importa el de FarmAdvisor una vez) y comando `/ar loot` con lo registrado del objetivo.
+- El tooltip de un PNJ muestra también tus objetivos de farmeo y los materiales que te faltan para la ruta de tus profesiones.
+- La probabilidad del tooltip mezcla los datos con lo que has visto tú; «~» marca la no observada.
+
+### Cambiado
+- Los ajustes del tooltip pasan a la sección «Tooltip y botín».
+
+## [0.30.0] - 2026-12-01
+
+### Añadido
+- Botón «Dónde» en los objetos de misión de Ahora y en los materiales de Profesiones.
+- Mayús+clic en un enlace de objeto con la pestaña Dónde abierta lo consulta.
+
+## [0.29.0] - 2026-12-01
+
+### Añadido
+- Pestaña Dónde: el objeto que consultas con quién lo suelta, quién lo vende, dónde recogerlo y qué receta lo fabrica, con botones para marcar el sitio; tus objetivos de farmeo y lo que te falta para tus misiones.
+
+### Cambiado
+- `/ar where` abre la pestaña Dónde.
+
+## [0.28.0] - 2026-12-01
+
+### Añadido
+- `/ar where <objeto>`: de dónde sale un objeto (quién lo suelta y con qué probabilidad, quién lo vende, dónde recogerlo y qué receta lo fabrica), con las fuentes de tu zona primero.
+- Objetivos de farmeo: `/ar goal <objeto> [cantidad]`, `/ar goal remove <objeto>` y `/ar goals`, con progreso y aviso al completarlos.
+- Datos de las fuentes de reactivos, recetas y objetos de misión.
+
+### Cambiado
+- Datos actualizados con nuevas observaciones del juego.
+
+## [0.27.0] - 2026-12-01
+
+### Añadido
+- Clase: mejoras del campamento en orden de prioridad para tu rama, con las que puedes poner tú y las que no se acumulan con tus buffos.
+- Datos de las mejoras del campamento y su prioridad por rama, de las guías de Wowhead.
+
+## [0.26.0] - 2026-12-01
+
+### Añadido
+- En pantalla: aviso de «Bien descansado» si llevas el saco de dormir y no tienes el beneficio o caduca en menos de 10 minutos.
+- En pantalla: temporizador de la siesta del saco de dormir, con la cuenta atrás de la siguiente carga y aviso al completar las 3.
+
+### Cambiado
+- Datos actualizados desde wowdata 0.64.1: niveles de zona más ajustados (por ejemplo, Durotar 4-11 en lugar de 4-30).
+
+## [0.25.0] - 2026-12-01
+
+### Añadido
+- Destello sobre menas, plantas, tesoros y objetos de misión cercanos, con brillo y tipos en Ajustes. No toca las placas del juego, para evitar el error de acción bloqueada del destello de FarmAdvisor.
+
+### Corregido
+- La ventana y los ajustes se pueden cerrar en combate.
+
+## [0.24.0] - 2026-11-30
+
+### Añadido
+- Hitos: bolsas de Forever que faltaban: Cartera postal de Hyjal (18 huecos, cadena de Sebelia) y Bolsa roja (16, Nami en Vista Eterna).
+- Hitos: Cartera Pielcorteza (18 huecos), con tu reputación con la Madriguera Pielcorteza, el coste y dónde comprarla.
+
+### Cambiado
+- Hitos: las bolsas que se ganan al final de una cadena avisan desde el primer paso y te llevan al paso que toca.
+
+### Corregido
+- Hitos: ya no se proponen como bolsa o arma las misiones que piden reputación (Armamento del Alba Argenta, Tesoro del Atemporal).
+
+## [0.23.1] - 2026-11-30
+
+### Corregido
+- Profesiones: el instructor ya no cuenta como nuevas recetas que aprendiste ni las que piden más habilidad de la que tienes.
+- Ahora: los objetos sin nombre en español muestran su zona en lugar del nombre en inglés.
+- Mazmorras: el botín de los jefes aparece al cargar los objetos e incluye los verdes.
+- Ajustes: el texto del tooltip ya no se sale del panel.
 
 ## [0.23.0] - 2026-11-29
 
@@ -178,7 +286,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Añadido
 - Motor de recomendaciones que ordena lo que merece la pena hacer.
-- Marcar destinos en TomTom o en el mapa del juego, con cómo llegar a otras zonas.
+- Marcar destinos en el mapa del juego, con cómo llegar a otras zonas.
 - Botón del minimapa con las tres recomendaciones principales y los comandos /ar minimap y /ar reset.
 
 ## [0.2.1] - 2026-11-27

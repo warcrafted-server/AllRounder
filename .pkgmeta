@@ -13,5 +13,6 @@ ignore:
   - TODO.md
   - VERSION
   - .gitignore
+  - .luacheckrc
   - AllRounderDev.toc
   - .pkgmeta

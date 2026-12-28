@@ -14,6 +14,8 @@ wp-config.php
 node_modules/
 dist/
 tools/salida/
+# Copias de addons de terceros que lee tools/generar_aprender.py
+tools/fuentes/addons/
 __pycache__/
 *.log
 .DS_Store

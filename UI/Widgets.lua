@@ -100,7 +100,7 @@ function W.CreateButton(parent, value, width, height, onClick)
     end
     if button.SetScript then
         button:SetScript("OnClick", AR.Log:Wrap("UI:Button", function(self)
-            if not inCombat() and onClick then onClick(self) end
+            if onClick and (self.combatSafe or not inCombat()) then onClick(self) end
         end))
     end
     return button

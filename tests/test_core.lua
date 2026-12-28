@@ -38,11 +38,11 @@ AR.Diag:Run()
 AllRounderDB = saved
 local diag = AR.Diag:Run()
 assert(diag.addon == "AllRounderDev" and #diag.conflicts == 1)
-C_AddOns.IsAddOnLoaded = function(name) return name == "Questie" end
+C_AddOns.IsAddOnLoaded = function(name) return name == "Trailwise" end
 diag = AR.Diag:Run()
-assert(diag.addons.Questie and not diag.addons.TomTom)
+assert(diag.addons.Trailwise and not diag.addons.Uniframe)
 C_AddOns = nil
-assert(not AR.Diag:Run().addons.Questie)
+assert(not AR.Diag:Run().addons.Trailwise)
 SlashCmdList.ALLROUNDER("log off")
 assert(not AR.Settings:Get("general.debug"))
 SlashCmdList.ALLROUNDER("log on")

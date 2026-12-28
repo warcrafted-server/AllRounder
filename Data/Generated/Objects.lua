@@ -1,4 +1,4 @@
--- Generado por tools/generar_datos.py desde wowdata 0.62.1. No editar a mano.
+-- Generado por tools/generar_datos.py desde wowdata 0.84.3. No editar a mano.
 -- Datos de juego de World of Warcraft (c) Blizzard Entertainment.
 local ADDON, AR = ...
 AR.Data = AR.Data or {}

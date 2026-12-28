@@ -15,7 +15,14 @@ assert(not AR.Settings:Set("test.choice", "c"))
 assert(AR.Settings:Set("test.amount", 5) and applied == 5 and changes == 2)
 assert(not AR.Settings:Set("test.amount", 6))
 local listed = AR.Settings:List()
-assert(listed[1].key == "general.debug" and listed[2].key == "general.minimap" and listed[3].key == "general.scale" and listed[4].key == "general.language" and listed[5].key == "screen.buffs" and listed[6].key == "screen.bags" and listed[7].key == "screen.tooltip" and listed[8].key == "screen.tooltipCombat" and listed[9].key == "test.amount")
+local expected = { "class.tips", "class.ranks", "general.debug", "general.minimap", "general.scale", "general.language",
+    "glow.enabled", "glow.brightness","glow.herb", "glow.ore", "glow.chest", "glow.quest",
+    "glow.all", "glow.hideIcon", "learn.tooltip",
+    "learn.eventNotice", "learn.trainAll", "learn.spellGroups", "screen.buffs", "screen.bags", "screen.nap", "test.amount", "test.choice",
+    "threat.enabled", "threat.style", "threat.view", "threat.solo", "threat.warn", "threat.sound", "threat.scale",
+    "screen.tooltip", "screen.tooltipCombat", "tooltip.items" }
+assert(#listed == #expected, #listed)
+for index, key in ipairs(expected) do assert(listed[index].key == key, key) end
 AllRounderDB.debug = true
 mock.event("ADDON_LOADED", "AllRounder")
 assert(AllRounderDB.settings.test.choice == "b")

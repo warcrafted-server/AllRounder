@@ -1,17 +1,19 @@
 # TODO
 
 ## Alta
-- Costes de instructor: solo se conocen los vistos en el juego (unos 60 de clase). Ronda por los instructores con el colector para el resto.
-- Regenerar los datos tras cada `/reload`: hoy el sniffer solo lo hace tras una actualización completa de wowdata.
-- Preparar en wowdata y en el sniffer los datos que necesita el addon.
+- Probar la 0.68.0 en el juego (`docs/COMPROBACIONES.md`).
+- Talentos como árbol, con el siguiente punto resaltado y unidos al orden de puntos de Clase.
+- Consejos para los jefes que no los tienen, sobre todo de banda.
+- Equipo recomendado para tu clase, y comparar el botín por las estadísticas de la rama y no solo por nivel de objeto.
+- La guía de Clase no cuenta los rangos de hechizos que empiezan en un talento (Despelleje mental…); la lista de Hechizos sí.
 
 ## Media
-- Saco de dormir: temporizador de la siesta y aviso del beneficio.
-- Refinar el estilo del panel de ajustes (funciona, pero se ve poco cuidado).
-- Pestaña Clase: equipo recomendado.
-- Fase 3: mazmorras al nivel de DungeonJournal, clase completa (rotaciones, estadísticas, equipo), Legado y bucle de huecos de datos.
+- `Learn/UI/` repite piezas de `UI/` (Widgets, Native, Skin, Graphics, NativeList, Theme) y `Learn/Data/` repite datos de `Data/Generated/` (PNJ, misiones y objetos): unificarlos.
+- Colección: completar desde wowdata las que salen en «Sin confirmar en Forever», e icono propio para la pestaña.
+- Elementos en pantalla: pasarlos a Uniframe uno a uno y quitarlos de aquí cuando estén allí.
+- `Learn/Licencias/WhatsTraining-MIT.txt` acompañaba a un archivo que ya no está: decidir si se quita.
 
 ## Descartado
 - Contador de alcance al objetivo (0.12.0-0.14.0): el juego no da la distancia y las consultas solo permiten tramos; desde lejos no resultaba útil.
+- Profesiones, recetas y materiales: están en ProfessionWise.
 - Registro de misiones, PNJ y auras, aprendizaje en segundo plano y correcciones automáticas dentro del addon: los hace WowdataCollector.
-- Modificar wowdata, el sniffer o WowdataCollector desde este proyecto: cada cambio se hace en su propio proyecto para no romper nada.

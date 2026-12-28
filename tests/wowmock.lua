@@ -6,8 +6,22 @@ function TooltipDataProcessor.AddTooltipPostCall(kind, fn)
     TooltipDataProcessor.callbacks[kind] = fn
 end
 function IsShiftKeyDown() return mock.shiftDown == true end
+mock.hooks = {}
+function hooksecurefunc(name, fn)
+    mock.hooks[name] = mock.hooks[name] or {}
+    mock.hooks[name][#mock.hooks[name] + 1] = fn
+end
 mock.prints = {}
 function print(message) mock.prints[#mock.prints + 1] = tostring(message) end
+-- Lo que cuelga de un marco: sus textos y texturas, o los marcos de dentro (también el contenido de un desplazamiento).
+local REGIONS = { FontString = true, Texture = true, MaskTexture = true }
+function mock.inside(parent, regions)
+    local found = {}
+    for _, frame in ipairs(mock.frames) do
+        if (frame.parent == parent or parent.scrollChild == frame) and (REGIONS[frame.type] or false) == regions then found[#found + 1] = frame end
+    end
+    return found
+end
 function CreateFrame(frameType, name, parent, template)
     if template and mock.frameTemplatesUnavailable then error("unknown template: " .. template) end
     local frame = { events = {}, scripts = {}, parent = parent, name = name, type = frameType, template = template, shown = true }
@@ -21,6 +35,7 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetScale(value) self.scale = value end
     function frame:SetResizable(value) self.resizable = value end
     function frame:SetClampedToScreen(value) self.clamped = value end
+    function frame:SetToplevel(value) self.toplevel = value end
     function frame:SetMovable(value) self.movable = value end
     function frame:EnableMouse(value) self.mouseEnabled = value end
     function frame:StartMoving() self.moving = true end
@@ -51,13 +66,23 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetPushedTexture(value) self.pushedTexture = value end
     function frame:GetPoint() return unpack(self.point or {}) end
     function frame:IsShown() return self.shown == true end
+    -- En el juego, visible = mostrado y con el padre visible; el padre simulado cuenta salvo que se oculte.
+    function frame:IsVisible() return self:IsShown() and not (self.parent and self.parent.shown == false) end
     function frame:RegisterForClicks(...) self.clicks = { ... } end
     function frame:SetParent(value) self.parent = value end
     function frame:SetAlpha(value) self.alpha = value end
     function frame:SetTexCoord(...) self.texCoord = { ... } end
+    function frame:SetAtlas(atlas, useAtlasSize) self.atlas = atlas; self.atlasSize = useAtlasSize end
+    function frame:SetDesaturated(value) self.desaturated = value and true or false end
+    function frame:Enable() self.enabled = true end
+    function frame:Disable() self.enabled = false end
     function frame:SetDrawLayer(value) self.drawLayer = value end
     function frame:SetEnabled(value) self.enabled = value end
     function frame:SetFrameStrata(value) self.strata = value end
+    function frame:GetFrameStrata() return self.strata or "MEDIUM" end
+    function frame:GetScale() return self.scale or 1 end
+    function frame:GetRegions() return unpack(mock.inside(self, true)) end
+    function frame:GetChildren() return unpack(mock.inside(self, false)) end
     function frame:SetFrameLevel(value) self.level = value end
     function frame:GetFrameLevel() return self.level or 1 end
     function frame:SetID(value) self.id = value end
@@ -76,6 +101,8 @@ function CreateFrame(frameType, name, parent, template)
     function frame:RegisterForClicks(...) self.clicks = { ... } end
     function frame:RegisterForDrag(...) self.dragButtons = { ... } end
     function frame:CreateTexture(_, layer) local texture = CreateFrame("Texture", nil, self); texture.layer = layer; return texture end
+    function frame:CreateMaskTexture() return CreateFrame("MaskTexture", nil, self) end
+    function frame:AddMaskTexture(mask) self.masks = self.masks or {}; self.masks[#self.masks + 1] = mask end
     function frame:CreateFontString(_, layer, font) assert(font == nil or type(font) == "string", "CreateFontString: la plantilla debe ser una cadena"); local text = CreateFrame("FontString", nil, self); text.layer, text.font = layer, font; return text end
     function frame:SetTexture(value) self.texture = value end
     function frame:SetPoint(...) self.point = { ... } end
@@ -83,9 +110,13 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetBlendMode(value) self.blend = value end
     function frame:Show() local changed = not self.shown; self.shown = true; if changed then self:RunScript("OnShow") end end
     function frame:Hide() local changed = self.shown; self.shown = false; if changed then self:RunScript("OnHide") end end
+    function frame:SetShown(value) if value then self:Show() else self:Hide() end end
     function frame:GetWidth() return self.width or 150 end
     function frame:GetCenter() return self.centerX or 0, self.centerY or 0 end
     function frame:GetEffectiveScale() return 1 end
+    -- Sin diseño real: la esquina es el desplazamiento del último SetPoint (o left/top fijados por la prueba).
+    function frame:GetLeft() return self.left or (self.point and self.point[4]) or 0 end
+    function frame:GetTop() return self.top or (self.point and self.point[5]) or 0 end
     function frame:RunScript(name, ...)
         if self.scripts[name] then
             self.scripts[name](self, ...)
@@ -95,6 +126,9 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetScript(name, fn)
         self.scripts[name] = fn
         setScript(self, name, fn)
+    end
+    if template == "InputBoxTemplate" then
+        for _, method in ipairs({ "SetAutoFocus", "SetFocus", "HighlightText", "SetCursorPosition" }) do frame[method] = function() end end
     end
     if template == "ButtonFrameTemplate" then
         function frame:SetTitle(value) self.titleValue = value end
@@ -138,11 +172,13 @@ function mock.setupMinimap()
 end
 DEFAULT_CHAT_FRAME = { messages = {} }
 function DEFAULT_CHAT_FRAME:AddMessage(message) self.messages[#self.messages + 1] = message end
+function ChatEdit_GetActiveWindow() return nil end
 SlashCmdList = {}
 function time() return 123 end
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end
 function GetAddOnMetadata(_, key) if key == "Version" then return "0.1.0" end end
+function IsInInstance() return false end
 function IsAddOnLoaded() return false end
 C_AddOns = { IsAddOnLoaded = function() return false end }
 C_QuestLog = {}
@@ -179,21 +215,32 @@ C_Map = {
 C_SuperTrack = { SetSuperTrackedUserWaypoint = function() end }
 UiMapPoint = { CreateFromCoordinates = function(mapID, x, y) return { mapID = mapID, x = x, y = y } end }
 C_TaxiMap = { GetAllTaxiNodes = function() return {} end }
-TomTom = {}
 OpenWorldMap = function() end
 WorldMapFrame = { SetMapID = function() end }
 C_UnitAuras = { GetAuraDataByIndex = function() return nil end }
 function issecretvalue() return false end
+function UnitGUID() return nil end
+function GetCVar() return nil end
+function SetCVar() end
+C_CVar = {}
+C_NamePlate = { GetNamePlateForUnit = function() return nil end }
 function GetProfessions() return nil end
 function GetProfessionInfo() return nil end
 function IsPlayerSpell() return nil end
 function IsSpellKnown() return nil end
 GetInventoryItemLink = function() return nil end
 GetInventoryItemID = function() return nil end
+function GetItemCount() return 0 end
+function GetFactionInfoByID() return nil end
+FACTION_STANDING_LABEL5 = "Friendly"
+FACTION_STANDING_LABEL6 = "Honored"
+FACTION_STANDING_LABEL7 = "Revered"
+FACTION_STANDING_LABEL8 = "Exalted"
 C_SpellBook = { IsSpellKnown = function() return nil end }
 C_ClassTalents = { HasUnspentTalentPoints = function() return false end }
 C_Item = {
     GetItemInfo = function() return nil end,
+    GetItemNameByID = function() return nil end,
     RequestLoadItemDataByID = function() end,
     IsEquippableItem = function() return false end,
     GetDetailedItemLevelInfo = function() return nil end,
@@ -208,7 +255,7 @@ C_TradeSkillUI = {
 function mock.loadAddon(name)
     local AR = {}
     local files = {}
-    for line in io.lines("AllRounder.toc") do if line:match("%.lua$") then files[#files + 1] = line end end
+    for line in io.lines(name == "AllRounderDev" and "AllRounderDev.toc" or "AllRounder.toc") do if line:match("%.lua$") then files[#files + 1] = line end end
     for _, path in ipairs(files) do assert(loadfile(path))(name, AR) end
     return AR
 end
@@ -219,4 +266,5 @@ function mock.flushTimers()
         timer.fn()
     end
 end
+dofile("tests/settingsmock.lua")(mock)
 return mock

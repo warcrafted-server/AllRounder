@@ -95,4 +95,5 @@ function AR.Settings:List()
     return result
 end
 AR.Settings:Define({ key = "general.debug", type = "toggle", default = false, section = "general", label = "DEBUG", order = 1, hidden = true })
-AR.Settings:Define({ key = "general.language", type = "choice", default = "auto", values = { "auto", "enUS", "esES" }, valueLabels = { auto = "LANGUAGE_AUTO", enUS = "LANGUAGE_ENUS", esES = "LANGUAGE_ESES" }, section = "general", label = "LANGUAGE", order = 4 })
+AR.Settings:Define({ key = "general.language", type = "choice", default = "auto", values = { "auto", "enUS", "esES" }, valueLabels = { auto = "LANGUAGE_AUTO", enUS = "LANGUAGE_ENUS", esES = "LANGUAGE_ESES" }, section = "general", label = "LANGUAGE", order = 4,
+    apply = function() AR.SetLocale(); AR.UI.Main:RefreshLanguage() end })

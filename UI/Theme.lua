@@ -1,7 +1,7 @@
 local ADDON, AR = ...
 
 AR.UI = AR.UI or {}
-AR.UI.Theme = {
+local Theme = {
     colors = {
         background = { 0.10, 0.075, 0.05, 1 },
         backgroundDeep = { 0.05, 0.035, 0.025, 1 },
@@ -39,3 +39,31 @@ AR.UI.Theme = {
     spacing = { window = 12, xs = 4, s = 8, m = 12, l = 16 },
     sizes = { row = 40, header = 22, icon = 28, itemIcon = 24 },
 }
+AR.UI.Theme = Theme
+
+local function clamp(value)
+    value = tonumber(value) or 0
+    if value < 0 then return 0 end
+    if value > 1 then return 1 end
+    return value
+end
+
+function Theme.Hex(color)
+    color = type(color) == "table" and color or {}
+    local r = math.floor(clamp(color[1]) * 255 + 0.5)
+    local g = math.floor(clamp(color[2]) * 255 + 0.5)
+    local b = math.floor(clamp(color[3]) * 255 + 0.5)
+    return string.format("ff%02x%02x%02x", r, g, b)
+end
+
+function Theme.SegmentsText(segments)
+    local parts = {}
+    for _, segment in ipairs(segments or {}) do
+        local text = tostring(segment.text or "")
+        if segment.color then
+            text = string.format("|c%s", Theme.Hex(segment.color)) .. text .. "|r"
+        end
+        parts[#parts + 1] = text
+    end
+    return table.concat(parts)
+end

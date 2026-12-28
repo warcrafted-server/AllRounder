@@ -88,6 +88,10 @@ local function missingBooks(data, state, owned)
     return missing, safe
 end
 
+-- La pestaña Biblioteca usa el mismo orden y la misma idea de «seguro» que la recomendación.
+Providers.LibraryMissing = missingBooks
+Providers.LibraryQuests = questsList
+
 local function booksOpportunity(state, data)
     local library = state.library or {}
     local owned = library.owned or {}

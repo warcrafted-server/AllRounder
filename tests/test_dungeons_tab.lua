@@ -57,7 +57,7 @@ AR.Data.npcs[98060] = { name = { es = "Sin ruta", en = "Sin ruta" } }
 AR.Data.npcs[98011] = { name = { es = "Jefe Azul", en = "Jefe Azul" } }
 AR.Data.npcs[98012] = { name = { es = "Jefe sin botin", en = "Jefe sin botin" } }
 AR.Data.npcs[98013] = { name = { es = "Jefe Compartido", en = "Jefe Compartido" } }
-AR.Data.bossLoot[98011] = { items = { 98001, 98007, 98002, 98003, 98004 }, pct = { [98002] = 10 } }
+AR.Data.bossLoot[98011] = { items = { 98001, 98007, 98002, 98003, 98004 }, pct = { [98002] = 10, [98003] = 80 } }
 AR.Data.bossLoot[98013] = { items = { 98001, 98005, 98006 }, pct = { [98005] = 10, [98006] = 50 } }
 
 AR.Data.quests[99001] = { name = { es = "Hecha", en = "Hecha" }, lvl = 18, req = 18, races = { 1 }, classes = { "HUNTER" } }
@@ -129,137 +129,164 @@ local module = AR.UI.Main.modules.dungeons
 local list = module.list
 local model = list.model
 
--- Secciones por nivel: para tu nivel, más adelante (4 como mucho) y bandas.
-assert(#model.sections == 3, "secciones por nivel")
-assert(model.sections[1].title == AR.L.DUNGEON_SECTION_LEVEL)
-assert(model.sections[2].title == AR.L.DUNGEON_SECTION_LATER)
-assert(model.sections[3].title == AR.L.DUNGEON_SECTION_RAIDS)
-assert(rowKeys(model.sections[1]) == "dungeon:98001,dungeon:98014,dungeon:98002,dungeon:98030,dungeon:98040",
-    "las de tu nivel y las de una zona de la otra facción que no es capital")
-assert(rowKeys(model.sections[2]) == "dungeon:98006,dungeon:98012,dungeon:98005,dungeon:98007",
-    "las 4 siguientes por nivel y nombre")
-assert(rowKeys(model.sections[3]) == "dungeon:98020,dungeon:98022", "bandas a tu alcance")
+local function detailOf(row)
+    if type(row.detail) == "function" then return row.detail() end
+    return row.detail
+end
+
+local function sectionKeys(m)
+    local keys = {}
+    for _, section in ipairs(m.sections or {}) do keys[#keys + 1] = section.key end
+    return table.concat(keys, ",")
+end
+
+-- Una sección por mazmorra: las de tu nivel abiertas, las 4 siguientes plegadas y en gris, las bandas y,
+-- al final, las de nivel inferior.
+assert(sectionKeys(model) == "dungeon:98001,dungeon:98014,dungeon:98002,dungeon:98030,dungeon:98040,"
+    .. "dungeon:98006,dungeon:98012,dungeon:98005,dungeon:98007,dungeon:98020,dungeon:98022,dungeon:98003", sectionKeys(model))
+local sections = {}
+for _, section in ipairs(model.sections) do sections[section.key] = section end
+assert(sections["dungeon:98009"] == nil, "la entrada en una capital de la otra facción la descarta")
+assert(sections["dungeon:98004"] == nil, "sin rango no sale")
+assert(sections["dungeon:98003"].collapsed == true and sections["dungeon:98003"].color[1] == 0.5, "la superada, plegada y en gris")
+assert(sections["dungeon:98001"].collapsed == false and sections["dungeon:98006"].collapsed == true)
+assert(sections["dungeon:98006"].color == nil or sections["dungeon:98006"].color[1] == 0.5, "las siguientes, en gris")
+assert(sections["dungeon:98001"].title == "Mazmorra Cerca" and sections["dungeon:98001"].count == string.format(AR.L.DUNGEON_LEVELS_SHORT, 18, 24))
+assert(rowKeys(sections["dungeon:98001"]) == "dungeon:98001:summary,dungeon:98001:boss:98011,dungeon:98001:boss:98013,"
+    .. "dungeon:98001:boss:98012,dungeon:98001:quest:99002,dungeon:98001:quest:99003,"
+    .. "dungeon:98001:quest:99004,dungeon:98001:quest:99005,dungeon:98001:quest:99009,dungeon:98001:quests,dungeon:98001:loot", rowKeys(sections["dungeon:98001"]))
 
 local rows = rowsOf(model.sections)
-assert(rows["dungeon:98002"] ~= nil, "la zona de la otra facción que no es capital no descarta la mazmorra")
-assert(rows["dungeon:98014"] ~= nil, "la capital de la propia facción no descarta la mazmorra")
-assert(rows["dungeon:98009"] == nil, "la mazmorra con entrada en una capital de la otra facción se descarta")
-assert(rows["dungeon:98003"] == nil, "la mazmorra superada no sale")
-assert(rows["dungeon:98004"] == nil, "la mazmorra sin rango no sale")
-assert(rows["dungeon:98008"] == nil and rows["dungeon:98010"] == nil, "solo las 4 siguientes")
-assert(rows["dungeon:98021"] == nil, "banda fuera de alcance")
+-- Resumen: modelo del último jefe junto al mapa de la entrada con la entrada y los dadores de esa zona.
+local summary = detailOf(rows["dungeon:98001:summary"])
+assert(summary.title == "Mazmorra Cerca" and summary.subtitle == string.format(AR.L.DUNGEON_LEVELS, 18, 24) .. " · Zona Alianza")
+local scene = summary.blocks[1].scene
+assert(scene.npc == 98012 and scene.map == 99001 and #scene.pins == 2 and scene.pins[2].kind == "giver")
+assert(summary.blocks[1].text == string.format(AR.L.DUNGEON_LEVEL_TEXT, 18, 24, 18))
+assert(summary.blocks[2].label == AR.L.DUNGEON_BOSSES_BLOCK and #summary.blocks[2].cards == 3)
+assert(summary.blocks[2].cards[1].text == string.format(AR.L.DUNGEON_BOSS_N, 1, "Jefe Azul"))
+assert(summary.blocks[3].text == string.format(AR.L.DUNGEON_QUESTS_COUNT, 2))
+assert(#summary.buttons == 2 and summary.buttons[1].text == AR.L.DUNGEON_ENTRY and summary.buttons[1].primary == true)
+local marked
+AR.Waypoint.Mark = function(_, destination, opts) marked = { destination = destination, opts = opts } end
+summary.buttons[1].onClick()
+assert(marked and marked.destination.mapID == 99001 and marked.destination.x == 0.4 and marked.opts.openMap == true)
+marked = nil
+summary.buttons[2].onClick()
+assert(marked and marked.destination.x == 0.3 and marked.destination.title == "Disponible")
 
--- Fila: nombre, niveles, zona de la entrada y misiones.
-local near = rows["dungeon:98001"]
-assert(near.title == "Mazmorra Cerca")
-assert(near.icon == "Interface\\Icons\\INV_Misc_Key_03")
-assert(near.subtitle == string.format(AR.L.DUNGEON_LEVELS, 18, 24) .. " · Zona Alianza · "
-    .. string.format(AR.L.DUNGEON_QUESTS_COUNT, 2))
-assert(near.dim == nil, "la de tu nivel no va atenuada")
-assert(rows["dungeon:98006"].dim == true, "las siguientes van atenuadas")
-assert(rows["dungeon:98006"].subtitle == string.format(AR.L.DUNGEON_LEVELS, 24, 30),
-    "sin entrada no hay zona ni misiones")
+-- Ficha de una misión: dador con su modelo y mapa (con la entrada si está en la misma zona), estado,
+-- previas, qué pide, recompensas y botones «Ir al dador» y «Entrada».
+AR.Data.quests[99003].rewards, AR.Data.quests[99003].choice = { 98001 }, { 98002, 98003 }
+AR.Data.objectives = AR.Data.objectives or {}
+AR.Data.objectives[99003] = { k = { 98011 }, i = { { id = 98004 } } }
+local questCard = detailOf(rows["dungeon:98001:quest:99003"])
+assert(questCard.title == "Disponible" and questCard.subtitle:find(AR.L.DUNGEON_STATUS_AVAILABLE, 1, true))
+local giverBlock = questCard.blocks[1]
+assert(giverBlock.label == string.format(AR.L.DUNGEON_QUEST_GIVER, "Dador") and giverBlock.scene.npc == 98050)
+assert(giverBlock.scene.map == 99001 and #giverBlock.scene.pins == 2 and giverBlock.scene.pins[2].kind == "entrance")
+local labels = {}
+for _, block in ipairs(questCard.blocks) do labels[#labels + 1] = block.label or "" end
+assert(table.concat(labels, "|"):find(AR.L.DUNGEON_QUEST_KILL .. "|" .. AR.L.DUNGEON_QUEST_ITEMS .. "|"
+    .. AR.L.DUNGEON_REWARDS .. "|" .. AR.L.DUNGEON_QUEST_CHOICE, 1, true), table.concat(labels, "|"))
+assert(questCard.buttons[1].text == AR.L.DUNGEON_QUEST_GO and questCard.buttons[1].primary == true)
+assert(questCard.buttons[2].text == AR.L.DUNGEON_ENTRY and not questCard.buttons[2].primary)
+local chained = detailOf(rows["dungeon:98001:quest:99005"])
+assert(chained.blocks[2].label == AR.L.DUNGEON_QUEST_CHAIN and chained.blocks[2].cards[1].text == "Previa")
+AR.Data.quests[99003].rewards, AR.Data.quests[99003].choice, AR.Data.objectives[99003] = nil, nil, nil
 
--- Un solo nivel se dice en singular; la previa sin datos no muestra su id.
-local single = rows["dungeon:98030"]
-assert(single.subtitle == string.format(AR.L.DUNGEON_LEVEL_ONE, 20) .. " · Zona Alianza · "
-    .. string.format(AR.L.DUNGEON_QUESTS_COUNT, 2))
-assert(single.detail.blocks[1].text == string.format(AR.L.DUNGEON_LEVEL_TEXT_ONE, 20, 20))
-assert(#single.detail.blocks[2].steps == 3)
-assert(single.detail.blocks[2].steps[1].sub == string.format(AR.L.DUNGEON_QUEST_GIVER, "Sin ruta"))
-assert(single.detail.blocks[2].steps[3].sub == AR.L.DUNGEON_QUEST_BEFORE_OTHER,
-    "la previa sin nombre no muestra su id")
-assert(#single.detail.buttons == 2, "la misión con dador sin ruta no quita el botón")
--- Dos variantes con el mismo nombre visible: solo la de mejor estado, contada una vez.
-local duplicates = 0
-for _, step in ipairs(single.detail.blocks[2].steps) do
-    if step.text == string.format(AR.L.DUNGEON_QUEST_STEP, "Disponible", 18) then
-        duplicates = duplicates + 1
-        assert(step.sub == string.format(AR.L.DUNGEON_QUEST_GIVER, "Dador"),
-            "se queda la variante disponible, no la bloqueada")
-    end
-end
-assert(duplicates == 1, "las misiones con el mismo nombre se muestran una sola vez")
+-- Franja de niveles de la guía: barra con tu nivel y su nombre.
+fakeDungeons[98001].levels = { hard = 14, medium = 17, at = 19, easy = 24 }
+summary = detailOf(rows["dungeon:98001:summary"])
+assert(summary.blocks[1].bars[1].label == string.format(AR.L.DUNGEON_BAND_YOU, 20, AR.L.DUNGEON_BAND_AT))
+assert(summary.blocks[1].bars[1].value == 6 and summary.blocks[1].bars[1].max == 10)
+assert(summary.blocks[1].text == string.format(AR.L.DUNGEON_ENTER, 18))
+fakeDungeons[98001].levels = nil
 
--- Una misión sin nivel en los datos sale sin nivel inventado.
-local unknown = rows["dungeon:98040"]
-assert(unknown.subtitle == string.format(AR.L.DUNGEON_LEVEL_ONE, 20) .. " · Zona Alianza · "
-    .. string.format(AR.L.DUNGEON_QUESTS_COUNT_ONE, 1))
-assert(unknown.detail.blocks[1].text == string.format(AR.L.DUNGEON_LEVEL_TEXT_ONE, 20, 20))
-assert(unknown.detail.blocks[2].steps[1].text == "Sin nivel", "sin nivel no se inventa")
-
--- Detalle: nivel recomendado y para entrar.
-local blocks = near.detail.blocks
-assert(blocks[1].label == AR.L.DUNGEON_LEVEL_BLOCK)
-assert(blocks[1].text == string.format(AR.L.DUNGEON_LEVEL_TEXT, 18, 24, 18))
-
--- Misiones: estado y orden (registro, disponibles, bloqueadas y hechas).
-local quests = blocks[2]
-assert(quests.label == AR.L.DUNGEON_QUESTS_BLOCK and #quests.steps == 6, "solo las de tu raza y clase")
-assert(quests.steps[1].text == string.format(AR.L.DUNGEON_QUEST_STEP, "En registro", 18))
-assert(quests.steps[1].state == "now" and quests.steps[1].sub == AR.L.DUNGEON_QUEST_IN_LOG)
-assert(quests.steps[2].text == string.format(AR.L.DUNGEON_QUEST_STEP, "Disponible", 18))
-assert(quests.steps[2].state == "next"
-    and quests.steps[2].sub == string.format(AR.L.DUNGEON_QUEST_GIVER, "Dador"))
-assert(quests.steps[3].text == string.format(AR.L.DUNGEON_QUEST_STEP, "Nivel alto", 25))
-assert(quests.steps[3].state == "next" and quests.steps[3].sub == string.format(AR.L.DUNGEON_QUEST_REQ, 25))
-assert(quests.steps[4].text == string.format(AR.L.DUNGEON_QUEST_STEP, "Con previa", 18))
-assert(quests.steps[4].sub == string.format(AR.L.DUNGEON_QUEST_BEFORE, "Previa"))
-assert(quests.steps[5].text == string.format(AR.L.DUNGEON_QUEST_STEP, "Con previa cualquiera", 18))
-assert(quests.steps[5].sub == string.format(AR.L.DUNGEON_QUEST_BEFORE, "Previa"))
-assert(quests.steps[6].text == string.format(AR.L.DUNGEON_QUEST_STEP, "Hecha", 18))
-assert(quests.steps[6].state == "done" and quests.steps[6].sub == nil)
-for _, step in ipairs(quests.steps) do
-    assert(step.text ~= string.format(AR.L.DUNGEON_QUEST_STEP, "Otra raza", 18), "filtra por raza")
-    assert(step.text ~= string.format(AR.L.DUNGEON_QUEST_STEP, "Otra clase", 18), "filtra por clase")
-end
-
--- Jefes: botín azul o mejor con su porcentaje y sin los objetos sin datos ni los genéricos.
-local bosses = blocks[3]
-assert(bosses.label == AR.L.DUNGEON_BOSSES_BLOCK and #bosses.steps == 3, "un jefe sin nombre se omite")
-assert(bosses.steps[1].text == "Jefe Azul")
-assert(bosses.steps[1].sub == string.format(AR.L.DUNGEON_BOSS_LOOT, "Cota epica"
-    .. string.format(AR.L.DUNGEON_LOOT_PCT, "10") .. ", Otro azul"),
-    "fuera el objeto compartido, primero el porcentaje y luego el resto")
-assert(bosses.steps[2].text == "Jefe Compartido")
-assert(bosses.steps[2].sub == string.format(AR.L.DUNGEON_BOSS_LOOT, "Botin raro azul"
-    .. string.format(AR.L.DUNGEON_LOOT_PCT, "50") .. ", Botin comun azul"
-    .. string.format(AR.L.DUNGEON_LOOT_PCT, "10")), "los porcentajes van de mayor a menor")
-assert(bosses.steps[3].text == "Jefe sin botin" and bosses.steps[3].sub == nil)
+-- Jefe: modelo, consejo y botín verde o mejor sin los genéricos, por calidad y probabilidad.
+AR.Data.bossTips = { [98011] = { tip = { es = "Interrumpe.", en = "Interrupt." } } }
+local boss = detailOf(rows["dungeon:98001:boss:98011"])
+assert(boss.title == "Jefe Azul" and boss.blocks[1].scene.npc == 98011)
+assert(boss.subtitle == "Mazmorra Cerca · " .. string.format(AR.L.DUNGEON_BOSS_OF, 1, 3))
+assert(boss.blocks[2].label == AR.L.DUNGEON_TIP and boss.blocks[2].text == AR.Data:Name({ name = AR.Data.bossTips[98011].tip }))
+local loot = boss.blocks[3].cards
+assert(boss.blocks[3].label == AR.L.DUNGEON_LOOT and #loot == 3)
+assert(loot[1].item == 98002 and loot[1].meta == string.format(AR.L.DUNGEON_LOOT_META, "10") and loot[1].color[1] == 0.64)
+assert(loot[2].item == 98007 and loot[2].meta == nil and loot[2].bar == nil)
+assert(loot[3].item == 98003 and loot[3].bar.value == 80)
+local shared = detailOf(rows["dungeon:98001:boss:98013"]).blocks[2].cards
+assert(shared[1].item == 98006 and shared[2].item == 98005, "los porcentajes van de mayor a menor")
 local asked = {}
 for _, itemID in ipairs(requested) do asked[itemID] = true end
 assert(asked[98004], "se pide el objeto sin datos y se omite")
 assert(not asked[98001], "el objeto compartido por varios jefes no se llega a pedir")
-assert(not asked[98002] and not asked[98003] and not asked[98005] and not asked[98006] and not asked[98007],
-    "los objetos conocidos no se piden")
 
--- Botones: entrada y misión disponible con su ruta.
-assert(#near.detail.buttons == 2)
-assert(near.detail.buttons[1].text == AR.L.DUNGEON_ENTRY and near.detail.buttons[1].primary == true)
-assert(near.detail.buttons[2].text == AR.L.DUNGEON_QUEST and near.detail.buttons[2].primary ~= true)
-local marked
-AR.Waypoint.Mark = function(_, destination, opts) marked = { destination = destination, opts = opts } end
-near.detail.buttons[1].onClick()
-assert(marked and marked.destination.mapID == 99001 and marked.destination.x == 0.4
-    and marked.destination.y == 0.5 and marked.opts.openMap == true)
-marked = nil
-near.detail.buttons[2].onClick()
-assert(marked and marked.destination.mapID == 99001 and marked.destination.x == 0.3
-    and marked.destination.y == 0.3 and marked.destination.title == "Disponible")
--- Si el primer dador disponible no tiene ruta, se usa el siguiente que sí la tiene.
-marked = nil
-single.detail.buttons[2].onClick()
-assert(marked and marked.destination.x == 0.3 and marked.destination.y == 0.3
-    and marked.destination.title == "Disponible")
-assert(rows["dungeon:98006"].detail.buttons == nil or #rows["dungeon:98006"].detail.buttons == 0,
-    "sin entrada ni misión disponible no hay botones")
+-- Misiones: estado y orden (registro, disponibles, bloqueadas y hechas), solo de tu raza y clase.
+local quests = detailOf(rows["dungeon:98001:quests"])
+local cards = quests.blocks[1].cards
+assert(quests.blocks[1].label == AR.L.DUNGEON_QUESTS_BLOCK and #cards == 6, "solo las de tu raza y clase")
+assert(cards[1].text == "En registro" and cards[1].sub == AR.L.DUNGEON_QUEST_IN_LOG)
+assert(cards[2].text == "Disponible" and cards[2].sub == string.format(AR.L.DUNGEON_QUEST_GIVER, "Dador") and cards[2].onClick)
+assert(cards[3].text == "Nivel alto" and cards[3].sub == string.format(AR.L.DUNGEON_QUEST_REQ, 25) and cards[3].dim == true)
+assert(cards[4].sub == string.format(AR.L.DUNGEON_QUEST_BEFORE, "Previa"))
+assert(cards[5].sub == string.format(AR.L.DUNGEON_QUEST_BEFORE, "Previa"))
+assert(cards[6].text == "Hecha" and cards[6].dim == true)
+assert(rows["dungeon:98001:quests"].meta == "2")
+-- Variantes con el mismo nombre: una sola, la de mejor estado; la previa sin datos no muestra su id.
+local single = detailOf(rows["dungeon:98030:quests"]).blocks[1].cards
+assert(#single == 3)
+local duplicates = 0
+for _, card in ipairs(single) do
+    if card.text == "Disponible" then
+        duplicates = duplicates + 1
+        assert(card.sub == string.format(AR.L.DUNGEON_QUEST_GIVER, "Dador"))
+    end
+end
+assert(duplicates == 1)
+assert(single[3].sub == AR.L.DUNGEON_QUEST_BEFORE_OTHER)
+assert(detailOf(rows["dungeon:98040:quests"]).blocks[1].cards[1].meta == nil, "sin nivel no se inventa")
+
+-- Botín para ti: sin datos de equipo no hay mejoras que enseñar.
+local yours = detailOf(rows["dungeon:98001:loot"])
+assert(yours.blocks[1].text == AR.L.DUNGEON_LOOT_NONE)
+-- Con equipo: el anillo de más nivel que lo que llevas es una mejora.
+items[98003] = { "Anillo verde", 2, 30, "INVTYPE_FINGER" }
+C_Item.GetItemInfo = function(itemID)
+    local item = items[itemID]
+    if not item then return nil end
+    return item[1], "|Hitem:" .. tostring(itemID) .. "|h", item[2], item[3], nil, nil, nil, nil, item[4]
+end
+GetInventoryItemLink = function(_, slot) return slot == 11 and "ring" or nil end
+GetDetailedItemLevelInfo = function() return 20 end
+yours = detailOf(rows["dungeon:98001:loot"])
+assert(#yours.blocks[1].cards == 1 and yours.blocks[1].cards[1].item == 98003, "mejora del hueco vacío o peor")
+assert(yours.blocks[1].cards[1].sub:find(string.format(AR.L.DUNGEON_UPGRADE, 30), 1, true))
+-- Lo que sueltan varios jefes también cuenta, en su propio bloque.
+items[98001] = { "Anillo azul", 3, 40, "INVTYPE_FINGER" }
+yours = detailOf(rows["dungeon:98001:loot"])
+assert(#yours.blocks == 2 and yours.blocks[2].label == AR.L.DUNGEON_LOOT_SHARED and yours.blocks[2].cards[1].item == 98001)
+assert(yours.blocks[2].cards[1].sub:find(string.format(AR.L.DUNGEON_LOOT_SHARED_BY, 2), 1, true))
+GetInventoryItemLink, GetDetailedItemLevelInfo = nil, nil
+
+-- Al llegar los datos de un objeto se rehace la pestaña, como mucho una vez cada 0.5 s y fuera de combate.
+mock.flushTimers()
+local beforeRefresh = list.model
+mock.event("GET_ITEM_INFO_RECEIVED", 98004)
+mock.event("GET_ITEM_INFO_RECEIVED", 98004)
+assert(list.model == beforeRefresh, "el refresco espera al temporizador")
+assert(#C_Timer.queue == 1, "varios avisos se agrupan en un solo refresco")
+mock.flushTimers()
+assert(list.model ~= beforeRefresh, "se refresca al llegar los datos del objeto")
+AR.State.inCombat = true
+mock.event("GET_ITEM_INFO_RECEIVED", 98004)
+assert(#C_Timer.queue == 0, "en combate no se programa el refresco")
+AR.State.inCombat = false
 
 -- Sin mazmorras: estado vacío con sus textos.
 AR.Data.dungeons = {}
 module:Refresh()
 assert(list.empty:IsShown())
 assert(list.empty.title.text == AR.L.EMPTY_DUNGEONS_TITLE)
-assert(list.empty.body.text == AR.L.EMPTY_DUNGEONS_BODY)
 assert(list.empty.hint.text == AR.L.DUNGEON_EMPTY_HINT)
 
 -- En combate no se reconstruye la lista ni se marca la ruta.
@@ -270,65 +297,58 @@ AR.State.inCombat = true
 module:Refresh()
 assert(list.model == before, "nada en combate")
 marked = nil
-rowsOf(list.model.sections)["dungeon:98001"].detail.buttons[1].onClick()
+detailOf(rowsOf(list.model.sections)["dungeon:98001:summary"]).buttons[1].onClick()
 assert(marked == nil, "la ruta no se marca en combate")
 AR.State.inCombat = false
-module:Refresh()
 
 -- La facción inversa: para la Horda se descarta la capital de la Alianza, no su zona.
 AR.State.char.faction = "Horde"
 module:Refresh()
-rows = rowsOf(list.model.sections)
-assert(rows["dungeon:98001"] ~= nil, "una zona de la Alianza que no es capital no descarta la mazmorra para la Horda")
-assert(rows["dungeon:98009"] ~= nil, "la capital de la propia facción no descarta la mazmorra")
-assert(rows["dungeon:98014"] == nil, "la capital de la otra facción descarta la mazmorra para la Horda")
+sections = {}
+for _, section in ipairs(list.model.sections) do sections[section.key] = section end
+assert(sections["dungeon:98001"] and sections["dungeon:98009"] and not sections["dungeon:98014"])
 
--- Con los datos reales: cazador alianza de nivel 21 tiene las Minas de la Muerte a su nivel.
+-- Con los datos reales: cazador alianza de nivel 21 tiene las Minas de la Muerte a su nivel, con sus jefes en orden.
 AR.Data.dungeons = realDungeons
 AR.State.char.level, AR.State.char.raceID = 21, 1
 AR.State.char.class, AR.State.char.faction = "HUNTER", "Alliance"
 AR.State.quests.inLog = {}
 module:Refresh()
-model = list.model
-local levelSection = sectionByTitle(model, AR.L.DUNGEON_SECTION_LEVEL)
-assert(levelSection and #levelSection.rows >= 1)
-local deadmines, present = nil, {}
-for _, row in ipairs(levelSection.rows) do
-    present[row.key] = true
-    if row.key == "dungeon:36" then deadmines = row end
-end
-assert(deadmines, "Minas de la Muerte sale para la Alianza a nivel 21")
-assert(deadmines.title == AR.Data:Name(AR.Data.dungeons[36]))
-assert(deadmines.detail.buttons[1].text == AR.L.DUNGEON_ENTRY and deadmines.detail.buttons[1].primary == true)
-assert(present["dungeon:43"], "la Alianza no pierde Cuevas de los Lamentos por una zona deducida Horda")
-assert(not present["dungeon:389"], "la Sima Ígnea está en una capital de la Horda")
-assert(sectionByTitle(model, AR.L.DUNGEON_SECTION_RAIDS) == nil, "sin bandas a nivel 21")
-
--- A nivel 60 no se inventa el nivel de los registros que no lo traen y una sola misión va en singular.
-AR.State.char.level = 60
-module:Refresh()
-model = list.model
-local molten
-for _, section in ipairs(model.sections or {}) do
+sections = {}
+for _, section in ipairs(list.model.sections) do sections[section.key] = section end
+local deadmines = sections["dungeon:36"]
+assert(deadmines and deadmines.collapsed == false, "Minas de la Muerte sale abierta a nivel 21")
+assert(deadmines.rows[2].key == "dungeon:36:boss:644", "Rhahk'Zor primero")
+assert(sections["dungeon:43"], "la Alianza no pierde Cuevas de los Lamentos por una zona deducida Horda")
+assert(not sections["dungeon:389"], "la Sima Ígnea está en una capital de la Horda")
+for _, section in ipairs(list.model.sections) do
     for _, row in ipairs(section.rows) do
-        for _, block in ipairs(row.detail.blocks) do
-            for _, step in ipairs(block.steps or {}) do
-                assert(not step.text:find("(level 0)", 1, true), "sin niveles inventados en " .. row.title)
-            end
-        end
-        if row.key == "dungeon:409" then molten = row end
+        local detail = detailOf(row)
+        assert(detail.title and detail.title ~= "", row.key)
     end
 end
-assert(molten and molten.subtitle:find(string.format(AR.L.DUNGEON_QUESTS_COUNT_ONE, 1), 1, true),
-    "una sola misión en singular")
 
--- Una mazmorra de un solo nivel no repite el nivel en el detalle (Sima Ígnea, Horda).
-AR.State.char.level, AR.State.char.raceID = 16, 2
-AR.State.char.class, AR.State.char.faction = "SHAMAN", "Horde"
-module:Refresh()
-model = list.model
-local ragefire
-for _, row in ipairs((sectionByTitle(model, AR.L.DUNGEON_SECTION_LEVEL) or {}).rows or {}) do
-    if row.key == "dungeon:389" then ragefire = row end
+-- Diario: táctica, habilidades y marca de raro en el jefe; enemigos a vigilar en el resumen; qué hacer en la misión.
+do
+    local dungeon = fakeDungeons[98001]
+    dungeon.qdo = { [99003] = { es = "Mata al jefe.", en = "Kill the boss." } }
+    dungeon.qtip = { [99003] = { es = "Está al fondo.", en = "At the back." } }
+    dungeon.trash = { { npc = 98013, t = { es = "Cuidado.", en = "Careful." } } }
+    AR.Data.bossTips = { [98011] = { tactic = { es = "Táctica.", en = "Tactic." }, rare = true,
+        ab = { { s = 6432, n = { es = "Pisotón", en = "Stomp" }, t = { es = "Aturde.", en = "Stuns." } }, { s = 674, n = { es = "Dos armas", en = "Dual" } } } } }
+    local function blockOf(detail, label)
+        for _, block in ipairs(detail.blocks) do if block.label == label then return block end end
+    end
+    local boss = detailOf(rows["dungeon:98001:boss:98011"])
+    assert(blockOf(boss, AR.L.DUNGEON_TIP).text == AR.Data:Name({ name = { es = "Táctica.", en = "Tactic." } }))
+    local abilities = blockOf(boss, AR.L.DUNGEON_ABILITIES)
+    assert(#abilities.cards == 2 and abilities.cards[1].spell == 6432 and abilities.cards[2].sub == nil)
+    assert(boss.subtitle:find(AR.L.DUNGEON_RARE, 1, true))
+    local summary = detailOf(rows["dungeon:98001:summary"])
+    local trash = blockOf(summary, AR.L.DUNGEON_TRASH)
+    assert(trash and trash.cards[1].text == "Jefe Compartido")
+    local quest = detailOf(rows["dungeon:98001:quest:99003"])
+    assert(blockOf(quest, AR.L.DUNGEON_QUEST_DO).text == AR.Data:Name({ name = dungeon.qdo[99003] }))
+    assert(blockOf(quest, AR.L.DUNGEON_QUEST_NOTE).text == AR.Data:Name({ name = dungeon.qtip[99003] }))
+    dungeon.qdo, dungeon.qtip, dungeon.trash, AR.Data.bossTips = nil, nil, nil, nil
 end
-assert(ragefire and ragefire.detail.blocks[1].text == string.format(AR.L.DUNGEON_LEVEL_TEXT_ONE, 16, 10))

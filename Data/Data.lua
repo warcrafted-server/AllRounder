@@ -4,9 +4,8 @@ AR.Data = AR.Data or {}
 local Data = AR.Data
 
 local TABLES = {
-    "quests", "npcs", "objects", "classSpells", "classGuides", "professionSpells", "professionRecipes", "reagents",
-    "professionZones", "fishingZones", "trainers", "vendors", "recipes", "dungeons", "bossLoot", "services",
-    "objectives", "spots", "nodes", "books", "zones",
+    "quests", "npcs", "objects", "classSpells", "classGuides", "trainers", "dungeons", "bossLoot", "services",
+    "objectives", "spots", "books", "zones",
 }
 
 -- Nombre en el idioma activo; si falta, el otro. Los datos generados guardan { es = ..., en = ... }.
@@ -27,7 +26,7 @@ function Data:Info()
     local result = {}
     for _, key in ipairs(TABLES) do
         local count = 0
-        for _ in pairs(type(self[key]) == "table" and self[key] or {}) do
+        for _ in AR.DataPairs(type(self[key]) == "table" and self[key] or {}) do
             count = count + 1
         end
         result[key] = count

@@ -1,39 +1,38 @@
 # AllRounder
 
-Addon para **World of Warcraft Forever** que reúne en una sola ventana lo necesario para subir de nivel y prepararse: qué hacer ahora, dónde conseguir lo que te falta, cómo subir tus profesiones, mazmorras y guía de tu clase. Sustituye a Lorewake y Farm Advisor. Español e inglés.
+La guía de tu personaje en WoW Forever, en una sola ventana: qué hacer ahora, qué aprender y qué saltarte en tu clase, las mazmorras jefe a jefe y todas las monturas y mascotas.
 
-> **Estado: en desarrollo (0.23.0).** Ya hay una ventana con pestañas, estado del personaje, las pestañas Ahora (libros de la biblioteca, instructor, misiones y avisos), Clase (rama, rotación, talentos, estadísticas, instructor, misiones de clase y próximos niveles), Profesiones (ruta de subida, recetas del instructor, recetas que te convienen y zonas de recolección) y Mazmorras (de tu nivel y las siguientes, con su entrada, misiones y jefes), avisos, contadores en pantalla y marcador de amenaza (barras del grupo, número sobre el objetivo o ambos), tooltips de PNJ con objetivos, vendedores e instructores, y un panel de ajustes. El contenido de las demás pestañas llegará en próximas versiones. Probado en el juego hasta la 0.11.0. Lo previsto está en [TODO.md](TODO.md).
+Addon exclusivo para **WoW Forever**. Autor: WarCrafted. [English version](README.en.md) · [Guía ilustrada](https://campfire.techmarc.es/es/allrounder)
 
-## Requisitos
+## Qué hace
 
-- Cliente WoW Forever (Interface 16001).
-- Opcionales: TomTom (rutas). No necesita Questie: los datos que usa ya van incluidos.
+- **Ahora:** hasta cinco cosas que merece la pena hacer ya (misiones de tu zona, tu instructor, misiones de clase, mazmorras, campamento, biblioteca) y, debajo, el resto.
+- **Clase:** la guía de tu rama con la rotación, los talentos y las estadísticas; qué hechizos aprender y cuáles saltarte, con su precio; misiones de clase y plan de oro.
+- **Mazmorras:** los jefes con cómo se luchan, sus habilidades y el botín que te conviene; los enemigos peligrosos y todas las misiones.
+- **Colección:** todas las monturas y mascotas y cómo se consiguen, y los 40 libros de la biblioteca.
+- **En pantalla:** amenaza, beneficios que te faltan, huecos en las bolsas, cuenta atrás del saco de dormir y un destello en lo que puedes recoger cerca.
+
+![Qué hacer ahora](docs/img/capturas/AllRounder-0.68.0-ahora.webp)
+
+![Qué aprender en el instructor y qué saltarse](docs/img/capturas/AllRounder-0.68.0-instructor.webp)
+
+![Cómo se lucha cada jefe](docs/img/capturas/AllRounder-0.68.0-jefe.webp)
+
+![El botín que te conviene](docs/img/capturas/AllRounder-0.68.0-botin.webp)
+
+![Monturas y cómo se consiguen](docs/img/capturas/AllRounder-0.68.0-monturas.webp)
 
 ## Instalación
 
-Aún sin publicar. Para generar el paquete:
-
-```
-python tools/empaquetar.py
-```
-
-Descomprime `dist/AllRounder-<versión>.zip` en `_forever_\Interface\AddOns\` y activa el addon en el juego.
+Instálalo desde CurseForge, o copia la carpeta `AllRounder` de la última versión de [Releases](https://github.com/warcrafted-server/AllRounder/releases) en `World of Warcraft/_forever_/Interface/AddOns/`. No necesita ningún otro addon.
 
 ## Uso
 
-| Comando | Qué hace |
-|---|---|
-| `/ar` o `/allrounder` | Abre o cierra la ventana |
-| `/ar help` | Muestra la ayuda |
-| `/ar version` | Versión del addon y del cliente |
-| `/ar log on\|off\|status\|clear` | Registro de depuración |
-| `/ar diag` | Guarda un diagnóstico (se escribe al hacer `/reload`) |
-| `/ar reset` | Devuelve la ventana, el botón del minimapa y los elementos en pantalla a su sitio |
-| `/ar minimap` | Muestra u oculta el botón del minimapa |
+1. Haz clic en su icono del minimapa para abrir la ventana.
+2. Elige una pestaña a la derecha y haz clic en una fila para ver el detalle.
+3. Los botones de abajo marcan el sitio en el mapa del juego.
 
-En pantalla, fuera de la ventana: el **aviso de buffos** (comida, campamento y los buffos de tu clase que te faltan o caducan en menos de 2 minutos; se oculta en ciudades) y los **huecos libres** sobre los botones de bolsa, con tu dinero en su tooltip. Los tooltips de PNJ añaden objetivos de misión, objetos que sueltan o venden e instructores con hechizos nuevos; mantén Mayús para ver todas las líneas y puedes activarlos también en combate desde Ajustes → En pantalla. Se activan y desactivan en Ajustes → En pantalla; los elementos movibles se arrastran y «Recolocar» los devuelve a su sitio.
-
-La ventana contiene cinco pestañas para consultar Ahora, dónde conseguir objetos, profesiones, mazmorras y la clase. El engranaje y el clic derecho del botón del minimapa abren los ajustes de escala, idioma y visibilidad del botón.
+Las opciones están en Esc → Opciones → AddOns → AllRounder: ahí se eligen los elementos en pantalla y, con «Colocar los elementos», se arrastran a su sitio. En español e inglés.
 
 ## Desarrollo
 
@@ -41,14 +40,17 @@ Requiere Python 3.10 o superior con `lupa` (`pip install lupa`).
 
 | Orden | Qué hace |
 |---|---|
-| `python tests/run.py` | Pruebas fuera del juego |
+| `python tests/run.py` | Pruebas fuera del juego; con `py`, `lua` o `learn`, solo esa parte |
+| `luacheck .` | Revisión del código |
 | `python tools/toc_dev.py` | Regenera `AllRounderDev.toc` |
-| `python tools/generar_datos.py` | Genera `Data/Generated/` desde wowdata (solo lectura) y `tools/fuentes/entrega/` (informe y huecos en `tools/salida/`). Esquema en [docs/DATOS.md](docs/DATOS.md) |
-| `python tools/leer_log.py` | Muestra el registro guardado por el juego (`--diag` para el diagnóstico) |
+| `python tools/enlazar.py dev` | Enlaza el repositorio en el juego como «AllRounder (dev)» |
+| `python tools/empaquetar.py` | Crea `dist/AllRounder-X.Y.Z.zip` |
+| `python tools/generar_datos.py` | Genera `Data/Generated/` desde wowdata. Esquema en [docs/DATOS.md](docs/DATOS.md) |
+| `python tools/generar_aprender.py` | Genera `Learn/Data/` desde wowdata |
 
-La carpeta `AddOns\AllRounderDev` puede ser un enlace a este repositorio para convivir con la versión publicada. Activa solo una de las dos.
+## Cambios
 
-Notas de cada versión en `docs/notas/` y cola de publicación en [docs/PUBLICACIONES.md](docs/PUBLICACIONES.md).
+Consulta el [CHANGELOG](CHANGELOG.md).
 
 ## Créditos y licencia
 
@@ -65,6 +67,6 @@ Datos de juego de World of Warcraft (c) Blizzard Entertainment; proyecto no afil
 
 | Componente | Autor | Licencia | Enlace |
 | --- | --- | --- | --- |
-| Datos de misiones, objetivos, PNJ, vendedores, recetas, botín, servicios y nodos (QuestieDB 1.1.6), en `Data/Generated/` | Equipo y colaboradores de Questie | GPL-3.0 (ver su `LICENSE.md`) | https://github.com/Questie/Questie |
+| Datos de misiones, objetivos, PNJ, vendedores, botín y servicios (QuestieDB 1.1.6), en `Data/Generated/` y `Learn/Data/` | Equipo y colaboradores de Questie | GPL-3.0 (ver su `LICENSE.md`) | https://github.com/Questie/Questie |
 
 El nombre y el logo de Questie no forman parte de este proyecto.

@@ -163,6 +163,12 @@ function AR.Engine:Restore(id)
     return true
 end
 
+function AR.Engine:RestoreAll()
+    AllRounderCharDB = type(AllRounderCharDB) == "table" and AllRounderCharDB or {}
+    AllRounderCharDB.dismissed = {}
+    markStale()
+end
+
 function AR.Engine:FormatTitle(op)
     if type(op) ~= "table" then
         return ""

@@ -28,8 +28,9 @@ CREATE TABLE obs_wdc_quest_recompensa (quest_id INTEGER, tipo TEXT, item_id INTE
 CREATE TABLE questie_xp (quest_id INTEGER, xp INTEGER);
 CREATE TABLE obs_wdc_npc (npc_id INTEGER, nombre TEXT);
 CREATE TABLE ar_v_npc_pos (npc_id INTEGER, zona_id INTEGER, x REAL, y REAL, origen TEXT);
-CREATE TABLE v_entrenador_hechizo (tipo TEXT, clase_id INTEGER, spell_id INTEGER, hechizo TEXT, hechizo_en TEXT,
-    rango TEXT, coste INTEGER, nivel_req INTEGER, origen TEXT);
+CREATE TABLE v_entrenador_hechizo (npc_id INTEGER, npc_nombre TEXT, npc_nombre_en TEXT, tipo TEXT,
+    clase_id INTEGER, clase TEXT, profesion_id INTEGER, etiqueta TEXT, spell_id INTEGER, hechizo TEXT,
+    hechizo_en TEXT, rango TEXT, coste INTEGER, nivel_req INTEGER, habilidad_req INTEGER, origen TEXT);
 CREATE TABLE ar_v_objeto (item_id INTEGER, nombre TEXT, origen TEXT);
 CREATE TABLE obs_wdc_libro (item_id INTEGER, map_id INTEGER, x REAL, y REAL, completo INTEGER, fecha TEXT);
 CREATE TABLE v_zona_niveles (area_id INTEGER, nombre TEXT, nombre_en TEXT, faccion TEXT, es_mazmorra INTEGER,
@@ -43,6 +44,10 @@ CREATE TABLE v_receta (profesion_id INTEGER, spell_id INTEGER, habilidad_requeri
     habilidad_amarillo INTEGER, habilidad_gris INTEGER, objeto_id INTEGER, objeto_receta_id INTEGER,
     nombre TEXT, nombre_en TEXT);
 CREATE TABLE v_receta_reactivo (receta_id INTEGER, item_id INTEGER, cantidad INTEGER, objeto TEXT, objeto_en TEXT);
+CREATE TABLE questie_item_drop (item_id INTEGER, source TEXT, source_id INTEGER);
+CREATE TABLE questie_drop_rate (item_id INTEGER, npc_id INTEGER, percent REAL);
+CREATE TABLE obs_botin (npc_id INTEGER, item_id INTEGER, veces INTEGER, muertes INTEGER);
+CREATE TABLE ext_quest_objective_items (quest_id INTEGER, position INTEGER, item_id INTEGER);
 CREATE TABLE ext_wh_profesion_zona (profesion_id INTEGER, habilidad_desde INTEGER, habilidad_hasta INTEGER,
     area_id INTEGER, faccion TEXT);
 CREATE TABLE v_pesca_zona (ui_map_id INTEGER, habilidad_minima_para_pescar INTEGER);
@@ -67,11 +72,13 @@ INSERT INTO questie_xp VALUES (20, 999);
 INSERT INTO obs_wdc_npc VALUES (100, 'Dador'), (101, 'Entrega'), (103, 'De Questie');
 INSERT INTO ar_v_npc_pos VALUES (100, 12, 42.5, 65.3, 'juego'), (100, 12, 10, 10, 'questie'),
     (101, 999, 50, 50, 'juego'), (102, 141, 30, 40, 'wowhead');
-INSERT INTO v_entrenador_hechizo VALUES ('class', 11, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 100, 4, 'forever'),
-    ('class', 11, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 90, 4, 'forever'),
-    ('class', 11, 5185, 'Toque curativo', 'Healing Touch', NULL, 10, 1, 'forever'),
-    ('class', 8, 116, 'Descarga', 'Frostbolt', 'Rank 1', 100, 4, 'questie'),
-    ('profession', NULL, 2259, 'Alquimia', 'Alchemy', NULL, 10, 5, 'forever');
+INSERT INTO v_entrenador_hechizo (tipo, clase_id, profesion_id, spell_id, hechizo, hechizo_en, rango, coste,
+    nivel_req, origen) VALUES
+    ('class', 11, NULL, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 100, 4, 'forever'),
+    ('class', 11, NULL, 774, 'Rejuvenecimiento', 'Rejuvenation', 'Rank 1', 90, 4, 'forever'),
+    ('class', 11, NULL, 5185, 'Toque curativo', 'Healing Touch', NULL, 10, 1, 'forever'),
+    ('class', 8, NULL, 116, 'Descarga', 'Frostbolt', 'Rank 1', 100, 4, 'questie'),
+    ('profession', NULL, 171, 2259, 'Alquimia', 'Alchemy', NULL, 10, 5, 'forever');
 INSERT INTO ar_v_objeto VALUES (500, 'Libro uno', 'db2'), (501, 'Libro de Questie', 'questie');
 INSERT INTO obs_wdc_libro VALUES (501, 1438, 0.5, 0.25, 1, '2026-11-20'), (501, 1438, 0.9, 0.9, 0, '2026-11-21');
 INSERT INTO v_zona_niveles VALUES (12, 'Bosque de Elwynn', 'Elwynn Forest', 'Alianza', 0, 1, 10),
@@ -139,13 +146,27 @@ ENTREGA = {
 }
 
 
-CARGAR = """function(s)
+CARGAR = """function(s, lazy)
   local f, e = loadstring(s)
   if not f then error(e) end
   local AR = {}
+  if lazy then
+    local lf, le = loadstring(lazy)
+    if not lf then error(le) end
+    lf("AllRounder", AR)
+  end
   f("AllRounder", AR)
+  for nombre, tabla in pairs(AR.Data) do
+    if type(tabla) == "table" then
+      local copia = {}
+      for clave, valor in AR.DataPairs(tabla) do copia[clave] = valor end
+      AR.Data[nombre] = copia
+    end
+  end
   return AR
 end"""
+
+LAZY_DATA = (ROOT / "Core" / "LazyData.lua").read_text(encoding="utf-8")
 
 
 class GenerarTests(unittest.TestCase):
@@ -173,7 +194,7 @@ class GenerarTests(unittest.TestCase):
     def cargar(self, archivo):
         from lupa.lua51 import LuaRuntime
         lua = LuaRuntime()
-        return lua.eval(CARGAR)((self.salida / archivo).read_text(encoding="utf-8"))["Data"]
+        return lua.eval(CARGAR)((self.salida / archivo).read_text(encoding="utf-8"), LAZY_DATA)["Data"]
 
     def test_tablas_y_fuentes_publicables(self):
         antes = self.db.read_bytes()
@@ -217,16 +238,11 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual((npcs[105]["side"], npcs[105]["pos"][1]["y"], npcs[105]["o"]), ("A", 0.2, "questie"))
 
         druida = self.cargar("ClassSpells.lua")["classSpells"]["DRUID"]
-        self.assertEqual([(e["id"], e["cost"]) for e in druida.values()], [(5185, 10), (774, 90)],
-                         "coste por spell_id y por nombre único; sin hechizos que no enseña un instructor")
-        alquimia = self.cargar("ProfessionSpells.lua")["professionSpells"][171][1]
-        self.assertEqual((alquimia["id"], alquimia["tier"]), (2259, 1))
+        self.assertEqual([(e["id"], e["cost"]) for e in druida.values()], [(5185, 10), (774, 100)],
+                         "manda el coste base sobre el observado; sin hechizos que no enseña un instructor")
         trainers = self.cargar("Trainers.lua")["trainers"]
         self.assertEqual((trainers["DRUID"][1], trainers[171][1], trainers["PET"][1]), (105, 106, 107))
         self.assertEqual(len(list(trainers)), 3, "títulos que no son de instructor fuera")
-        vendedor = self.cargar("Vendors.lua")["vendors"][110]["items"]
-        self.assertEqual([(a["i"], a["p"], a["n"]) for a in vendedor.values()],
-                         [(159, 25, None), (2678, 10, 5), (4540, None, None)], "precio observado y artículo visto")
         self.assertEqual(list(self.cargar("Services.lua")["services"][108].values()), ["inn"])
         jefe = self.cargar("BossLoot.lua")["bossLoot"][120]
         self.assertEqual((jefe["map"], jefe["pct"][4], jefe["pct"][3]), (389, 30.0, None),
@@ -257,6 +273,28 @@ class GenerarTests(unittest.TestCase):
             self.assertEqual(set(hueco), {"tipo", "id", "zona", "motivo"})
         self.assertTrue((self.informe / "informe-datos.md").exists())
 
+    def test_hechizos_que_nadie_ensena(self):
+        conexion = sqlite3.connect(self.db)
+        conexion.execute("INSERT INTO v_entrenador_hechizo (tipo, clase_id, spell_id) VALUES ('class', 11, 437138)")
+        conexion.commit()
+        conexion.close()
+        datos = [{"tipo": "clase", "clase": "DRUID", "spell_id": ident, "o": "db2", "nivel": 1,
+                  "adquisicion_db2": 0, "nombre": {"es": f"H{ident}"}} for ident in (774, 401977, 437138)]
+        (self.entrega / "instructores.json").write_text(
+            json.dumps({"datos": datos, "entrenadores_conocidos": {"o": "questie", "por_titulo": {}}}),
+            encoding="utf-8")
+        self.generar(forzar=True)
+        druida = self.cargar("ClassSpells.lua")["classSpells"]["DRUID"]
+        self.assertEqual([e["id"] for e in druida.values()], [774, 437138])
+
+    def test_misiones_sin_terminar_y_precio_base(self):
+        self.assertTrue(generar_datos.mision_sin_terminar({"es": "Coqueteo", "en": "<NYI> <TXT> Flirting"}))
+        self.assertTrue(generar_datos.mision_sin_terminar({"es": 'La misión "Chow" (123)aa'}))
+        self.assertTrue(generar_datos.mision_sin_terminar({"en": "Violent Winds (Temp Disabled)"}))
+        for bueno in ("Test of Lore", "Old Ironforge Incursion", "Prueba de conocimiento"):
+            self.assertFalse(generar_datos.mision_sin_terminar({"en": bueno}))
+        self.assertFalse(generar_datos.mision_sin_terminar(None))
+
     def test_estable_y_caida(self):
         self.assertEqual(self.generar(), 0)
         primero = (self.salida / "Quests.lua").read_text(encoding="utf-8")
@@ -277,189 +315,19 @@ class GenerarTests(unittest.TestCase):
         datos = {i: {"name": {"es": f"M{i}"}, "o": "juego"} for i in range(1, 1202)}
         texto = generar_datos.texto_lua("quests", datos, "x")
         self.assertEqual(texto.count("do local function bloque()"), 3)
+        self.assertIn('  t[1] = { name = { es = "M1" }, o = "juego" }', texto)
+        self.assertNotIn("LazyTable", texto)
+        perezosa = generar_datos.texto_lua("npcs", {1: {"o": "juego"}}, "x")
+        self.assertIn('  t[1] = "{ o = \\"juego\\" }"', perezosa)
+        self.assertIn("AR.Data.npcs = AR.LazyTable(t)", perezosa)
+        normal = generar_datos.texto_lua("zones", {1: {"o": "juego"}}, "x")
+        self.assertIn("AR.Data.zones = {}", normal)
+        self.assertNotIn("LazyTable", normal)
         self.assertEqual(generar_datos.validar("quests", datos), [])
-        malos = {1: {"o": "forever"}, 2: {"lvl": 99, "o": "juego"}, 3: {"pos": [{"m": 1, "x": 2, "y": 0}], "o": "juego"}}
+        malos = {1: {"o": "inventado"}, 2: {"lvl": 99, "o": "juego"}, 3: {"pos": [{"m": 1, "x": 2, "y": 0}], "o": "juego"}}
         self.assertEqual(len(generar_datos.validar("npcs", malos)), 3)
         self.assertEqual(len(generar_datos.validar("classGuides", {"HUNTER": {
             "o": "wowhead", "specs": [{"talents": [{"lvl": 61}]}]}})), 1)
-        self.assertEqual(generar_datos.validar("professionRecipes", {
-            171: [{"id": 1, "min": 1, "y": 25, "g": 40, "r": [[2, 1]]}]}), [])
-        self.assertEqual(len(generar_datos.validar("professionRecipes", {
-            171: [{"id": 1, "min": 30, "y": 25, "g": 40}, {"id": 1, "min": 1, "y": 2, "g": 3},
-                  {"id": 2, "min": 1, "y": 2, "g": 3, "r": [[0, 1]]}]})), 3)
-        self.assertEqual(generar_datos.validar("professionZones", {171: [{"from": 1, "to": 75, "m": 1429}]}), [])
-        self.assertEqual(len(generar_datos.validar("professionZones", {
-            171: [{"from": 1, "to": 75, "m": 0}, {"from": 1, "to": 2, "m": 3, "side": "X"}]})), 2)
-        self.assertEqual(generar_datos.validar("fishingZones", {
-            1429: {"o": "juego", "min": 1, "safe": 96}}), [])
-        self.assertEqual(len(generar_datos.validar("fishingZones", {
-            1429: {"o": "juego", "min": 0, "safe": 96},
-            1438: {"o": "juego", "min": 55, "safe": 55},
-            1440: {"o": "juego", "min": 55, "safe": 150}})), 2)
-
-    def test_guias_de_clase(self):
-        conexion = sqlite3.connect(self.db)
-        conexion.executescript("""
-        CREATE TABLE ext_wh_rotacion (clase TEXT, espec TEXT, contexto TEXT, papel TEXT, objetivo TEXT,
-            fase TEXT, situacion TEXT, nivel_min INTEGER, nivel_max INTEGER, lista INTEGER, orden INTEGER,
-            mencion INTEGER, spell_id INTEGER);
-        CREATE TABLE ext_wh_build (build_id TEXT, clase TEXT, espec TEXT, titulo TEXT,
-            orden_en_seccion INTEGER);
-        CREATE TABLE ext_wh_talento_orden (build_id TEXT, nivel INTEGER, talento_en TEXT, talento_es TEXT,
-            node_id INTEGER, rango INTEGER);
-        CREATE TABLE ext_wh_stat_prioridad (clase TEXT, espec TEXT, contexto TEXT, variante TEXT,
-            lista INTEGER, orden INTEGER, estadistica TEXT);
-        CREATE TABLE TalentTab (Name_lang TEXT, Name_lang_esES TEXT, OrderIndex INTEGER, ClassMask INTEGER);
-        CREATE TABLE SpellName (ID INTEGER, Name_lang TEXT, Name_lang_esES TEXT);
-        CREATE TABLE v_talentos (NodeID INTEGER, Name_enUS TEXT, Name_esES TEXT);
-        INSERT INTO TalentTab VALUES ('Balance', 'Equilibrio', 2, 1024), ('Feral Combat', 'Combate feral', 0, 1024);
-        INSERT INTO SpellName VALUES (2001, 'Spell One', 'Hechizo Uno'), (2002, 'Spell Two', 'Hechizo Dos');
-        INSERT INTO ext_wh_rotacion VALUES
-            ('druid', 'balance', 'tanque', 'dps', NULL, 'prioridad', NULL, 10, 20, 1, 1, 1, 1999),
-            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 1, 2001),
-            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 2, 2002),
-            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 3, 2001),
-            ('druid', 'balance', 'mazmorra', 'dps', 'boss', 'prioridad', NULL, 20, 60, 1, 2, 1, 2002),
-            ('druid', 'balance', 'mazmorra', 'tank', 'boss', 'prioridad', NULL, 20, 60, 1, 1, 1, 2001),
-            ('druid', 'feral', 'mazmorra', 'dps', NULL, 'prioridad', NULL, NULL, NULL, 1, 1, 1, 2002);
-        INSERT INTO ext_wh_build VALUES
-            ('raid', 'druid', 'balance', 'Balance Talent Build Raid', 1),
-            ('level', 'druid', 'balance', 'Best Leveling Talent Build', 5),
-            ('tank-level', 'druid', 'balance', 'Tank leveling guide', 9);
-        INSERT INTO ext_wh_talento_orden VALUES ('level', 10, 'Raw talent title', 'Titulo crudo', 111, 1);
-        INSERT INTO ext_wh_talento_orden VALUES ('tank-level', 10, 'Raw tank title', 'Titulo tanque', 112, 1);
-        INSERT INTO v_talentos VALUES (111, 'Talent Name', NULL), (112, 'Tank Pick', NULL);
-        INSERT INTO ext_wh_stat_prioridad VALUES
-            ('druid', 'balance', 'tanque', NULL, 1, 1, 'stamina'),
-            ('druid', 'balance', 'mazmorra', 'melee', 1, 1, 'crit'),
-            ('druid', 'balance', 'mazmorra', NULL, 1, 1, 'spell_power'),
-            ('druid', 'balance', 'mazmorra', NULL, 1, 2, 'hit'),
-            ('druid', 'balance', 'mazmorra', NULL, 1, 3, 'hit');
-        """)
-        conexion.commit()
-        conexion.close()
-
-        self.assertEqual(self.generar(), 0)
-        tabla = self.cargar("ClassGuides.lua")["classGuides"]
-        druida = tabla["DRUID"]
-        self.assertEqual(druida["o"], "wowhead")
-        specs = list(druida["specs"].values())
-        self.assertEqual([s["name"]["en"] for s in specs], ["Feral Combat", "Balance"], "OrderIndex 0 va primero")
-        self.assertEqual([s["key"] for s in specs], ["feral", "balance"])
-        balance = specs[1]
-        self.assertEqual((balance["context"], balance["rotation"][1]["role"],
-                          balance["rotation"][1]["steps"][1]["id"]), ("mazmorra", "dps", 2001))
-        self.assertEqual(list(balance["rotation"][1]["steps"][1]["also"].values()), [2002])
-        self.assertEqual(balance["rotation"][2]["role"], "tank", "diferente papel produce otra lista")
-        self.assertEqual(balance["talents"][1]["name"]["en"], "Talent Name", "la build de tanque no gana")
-        self.assertEqual(balance["talents"][1]["name"]["es"], "Titulo crudo", "completa idioma desde la tabla fuente")
-        self.assertEqual((balance["statsContext"], list(balance["stats"].values())),
-                         ("mazmorra", ["spell_power", "hit"]))
-        self.assertEqual(druida["spells"][2001]["es"], "Hechizo Uno")
-        self.assertIsNone(druida["spells"][1999], "se excluyen hechizos de contextos no elegidos")
-        contenido = (self.salida / "ClassGuides.lua").read_text(encoding="utf-8")
-        self.assertIn("[2001]", contenido, "ids enteros de spells usan claves Lua numéricas")
-        self.assertNotIn("Best Leveling Talent Build", contenido)
-        self.assertNotIn("Tank leveling guide", contenido)
-
-    def test_recompensas_importantes(self):
-        conexion = sqlite3.connect(self.db)
-        conexion.executescript("""
-            CREATE TABLE Item (ID INTEGER, ClassID INTEGER, SubclassID INTEGER);
-            CREATE TABLE ItemSparse (ID INTEGER, Display_lang TEXT, Display_lang_esES TEXT,
-                OverallQualityID INTEGER, ContainerSlots INTEGER, AllowableClass INTEGER);
-            CREATE TABLE SkillRaceClassInfo (SkillID INTEGER, ClassMask INTEGER);
-            CREATE TABLE ext_item_quest_rewards (item_id INTEGER, quest_id INTEGER);
-            CREATE TABLE ext_quests (quest_id INTEGER, required_level INTEGER, quest_level INTEGER,
-                required_races INTEGER, required_classes INTEGER);
-            CREATE TABLE ext_quest_l10n (quest_id INTEGER, locale TEXT, name TEXT);
-            CREATE TABLE ext_quest_starters (quest_id INTEGER, entity_type TEXT, entity_id INTEGER);
-            CREATE TABLE ext_quest_relations (quest_id INTEGER, relation TEXT, related_quest_id INTEGER);
-            CREATE TABLE ext_quest_blacklist (quest_id INTEGER);
-            CREATE TABLE ext_npc_l10n (npc_id INTEGER, locale TEXT, name TEXT);
-            CREATE TABLE questie_spawn (kind TEXT, entity_id INTEGER, zone_id INTEGER, x REAL, y REAL);
-            INSERT INTO Item VALUES (900, 1, 0), (901, 1, 0), (902, 2, 7), (903, 2, 10);
-            INSERT INTO ItemSparse VALUES (900, 'Bag', 'Bolsa', 1, 10, -1), (901, 'Pouch', 'Saquito', 1, 6, -1),
-                (902, 'Sword', 'Espada', 3, 0, -1), (903, 'Staff', 'Vara', 2, 0, -1);
-            INSERT INTO SkillRaceClassInfo VALUES (43, 1), (43, 8), (136, 1024);
-            INSERT INTO ext_item_quest_rewards VALUES (900, 800), (901, 801), (902, 800), (903, 802), (900, 803),
-                (900, 804);
-            INSERT INTO ext_quests VALUES (800, 12, 14, 4294967373, NULL), (803, 5, 6, NULL, NULL),
-                (804, 5, 6, NULL, NULL);
-            INSERT INTO ext_quest_l10n VALUES (800, 'enUS', 'Bag quest'), (803, 'enUS', 'Hidden'),
-                (804, 'enUS', 'No giver');
-            INSERT INTO ext_quest_starters VALUES (800, 'npc', 7777), (803, 'npc', 7777);
-            INSERT INTO ext_quest_relations VALUES (800, 'pre_quest_single', 799);
-            INSERT INTO ext_quest_blacklist VALUES (803);
-            INSERT INTO ext_npc_l10n VALUES (7777, 'enUS', 'Bag giver');
-            CREATE TABLE ext_npcs (npc_id INTEGER, friendly_to_faction TEXT);
-            INSERT INTO ext_npcs VALUES (7777, 'A');
-            INSERT INTO questie_spawn VALUES ('npc', 7777, 12, 40, 60);
-        """)
-        conexion.commit()
-        conexion.close()
-        self.assertEqual(self.generar(), 0)
-        quests = self.cargar("Quests.lua")["quests"]
-        q = quests[800]
-        self.assertEqual((q["bag"], q["req"], q["o"], list(q["giver"].values()), list(q["prevAny"].values())),
-                         (10, 12, "questie", [7777], [799]))
-        self.assertEqual(list(q["races"].values()), [1, 3, 4, 7, 95])
-        self.assertEqual((q["weapons"][1]["id"], q["weapons"][1]["classes"]), (902, 9), "espada: quien la aprende")
-        self.assertIsNone(quests[801], "bolsa pequeña")
-        self.assertIsNone(quests[802], "arma que no es azul")
-        self.assertIsNone(quests[803], "misión oculta en QuestieDB")
-        self.assertIsNone(quests[804], "sin quién la dé")
-        npc = self.cargar("Npcs.lua")["npcs"][7777]
-        self.assertEqual((npc["name"]["en"], npc["pos"][1]["m"], npc["pos"][1]["x"]), ("Bag giver", 1429, 0.4))
-        self.assertEqual(npc["side"], "A")
-
-    def test_recetas_y_zonas_de_profesion(self):
-        self.assertEqual(self.generar(), 0)
-        recetas = self.cargar("ProfessionRecipes.lua")["professionRecipes"]
-        alquimia = recetas[171]
-        self.assertEqual([e["id"] for e in alquimia.values()], [2330, 2334, 2331],
-                         "orden por min e id; fuera duplicadas, sin reactivos y con rangos invertidos")
-        pocion = alquimia[2]
-        self.assertEqual((pocion["min"], pocion["y"], pocion["g"], pocion["item"], pocion["learn"]),
-                         (1, 10, 20, 121, 668))
-        self.assertEqual([[r[1], r[2]] for r in pocion["r"].values()], [[2447, 3], [5555, 1]])
-        self.assertEqual((pocion["name"]["es"], pocion["name"]["en"]), ("Enseñada", "Taught"))
-        self.assertIsNone(alquimia[1]["name"], "receta sin nombre")
-        menor = alquimia[3]
-        self.assertEqual((menor["min"], menor["item"], menor["learn"]), (25, 118, None))
-        self.assertEqual([[r[1], r[2]] for r in menor["r"].values()], [[2447, 1], [2449, 2]],
-                         "reactivos sin repetir y ordenados")
-        self.assertEqual([e["id"] for e in recetas[164].values()], [2661])
-
-        reactivos = self.cargar("Reagents.lua")["reagents"]
-        self.assertEqual((reactivos[2447]["name"]["es"], reactivos[2447]["name"]["en"], reactivos[2447]["o"]),
-                         ("Flor de paz", "Peacebloom", "db2"))
-        self.assertEqual(sorted(reactivos), [2447, 2449, 2840], "solo reactivos de recetas publicadas y con nombre")
-
-        zonas = self.cargar("ProfessionZones.lua")["professionZones"]
-        tramos = [(e["from"], e["to"], e["m"], e["side"]) for e in zonas[171].values()]
-        self.assertEqual(tramos, [(1, 75, 1429, None), (75, 150, 1438, "H")],
-                         "tramo de las dos facciones sin bando; zona sin mapa descartada")
-        self.assertEqual([(e["from"], e["m"], e["side"]) for e in zonas[164].values()], [(1, 1429, "H")])
-        huecos = json.loads((self.informe / "huecos.json").read_text(encoding="utf-8"))
-        self.assertIn(("zona_mapa", 777), {(h["tipo"], h["id"]) for h in huecos})
-
-    def test_zonas_de_pesca(self):
-        self.assertEqual(self.generar(), 0)
-        pesca = self.cargar("FishingZones.lua")["fishingZones"]
-        self.assertEqual((pesca[1429]["min"], pesca[1429]["safe"], pesca[1429]["o"]), (55, 135, "juego"),
-                         "margen propio de la zona")
-        self.assertEqual((pesca[1438]["min"], pesca[1438]["safe"]), (1, 96), "sin margen propio se usa 95")
-        self.assertIsNone(pesca[1440], "una zona sin habilidad mínima no entra")
-
-        conexion = sqlite3.connect(self.db)
-        conexion.executescript("DROP TABLE v_pesca_zona;")
-        conexion.commit()
-        conexion.close()
-        (self.salida / "FishingZones.lua").unlink()
-        self.assertEqual(self.generar(), 0)
-        self.assertFalse((self.salida / "FishingZones.lua").exists(), "sin la vista no se genera la tabla")
-        self.assertIn("v_pesca_zona", (self.informe / "informe-datos.md").read_text(encoding="utf-8"))
 
     def test_vista_ar_ausente_usa_v(self):
         conexion = sqlite3.connect(self.db)
@@ -497,11 +365,69 @@ class GenerarTests(unittest.TestCase):
         self.assertEqual(self.cargar("Npcs.lua")["npcs"][120]["name"]["es"], "Jefe de la sima",
                          "los jefes de mazmorra entran en npcs")
 
+    def test_journal_de_mazmorras(self):
+        datos = json.loads((self.entrega / "mazmorras.json").read_text(encoding="utf-8"))
+        datos["datos"][0]["jefes"] = [121, 122, 120]
+        (self.entrega / "mazmorras.json").write_text(json.dumps(datos), encoding="utf-8")
+        conexion = sqlite3.connect(self.db)
+        conexion.executescript("""
+        CREATE TABLE DungeonEncounter (MapID INTEGER, OrderIndex INTEGER, Name_lang TEXT);
+        CREATE TABLE ext_npcs (npc_id INTEGER, max_level INTEGER, rank INTEGER);
+        CREATE TABLE ext_npc_l10n (npc_id INTEGER, locale TEXT, name TEXT);
+        CREATE TABLE mazmorra_clave (map_id INTEGER, guia_nombre TEXT);
+        CREATE TABLE ext_wh_mazmorra_nivel (mazmorra TEXT, dificil INTEGER, medio INTEGER, a_nivel INTEGER, facil INTEGER);
+        INSERT INTO DungeonEncounter VALUES (389, 0, 'First Boss'), (389, 1000, 'Last Boss');
+        INSERT INTO ext_npcs VALUES (120, 16, 1), (121, 18, 1), (122, 15, 2);
+        INSERT INTO ext_npc_l10n VALUES (120, 'enUS', 'First Boss'), (121, 'enUS', 'Last Boss'), (122, 'enUS', 'Rare One'),
+            (120, 'esES', 'Primer jefe');
+        INSERT INTO mazmorra_clave VALUES (389, 'Ragefire Chasm');
+        INSERT INTO ext_wh_mazmorra_nivel VALUES ('Ragefire Chasm', 9, 12, 14, 19);
+        """)
+        conexion.commit()
+        conexion.close()
+        tips = Path(self.tmp.name) / "estrategias.json"
+        tips.write_text(json.dumps({"120": {"es": "Interrumpe la bola de fuego.", "en": "Interrupt the fireball.",
+                                            "wing": "graveyard"}, "121": {"es": None, "en": None}}), encoding="utf-8")
+        original = generar_datos.ESTRATEGIAS
+        generar_datos.ESTRATEGIAS = tips
+        try:
+            self.assertEqual(self.generar(), 0)
+        finally:
+            generar_datos.ESTRATEGIAS = original
+        mazmorra = self.cargar("Dungeons.lua")["dungeons"][389]
+        self.assertEqual(list(mazmorra["bosses"].values()), [120, 121, 122],
+                         "en el orden de los encuentros; el raro, sin encuentro, al final")
+        self.assertEqual(mazmorra["blv"][121], 18)
+        self.assertEqual(dict(mazmorra["levels"]), {"hard": 9, "medium": 12, "at": 14, "easy": 19})
+        consejos = self.cargar("BossTips.lua")["bossTips"]
+        self.assertEqual(consejos[120]["tip"]["es"], "Interrumpe la bola de fuego.")
+        self.assertEqual(consejos[120]["wing"], "graveyard")
+        self.assertIsNone(consejos[121], "sin texto no hay consejo")
+
     def test_sin_entrega(self):
         self.entrega = Path(self.tmp.name) / "no-existe"
         self.assertEqual(self.generar(), 0)
         self.assertFalse((self.salida / "ClassSpells.lua").exists(), "sin entrega no se crea la tabla")
         self.assertTrue((self.salida / "Quests.lua").exists())
+
+    def test_novedades_de_wowdata(self):
+        base = Path(self.tmp.name) / "datos"
+        base.mkdir()
+        (base / "novedades_addons.json").write_text(json.dumps([
+            {"version": "0.81.0", "addons": ["AllRounder"], "tabla": "v_a", "que": "nueva"},
+            {"version": "0.80.0", "addons": ["AllRounder"], "tabla": "v_b", "que": "vieja"},
+            {"version": "0.82.0", "addons": ["AllLearn"], "tabla": "v_c", "que": "de otro"},
+        ]), encoding="utf-8")
+        revisadas = Path(self.tmp.name) / "revisadas.json"
+        revisadas.write_text('{"version": "0.80.0"}', encoding="utf-8")
+        original = generar_datos.NOVEDADES_REVISADAS
+        generar_datos.NOVEDADES_REVISADAS = revisadas
+        try:
+            pendientes = generar_datos.novedades_pendientes(base / "wow.sqlite")
+        finally:
+            generar_datos.NOVEDADES_REVISADAS = original
+        self.assertEqual([n["tabla"] for n in pendientes], ["v_a"])
+        self.assertEqual(generar_datos.novedades_pendientes(Path(self.tmp.name) / "otra" / "wow.sqlite"), [])
 
     def test_sin_base(self):
         self.assertEqual(generar_datos.generar(Path(self.tmp.name) / "no.sqlite", self.salida, self.informe), 2)

@@ -12,47 +12,34 @@ local destination = {
     },
 }
 
-assert(AR.Waypoint:Provider() == "native")
-TomTom = { AddWaypoint = function(_, map, x, y, options)
-    assert(map == 10 and x >= 0 and x <= 1 and y >= 0 and y <= 1)
-    assert(options.from == "AllRounder" and options.persistent == false)
-    return "tomtom-id"
-end, RemoveWaypoint = function() end }
-assert(AR.Waypoint:Provider() == "tomtom")
-local marked = AR.Waypoint:Mark(destination)
-assert(marked.provider == "tomtom" and marked.mapID == 10)
-assert(AR.Waypoint:Clear())
-
-TomTom.AddWaypoint = function() error("failed") end
 local nativeCalls = 0
 C_Map.SetUserWaypoint = function(point)
     nativeCalls = nativeCalls + 1
     assert(point.mapID == 10)
 end
+local marked = AR.Waypoint:Mark(destination)
+assert(marked.mapID == 10 and marked.title == "Ruins" and nativeCalls == 1)
+-- El juego devuelve la marca como { uiMapID, position = { x, y } }: solo se quita la propia.
+local cleared = 0
+C_Map.ClearUserWaypoint = function() cleared = cleared + 1 end
+C_Map.GetUserWaypoint = function() return { uiMapID = marked.mapID, position = { x = marked.x, y = marked.y } } end
+assert(AR.Waypoint:Clear() and cleared == 1)
 marked = AR.Waypoint:Mark(destination)
-assert(marked.provider == "native" and nativeCalls == 1)
-assert(AR.Waypoint:Clear())
+C_Map.GetUserWaypoint = function() return { uiMapID = 99, position = { x = 0.5, y = 0.5 } } end
+assert(AR.Waypoint:Clear() and cleared == 1, "la del jugador se respeta")
+C_Map.GetUserWaypoint, C_Map.ClearUserWaypoint = nil, nil
 
-TomTom.AddWaypoint = nil
-TomTom.RemoveWaypoint = nil
-assert(AR.Waypoint:Mark(destination).provider == "native")
-C_Map.SetUserWaypoint = nil
-UiMapPoint.CreateFromCoordinates = nil
-assert(AR.Waypoint:Provider() == nil)
-marked = AR.Waypoint:Mark(destination)
-assert(marked.provider == nil and marked.x >= 0 and marked.x <= 1)
+-- Sin marcador en el cliente lo dice, en vez de darlo por marcado.
+local setWaypoint, createPoint = C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates
+C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates = nil, nil
+local nothing, why = AR.Waypoint:Mark(destination)
+assert(nothing == nil and why == "map")
+C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates = setWaypoint, createPoint
 
 local nearest = AR.Waypoint:PickPoint(destination, 10, 0.13, 0.13)
 assert(nearest.x == 0.14 and nearest.y == 0.13)
 local grouped = AR.Waypoint:PickPoint(destination, 11)
 assert(grouped.x < 0.2 and grouped.y < 0.2)
-local many = AR.Waypoint:PickPoints(destination, 2, 10, 0.8, 0.8)
-assert(#many == 2 and many[1].x > 0.8)
-
-TomTom = { AddWaypoint = function(_, map, x, y) return tostring(map) .. ":" .. tostring(x) end, RemoveWaypoint = function() end }
-local route = AR.Waypoint:MarkMany(destination, 2)
-assert(route.provider == "tomtom" and #route.points == 2)
-assert(AR.Waypoint:Clear())
 
 C_Map.GetBestMapForUnit = function() return 10 end
 C_Map.GetPlayerMapPosition = function() return { GetXY = function() return 0.8, 0.8 end } end
@@ -61,12 +48,10 @@ C_Map.GetPlayerMapPosition = function() return { GetXY = function() return 0.1, 
 assert(AR.Waypoint:Mark(destination).x < 0.2)
 assert(AR.Waypoint:Clear())
 
-local mapCalls = 0
+nativeCalls = 0
 InCombatLockdown = function() return true end
-TomTom.AddWaypoint = function() mapCalls = mapCalls + 1 end
 assert(AR.Waypoint:Mark(destination) == nil)
-assert(AR.Waypoint:MarkMany(destination, 2) == nil)
-assert(not AR.Waypoint:Clear() and mapCalls == 0)
+assert(not AR.Waypoint:Clear() and nativeCalls == 0)
 InCombatLockdown = function() return false end
 
 AR.State.loc = { mapID = 1 }

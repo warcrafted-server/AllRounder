@@ -1,0 +1,1014 @@
+{
+ "971": {
+  "es": "Recoge el manuscrito de Lorgalis en un cofre sumergido, al norte de donde está Ghamoo-ra, y llévaselo a Gerrig en Forjaz.",
+  "en": "Pick up the Lorgalis Manuscript from an underwater chest north of Ghamoo-ra's spot and bring it back to Gerrig in Ironforge."
+ },
+ "6563": {
+  "es": "Reúne 20 zafiros de Aku'Mai picando cristales dentro y fuera de la mazmorra; puedes coger más de los necesarios y tirar el sobrante al entregar.",
+  "en": "Gather 20 Aku'Mai sapphires by looting crystal formations in and around the dungeon; extras are safe to discard after handing in."
+ },
+ "6565": {
+  "es": "Mata a Lorgus Jett, el cuarto jefe, que patrulla el pasillo hacia la zona del Martillo Crepuscular. Solo la puede coger quien haya conseguido el objeto previo.",
+  "en": "Kill Lorgus Jett, the fourth boss, who roams the hallway toward the Twilight Hammer section. Only available to those holding the required drop."
+ },
+ "1198": {
+  "es": "Misión de aviso: Thaelrid está en una cueva oculta bajo el agua, al sureste de Ghamoo-ra. Da buena experiencia y enlaza con Villanía en Brazanegra, aunque no es obligatoria.",
+  "en": "Breadcrumb quest: Thaelrid hides in a flooded cave southeast of Ghamoo-ra. It pays decent experience and leads to Blackfathom Villainy, though that one doesn't depend on it."
+ },
+ "1200": {
+  "es": "Busca a Thaelrid en la cueva sumergida al sureste de Ghamoo-ra, mata al Señor Crepuscular Kelris y recoge su cabeza.",
+  "en": "Find Thaelrid in the submerged cave southeast of Ghamoo-ra, slay Twilight Lord Kelris and loot his head."
+ },
+ "6561": {
+  "es": "Busca a Thaelrid en la cueva sumergida al sureste de Ghamoo-ra, mata al Señor Crepuscular Kelris y recoge su cabeza.",
+  "en": "Find Thaelrid in the submerged cave southeast of Ghamoo-ra, slay Twilight Lord Kelris and loot his head."
+ },
+ "1275": {
+  "es": "Los cerebros corruptos los sueltan nagas y sátiros, dentro y fuera de la mazmorra. Seguramente necesites varias visitas para completar la cantidad.",
+  "en": "Corrupted Brain Stems drop from nagas and satyrs, inside and outside the dungeon. Expect to need several runs to fill the quota."
+ },
+ "1199": {
+  "es": "Los colgantes crepusculares los sueltan los sectarios del interior. Probablemente hagan falta varias vueltas para juntarlos todos.",
+  "en": "Twilight Pendants drop from cultists inside the dungeon. You will probably need more than one run to collect them all."
+ },
+ "1654": {
+  "es": "Paladines de la Alianza, tramo final de la cadena de Verigan: madera de un tallista goblin al inicio de la Mina Muerta y el martillo de Jordan en las cuadras de Shadowfang.",
+  "en": "Alliance paladins, late step of the Verigan's Fist chain: take oak lumber from a goblin woodcarver near the Deadmines' start and Jordan's hammer in the Shadowfang stables."
+ },
+ "1740": {
+  "es": "Solo brujos, parte de su cadena de nivel 20: los fragmentos de Soran'ruk los llevan los acólitos del Martillo Crepuscular, en esa zona de la mazmorra.",
+  "en": "Warlocks only, part of the level 20 chain: the acolytes of the Twilight Hammer carry the Soran'ruk Fragments, down in their section of the dungeon."
+ },
+ "6921": {
+  "es": "Dentro del dungeon, bajo el agua en la zona del Martillo Crepuscular, saquea el Núcleo de las Profundidades; al hacerlo aparece el barón Aquanis.",
+  "en": "Dive in the Twilight Hammer section and loot the Fathom Core; this spawns Baron Aquanis."
+ },
+ "6922": {
+  "es": "Mata al barón Aquanis, que aparece al saquear el Núcleo de las Profundidades, y entrega su globo de agua extraño a Je'neu en Vallefresno.",
+  "en": "Slay Baron Aquanis, who spawns when the Fathom Core is looted, and hand his strange water globe to Je'neu in Ashenvale."
+ },
+ "3802": {
+  "es": "Solo se puede iniciar estando muerto: habla con el fantasma de Franclorn en el edificio sobre la lava del Puente Fundido. Luego mata a Fineous Darkvire y deposita el Ironfel en su monumento.",
+  "en": "Only startable while dead: speak to Franclorn's ghost in the building over the lava at Molten Span. Then slay Fineous Darkvire and place the Ironfel on his monument."
+ },
+ "3906": {
+  "es": "Cadena de dos partes: primero mata a Overmaster Pyron, justo fuera de la mazmorra; después a Lord Incendius, que guarda el Yunque Negro dentro. Vuelve con Thunderheart.",
+  "en": "Two-part chain: first kill Overmaster Pyron just outside the instance, then Lord Incendius, who guards the Black Anvil inside. Report back to Thunderheart."
+ },
+ "3907": {
+  "es": "Segunda parte de Disharmony: mata a Lord Incendius dentro de Profundidades de Roca Negra, junto al Yunque Negro, y regresa con Thunderheart.",
+  "en": "Second half of the Disharmony pair: slay Lord Incendius inside Blackrock Depths, beside the Black Anvil, then return to Thunderheart."
+ },
+ "3981": {
+  "es": "Cadena desde Kargath: libera a Gor'shak en su celda a la izquierda de la sala principal con la llave que suelta la Alta Interrogadora Gerstahn, y ayúdale en lo que sigue.",
+  "en": "Chain from Kargath: free Gor'shak from his cell left of the main hall using the key dropped by High Interrogator Gerstahn, then see through the follow-ups."
+ },
+ "4003": {
+  "es": "Se desbloquea tras la cadena de Gor'shak. Mata al emperador Dagran Thaurissan y habla con la princesa Moira dentro; luego vuelve con Thrall.",
+  "en": "Unlocked after the Gor'shak chain. Kill Emperor Dagran Thaurissan, speak with Princess Moira inside, then go back to Thrall."
+ },
+ "4081": {
+  "es": "Cartel de «Se busca» en Kargath: dentro de la mazmorra mata 15 guardias, 10 celadores y 5 soldados de los Hierro Negro.",
+  "en": "Wanted poster in Kargath: inside the instance, kill 15 Anvilrage Guardsmen, 10 Wardens and 5 Footmen."
+ },
+ "4241": {
+  "es": "Parte de la cadena de rescate del mariscal Windsor en la mazmorra; hay que seguir antes sus pasos previos.",
+  "en": "Part of the Marshal Windsor rescue line inside the dungeon; earlier steps in the chain come first."
+ },
+ "4262": {
+  "es": "Mata a Overmaster Pyron, el elemental de fuego que está justo fuera de Profundidades de Roca Negra, y avanza a Incendius.",
+  "en": "Slay the fire elemental Overmaster Pyron standing right outside Blackrock Depths, then proceed to Incendius."
+ },
+ "4263": {
+  "es": "Segunda parte: mata a Lord Incendius dentro de la mazmorra, junto al Yunque Negro, y vuelve con Jalinda Sprig.",
+  "en": "Part two: slay Lord Incendius inside the dungeon next to the Black Anvil, then go back to Jalinda Sprig."
+ },
+ "7201": {
+  "es": "Reúne 10 Esencias de los Elementos, que sueltan los elementales de la mazmorra, y entrégalas a Vivian Lagrave en Kargath.",
+  "en": "Collect 10 Essence of the Elements from any elemental in the dungeon and deliver them to Vivian Lagrave in Kargath."
+ },
+ "4082": {
+  "es": "Segunda ronda del cartel: en la mazmorra mata 10 médicos, 10 soldados y 10 oficiales de los Hierro Negro (Anvilrage).",
+  "en": "Second round from the poster: in the instance, kill 10 Anvilrage Medics, 10 Soldiers and 10 Officers."
+ },
+ "4123": {
+  "es": "Mata al vigilante Doomgrip dentro de la Cámara Negra; el Corazón de la Montaña aparece al fondo de la cámara.",
+  "en": "Defeat Watchman Doomgrip within the Black Vault; the quest item then appears at the vault's rear."
+ },
+ "4126": {
+  "es": "Cadena de los Thunderbrew: la receta perdida la suelta Hurley Blackbreath en el Gruñón Gruñente; rompe los 3 barriles de un trastero para invocarlo con sus guardias.",
+  "en": "Thunderbrew chain: Hurley Blackbreath drops the lost recipe in the Grim Guzzler; smash the 3 kegs in a back storeroom to spawn him with guards."
+ },
+ "4134": {
+  "es": "Cadena de los Thunderbrew: la receta perdida la suelta Hurley Blackbreath en el Gruñón Gruñente; rompe los 3 barriles de un trastero para invocarlo con sus guardias.",
+  "en": "Thunderbrew chain: Hurley Blackbreath drops the lost recipe in the Grim Guzzler; smash the 3 kegs in a back storeroom to spawn him with guards."
+ },
+ "4136": {
+  "es": "Yorba te manda a Yuka en Cuenca de Fuego; ella pide la cabeza de Ribbly Screwspigot, que está dentro de la mazmorra.",
+  "en": "Yorba sends you to Yuka in the Burning Steppes; she wants the head of Ribbly Screwspigot, found inside the dungeon."
+ },
+ "4201": {
+  "es": "Empieza con Mistress Nagmara en el Gruñón Gruñente: 4 sangreparra y 10 vetas de plata gigantes (se hallan por Azshara), más el vial que ella te da.",
+  "en": "Begins with Mistress Nagmara at the Grim Guzzler's bar: bring 4 Gromsblood, 10 Giant Silver Veins (Azshara has them) and the vial she lends you."
+ },
+ "4286": {
+  "es": "Reúne 20 riñoneras de los enanos Hierro Negro dentro de la mazmorra y devuélvelas a Jalinda Sprig en Cuenca de Fuego.",
+  "en": "Gather 20 Dark Iron Fanny Packs from Dark Iron dwarves inside the dungeon and return them to Jalinda Sprig in the Burning Steppes."
+ },
+ "4322": {
+  "es": "Alianza: encuentra a Marshal Windsor en las celdas de la mazmorra; hay que completar antes los pasos previos de la cadena.",
+  "en": "Alliance: locate Marshal Windsor in the dungeon's cells; earlier chain steps must be done first."
+ },
+ "4341": {
+  "es": "Tras dos misiones del historiador de Forjaz, el rey Magni te manda a rescatar a Kharan Mighthammer, preso en una celda de la prisión, a la derecha de la entrada.",
+  "en": "After two quests from the Ironforge historian, King Magni sends you to free Kharan Mighthammer, held in a prison cell on the right near the entrance."
+ },
+ "4362": {
+  "es": "Se desbloquea tras Kharan Mighthammer. Mata al emperador Thaurissan, rescata a la princesa Moira dentro y vuelve con el rey Magni.",
+  "en": "Unlocked after Kharan Mighthammer. Kill Emperor Thaurissan, rescue Princess Moira inside, and return to King Magni."
+ },
+ "4024": {
+  "es": "Tras una larga cadena desde Searing Gorge, mata a Bael'Gar y usa la muda alterada del Vuelo Negro sobre su cadáver para obtener la esencia ígnea; llévala a Cyrus.",
+  "en": "After a long chain from Searing Gorge, kill Bael'Gar and use the altered Black Dragonflight Molt on his corpse to get the Fiery Essence, then take it to Cyrus."
+ },
+ "4063": {
+  "es": "Cadena de tres partes: recoge fragmentos elementales en Cuenca de Fuego, entrégalos y mata a Golem Lord Argelmach para obtener su cabeza.",
+  "en": "Three-part chain: collect elemental shards in the Burning Steppes, hand them in, then slay Golem Lord Argelmach for his head."
+ },
+ "4132": {
+  "es": "Antes necesitas las dos misiones «KILL ON SIGHT» y las siguientes de la cadena. Después mata al general Forjairada dentro y vuelve con Warlord Goretooth.",
+  "en": "Requires both KILL ON SIGHT quests and the chain after them first. Then slay General Angerforge inside and return to Warlord Goretooth."
+ },
+ "7848": {
+  "es": "Habla con Lothos Riftwaker y ve al fondo de la mazmorra por el fragmento del Núcleo; el atajo habitual es cruzar la lava desde la plataforma de Incendius.",
+  "en": "Take it from Lothos Riftwaker, then head deep in for the Core Fragment; the usual shortcut is a lava run from Incendius' platform."
+ },
+ "92456": {
+  "es": "Recoge la flor infundida de vil que crece en la hierba alrededor del combate contra el Anciano Vil.",
+  "en": "Pick the Fel Infused Blossom growing in the grass around the Fel Ancient boss fight."
+ },
+ "92489": {
+  "es": "Basta con matar al jefe Enigma Arcano; no hay que recoger nada.",
+  "en": "Just defeat the Arcanic Enigma boss; there is nothing to loot."
+ },
+ "96984": {
+  "es": "Cadena previa desde Southshore; la misión te da la llave de las alcantarillas. Mata a la Sombra del Archimago y saquea la Mota Arcana.",
+  "en": "Needs the earlier Southshore chain; the quest hands you the sewer key. Kill the Shade of the Archmage and loot the Arcane Mote."
+ },
+ "96986": {
+  "es": "Mata a Atrexis, el Caballero Sepulcral, primer jefe, en el centro de las alcantarillas. No hay que saquear nada.",
+  "en": "Slay Atrexis the Grave Knight, first boss, standing at the centre of the sewers. Nothing to loot."
+ },
+ "96987": {
+  "es": "Busca el libro sobre la fundación de Dalaran en el santuario de la Alianza, en la planta superficial, al sur del camino hacia la Sombra del Archimago.",
+  "en": "Find the book on Dalaran's founding in the Alliance sanctum on the surface level, south of the route toward the Shade of the Archmage."
+ },
+ "96988": {
+  "es": "Los núcleos centinela agrietados los sueltan los Centinelas Fragmentados; al repartirse el botín, probablemente necesites varias visitas.",
+  "en": "Cracked Sentry Cores drop from Fragmented Sentries; with loot being shared you will likely need several runs."
+ },
+ "92457": {
+  "es": "Mata 8 Restos Buscadores, 8 Restos Saturados y 8 Ecos de Maná dentro; no hay bichos suficientes para hacerlo en una sola pasada. Requiere cadena previa.",
+  "en": "Kill 8 Seeking Remnants plus 8 Saturated Remnants plus 8 Mana Echoes inside; one run lacks enough of them. Prior chain required."
+ },
+ "92458": {
+  "es": "Cadena previa desde Southshore; te da la llave de las alcantarillas y debes saquear la Mota Arcana al jefe Sombra del Archimago.",
+  "en": "Prior chain from Southshore; it provides the sewer key, and the archmage's shade must drop an Arcane Mote for you."
+ },
+ "7441": {
+  "es": "Mata a Pusillin dentro de Dire Maul Este para obtener el Libro de Invocaciones y llévaselo a Azj'Tordin, en el Pabellón de Lariss, Feralas.",
+  "en": "Kill Pusillin inside Dire Maul East to get the Book of Incantations and take it to Azj'Tordin at Lariss Pavilion in Feralas."
+ },
+ "7488": {
+  "es": "Mata a Lethtendris en Dire Maul Este y recoge su telaraña; devuélvela a Latronicus Moonspear en Feralas (Alianza).",
+  "en": "Kill Lethtendris in Dire Maul East, loot her Web and hand it to Latronicus Moonspear in Feralas (Alliance)."
+ },
+ "7489": {
+  "es": "Mata a Lethtendris en Dire Maul Este y recoge su telaraña; devuélvela a Talo Thornhoof en Feralas (Horda).",
+  "en": "Kill Lethtendris in Dire Maul East, loot her Web and hand it to Talo Thornhoof in Feralas (Horde)."
+ },
+ "5526": {
+  "es": "Tras la misión previa de Rabine Saturna, mata a Alzzin el Mutaforma en Dire Maul Este y usa el objeto sobre una felvid de la zona de después.",
+  "en": "After Rabine Saturna's previous quest, defeat Alzzin the Wildshaper in the eastern wing and use the item on a Felvine in the area beyond him."
+ },
+ "7463": {
+  "es": "Solo magos: Lydros, en la Biblioteca de Dire Maul Norte, te pide la esencia de Hydrospawn, que suelta ese jefe en Dire Maul Este.",
+  "en": "Mages only: Lydros, in the Dire Maul North library, wants Hydrospawn Essence, dropped by that boss in Dire Maul East."
+ },
+ "4788": {
+  "es": "Último paso de una larga cadena (Yeh'kinya, tablillas de Mosh'aru, Prospector Ironboot en Tanaris); se completa con las tablillas de Dire Maul.",
+  "en": "Final step of a long chain (Yeh'kinya, the Mosh'aru tablets, Prospector Ironboot in Tanaris) that ends with the Dire Maul tablets."
+ },
+ "4701": {
+  "es": "Helendis Riverhorn te manda a Roca Negra a matar a Halycon, jefe de Lower Blackrock Spire.",
+  "en": "Helendis Riverhorn sends you to Blackrock Spire to slay Halycon, a boss of Lower Blackrock Spire."
+ },
+ "4724": {
+  "es": "Galamav te manda a Roca Negra a matar a Halycon, jefe de Lower Blackrock Spire.",
+  "en": "Galamav sends you to Blackrock Spire to slay Halycon, a boss of Lower Blackrock Spire."
+ },
+ "4729": {
+  "es": "Usa la jaula vacía de Kibler sobre un cachorro de huargo vivo cerca de Halycon, en Lower Blackrock Spire.",
+  "en": "Use Kibler's empty cage on a live worg pup near Halycon in Lower Blackrock Spire."
+ },
+ "4862": {
+  "es": "Recoge 15 huevos de araña de la Cumbre en el camino hacia Mother Smolderweb; al saquearlos pueden salir arañitas.",
+  "en": "Gather 15 Spire Spider Eggs on the way to Mother Smolderweb; looting them can spawn spiderlings."
+ },
+ "4903": {
+  "es": "Horda: mata a Voone, Omokk y Wyrmthalak en Lower Blackrock Spire y recoge los documentos importantes, que aparecen junto a uno de ellos o a Urok. Continúa hacia Upper.",
+  "en": "Horde: kill Voone, Omokk and Wyrmthalak in Lower Blackrock Spire and loot the Blackrock Documents that spawn near one of them or Urok's pile. It continues into Upper."
+ },
+ "4981": {
+  "es": "Horda: Bijou está en Blackrock Spire tras matar a Vosh'gajin, bajando la rampa grande. Primera de una serie de tres; habla con ella y recupera sus pertenencias.",
+  "en": "Horde: Bijou is inside Blackrock Spire after Vosh'gajin, down the large ramp. First of three; talk to her, then recover her belongings."
+ },
+ "5001": {
+  "es": "Alianza: busca a Bijou en Blackrock Spire tras matar a Vosh'gajin y recupera sus pertenencias en la sala de trolls; abre una cadena hacia Maxwell.",
+  "en": "Alliance: find Bijou in Blackrock Spire after Vosh'gajin and recover her belongings in the troll room; it opens a chain toward Maxwell."
+ },
+ "5518": {
+  "es": "Entrega a Knot Thimblejack 4 telas rúnicas, 8 cuero rugoso, 2 hilos rúnicos y tanino de ogro, que se consigue dentro de Dire Maul Norte. Necesario para el tributo.",
+  "en": "Bring Knot Thimblejack 4 Runecloth Bolts, 8 Rugged Leather, 2 Rune Thread and Ogre Tannin, obtained inside Dire Maul North. Needed for the tribute run."
+ },
+ "7703": {
+  "es": "Tras un tributo en Dire Maul Norte, recoge el Guantelete del Poder de Gordok en el cofre tras el príncipe Tortheldrin (Dire Maul Oeste) y haz otro tributo para entregarlo.",
+  "en": "Once a tribute run in the northern wing is done, take the Gauntlet of Gordok Might from the chest behind Prince Tortheldrin (western wing), then run tribute again to hand it in."
+ },
+ "5525": {
+  "es": "Matando ogros del Ala Norte se puede conseguir la llave de grilletes de Gordok para liberar a Knot, cautivo cerca de Guard Slip'kik.",
+  "en": "Ogres in the North Wing can drop the Gordok Shackle Key needed to free Knot, held near Guard Slip'kik."
+ },
+ "7461": {
+  "es": "Habla con la Anciana Shen'dralar, un espíritu en el segundo piso de la Corte de los Altonato, y mata a Immol'thar y al príncipe Tortheldrin. Después continúa con el tesoro.",
+  "en": "Talk to the Shen'dralar Ancient, a spirit on the upper floor of the western wing's Highborne court, and kill Immol'thar and Prince Tortheldrin. The treasure quest follows."
+ },
+ "95646": {
+  "es": "Cadena previa de Rethiel en Wetlands. Dentro, mata al Horror de las Tierras Altas, que está en una cabaña tras la zona de raptores y Shadetooth, y recoge el corazón de raíz.",
+  "en": "Needs Rethiel's earlier Wetlands quests. Inside, kill the Highland Horror, in a hut past the raptor area and Shadetooth, and loot his root core."
+ },
+ "95647": {
+  "es": "Busca a los excavadores en la plataforma derecha al entrar en la zona del último jefe; como continuación entrega Heartwoven a Caitlin en Menethil.",
+  "en": "Find the excavation crew on the right platform entering the final boss area; the follow-up, Heartwoven, goes back to Caitlin in Menethil."
+ },
+ "95664": {
+  "es": "Solo Horda: el objeto lo suelta el jefe final, Relic Guardian; llévaselo a Bashana en Cima del Trueno y recibe la continuación con armas azules.",
+  "en": "Horde only: the item drops from the final boss, Relic Guardian; carry it to Bashana in Thunder Bluff, which leads to a quest with blue weapon rewards."
+ },
+ "95682": {
+  "es": "Tras un aviso de Zaruk con el Agente Renegado fuera de la entrada, mata 2 saboteadores, 4 guardianes Dragonmaw y recoge el parte, tras la zona de raptores.",
+  "en": "After Zaruk's breadcrumb to the Deathstalker agent outside, kill 2 Dragonmaw Saboteurs and 4 Wardens and loot the dispatch, past the raptor area."
+ },
+ "95697": {
+  "es": "Recoge 4 trozos de carne de raptor de las bestias del dungeon; Shadetooth suelta más. Quizá no baste una sola pasada.",
+  "en": "Gather 4 pieces of raptor meat from the dungeon's thicket raptors; Shadetooth drops extra. One run may fall short."
+ },
+ "95772": {
+  "es": "Mata 15 apariciones y 10 almas atormentadas cerca de la tienda de Dragonmaw, donde está el hermano de Dorin, pasada la zona de raptores.",
+  "en": "Slay 15 apparitions and 10 tormented souls around the Dragonmaw tent, where Dorin's brother lies, beyond the raptor area."
+ },
+ "95810": {
+  "es": "Solo Alianza: el jefe final suelta el objeto que inicia la misión; llévalo a Prospector Whelgar en su excavación y recibe una continuación con armas.",
+  "en": "Alliance only: the final boss drops the quest-starting item; bring it to Prospector Whelgar at his excavation for a follow-up with weapon rewards."
+ },
+ "98815": {
+  "es": "Requiere terminar antes la misión de pieles de cocodrilo con James Halloran. Recoge 4 pieles de raptor; Shadetooth suelta más y puede hacer falta repetir.",
+  "en": "Needs James Halloran's crocolisk skin quest first. Collect 4 raptor hides; Shadetooth drops extra and a repeat run may be needed."
+ },
+ "2904": {
+  "es": "Escolta a Kernobee desde el Dormitorio, después de la Sala Limpia, hasta la entrada y sal antes de que acabe la cuenta atrás de su robot, o fracasa.",
+  "en": "Escort Kernobee from the Dormitory, past the Clean Room, back to the entrance, and exit before his bot's countdown ends or he dies."
+ },
+ "2922": {
+  "es": "Fuera de la instancia, en la Sala de Carga del depósito de trenes al norte, mata a Techbot y recoge su núcleo de memoria.",
+  "en": "Outside the instance, in the Loading Room of the Train Depot to the north, kill Techbot and take his Memory Core."
+ },
+ "2926": {
+  "es": "Llena el vial con troggs irradiados vivos (brillan en verde) dentro o fuera de la mazmorra; no sirve con cadáveres. Continúa con la misión del vial pesado.",
+  "en": "Fill the phial from living irradiated troggs (green glow) inside or outside the dungeon; corpses don't count. It chains into the heavy phial quest."
+ },
+ "2928": {
+  "es": "Consigue 24 tripas robomecánicas, que sueltan casi todos los enemigos de la mazmorra; puede requerir varias visitas.",
+  "en": "Gather 24 Robo-mechanical Guts, which drop from almost all mobs in the dungeon; may take multiple runs."
+ },
+ "2962": {
+  "es": "Tras Gnogaine, llena el vial pesado con limos, elementales y horrores irradiados vivos. Entrega a Ozzie en 2 horas, antes de que caduque la caída radiactiva.",
+  "en": "After Gnogaine, fill the heavy phial from living irradiated slimes, elementals and horrors. Deliver within 2 hours before the fallout expires."
+ },
+ "2924": {
+  "es": "Recoge 12 artificios esenciales abriendo los cofres interactuables repartidos por el interior; algunos están tras esquinas o pilares.",
+  "en": "Gather 12 Essential Artificials by opening interactable crates around the interior; some hide behind corners or pillars."
+ },
+ "2841": {
+  "es": "Mata a Mekgineer Thermaplugg, final de Gnomeregan, para su combinación; los planos del aparejo están en un cofre al fondo de su sala.",
+  "en": "Kill Mekgineer Thermaplugg, the last boss, for his safe combination; the rig blueprints sit in a chest at the back of his room."
+ },
+ "2842": {
+  "es": "Horda: Sovik, en Orgrimmar, te manda a Scooty en Bahía del Botín; allí, junto al muelle, te enlaza con la misión siguiente y un transpondedor goblin.",
+  "en": "Horde: Sovik in Orgrimmar sends you to Scooty in Booty Bay on the docks; he links to the next quest and a goblin transponder."
+ },
+ "2843": {
+  "es": "Horda: con el transpondedor goblin de Scooty te teletransportas dentro de Gnomeregan; completa la misión desde allí.",
+  "en": "Horde: Scooty's goblin transponder beams you inside Gnomeregan; finish the quest from there."
+ },
+ "2929": {
+  "es": "Mata a Mekgineer Thermaplugg, el último jefe, y regresa con Mekkatorque en Forjaz.",
+  "en": "Kill Mekgineer Thermaplugg, the last boss, and return to High Tinker Mekkatorque in Ironforge."
+ },
+ "2930": {
+  "es": "Construye una tarjeta perforada prismática: blanca fuera, amarilla fuera, azul tras la Sala Limpia, roja en la plataforma del Electrocutador y prismática bajo el Aplastador.",
+  "en": "Build a Prismatic Punch Card: white from mobs outside, yellow machine outside, blue past the Clean Room, red at the Electrocutioner platform, prismatic below the Crowd Pummeler."
+ },
+ "2951": {
+  "es": "En la Sala Limpia, mete un Objeto Incrustado de Mugre en una máquina Sparklematic por 3 de plata. Al repetirse, solo da experiencia la primera vez.",
+  "en": "In the Clean Room, feed a Grime-Encrusted Object into a Sparklematic machine for 3 silver. Repeatable, but XP is only given once."
+ },
+ "2945": {
+  "es": "El anillo mugriento lo sueltan agentes Hierro Negro; límpialo en la Sparklematic de la Sala Limpia y sigue el encargo posterior en Forjaz.",
+  "en": "The grimy ring drops from Dark Iron Agents; clean it at a Sparklematic in the Clean Room and follow the later Ironforge errand."
+ },
+ "7066": {
+  "es": "Tras matar a la princesa Theradras, el espíritu de Zaetar te da la semilla para llevar a Remulos en Claro de la Luna; sin ser druida hay que pasar Timbermaw Hold.",
+  "en": "After killing Princess Theradras, Zaetar's spirit gives you a seed for Remulos in Moonglade; non-druids must cross Timbermaw Hold."
+ },
+ "7067": {
+  "es": "Empieza con el Centaur Paria en Desolace. Dentro, el Profeta Sin Nombre suelta un amuleto que sirve para enfadar a los 5 khan centauros del lugar.",
+  "en": "Starts with the Centaur Pariah in Desolace. Inside, the Nameless Prophet drops an amulet used to aggro the 5 centaur khans."
+ },
+ "7068": {
+  "es": "Horda: junta 10 fragmentos de sombra de Triturador sombra, fuera de la entrada morada; sueltan mucho y se comparten con el grupo.",
+  "en": "Horde: gather 10 Shadowshard Fragments from Shadowshard Smashers outside the purple entrance; high drop rate and shared with the party."
+ },
+ "7070": {
+  "es": "Alianza: junta 10 fragmentos de sombra de Triturador sombra, fuera de la entrada morada; sueltan mucho y se comparten con el grupo.",
+  "en": "Alliance: gather 10 Shadowshard Fragments from Shadowshard Smashers outside the purple entrance; high drop rate and shared with the party."
+ },
+ "7028": {
+  "es": "Consigue 25 tallas de cristal Theradric, que sueltan varios enemigos de Maraudon; con una vuelta completa suele bastar.",
+  "en": "Collect 25 Theradric Crystal Carvings from various Maraudon mobs; a full clear usually covers it."
+ },
+ "7041": {
+  "es": "Alianza: llena el vial en el lago naranja fuera de la entrada y úsalo dentro sobre plantas corruptas hasta sanar 8; los elementales que aparecen cuentan.",
+  "en": "Alliance: fill the vial at the orange lake outside the entrance and use it on corrupted plants inside until 8 are healed; the elementals that spawn count."
+ },
+ "7044": {
+  "es": "Cavindra, camino de la zona naranja: trae el diamante de Celebrian (Lord Vyletongue, lado morado) y la vara (Noxxion, lado naranja) y mata a Celebras en las Cascadas Venenosas.",
+  "en": "Cavindra, on the way to the orange side: bring the Celebrian Diamond (Lord Vyletongue, purple side) and Rod (Noxxion, orange side), then defeat Celebras at Poison Falls."
+ },
+ "7046": {
+  "es": "Habla con Celebras el Redimido para ayudarle en su ritual; al terminar te da el Cetro de Celebras.",
+  "en": "Talk with Celebras the Redeemed to assist his ritual; when done you get the Scepter of Celebras."
+ },
+ "7065": {
+  "es": "Alianza: mata a la princesa Theradras en Maraudon y vuelve con Keeper Marandis en Nijel's Point.",
+  "en": "Alliance: kill Princess Theradras in Maraudon and report to Keeper Marandis at Nijel's Point."
+ },
+ "5722": {
+  "es": "Busca a Maur Grimtotem en una cueva a la derecha de la primera sala de troggs, vigilado por Oggleflint y dos élites. Luego devuelve el zurrón a Rahauro en Cima del Trueno.",
+  "en": "Locate Maur Grimtotem in a cave to the right of the initial trogg chamber, protected by Oggleflint and two elites. Then return the satchel to Rahauro at Thunder Bluff."
+ },
+ "5723": {
+  "es": "Mata 8 troggs y 8 chamanes de Ragefire en la primera sala grande y los pasillos de alrededor.",
+  "en": "Slay 8 troggs and 8 shaman of Ragefire in the opening big chamber and nearby corridors."
+ },
+ "5725": {
+  "es": "Recoge los dos tomos que sueltan los Cultistas y Brujos de la Espada Ardiente en la segunda mitad de la mazmorra.",
+  "en": "Loot both tomes carried by the Searing Blade cultists and warlocks, found in the dungeon's latter portion."
+ },
+ "5728": {
+  "es": "Cadena de 5 partes con Thrall; en la parte de la mazmorra hay que matar a Jergosh y a Bazzalan, los dos últimos jefes de Ragefire.",
+  "en": "Five-step chain with Thrall; the dungeon step has you kill Jergosh and Bazzalan, the last two bosses of Ragefire."
+ },
+ "5761": {
+  "es": "Mata a Taragaman el Hambriento, en el centro del cruce en X antes de la sala del último jefe, y saquea su corazón.",
+  "en": "Slay Taragaman the Hungerer, in the middle of the X-shaped crossing before the final boss room, and loot his heart."
+ },
+ "6521": {
+  "es": "Horda: un pergamino de Charlga en Kraul te lleva a Varimathras; después mata al embajador Malcin, fuera de la entrada de Downs, y coge su cabeza.",
+  "en": "A scroll from Charlga in Razorfen Kraul sends you to Varimathras; then kill Ambassador Malcin just outside the Downs entrance and take his head."
+ },
+ "6522": {
+  "es": "Un pergamino que suelta Charlga en Kraul te manda con Varimathras; luego mata al embajador Malcin, fuera de la entrada de Razorfen Downs, y coge su cabeza.",
+  "en": "A scroll dropped by Charlga in Razorfen Kraul sends you to Varimathras; then kill Ambassador Malcin outside Razorfen Downs' entrance and take his head."
+ },
+ "6626": {
+  "es": "Mata a los cultistas Cabeza de Muerte, los guardias de batalla y los tejedores de espinas repartidos por la mazmorra. Se coge justo fuera del portal.",
+  "en": "Kill the Death's Head cultists, Battleguards and Thornweavers spread throughout the dungeon. Picked up just outside the portal."
+ },
+ "3523": {
+  "es": "Habla dos veces con Belnistrasz dentro de Razorfen Downs; es el primer paso, necesario para poder iniciar la misión del ídolo.",
+  "en": "Speak twice to Belnistrasz inside Razorfen Downs; this first step is needed before the idol quest can start."
+ },
+ "3525": {
+  "es": "Escolta a Belnistrasz mientras realiza el ritual para apagar un ídolo; si muere, fallas. Antes todos han de haber completado la misión previa.",
+  "en": "Defend Belnistrasz while he carries out the rite that shuts down an idol; if he falls, you fail. Everybody needs the previous quest done first."
+ },
+ "96773": {
+  "es": "Alianza: junto a Amnennar, el último jefe, saquea el Ojo del Frioportador. Se recibe de Archmage Lan'dalock.",
+  "en": "Alliance: loot the Coldbringer's Eye next to Amnennar, the final boss. Received from Archmage Lan'dalock."
+ },
+ "97196": {
+  "es": "Horda: junto a Amnennar, el último jefe, saquea el Ojo del Frioportador. Se recibe de Sutara Plainstalker.",
+  "en": "Horde: loot the Coldbringer's Eye next to Amnennar, the final boss. Received from Sutara Plainstalker."
+ },
+ "3341": {
+  "es": "Mata a Amnennar el Frioportador, último jefe, y saquea su cráneo; la misión se entrega en Entrañas.",
+  "en": "Kill Amnennar the Coldbringer, last boss, and loot his skull; turn it in at Undercity."
+ },
+ "3636": {
+  "es": "Solo hay que matar a Amnennar el Frioportador, último jefe de Razorfen Downs. La misión te la da el arzobispo Benedictus en Ventormenta.",
+  "en": "Simply kill Amnennar the Coldbringer, last boss of Razorfen Downs. Archbishop Benedictus in Stormwind gives it."
+ },
+ "1221": {
+  "es": "Con la caja con agujeros, el manual y el bastón de Mebok, invoca un topo olfateador dentro de Kraul y búscale 6 tubérculos azules; los buenos son rojos.",
+  "en": "With Mebok's crate, manual and stick, summon a Snufflenose gopher inside Kraul to dig up 6 Blueleaf Tubers; the ones you need look red."
+ },
+ "1144": {
+  "es": "Escolta a Willix en una tienda al norte, tras bajar de donde está Charlga, hasta la entrada. Hazla al final: su ruta tiene muchos tubérculos azules.",
+  "en": "Escort Willix from a tent in the north, past the drop from Charlga's area, to the entrance. Do it last; his route holds plenty of Blueleaf Tubers."
+ },
+ "1142": {
+  "es": "Alianza: Heralath está junto a la tienda de Willix; el colgante de Treshala lo suelta cualquier jabalí, y quizá toque repetir la mazmorra.",
+  "en": "Alliance: Heralath waits near Willix's tent; Treshala's Pendant drops from any quilboar, so you might need another run."
+ },
+ "1101": {
+  "es": "Alianza: recoge el diario de Lonebrow al pie del Gran Ascensor en Mil Agujas, habla con Falfindel y mata a Charlga Razorflank, último jefe, para su medallón.",
+  "en": "Alliance: loot Lonebrow's Journal at the Great Lift base in Thousand Needles, talk to Falfindel and kill Charlga Razorflank, final boss, for her medallion."
+ },
+ "1102": {
+  "es": "Horda: mata a Charlga Razorflank, última jefa, en la cabaña elevada de Kraul y saquea su corazón.",
+  "en": "Horde: kill Charlga Razorflank, the final boss, in her raised hut in Kraul and loot her heart."
+ },
+ "1109": {
+  "es": "Saquea guano de los murciélagos de la última parte de Kraul; basta con uno. Abre la cadena de Corazones del Fervor.",
+  "en": "Loot guano from the bats in Kraul's last section; just one is enough. It leads on to Hearts of Zeal."
+ },
+ "95204": {
+  "es": "El Escudo de Lordaeron aparece en varios puntos de las Ruinas; llévalo a Lady Dena Kennedy en Ventormenta (solo Alianza).",
+  "en": "The Crest of Lordaeron spawns at various spots in the Ruins; take it to Lady Kennedy in Stormwind (Alliance only)."
+ },
+ "92401": {
+  "es": "Tabitha te manda a buscar a su marido Edward, que está junto a Rath'mael, cerca del cementerio de Lordaeron dentro de las Ruinas.",
+  "en": "Tabitha sends you to find her husband Edward, near Rath'mael by the Lordaeron graveyard inside the Ruins."
+ },
+ "92415": {
+  "es": "Una carta manchada de sangre, junto a donde aparece Rath'mael en el cementerio, inicia esta misión corta; llévala a la matrona Nightingale en Ventormenta.",
+  "en": "A blood-stained letter near Rath'mael's spawn in the graveyard starts this short quest; deliver it to Matron Nightingale in Stormwind."
+ },
+ "92421": {
+  "es": "Reúne las extremidades enteras que suelten esqueletos y zombis de las Ruinas y llévaselas a Morbin Lightbane en Entrañas.",
+  "en": "Gather the Intact Limbs dropped by skeletons and zombies in the Ruins and take them to Morbin Lightbane in Undercity."
+ },
+ "92422": {
+  "es": "Requiere la cadena de Tirisfal que empieza con Rear Guard Patrol. Dentro de las Ruinas basta con matar a Rath'mael.",
+  "en": "Locked behind the Tirisfal chain opening with Rear Guard Patrol. Inside the Ruins, you only need to kill Rath'mael."
+ },
+ "95216": {
+  "es": "Requiere la cadena de Silverpine que empieza con A Recipe For Death. Mata a Witherfang, primer jefe de las Ruinas, para su cepa muy tóxica.",
+  "en": "Needs the Silverpine chain starting with A Recipe For Death. Kill Witherfang, first boss of the Ruins, for the Highly Toxic Strain."
+ },
+ "95195": {
+  "es": "Los esqueletos de las Ruinas sueltan una insignia sangrienta que inicia la misión; reúne 10 y llévalas al general Marcus Jonathan en Ventormenta.",
+  "en": "Skeletons in the Ruins drop a Bloodied Insignia that starts the quest; gather 10 and bring them to General Jonathan in Stormwind."
+ },
+ "95250": {
+  "es": "Recoge la cabeza del Barón dentro de las Ruinas y llévasela al capitán Truman, en la entrada de la mazmorra.",
+  "en": "Take the Baron's head inside the Ruins back to Captain Truman at the dungeon entrance."
+ },
+ "97288": {
+  "es": "Solo Horda: la cabeza abominable cae del Barón y todos los del grupo pueden saquearla; inicia una cadena corta.",
+  "en": "Horde only: the Baron drops an Abominable Head that everybody in the party can loot; it starts a short chain."
+ },
+ "1051": {
+  "es": "En el Cementerio, Vorrel está torturado al principio; recupera su anillo de bodas matando a Grandpa Vishas en Alterac y entrégalo a Monika en Molino Tarren.",
+  "en": "In the Graveyard, Vorrel is being tortured near the start; retrieve his wedding ring by killing Grandpa Vishas in Alterac and give it to Monika in Tarren Mill."
+ },
+ "1160": {
+  "es": "Tramo de una larga cadena que empieza en Mil Agujas; el libro de los orígenes de la amenaza no-muerta está abierto en una mesa de la Biblioteca.",
+  "en": "Step of a long chain starting in Thousand Needles; the book on the undead threat's origins lies open on a table in the Library."
+ },
+ "1049": {
+  "es": "Horda no muerta excluida: coge el compendio en la esquina final antes del pasillo hacia Arcanista Doan, en la Biblioteca.",
+  "en": "Not for the Forsaken: pick up the compendium in the final corner ahead of the hallway to Arcanist Doan, in the Library."
+ },
+ "1050": {
+  "es": "Alianza: el libro está en el suelo, en el pasillo entre el Ateneo y la Galería de Tesoros, junto a unos bancos de la Biblioteca. Reaparece a los 30 segundos.",
+  "en": "Alliance: the book lies on the floor in the hallway between the Athenaeum and the Treasures gallery, near benches in the Library. It respawns after about half a minute."
+ },
+ "1113": {
+  "es": "Tras Guano en Kraul, junta 20 Corazones de Fervor de los Escarlatas, dentro de cualquier ala del Monasterio y también fuera.",
+  "en": "After the Kraul guano quest, collect 20 Hearts of Zeal from Scarlet mobs, in any Monastery wing or just outside."
+ },
+ "1048": {
+  "es": "Entra en el Monasterio y mata a Whitemane y Mograine (Catedral), Herod (Armería) y Loksey (Biblioteca); regresa con Varimathras.",
+  "en": "Enter the Monastery and kill Whitemane and Mograine (Cathedral), Herod (Armory) and Loksey (Library); return to Varimathras."
+ },
+ "1053": {
+  "es": "Solo Alianza: tras la cadena de hermano Anton (Desolace), entra en el Monasterio para completar la misión; la cadena previa es obligatoria, salvo el primer paso opcional con Brother Crowley.",
+  "en": "Alliance only: after Brother Anton's Desolace chain, go into the Monastery to finish it; the chain is mandatory, except the optional first step with Brother Crowley."
+ },
+ "5341": {
+  "es": "Horda: dentro de Scholomance, recoge las cuatro escrituras (Brill, Caer Darrow, Southshore y Tarren Mill), repartidas por la mazmorra. Entrega al magistrado Marduke.",
+  "en": "Horde: inside Scholomance, loot the four deeds (Brill, Caer Darrow, Southshore, Tarren Mill) scattered through the dungeon. Hand in to Magistrate Marduke."
+ },
+ "5343": {
+  "es": "Alianza: dentro de Scholomance, recoge las cuatro escrituras (Brill, Caer Darrow, Southshore y Tarren Mill), repartidas por la mazmorra. Entrega al magistrado Marduke.",
+  "en": "Alliance: inside Scholomance, loot the four deeds (Brill, Caer Darrow, Southshore, Tarren Mill) scattered through the dungeon. Hand in to Magistrate Marduke."
+ },
+ "5382": {
+  "es": "Eva Sarkhoff, en Caer Darrow: mata al doctor Krastinov y quema los restos de Eva y Lucien en su sala. Es el primer tramo de tres de la cadena.",
+  "en": "Eva Sarkhoff, at Caer Darrow: slay Doctor Krastinov and burn Eva and Lucien's remains in his room. First of a three-part chain."
+ },
+ "5515": {
+  "es": "Segunda parte: mata a Jandice Barov dentro de Scholomance y saquea la Bolsa de Horrores de Krastinov; luego vuelve con Eva.",
+  "en": "Part two: kill Jandice Barov inside Scholomance and take Krastinov's bag of horrors; then go back to Eva."
+ },
+ "5384": {
+  "es": "Tercera parte: con la Sangre de Inocentes en el brasero del balcón se invoca a Kirtonos, que solo aparece así; mátalo y vuelve con Eva.",
+  "en": "Part three: pouring the Blood of Innocents into the balcony brazier summons Kirtonos, who appears only that way; kill him and return to Eva."
+ },
+ "5529": {
+  "es": "Mata 20 crías infectadas en la sala de Rattlegore en Scholomance; la misión viene de Betina Bigglezink en Light's Hope.",
+  "en": "Kill 20 Plagued Hatchlings in Rattlegore's room in Scholomance; the quest comes from Betina Bigglezink at Light's Hope."
+ },
+ "5582": {
+  "es": "La escama de dragón sana solo cae de las crías infectadas después de terminar Plagued Hatchlings, es decir, en una segunda visita. Entrégala a Betina.",
+  "en": "The Healthy Dragon Scale only drops from the plagued hatchlings once Plagued Hatchlings is turned in, so on a later visit. Give it to Betina."
+ },
+ "5466": {
+  "es": "Tras la cadena de Eva Sarkhoff, mata a Ras Frostwhisper: usa el recuerdo del alma sobre él para devolverlo a forma mortal y recoge su cabeza humana.",
+  "en": "After Eva Sarkhoff's chain, kill Ras Frostwhisper: use the Soulbound Keepsake on him to restore his mortal form, then loot his human head."
+ },
+ "1013": {
+  "es": "Coge el Libro de Ur de la estantería en la sala de Fenrus el Devorador.",
+  "en": "Take the Book of Ur from the shelf in the room of Fenrus the Devourer."
+ },
+ "1014": {
+  "es": "Mata al archimago Arugal, último jefe de la mazmorra, y recoge su cabeza.",
+  "en": "Kill Archmage Arugal, the dungeon's final boss, and loot his head."
+ },
+ "1098": {
+  "es": "Habla con el cadáver del Acechamuertes Vincent en el patio, a la derecha tras abrir la puerta que cierra Rethilgore, y con Adamant, quien abre esa puerta.",
+  "en": "Speak to Deathstalker Vincent's corpse in the courtyard to the right once Rethilgore's gate opens; Deathstalker Adamant is the one who opens that gate."
+ },
+ "5848": {
+  "es": "Tras tres misiones de Tirion Fordring en la zona (peste, gusanos, perros), sigue la historia hasta recoger en Stratholme un objeto de las ruinas para completar la cadena.",
+  "en": "After Tirion Fordring's three zone quests (plague bats, worms, hounds), follow the story into Stratholme to finish the chain."
+ },
+ "5122": {
+  "es": "Lleva a Aurius, en la capilla en llamas de la entrada del lado no muerto, el medallón de fe, que está en un cofre tras Malor el Fanático en el lado vivo.",
+  "en": "Bring Aurius, in the burning chapel at the undead-side entrance, the Medallion of Faith from a chest behind Malor the Zealous on the living side."
+ },
+ "5125": {
+  "es": "Tras el medallón de fe, mata a Barón Rivendare en el lado no muerto; Aurius aparece al final de la mazmorra para la entrega.",
+  "en": "After the Medallion of Faith, kill Baron Rivendare on the Undead wing; Aurius shows up past the last boss to take the quest."
+ },
+ "5212": {
+  "es": "Consigue 20 muestras de carne infectada de los no-muertos de la mazmorra, incluidos jefes; seguramente hagan falta varias vueltas.",
+  "en": "Collect 20 Plagued Flesh Samples from the dungeon's undead, bosses included; it will probably take several runs."
+ },
+ "5213": {
+  "es": "Busca los datos de la Plaga, en un contenedor metálico en uno de los tres zigurats, y llévalos a Betina en Light's Hope.",
+  "en": "Find the Scourge Data, in a metal container in one of the three ziggurats, and take it to Betina at Light's Hope."
+ },
+ "5214": {
+  "es": "Abre el buzón de la mazmorra para invocar a Ezra Grimm, que viene con refuerzos; suelta el tabaco Premium de Grimm.",
+  "en": "Open the dungeon's mailbox to summon Ezra Grimm, who brings adds; he drops Grimm's Premium Tobacco."
+ },
+ "5243": {
+  "es": "Abre cajas de madera por toda la mazmorra para sacar agua bendita; algunas contienen solo ratas hostiles.",
+  "en": "Open wooden crates throughout the dungeon for holy water; some hold only hostile rats."
+ },
+ "5251": {
+  "es": "Mata al archivista Galford, quema sus archivos, y ojo: si llevas la misión de Love and Family puedes quemar también el cuadro.",
+  "en": "Kill Archivist Galford and burn his archives; careful, if you also hold Of Love and Family, the fire can burn the painting too."
+ },
+ "5262": {
+  "es": "Empieza con la cabeza de Balnazzar, que suelta ese jefe, pero solo si ya entregaste The Archivist. Sirve para planear la vuelta a Light's Hope.",
+  "en": "Starts from Balnazzar's head, which only drops once you've handed in The Archivist, so plan a trip back to Light's Hope."
+ },
+ "5263": {
+  "es": "Mata a Barón Rivendare, último jefe, y saquea su cabeza; requiere la misión previa del lado vivo.",
+  "en": "Kill Baron Rivendare, last boss, and loot his head; needs the earlier living-side quest."
+ },
+ "5282": {
+  "es": "Egan, al suroeste de Stratholme junto a la Torre de la Plaga, te da un cañón para usar en 15 almas inquietas dentro de la instancia.",
+  "en": "Egan, southwest of Stratholme beside the Plaguewood tower, hands you a blaster to use on 15 Restless Souls in the instance."
+ },
+ "6163": {
+  "es": "Solo Horda: tras dos misiones previas de Nathanos (el registro de Quel'Thalas y el pelaje de Duskwing), mata a Ramstein, jefe de Stratholme.",
+  "en": "Horde only: after Nathanos' two prerequisites (the Quel'Thalas Registry and Duskwing's fur), kill Ramstein, a Stratholme boss."
+ },
+ "5463": {
+  "es": "Cadena de Eva Sarkhoff: usa el Recuerdo de Añoranza sobre el símbolo naranja del suelo cerca de Barón Rivendare.",
+  "en": "Eva Sarkhoff's chain: use the Remembrance keepsake on the orange mark on the ground close to Baron Rivendare."
+ },
+ "1445": {
+  "es": "Horda: reúne 20 fetiches de Hakkar de los élites del Templo y llévaselos a Fel'zerul.",
+  "en": "Horde: gather 20 Fetishes of Hakkar from the Temple's elites and take them to Fel'zerul."
+ },
+ "1446": {
+  "es": "Mata a Jammal'an el Profeta dentro del Templo, recoge su cabeza y llévasela al Exiliado Atal'ai.",
+  "en": "Kill Jammal'an the Prophet inside the Temple, loot his head and bring it to the Atal'ai Exile."
+ },
+ "1475": {
+  "es": "Alianza: parte de una cadena que arranca con Brohann en Ventormenta; dentro del Templo tendrás que cumplir su encargo.",
+  "en": "Alliance: part of a chain from Brohann in Stormwind; you finish its objective inside the Temple."
+ },
+ "3528": {
+  "es": "Parte de la cadena que permite invocar al Avatar de Hakkar; hay que haber hecho antes Screecher Spirits, la Profecía y el Huevo Antiguo.",
+  "en": "Part of the chain that lets you summon the Avatar of Hakkar; Screecher Spirits, the Prophecy and the Ancient Egg come first."
+ },
+ "3446": {
+  "es": "Encuentra el Altar de Hakkar en el fondo del Foso de Desperdicio, sobre el estanque donde aparece Atal'alarion.",
+  "en": "Locate the Altar of Hakkar at the base of the Pit of Refuse, above the pool where Atal'alarion appears."
+ },
+ "3447": {
+  "es": "Mata a Atal'alarion y usa la estatua gigante de serpiente que aparece en medio del estanque.",
+  "en": "Kill Atal'alarion, then click the huge serpent statue that rises from the pool's centre."
+ },
+ "4143": {
+  "es": "Cadena desde Muigin en Un'Goro; en el Templo mata a las criaturas de la entrada, a la derecha, que sueltan la bruma Atal'ai.",
+  "en": "Chain from Muigin in Un'Goro; in the Temple kill the creatures down the stairs on your right at the entrance for Atal'ai Haze."
+ },
+ "4146": {
+  "es": "Horda: cadena de Larion en Un'Goro y Liv Rizzlefix en Ratchet; en el Templo, mata a las criaturas escaleras abajo a la derecha de la entrada y recoge 5 brumas Atal'ai.",
+  "en": "Horde: chain from Larion in Un'Goro and Liv Rizzlefix in Ratchet; in the Temple, kill the creatures downstairs right of the entrance for 5 Atal'ai Haze."
+ },
+ "3373": {
+  "es": "Tras matar por primera vez a la Sombra de Eranikus, saquea su esencia, actívala y úsala en el brasero del rincón trasero de la sala.",
+  "en": "After first killing the Shade of Eranikus, loot his essence, activate it and use it at the brazier in the room's back corner."
+ },
+ "166": {
+  "es": "Alianza: cadena larga por Páramos de Poniente, Lakeshire y Ventormenta; al final, mata a Edwin VanCleef, jefe final de la Mina Muerta, y recoge su cabeza.",
+  "en": "Alliance: long chain through Westfall, Lakeshire and Stormwind; at the end, kill Edwin VanCleef, final boss of the Deadmines, and loot his head."
+ },
+ "168": {
+  "es": "Reúne 4 carnés del sindicato minero de los no-muertos élite en los túneles de fuera de la mazmorra; no hace falta entrar.",
+  "en": "Collect 4 Miners' Union Cards from elite undead miners in the tunnels outside; going inside is not required."
+ },
+ "214": {
+  "es": "Requiere la cadena de los Defias hasta el traidor. Consigue 10 pañuelos de seda roja de los Defias dentro y alrededor de la entrada.",
+  "en": "Needs the Defias chain up to the traitor escort. Collect 10 Red Silk Bandanas from Defias inside and around the entrance."
+ },
+ "92753": {
+  "es": "Cadena previa larga (empieza en Testing the Wells); el detonador está en la sala de Gilnid.",
+  "en": "Needs a long earlier chain (it begins at Testing the Wells); the detonator lies in Gilnid's room."
+ },
+ "167": {
+  "es": "Saquea la placa de Thistlenettle del capataz Thistlenettle, un élite fuera de la mazmorra, en la misma zona de los no-muertos mineros.",
+  "en": "Loot the badge of Thistlenettle from his elite brother, the foreman, standing outside, in the area of the undead miners."
+ },
+ "2040": {
+  "es": "Dentro de la Mina Muerta, mata a la Trituradora de Sneed y recoge el Gnoam Sprecklesprocket. Se puede coger de Shoni o por el aviso de Gnoarn en Forjaz.",
+  "en": "Inside the Deadmines, kill Sneed's Shredder and loot Gnoam Sprecklesprocket. Start it from Shoni or via the Ironforge breadcrumb from Gnoarn."
+ },
+ "373": {
+  "es": "Edwin VanCleef suelta una carta sin enviar para todos; entrégala a Baros Alexston en Ventormenta, inicio de una larga cadena que acaba en las Mazmorras.",
+  "en": "Edwin VanCleef drops an Unsent Letter for everyone; take it to Baros Alexston in Stormwind, opening a long chain that ends in the Stockade."
+ },
+ "96393": {
+  "es": "Primero la misión del mapa subterráneo (el mapa lo sueltan los espías Hierro Negro en Dun Morogh). Mata a Durgen Dirgehammer, último jefe, y trae su cabeza.",
+  "en": "First the Underground Map quest (the map drops from Dark Iron spies in Dun Morogh). Kill Durgen Dirgehammer, final boss, and bring back his head."
+ },
+ "98423": {
+  "es": "Lee la tablilla en una de las cámaras de la sala del último jefe, donde está Durgen Dirgehammer.",
+  "en": "Read the tablet found in one of the vault chambers of the last boss room, where Durgen Dirgehammer stands."
+ },
+ "96394": {
+  "es": "Mata 15 apariciones enfurecidas y 10 almas atormentadas en las tres primeras salas; con una vuelta basta.",
+  "en": "Kill 15 apparitions and 10 tormented souls in the first three rooms; a single run is enough."
+ },
+ "96395": {
+  "es": "Mata a Faldrim Anvilmar, el primer jefe, tras recibir el encargo del asistente fantasmal en la mazmorra.",
+  "en": "Defeat Faldrim Anvilmar, the first boss, after taking the errand from the ghostly attendant inside."
+ },
+ "96403": {
+  "es": "Reúne 8 reliquias enanas desde el primer jefe en adelante; las cámaras de la sala final guardan de sobra para los cinco.",
+  "en": "Gather 8 Dwarven Heirlooms from the first boss onward; the final room's vaults hold plenty for all five."
+ },
+ "391": {
+  "es": "Tercer paso de la cadena de la Mina Muerta: mata a Bazil Thredd en las Mazmorras y recoge su cabeza; la misión la da el alcaide Thelwater.",
+  "en": "Third step of the Deadmines chain: kill Bazil Thredd in the Stockade and loot his head; Warden Thelwater gives it."
+ },
+ "377": {
+  "es": "Mata a Dextren Ward, que asusta, tras limpiar el entorno, y recoge su mano; la misión es de Millstipe en Villa Oscura.",
+  "en": "Kill Dextren Ward, who fears, after clearing nearby mobs, and take his hand; the quest is from Councilman Millstipe in Duskwood."
+ },
+ "386": {
+  "es": "Mata a Targorr el Terrible, normalmente al final del pasillo norte aunque a veces anda por salas laterales, y recoge su cabeza.",
+  "en": "Slay Targorr the Dread, usually at the end of the north hallway though he sometimes roams side rooms, and loot his head."
+ },
+ "387": {
+  "es": "Mata prisioneros, convictos e insurgentes Defias por la mazmorra: 10, 8 y 8. A veces hay pocos convictos; espera a que reaparezcan.",
+  "en": "Kill Defias Prisoners, Convicts and Insurgents around the dungeon: 10, 8 and 8. Convicts can run short; wait for respawns."
+ },
+ "388": {
+  "es": "Consigue 10 pañuelos rojos de lana de los Defias de las Mazmorras; la misión la da Nikova Raskol, que patrulla el Casco Antiguo. Puede costar varias vueltas.",
+  "en": "Collect 10 Red Wool Bandanas from the Stockade's Defias; Nikova Raskol, who wanders Old Town, gives it. May take several runs."
+ },
+ "378": {
+  "es": "Tras The Dark Iron War, mata a Kam Deepfury en las Mazmorras y recoge su cabeza.",
+  "en": "After The Dark Iron War, kill Kam Deepfury in the Stockade and loot his head."
+ },
+ "709": {
+  "es": "Fuera de la mazmorra, abre el Cofre Antiguo en el Salón Sellado (53, 61) y recoge la Tablilla de Ryun'eh. Ojo: la túnica de recompensa tiene aguante negativo.",
+  "en": "Outside the instance, open the Ancient Chest in the Sealed Hall (53, 61) and take the Tablet of Ryun'eh. Note: the reward robe has negative stamina."
+ },
+ "1139": {
+  "es": "Cadena desde Forjaz (hay que hacer antes Amulet of Secrets); incluye matar a Ambassador Infernus en Badlands, fuera de la mazmorra.",
+  "en": "Chain from Ironforge (Amulet of Secrets must be done first); includes killing Ambassador Infernus in Badlands, outside the dungeon."
+ },
+ "2418": {
+  "es": "Mata a los enanos Forjasombra en el yacimiento de fuera de la entrada y recoge 8 piedras de poder Dentrium y 8 An'Alleum.",
+  "en": "Kill Shadowforge dwarves at the dig site outside the entrance and collect 8 Dentrium and 8 An'Alleum Power Stones."
+ },
+ "704": {
+  "es": "Tras la cadena de Ironband, recoge 4 urnas de piedra labrada fuera de la entrada de Uldaman, además de matar a troggs en Tierras Inhóspitas.",
+  "en": "After Ironband's chain, collect 4 Carved Stone Urns outside Uldaman's entrance, plus kill troggs in the Badlands."
+ },
+ "1360": {
+  "es": "Alianza: fuera de la instancia, en el Salón Norte (53, 61), saquea el tesoro de Krom Stoutarm entre los troggs.",
+  "en": "Alliance: outside the instance, in the North Common Hall (53, 61), loot Krom Stoutarm's treasure among the troggs."
+ },
+ "2342": {
+  "es": "Horda: fuera de la instancia, en la sala sur a la izquierda de la entrada, saquea el tesoro familiar de Garrett entre troggs.",
+  "en": "Horde: outside the instance, in the south hall left of the entrance, loot the Garrett Family Treasure among the troggs."
+ },
+ "1956": {
+  "es": "Solo magos: tras su cadena en Tabetha, mata en Uldaman al Centinela de Obsidiana (élite nivel 44, junto a la entrada trasera) para obtener la fuente de poder.",
+  "en": "Mages only: after their Tabetha chain, kill the Obsidian Sentinel in Uldaman (level 44 elite, by the back entrance) for the power source."
+ },
+ "2240": {
+  "es": "Tras The Lost Dwarves, coge el medallón de Gni'kiv tras Baelog y el eje de Tsol de Revelosh; el mismo jugador debe llevar ambos. Entra en la cámara oculta tras Ironaya.",
+  "en": "After The Lost Dwarves, take Gni'kiv's Medallion behind Baelog and Tsol's shaft from Revelosh; one player must hold both pieces. Enter the hidden chamber behind Ironaya."
+ },
+ "2398": {
+  "es": "Alianza: habla con el prospector Stormpike en Forjaz y entra en Uldaman en busca de los enanos perdidos; abre la cadena de la cámara oculta.",
+  "en": "Alliance: talk to Prospector Stormpike in Ironforge and go into Uldaman to find the lost dwarves; it opens the hidden chamber chain."
+ },
+ "2202": {
+  "es": "Horda: tras Badlands Reagent Run, recoge hongos magenta dentro y fuera de las cavernas de Uldaman.",
+  "en": "Horde: after Badlands Reagent Run, collect Magenta Fungus Caps inside and outside Uldaman's caverns."
+ },
+ "17": {
+  "es": "Alianza: tras Badlands Reagent Run, recoge hongos magenta dentro y fuera de las cavernas de Uldaman; los alquimistas reciben después una misión extra.",
+  "en": "Alliance: after Badlands Reagent Run, collect Magenta Fungus Caps inside and outside Uldaman's caverns; alchemists get a follow-up quest."
+ },
+ "2278": {
+  "es": "Tras matar a Archaedas, lee las Tablillas de Norgannon en la sala final; da una misión de seguimiento con pociones y una bolsa de 14 casillas.",
+  "en": "After killing Archaedas, read the Discs of Norgannon in the final room; it chains into a follow-up with potions and a 14-slot bag."
+ },
+ "4974": {
+  "es": "Horda: tercera parte de la cadena de Warlord's Command; tras hablar con Eitrigg y Thrall, mata a Rend Blackhand en Upper Blackrock Spire y lleva su cabeza.",
+  "en": "Horde: third part of the Warlord's Command chain; after Eitrigg and Thrall, kill Rend Blackhand in the upper spire and bring back his head."
+ },
+ "5102": {
+  "es": "Alianza: tras matar a Wyrmthalak y recoger la orden de Drakkisath, entrégala al mariscal Maxwell; luego mata al general Drakkisath, último jefe de Upper.",
+  "en": "Alliance: after killing Wyrmthalak and taking Drakkisath's order, give it to Marshal Maxwell, then slay General Drakkisath, last boss of Upper."
+ },
+ "5127": {
+  "es": "Herrería: mata a Goraluk Anvilcrack, usa la pica manchada sobre su cuerpo y recoge los planos tras él; llévalo todo a Lorax en Cuna del Invierno.",
+  "en": "Blacksmithing: kill Goraluk Anvilcrack, use the Blood Stained Pike on his corpse, loot the plans behind him, and take both to Lorax in Winterspring."
+ },
+ "6821": {
+  "es": "Tras dos misiones previas de Duke Hydraxis, mata a Pyroguard Emberseer en Upper Blackrock Spire y llévale el Ojo del Emberseer.",
+  "en": "After two earlier Duke Hydraxis quests, kill Pyroguard Emberseer inside the upper spire and give Hydraxis the Emberseer's eye."
+ },
+ "7761": {
+  "es": "Inicio de la atunación a Guarida Alanegra: el objeto que da la misión lo suelta el intendente fuera de Blackrock Spire.",
+  "en": "Start of the Blackwing Lair attunement: the quest item drops from the Quartermaster outside Blackrock Spire."
+ },
+ "4764": {
+  "es": "Alianza: segunda misión de una serie de tres; trae el broche de Doomrigger de la sala de Father Flame en Upper Blackrock Spire.",
+  "en": "Alliance: second of three; bring back Doomrigger's Clasp from Father Flame's room in Upper Blackrock Spire."
+ },
+ "4768": {
+  "es": "Horda: lleva a Vivian Lagrave la Tablilla de Piedra Oscura, que está en el Criadero de Upper Blackrock Spire, la sala de los huevos.",
+  "en": "Horde: bring Vivian Lagrave the Darkstone Tablet, found in Upper Blackrock Spire's Rookery, the egg room."
+ },
+ "5047": {
+  "es": "Pip Quickwit aparece tras matar a La Bestia en Upper Blackrock Spire; te da un trozo de carne brillante para Malyfous Darkhammer en Cuna del Invierno.",
+  "en": "Pip Quickwit appears after The Beast dies in Upper Blackrock Spire; he hands you glowing flesh for Malyfous Darkhammer in Winterspring."
+ },
+ "5160": {
+  "es": "Habla con Awbee en la sala tras Haleh dentro de Upper Blackrock Spire y llévale la escama a Haleh en una cueva con élites de dragonantes, en Cuna del Invierno.",
+  "en": "Speak to Awbee in the room after Haleh inside Upper Blackrock Spire and take the scale to Haleh, in a cave of elite dragonkin in Winterspring."
+ },
+ "6981": {
+  "es": "Opcional: tras matar a Mutanus el Devorador en el evento de Naralex, saquea el fragmento brillante; el evento solo ocurre una vez por vuelta.",
+  "en": "Optional: once Mutanus the Devourer falls in the Naralex event, loot the glowing shard; the event only happens once per run."
+ },
+ "1486": {
+  "es": "Consigue 20 pieles de Desviado de casi todas las bestias dentro y fuera de la mazmorra; el botín se reparte, así que suele hacer falta repetir.",
+  "en": "Collect 20 Deviate Hides from nearly all beasts inside and outside the dungeon; loot rotates, so repeats are common."
+ },
+ "1491": {
+  "es": "Tras Raptor Horns, recoge 6 esencias gimientes de los ectoplasmas devoradores, evolutivos y de pesadilla, dentro de las Cuevas y también fuera.",
+  "en": "After Raptor Horns, collect 6 Wailing Essences from the devouring, evolving and nightmare ectoplasms, inside the Caverns and outside."
+ },
+ "959": {
+  "es": "Recoge el oporto de 99 años que lleva Mad Magglish, en una cuevecita antes de entrar; sigue siempre por la derecha en el túnel de acceso.",
+  "en": "Take the old port wine carried by Mad Magglish in a small cave before the entrance; always keep right in the access tunnel."
+ },
+ "962": {
+  "es": "Horda: recoge 10 florserpiente cerca de las paredes dentro y en las cuevas de acceso; hay pocas, así que quizá toque repetir.",
+  "en": "Horde: gather 10 Serpentbloom near the walls inside and in the approach caves; they're scarce, so repeats may be needed."
+ },
+ "914": {
+  "es": "Horda: tras una cadena con Tonga en Los Baldíos, mata a los cuatro Señores del Colmillo en las Cuevas y recoge sus gemas.",
+  "en": "Horde: after a chain with Tonga in the Barrens, kill the 4 Fang lords in the Caverns and loot their gems."
+ },
+ "1487": {
+  "es": "Mata en el interior a Devastadores, Víboras, Shambler y Dreadfangs desviados (7 de cada tipo); con una vuelta basta.",
+  "en": "Kill 7 each of Deviate Ravagers, Vipers, Shamblers and Dreadfangs inside; one run covers it."
+ },
+ "2768": {
+  "es": "Saquea la Varilla Divino-matic de Sargento Bly, el jefe del evento de las escaleras, en Zul'Farrak.",
+  "en": "Grab the Divino-matic Rod off Sergeant Bly, who closes the stairs event inside Zul'Farrak."
+ },
+ "2770": {
+  "es": "Hay que invocar a Gahz'rilla con el Mazo de Zul'Farrak, que se arma con objetos fuera de la mazmorra; luego saquea su escama electrificada.",
+  "en": "Gahz'rilla must be summoned with the Mallet of Zul'Farrak, assembled from outdoor objects; then loot his Electrified Scale."
+ },
+ "2846": {
+  "es": "Mata a la hidromántica Velratha en Zul'Farrak y recoge la Tiara de las Profundidades.",
+  "en": "Kill Hydromancer Velratha in Zul'Farrak and take the Tiara of the Deep."
+ },
+ "2865": {
+  "es": "Requiere la cadena previa de Tran'rek. Recoge 5 caparazones de escarabajo sin abrir en Zul'Farrak.",
+  "en": "Needs Tran'rek's earlier quest. Collect 5 Uncracked Scarab Shells in Zul'Farrak."
+ },
+ "2936": {
+  "es": "Horda: cuarto paso de una cadena que empieza en las aldeas trol de Tierras del Interior; lee la Tablilla de Theka, cerca de Theka en la sala de escarabajos.",
+  "en": "Horde: fourth step of a chain that starts in the Hinterlands troll villages; read the Tablet of Theka near Theka in the scarab room."
+ },
+ "2991": {
+  "es": "Alianza: cuarto paso de una cadena desde Aerie Peak; mata a Nekrum Gutchewer, que sale en la última oleada de las escaleras, y coge su medallón.",
+  "en": "Alliance: fourth step of a chain from Aerie Peak; kill Nekrum Gutchewer, who comes with the stairs event's last wave, and loot his medallion."
+ },
+ "3042": {
+  "es": "Consigue 20 Troll Temper de los trols Sandury, repartidos por la mazmorra.",
+  "en": "Collect 20 Troll Temper from the Sandfury trolls spread through the dungeon."
+ },
+ "3527": {
+  "es": "Tras Screecher Spirits, recoge las dos primeras tablillas de Mosh'aru, que sueltan Theka el Mártir y la hidromántica Velratha en Zul'Farrak.",
+  "en": "After Screecher Spirits, loot the first two Mosh'aru tablets, dropped by Theka the Martyr and Hydromancer Velratha in Zul'Farrak."
+ },
+ "96381": {
+  "es": "Alianza: forma parte de la cadena que empieza con Our Man in Theramore (Mathias Shaw, Ventormenta); la recoge Sully McCleary en el cementerio de Theramore y conduce a Somber News.",
+  "en": "Alliance: part of the chain starting with Our Man in Theramore (Mathias Shaw, Stormwind); Sully McCleary at Theramore's graveyard gives it, and it leads to Somber News."
+ },
+ "95262": {
+  "es": "Alianza: requiere la cadena de Our Man in Theramore; se coge de Sully McCleary en el cementerio de Theramore.",
+  "en": "Alliance: needs the Our Man in Theramore chain first; Sully McCleary at Theramore's graveyard gives it."
+ },
+ "95309": {
+  "es": "Horda: requiere The Missing Kor'kron (Eitrigg, Orgrimmar); la da el sargento Ulka en la isla de Alcaz y enlaza con The Honor of the Kor'kron.",
+  "en": "Horde: needs The Missing Kor'kron (Eitrigg, Orgrimmar); Sergeant Ulka on Alcaz Island gives it, and it continues into the Kor'kron honor quest."
+ },
+ "96332": {
+  "es": "Horda: requiere The Missing Kor'kron (Eitrigg, Orgrimmar); la da el sargento Ulka en la isla de Alcaz.",
+  "en": "Horde: needs The Missing Kor'kron (Eitrigg, Orgrimmar); Sergeant Ulka on Alcaz Island gives it."
+ },
+ "96334": {
+  "es": "Horda: requiere The Missing Kor'kron (Eitrigg, Orgrimmar); la da el sargento Ulka en la isla de Alcaz.",
+  "en": "Horde: needs The Missing Kor'kron (Eitrigg, Orgrimmar); Sergeant Ulka on Alcaz Island gives it."
+ },
+ "96335": {
+  "es": "Se recibe dentro, de Mason Connery, tras matar al último jefe; solo aparece si el Interrogador sigue vivo.",
+  "en": "Taken inside from Mason Connery once the last boss is dead; it appears only while The Questioner lives."
+ },
+ "7481": {
+  "es": "Horda: Sage Korolusk, Camp Mojache; hay que completarla para poder obtener después los libros del Dire Maul (Libram de Protección, Rapidez y Concentración).",
+  "en": "Horde: Sage Korolusk at Camp Mojache; complete it to become eligible for the Dire Maul librams (Protection, Rapidity, Focus)."
+ },
+ "7482": {
+  "es": "Alianza: Scholar Runethorn, Feathermoon; hay que completarla para poder obtener después los libros del Dire Maul (Libram de Protección, Rapidez y Concentración).",
+  "en": "Alliance: Scholar Runethorn at Feathermoon; complete it to become eligible for the Dire Maul librams (Protection, Rapidity, Focus)."
+ },
+ "5089": {
+  "es": "La orden de Drakkisath la suelta Wyrmthalak, último jefe de Lower Blackrock Spire (100 % si nunca la tuviste); llévasela al mariscal Maxwell.",
+  "en": "Wyrmthalak, last boss of Lower Blackrock Spire, drops Drakkisath's Command (guaranteed if you never had it); take it to Marshal Maxwell."
+ },
+ "4866": {
+  "es": "Ragged John, en Flame Crest. Se hace durante el combate contra Mother Smolderweb: déjate afectar por su veneno «Leche materna» y entrégalo allí.",
+  "en": "Ragged John at Flame Crest. Done during the Mother Smolderweb fight: let her Mother's Milk poison hit you and turn it in there."
+ },
+ "4867": {
+  "es": "Warosh patrulla cerca del principio de Lower Blackrock Spire y da esta misión; no se puede compartir.",
+  "en": "Warosh, who patrols near the start of Lower Blackrock Spire, gives this quest; it cannot be shared."
+ },
+ "5528": {
+  "es": "Stomper Kreeg, en Dire Maul Norte, solo la da después de completar un Tributo.",
+  "en": "Stomper Kreeg, in the northern wing, only gives it after you've completed a Tribute Run."
+ },
+ "4742": {
+  "es": "Una Sello de Ascensión sin adornos cae de la basura de Lower Blackrock Spire; hace falta además reunir tres gemas (Smolderthorn, Spirestone, Bloodaxe) para abrir Upper.",
+  "en": "An Unadorned Seal of Ascension drops from Lower Blackrock Spire trash; you also need three gemstones (Smolderthorn, Spirestone, Bloodaxe) to open Upper."
+ },
+ "7507": {
+  "es": "El Compendio de Nostro sobre matar dragones es botín raro o sale de Un Tomo Polvoriento en Dire Maul; sirve para forjar la espada Quel'Serrar. No liga al recoger.",
+  "en": "Nostro's Compendium of Dragon Slaying is a rare drop or comes from A Dusty Tome in Dire Maul; used to craft Quel'Serrar. Not bind-on-pickup."
+ },
+ "95809": {
+  "es": "Continuación de Lost in the Thicket Things: llévale Heartwoven a Caitlin en Menethil Harbor (Alianza).",
+  "en": "Follow-up to Lost in the Thicket Things: bring Heartwoven to Caitlin in Menethil Harbor (Alliance)."
+ },
+ "98824": {
+  "es": "Continuación de Lost Relic Carry: se entrega en Forjaz a cambio de armas azules (Alianza).",
+  "en": "Follow-up to Lost Relic Carry: turn it in at Ironforge for blue weapon rewards (Alliance)."
+ },
+ "98823": {
+  "es": "Continuación de Elder Knowledge: se entrega para obtener armas azules (Horda).",
+  "en": "Follow-up to Elder Knowledge: turn it in for blue weapon rewards (Horde)."
+ },
+ "94983": {
+  "es": "Alianza: Sergeant Riftan, en Twilights Shroud, tras las misiones de Farholde Keep; enlaza con Curios of Curiosity.",
+  "en": "Alliance: Sergeant Riftan at Twilights Shroud, after the Farholde Keep quests; leads to Curios of Curiosity."
+ },
+ "94980": {
+  "es": "El objeto lo suelta Tunk dentro de Krol'dok; inicia la cadena que lleva a Key Ingredients.",
+  "en": "The item drops from Tunk inside Krol'dok; it starts the chain leading to Key Ingredients."
+ },
+ "94973": {
+  "es": "El objeto lo suelta Tunk dentro de Krol'dok; inicia la cadena que lleva a Key Ingredients.",
+  "en": "The item drops from Tunk inside Krol'dok; it starts the chain leading to Key Ingredients."
+ },
+ "94975": {
+  "es": "Horda: tras varias misiones de Krom'rosh hasta The Wayward Warrior, Da'grosh te la da fuera de Krol'dok.",
+  "en": "Horde: after several quests from Krom'rosh up to The Wayward Warrior, Da'grosh gives it outside Krol'dok."
+ },
+ "94972": {
+  "es": "Horda: Tran'gul, en Rom'gar, tras la serie de Krom'rosh que acaba en The Wayward Warrior.",
+  "en": "Horde: Tran'gul at Rom'gar, after Krom'rosh's series ending in The Wayward Warrior."
+ },
+ "94984": {
+  "es": "Alianza: Ashe Amberhall, en Farholde Keep, tras sus misiones iniciales.",
+  "en": "Alliance: Ashe Amberhall at Farholde Keep, after the opening quests."
+ },
+ "94968": {
+  "es": "Horda: parte de la serie de Krom'rosh hasta The Wayward Warrior, en Rom'gar.",
+  "en": "Horde: part of Krom'rosh's series up to The Wayward Warrior, at Rom'gar."
+ },
+ "94982": {
+  "es": "Alianza: Demar Brant, en Farholde Keep, tras sus misiones iniciales.",
+  "en": "Alliance: Demar Brant at Farholde Keep, after the opening quests."
+ },
+ "93404": {
+  "es": "Empieza al leer Strange Pylons en el pilón Shen'dralar de Shen'dralas; después habla con Woodwyrd. No se puede compartir.",
+  "en": "Starts by reading Strange Pylons at the Shen'dralar Pylon in Shen'dralas; then speak with Woodwyrd. Cannot be shared."
+ },
+ "7029": {
+  "es": "Horda: Vark Battlescar, en Shadowprey; llena el vial en el lago naranja de fuera y úsalo sobre las plantas corruptas dentro; sana 8 y vuelve.",
+  "en": "Horde: Vark Battlescar at Shadowprey; fill the vial at the orange lake outside and use it on corrupted plants inside; heal 8 and return."
+ },
+ "7064": {
+  "es": "Horda: mata a la princesa Theradras en Maraudon y vuelve con Selendra, al sur de Shadowprey Village.",
+  "en": "Horde: kill Princess Theradras in Maraudon and return to Selendra, south of Shadowprey Village."
+ },
+ "1951": {
+  "es": "Solo magos: tercera misión de una cadena de tres que lleva a la Biblioteca del Monasterio Escarlata; premia varitas.",
+  "en": "Mages only: third of a three-quest chain leading to the Scarlet Monastery Library; rewards wands."
+ },
+ "4771": {
+  "es": "Betina Bigglezink la da tras completar 9 misiones previas que empiezan con Broodling Essence.",
+  "en": "Betina Bigglezink gives it after 9 earlier quests starting with Broodling Essence."
+ },
+ "7668": {
+  "es": "Solo chamanes: tras Material Assistance, usa el escrutador de adivinación en el sótano del Gran Osario para invocar al Caballero de la Muerte Darkreaver; mátalo y coge su cabeza.",
+  "en": "Shamans only: after Material Assistance, activate the Divination Scryer in the Great Ossuary's basement to summon Death Knight Darkreaver; kill him and take his head."
+ },
+ "8945": {
+  "es": "Anthion Harmon, en la entrada principal de Stratholme, tras 9 misiones desde A Supernatural Device; necesitas el Revelador Fantasma Extradimensional para verle.",
+  "en": "Anthion Harmon at the main Stratholme entrance, after 9 quests beginning with A Supernatural Device; you need the Ghost Revealer gadget to see him."
+ },
+ "95036": {
+  "es": "Solo paladines de la Horda: equivalente nuevo de The Test of Righteousness; Lumina Windsinger, en la cripta de Pinar de Argénteo, tras una cadena larga.",
+  "en": "Horde paladins only: the new counterpart to The Test of Righteousness; Lumina Windsinger inside the Silverpine crypt, after a long chain."
+ },
+ "2283": {
+  "es": "Horda: el collar roto lo sueltan los mobs Forjasombra o Cámara de las Sombras dentro de Uldaman; entrégalo a Dran Droffers en Orgrimmar.",
+  "en": "Horde: the Shattered Necklace drops from Shadowforge and Shadowvault mobs inside Uldaman; turn it in to Dran Droffers in Orgrimmar."
+ },
+ "2198": {
+  "es": "Alianza: el collar roto lo sueltan los mobs Forjasombra o Cámara de las Sombras dentro de Uldaman; entrégalo a Talvash del Kissel en Forjaz, que sigue pidiendo barras de plata.",
+  "en": "Alliance: the Shattered Necklace drops from Shadowforge and Shadowvault mobs inside Uldaman; hand it to Talvash del Kissel at Ironforge, who then asks for silver bars."
+ },
+ "6502": {
+  "es": "Alianza: Haleh, en Cuna del Invierno; pisa la runa azul al fondo de la cueva para que aparezca. Requiere 10 misiones previas desde Dragonkin Menace.",
+  "en": "Alliance: Haleh in Winterspring; stand on the blue rune deep inside the cave so she appears. Needs 10 earlier quests from Dragonkin Menace."
+ },
+ "6602": {
+  "es": "Horda: Rexxar patrulla por Desolace; requiere 13 misiones previas que empiezan con Warlord's Command.",
+  "en": "Horde: Rexxar patrols Desolace; needs 13 earlier quests starting with Warlord's Command."
+ },
+ "4735": {
+  "es": "Tinkee Steamboil, en Flame Crest, tras 6 misiones previas que empiezan con Egg Freezing y Broodling Essence.",
+  "en": "Tinkee Steamboil at Flame Crest, after 6 earlier quests starting with the egg freezing and broodling essence pair."
+ },
+ "96775": {
+  "es": "Horda: Mazu'kon, en Mulgore. Pide matar al curandero Zum'rah, élite nivel 46 de Zul'Farrak.",
+  "en": "Horde: Mazu'kon in Mulgore. Calls for killing Witch Doctor Zum'rah, a level 46 elite in Zul'Farrak."
+ }
+}

@@ -1,36 +1,37 @@
 #!/usr/bin/env python3
-"""Crea el ZIP instalable de AllRounder."""
+"""Crea el ZIP instalable del addon en dist/NombreAddon-X.Y.Z.zip."""
 from pathlib import Path
 import re
 import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-ADDON_DIRS = ("Core", "Locales", "Data", "State", "Engine", "UI", "Modules", "Media")
-ADDON_FILES = ("AllRounder.toc", "LICENSE", "README.md", "CHANGELOG.md")
+NOMBRE = next(p.stem for p in sorted(ROOT.glob("*.toc")) if not p.stem.endswith("Dev"))
+ADDON_DIRS = ("Core", "Locales", "Data", "State", "Engine", "UI", "Modules", "Learn", "Media")
+ADDON_FILES = (f"{NOMBRE}.toc", "LICENSE", "README.md", "README.en.md", "CHANGELOG.md")
 
 
 def main():
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    toc = (ROOT / "AllRounder.toc").read_text(encoding="utf-8")
+    toc = (ROOT / f"{NOMBRE}.toc").read_text(encoding="utf-8")
     match = re.search(r"^## Version:\s*(.+)$", toc, re.M)
     if not match or match.group(1).strip() != version:
         print("VERSION no coincide con el TOC", file=sys.stderr)
         return 1
-    target_dir = ROOT / "dist"
-    target_dir.mkdir(exist_ok=True)
-    target = target_dir / f"AllRounder-{version}.zip"
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
-        for name in ADDON_FILES:
-            path = ROOT / name
-            if path.is_file():
-                archive.write(path, f"AllRounder/{name}")
-        for folder in ADDON_DIRS:
-            base = ROOT / folder
+    destino = ROOT / "dist"
+    destino.mkdir(exist_ok=True)
+    zip_path = destino / f"{NOMBRE}-{version}.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archivo:
+        for nombre in ADDON_FILES:
+            ruta = ROOT / nombre
+            if ruta.is_file():
+                archivo.write(ruta, f"{NOMBRE}/{nombre}")
+        for carpeta in ADDON_DIRS:
+            base = ROOT / carpeta
             if base.is_dir():
-                for path in sorted(p for p in base.rglob("*") if p.is_file()):
-                    archive.write(path, f"AllRounder/{path.relative_to(ROOT).as_posix()}")
-    print(f"Creado {target.relative_to(ROOT).as_posix()}")
+                for ruta in sorted(p for p in base.rglob("*") if p.is_file()):
+                    archivo.write(ruta, f"{NOMBRE}/{ruta.relative_to(ROOT).as_posix()}")
+    print(f"Creado {zip_path.relative_to(ROOT).as_posix()}")
     return 0
 
 

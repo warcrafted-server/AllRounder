@@ -4,9 +4,9 @@ AR.UI = AR.UI or {}
 
 local DEFAULT_ANGLE = 220
 local ICON = "Interface\\AddOns\\" .. ADDON .. "\\Media\\MinimapIcon"
-local button
+local button, dot, lastWidth
 
-AR.Settings:Define({ key = "general.minimap", type = "toggle", default = true, section = "general", label = "MINIMAP", order = 2 })
+AR.Settings:Define({ key = "general.minimap", type = "toggle", default = true, section = "general", label = "MINIMAP", order = 2, hidden = true })
 
 local function inCombat()
     if not AR.Compat:has("InCombatLockdown") then
@@ -36,27 +36,14 @@ local function position()
     button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
 end
 
-local function help()
-    local command = SlashCmdList and SlashCmdList.ALLROUNDER
-    if type(command) == "function" then
-        command("help")
-    end
-end
-
 local function click(mouseButton)
     if inCombat() then
         return
     end
     if mouseButton == "RightButton" then
-        if type(AR.UI.OpenSettings) == "function" then
-            AR.UI.OpenSettings()
-        else
-            help()
-        end
-    elseif type(AR.UI.Toggle) == "function" then
-        AR.UI.Toggle()
+        AR.UI.OpenSettings()
     else
-        help()
+        AR.UI.Toggle()
     end
 end
 
@@ -66,17 +53,19 @@ local function tooltip(owner)
     end
     GameTooltip:SetOwner(owner, "ANCHOR_LEFT")
     GameTooltip:AddLine("AllRounder", 1, 0.82, 0, true)
-    local results = AR.Engine:Results()
-    local top = type(results) == "table" and results.top or {}
-    if #top == 0 then
+    local titles = AR.UI.NowTab:Titles(3)
+    if #titles == 0 then
         GameTooltip:AddLine(AR.L.MINIMAP_NONE, 0.8, 0.8, 0.8, true)
     else
-        for index = 1, math.min(#top, 3) do
-            GameTooltip:AddLine(AR.Engine:FormatTitle(top[index]), 1, 1, 1, true)
-        end
+        for _, title in ipairs(titles) do GameTooltip:AddLine(title, 1, 1, 1, true) end
     end
     GameTooltip:AddLine(AR.L.MINIMAP_LEFT, 0.6, 0.8, 1, true)
     GameTooltip:AddLine(AR.L.MINIMAP_RIGHT, 0.6, 0.8, 1, true)
+    local version = AR.Updates.Available()
+    if version then
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine(string.format(AR.L.UPDATE_AVAILABLE, version), 1, 0.82, 0, true)
+    end
     GameTooltip:Show()
 end
 
@@ -98,6 +87,20 @@ local function drag(self)
     position()
 end
 
+-- El juego no avisa cuando el minimapa cambia de tamaño.
+local function onUpdate(self)
+    drag(self)
+    local width = Minimap:GetWidth()
+    if width ~= lastWidth then
+        lastWidth = width
+        position()
+    end
+end
+
+local function showDot()
+    if dot then dot:SetShown(AR.Updates.Available() ~= nil) end
+end
+
 local function createButton()
     if button then
         button:Show()
@@ -107,7 +110,7 @@ local function createButton()
     if not Minimap or type(CreateFrame) ~= "function" then
         return
     end
-    button = CreateFrame("Button", nil, Minimap)
+    button = CreateFrame("Button", "AllRounderMinimapButton", Minimap)
     button:SetSize(31, 31)
     button:SetFrameStrata("MEDIUM")
     button:SetFrameLevel(8)
@@ -130,6 +133,11 @@ local function createButton()
     highlight:SetBlendMode("ADD")
     highlight:SetSize(31, 31)
     highlight:SetPoint("TOPLEFT", button, "TOPLEFT", 0, 0)
+    dot = button:CreateTexture(nil, "OVERLAY", nil, 2)
+    dot:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\Update")
+    dot:SetSize(16, 16)
+    dot:SetPoint("CENTER", button, "BOTTOMRIGHT", -5, 7)
+    showDot()
     button:SetScript("OnEnter", AR.Log:Wrap("Minimap:Tooltip", tooltip))
     button:SetScript("OnLeave", function()
         if GameTooltip and not inCombat() then
@@ -142,14 +150,13 @@ local function createButton()
     button:SetScript("OnDragStart", function(self)
         if not inCombat() then
             self.dragging = true
-            self:SetScript("OnUpdate", AR.Log:Wrap("Minimap:Drag", drag))
         end
     end)
     button:SetScript("OnDragStop", function(self)
         self.dragging = false
-        self:SetScript("OnUpdate", nil)
         position()
     end)
+    button:SetScript("OnUpdate", AR.Log:Wrap("Minimap:Update", onUpdate))
     position()
     button:Show()
 end
@@ -173,4 +180,23 @@ AR.Modules:Register("minimap", {
     end,
 })
 
+-- Si Uniframe tiene recogido el botón, su opción y esta son la misma. nil: no lo tiene.
+local function inUniframe(show)
+    local ask = type(_G.Uniframe) == "table" and _G.Uniframe.MinimapButton
+    if button and type(ask) == "function" then return ask(button, show) end
+end
+
 AR.MinimapButton = { Reset = reset }
+
+function AR.MinimapButton:IsOn()
+    local kept = inUniframe()
+    if kept ~= nil then return kept end
+    return AR.Settings:Get("general.minimap") ~= false
+end
+
+function AR.MinimapButton:SetOn(value)
+    if inUniframe(value) ~= nil then return end
+    AR.Settings:Set("general.minimap", value and true or false)
+end
+
+AR.Listen("UPDATE_CHANGED", showDot)

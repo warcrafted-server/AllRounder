@@ -33,20 +33,27 @@ function Screen:Apply(key)
     end
 end
 
--- default(frame) coloca el elemento en su sitio por defecto.
-function Screen:Register(key, frame, default)
+-- default(frame) coloca el elemento en su sitio por defecto. Con opts.combatDrag se puede arrastrar
+-- también en combate (solo marcos no protegidos que únicamente se ven en combate, como la amenaza).
+function Screen:Register(key, frame, default, opts)
+    local combatDrag = type(opts) == "table" and opts.combatDrag
     self.elements[key] = { frame = frame, default = default }
     frame:SetMovable(true)
     frame:SetClampedToScreen(true)
     frame:EnableMouse(true)
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", function(self)
-        if not inCombat() then self:StartMoving() end
+        if combatDrag or not inCombat() then self:StartMoving() end
     end)
     frame:SetScript("OnDragStop", function(self)
         self:StopMovingOrSizing()
-        local point, _, _, x, y = self:GetPoint(1)
-        positions()[key] = { point = point or "CENTER", x = tonumber(x) or 0, y = tonumber(y) or 0 }
+        -- El ancla puede seguir siendo otro marco (p. ej. el del objetivo): se guarda la esquina
+        -- superior izquierda respecto a la pantalla, que es como Apply la vuelve a poner.
+        local left, top = self:GetLeft(), self:GetTop()
+        if left and top then
+            local ratio = UIParent:GetEffectiveScale() / self:GetEffectiveScale()
+            positions()[key] = { point = "TOPLEFT", x = left - (UIParent:GetLeft() or 0) * ratio, y = top - UIParent:GetTop() * ratio }
+        end
     end)
     self:Apply(key)
 end
@@ -59,3 +66,32 @@ function Screen:ResetAll()
     end
     return true
 end
+
+-- Colocar: todos los elementos a la vista, con datos de muestra, y un cartel para terminar.
+local note
+local function buildNote()
+    note = AR.UI.Widgets.TryCreateFrame("Frame", nil, UIParent, "BackdropTemplate")
+    note:SetSize(360, 84)
+    note:SetPoint("TOP", UIParent, "TOP", 0, -120)
+    note:SetFrameStrata("DIALOG")
+    AR.UI.Widgets.SetBackdrop(note, AR.UI.Theme.colors.background, AR.UI.Theme.colors.border)
+    note.text = AR.UI.Widgets.CreateText(note, "normal", AR.UI.Theme.colors.text)
+    note.text:SetPoint("TOP", note, "TOP", 0, -14)
+    note.done = AR.UI.Widgets.CreateButton(note, "", 120, 22, function() Screen:SetPreview(false) end)
+    note.done:SetPoint("BOTTOM", note, "BOTTOM", 0, 12)
+end
+
+function Screen:SetPreview(value)
+    value = value and not inCombat() or false
+    if self.preview == value then return end
+    self.preview = value
+    if value and not note then buildNote() end
+    if note then
+        note.text:SetText(AR.L.OPT_PREVIEW_NOTE)
+        AR.UI.Widgets.SetButtonText(note.done, AR.L.OPT_PREVIEW_DONE)
+        if value then note:Show() else note:Hide() end
+    end
+    AR.Fire("PREVIEW_CHANGED", value)
+end
+
+AR.Events:On("PLAYER_REGEN_DISABLED", function() Screen:SetPreview(false) end)

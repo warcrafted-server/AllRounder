@@ -1,6 +1,17 @@
 local ADDON, AR = ...
 AR.Events = { handlers = {}, throttled = {} }
 AR.Events.frame = CreateFrame("Frame")
+
+-- Avisos entre partes del addon, que no son eventos del juego.
+local listeners = {}
+function AR.Listen(name, fn)
+    listeners[name] = listeners[name] or {}
+    table.insert(listeners[name], AR.Log:Wrap("Listen:" .. name, fn))
+end
+function AR.Fire(name, ...)
+    for _, fn in ipairs(listeners[name] or {}) do fn(...) end
+end
+
 local function register(event)
     local ok, err = pcall(AR.Events.frame.RegisterEvent, AR.Events.frame, event)
     if not ok then

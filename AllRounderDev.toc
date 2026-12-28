@@ -1,10 +1,21 @@
 ## Interface: 16001
 ## Title: AllRounder (dev)
-## Notes: Tools for progressing in WoW Forever.
-## Notes-esES: Herramientas para progresar en WoW Forever.
+## Notes: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-enGB: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-esES: Qué hacer ahora, qué aprender y qué saltarte, las mazmorras jefe a jefe y todas las monturas y mascotas: la guía de tu personaje en WoW Forever, en una sola ventana.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-esMX: Qué hacer ahora, qué aprender y qué saltarte, las mazmorras jefe a jefe y todas las monturas y mascotas: la guía de tu personaje en WoW Forever, en una sola ventana.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-deDE: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-frFR: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-itIT: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-ptBR: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-ruRU: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-koKR: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-zhCN: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-zhTW: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Category: Campfire Addons
 ## Author: WarCrafted
-## Version: 0.23.0-dev
-## X-Website: https://github.com/warcrafted-server/AllRounder
+## Version: 0.68.0-dev
+## X-Website: https://campfire.techmarc.es/allrounder
 ## SavedVariables: AllRounderDB
 ## SavedVariablesPerCharacter: AllRounderCharDB
 ## AddonCompartmentFunc: AllRounder_OnCompartmentClick
@@ -15,29 +26,26 @@ Locales/esES.lua
 Core/Compat.lua
 Core/Log.lua
 Core/Events.lua
+Core/Updates.lua
 Core/Settings.lua
 Core/Modules.lua
 Core/Diag.lua
 Core/Init.lua
+Core/LazyData.lua
 Data/Data.lua
 Data/Generated/Quests.lua
 Data/Generated/ClassSpells.lua
+Data/Generated/CampFeatures.lua
 Data/Generated/ClassGuides.lua
-Data/Generated/ProfessionSpells.lua
-Data/Generated/ProfessionRecipes.lua
-Data/Generated/Reagents.lua
-Data/Generated/ProfessionZones.lua
-Data/Generated/FishingZones.lua
 Data/Generated/Trainers.lua
-Data/Generated/Vendors.lua
-Data/Generated/Recipes.lua
 Data/Generated/Dungeons.lua
 Data/Generated/BossLoot.lua
+Data/Generated/BossTips.lua
 Data/Generated/Services.lua
 Data/Generated/Objectives.lua
 Data/Generated/Spots.lua
-Data/Generated/Nodes.lua
 Data/Generated/Objects.lua
+Data/Generated/BagVendors.lua
 Data/Generated/Npcs.lua
 Data/Generated/Books.lua
 Data/Generated/Zones.lua
@@ -47,30 +55,79 @@ State/Character.lua
 State/Location.lua
 State/Quests.lua
 State/Auras.lua
-State/Professions.lua
 State/Gear.lua
 State/Spells.lua
 State/Library.lua
 Engine/Weights.lua
 Engine/Engine.lua
 Engine/Providers.lua
+Engine/Needs.lua
 Engine/Milestones.lua
 Engine/Library.lua
-Engine/ProfessionRoute.lua
+Engine/Advice.lua
 UI/Waypoint.lua
 UI/Travel.lua
 UI/Theme.lua
 UI/Widgets.lua
+UI/Native.lua
+UI/Skin.lua
+UI/Graphics.lua
+UI/NativeList.lua
 UI/Main.lua
-UI/ListDetail.lua
 UI/NowTab.lua
 UI/ClassTab.lua
-UI/ProfessionsTab.lua
 UI/DungeonsTab.lua
-UI/SettingsPanel.lua
+UI/LibraryTab.lua
+Learn/Core/Bridge.lua
+Learn/Locales/enUS.lua
+Learn/Locales/esES.lua
+Learn/Data/Meta.lua
+Learn/Data/Events.lua
+Learn/Data/Npcs.lua
+Learn/Data/Quests.lua
+Learn/Data/Objects.lua
+Learn/Data/ItemSources.lua
+Learn/Data/ClassSpells.lua
+Learn/Data/OtherSpells.lua
+Learn/Data/Collect.lua
+Learn/Data/CollectNotes.lua
+Learn/Data/Talents.lua
+Learn/Core/Settings.lua
+Learn/Core/State.lua
+Learn/Core/Diag.lua
+Learn/Core/Holidays.lua
+Learn/Core/EventRewards.lua
+Learn/Core/DB.lua
+Learn/Core/Ignore.lua
+Learn/Core/Known.lua
+Learn/Core/PetAbilities.lua
+Learn/Core/Waypoint.lua
+Learn/Core/Init.lua
+Learn/UI/Theme.lua
+Learn/UI/Widgets.lua
+Learn/UI/WidgetsNative.lua
+Learn/UI/Native.lua
+Learn/UI/Skin.lua
+Learn/UI/Graphics.lua
+Learn/UI/NativeList.lua
+Learn/UI/Filters.lua
+Learn/UI/Common.lua
+Learn/UI/Main.lua
+Learn/UI/SpellsTab.lua
+Learn/UI/CollectTab.lua
+Learn/UI/TalentsTab.lua
+Learn/UI/Tooltip.lua
+Learn/UI/TrainAll.lua
+Learn/UI/MerchantMarks.lua
+UI/Web.lua
+UI/Moved.lua
+UI/Options.lua
 UI/MinimapButton.lua
 Modules/Screen.lua
 Modules/BuffWatch.lua
+Modules/Nap.lua
 Modules/Threat.lua
 Modules/Bags.lua
 Modules/Tooltip.lua
+Modules/Glow.lua
+tools/Demo.lua

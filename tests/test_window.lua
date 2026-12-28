@@ -10,11 +10,14 @@ assert(main.frame:IsShown() and main.frame.clamped)
 assert(AllRounderDB.window.tab == "now")
 assert(main.modules.now.list.empty.title.text == AR.L.EMPTY_NOW_TITLE)
 assert(main.modules.now.list.empty.hint.text == AR.L.NOW_EMPTY_HINT)
-main:SetTab("where")
-assert(main.empty.title.text == AR.L.EMPTY_WHERE_TITLE and AllRounderDB.window.tab == "where")
+assert(#main.tabs == 4 and not main.modules.where and not main.modules.professions)
+main:SetView("collect", "library")
+assert(main.tabButtons.collect.selected:IsShown() and not main.tabButtons.now.selected:IsShown(), "pestaña lateral marcada")
+assert(main.tabButtons.collect.point[2] == main.frame and main.tabButtons.collect.point[3] == "TOPRIGHT", "pestañas a la derecha")
+assert(AllRounderDB.window.tab == "collect")
 main:Close()
 main:Open()
-assert(main.selected == "where" and main.empty.title.text == AR.L.EMPTY_WHERE_TITLE)
+assert(main.selected == "collect")
 
 local builds, refreshes = 0, 0
 main:RegisterTab("class", {
@@ -51,11 +54,11 @@ SlashCmdList.ALLROUNDER("")
 assert(main:IsShown())
 local beforeHelp = #DEFAULT_CHAT_FRAME.messages
 SlashCmdList.ALLROUNDER("help")
-assert(#DEFAULT_CHAT_FRAME.messages == beforeHelp + 1 and DEFAULT_CHAT_FRAME.messages[#DEFAULT_CHAT_FRAME.messages]:find("/ar opens", 1, true))
+assert(#DEFAULT_CHAT_FRAME.messages == beforeHelp + 1 and DEFAULT_CHAT_FRAME.messages[#DEFAULT_CHAT_FRAME.messages]:find("/ar", 1, true))
 main.frame:ClearAllPoints()
 main.frame:SetPoint("TOP", UIParent, "TOP", 75, -50)
 AllRounderDB.window.point, AllRounderDB.window.x, AllRounderDB.window.y = "TOP", 75, -50
-SlashCmdList.ALLROUNDER("reset")
+main:ResetPosition()
 assert(AllRounderDB.window.point == "CENTER" and main.frame.point[1] == "CENTER")
 
 main:Close()

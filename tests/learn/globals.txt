@@ -1,0 +1,14 @@
+ProfessionsFrame
+TradeSkillFrame
+Minimap
+C_Calendar
+C_DateAndTime
+SetCVar
+C_Texture
+NineSliceUtil
+MenuUtil
+C_TooltipInfo
+GetNumTrainerServices
+GetTrainerServiceCost
+GetTrainerServiceInfo
+GetTrainerServiceStepIndex

@@ -3,7 +3,7 @@ AR.UI = AR.UI or {}
 
 local W, Theme = AR.UI.Widgets, AR.UI.Theme
 local XP_WIDTH = 150
-local Main = { tabs = { "now", "where", "professions", "dungeons", "class" }, modules = {}, built = {}, panels = {}, selected = "now" }
+local Main = { tabs = { "now", "class", "dungeons", "collect" }, modules = {}, views = { collect = { "collect", "library" } }, built = {}, panels = {}, selected = "now" }
 AR.UI.Main = Main
 
 local function inCombat()
@@ -85,16 +85,64 @@ local function setupStatus(frame)
     end
 end
 
+-- Vista elegida de una pestaña (la actual si no se dice otra). Las pestañas con una sola vista usan su clave.
+function Main:ActiveView(tab)
+    tab = tab or self.selected
+    local views = self.views[tab]
+    if not views then return tab end
+    local saved = windowData().views
+    local chosen = type(saved) == "table" and saved[tab]
+    for _, view in ipairs(views) do
+        if view == chosen then return view end
+    end
+    return views[1]
+end
+
+function Main:ActiveModule()
+    return self.modules[self:ActiveView()]
+end
+
+-- Botones de las vistas, a la derecha de la línea de estado: solo en las pestañas con más de una.
+local VIEW_GAP = 4
+function Main:_renderViews(tab, active)
+    local views = self.views[tab] or {}
+    local count = #views > 1 and #views or 0
+    local width = count == 2 and 160 or 104
+    self.viewButtons = self.viewButtons or {}
+    for index = 1, math.max(count, #self.viewButtons) do
+        local button = self.viewButtons[index]
+        if not button and index <= count then
+            button = W.CreateButton(self.frame, "", width, 22, function(self)
+                Main:SetView(self.tab, self.view)
+            end)
+            self.viewButtons[index] = button
+        end
+        if index <= count then
+            local view = views[index]
+            button.tab, button.view = tab, view
+            W.SetButtonText(button, text("VIEW_" .. string.upper(view)))
+            button:SetWidth(width)
+            button:ClearAllPoints()
+            button:SetPoint("TOPRIGHT", self.frame, "TOPRIGHT", -14 - (count - index) * (width + VIEW_GAP), -32)
+            if button.LockHighlight then
+                if view == active then button:LockHighlight() else button:UnlockHighlight() end
+            end
+            button:SetAlpha(view == active and 1 or 0.7)
+            button:Show()
+        elseif button then
+            button:Hide()
+        end
+    end
+end
+
 function Main:_renderTab(key)
     if not self.content or inCombat() then return end
-    for index, tab in ipairs(self.tabs) do
-        local button = self.tabButtons[tab]
-        if button.label then
-            local color = tab == key and Theme.colors.gold or Theme.colors.textDim
-            button.label:SetTextColor(color[1], color[2], color[3], 1)
-        end
-        if tab == key and PanelTemplates_SetTab then pcall(PanelTemplates_SetTab, self.frame, index) end
+    for _, tab in ipairs(self.tabs) do
+        self.tabButtons[tab]:SetSelected(tab == key)
     end
+    local tabKey = key
+    key = self:ActiveView(tabKey)
+    self:_renderViews(tabKey, key)
     for other, panel in pairs(self.panels) do
         if other ~= key then panel:Hide() end
     end
@@ -105,6 +153,14 @@ function Main:_renderTab(key)
         return
     end
     self.empty:Hide()
+    -- Las pestañas rehechas con UI/Native.lua dibujan sus propios paneles sobre el fondo de la ventana.
+    if self.parchment then
+        if module.native then
+            W.SetBackdrop(self.parchment, { 0, 0, 0, 0 }, { 0, 0, 0, 0 })
+        else
+            W.SetBackdrop(self.parchment, Theme.colors.background, Theme.colors.borderDim)
+        end
+    end
     local panel = self.panels[key]
     if not panel then
         panel = W.TryCreateFrame("Frame", nil, self.content)
@@ -132,6 +188,7 @@ local function buildParchment(inset)
     parchment:SetPoint("TOPLEFT", inset, "TOPLEFT", 2, -2)
     parchment:SetPoint("BOTTOMRIGHT", inset, "BOTTOMRIGHT", -2, 2)
     W.SetBackdrop(parchment, colors.background, colors.borderDim)
+    Main.parchment = parchment
     local content = W.TryCreateFrame("Frame", nil, parchment)
     content:SetPoint("TOPLEFT", parchment, "TOPLEFT", 10, -10)
     content:SetPoint("BOTTOMRIGHT", parchment, "BOTTOMRIGHT", -10, 10)
@@ -237,51 +294,92 @@ local function buildStatus(frame)
     frame.restedText:SetPoint("LEFT", bar, "RIGHT", 10, 0)
 end
 
+-- Pestañas laterales, en columna a la derecha de la ventana, con las mismas piezas que las de la ficha del personaje
+-- (CharacterFrameModeTab: 55x60 y los atlas common-sidetab). El icono propio (Media/Tabs/<pestaña>.tga) se usa si
+-- está en TAB_ART; si no, uno del juego.
+local TAB_WIDTH, TAB_HEIGHT = 55, 60
+do
+    -- Medidas propias del atlas: estirarlo emborrona el filete del borde.
+    local info = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo("common-sidetab")
+    if info and (info.width or 0) > 0 and (info.height or 0) > 0 then TAB_WIDTH, TAB_HEIGHT = info.width, info.height end
+end
+local TAB_STEP = TAB_HEIGHT - 3
+-- Icono dentro del filete, como en las pestañas del juego.
+local TAB_ICON = math.floor(TAB_WIDTH * 0.66 + 0.5)
+
+-- La máscara del juego recorta el icono con el bisel de la pestaña.
+local function sideTabMask(tab, icon)
+    if not (tab.CreateMaskTexture and icon.AddMaskTexture and C_Texture and C_Texture.GetAtlasInfo
+        and C_Texture.GetAtlasInfo("common-sidetab-mask")) then return end
+    local mask = tab:CreateMaskTexture()
+    mask:SetAllPoints(tab)
+    mask:SetAtlas("common-sidetab-mask")
+    icon:AddMaskTexture(mask)
+end
+-- Los originales están en tools/arte/pestanas/.
+local TAB_ART = { now = true, dungeons = true, class = true }
+local TAB_FALLBACK = {
+    now = "Interface\\Icons\\INV_Misc_PocketWatch_01", dungeons = "Interface\\Icons\\INV_Misc_Key_14",
+    class = "Interface\\Icons\\INV_Misc_Book_11", collect = "Interface\\Icons\\Ability_Mount_RidingHorse",
+}
+local function tabIcon(key)
+    if TAB_ART[key] then return "Interface\\AddOns\\" .. ADDON .. "\\Media\\Tabs\\" .. key end
+    return TAB_FALLBACK[key]
+end
+
+local function atlasTexture(parent, layer, atlas, sublevel)
+    local texture = parent:CreateTexture(nil, layer, nil, sublevel)
+    texture:SetSize(TAB_WIDTH, TAB_HEIGHT)
+    texture:SetPoint("CENTER", parent, "CENTER", 0, 0)
+    if texture.SetAtlas then pcall(texture.SetAtlas, texture, atlas) end
+    return texture
+end
+
+local function sideTab(frame, index, key)
+    local tab = W.TryCreateFrame("Button", "AllRounderFrameTab" .. index, frame)
+    tab:SetSize(TAB_WIDTH, TAB_HEIGHT)
+    tab:SetID(index)
+    tab.background = atlasTexture(tab, "BACKGROUND", "common-sidetab")
+    tab.icon = tab:CreateTexture(nil, "ARTWORK")
+    tab.icon:SetSize(TAB_ICON, TAB_ICON)
+    tab.icon:SetPoint("CENTER", tab, "CENTER", 0, 0)
+    tab.icon:SetTexture(tabIcon(key))
+    if not TAB_ART[key] then tab.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93) end
+    sideTabMask(tab, tab.icon)
+    tab.selected = atlasTexture(tab, "OVERLAY", "common-sidetab-selected")
+    tab.selected:Hide()
+    local highlight = atlasTexture(tab, "HIGHLIGHT", "common-sidetab-hover")
+    highlight:SetBlendMode("ADD")
+    function tab:SetSelected(value)
+        if value then self.selected:Show() else self.selected:Hide() end
+    end
+    tab:SetScript("OnEnter", function(self)
+        if not GameTooltip or inCombat() then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(self.tooltip or "", 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    tab:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    return tab
+end
+
 local function buildTabs(frame)
     Main.tabButtons = {}
-    local previous
     for index, key in ipairs(Main.tabs) do
-        local tab = W.TryCreateFrame("Button", "AllRounderFrameTab" .. index, frame, "PanelTabButtonTemplate")
-        local native = tab.allrounderTemplate ~= nil
-        local label = text("TAB_" .. string.upper(key))
-        tab:SetID(index)
-        if native then
-            tab:SetHeight(24)
-            W.SetButtonText(tab, label)
-            if PanelTemplates_TabResize then pcall(PanelTemplates_TabResize, tab, 0) end
-            if (tab:GetWidth() or 0) <= 0 then tab:SetWidth(120) end
-        else
-            tab:SetSize(140, 30)
-            W.SetBackdrop(tab, Theme.colors.card, Theme.colors.borderDim)
-            tab.label = W.CreateText(tab, "normal", Theme.colors.textDim)
-            tab.label:SetPoint("CENTER", tab, "CENTER", 0, 0)
-            tab.label:SetText(label)
-        end
-        if previous then
-            tab:SetPoint("TOPLEFT", previous, "TOPRIGHT", native and -15 or 3, 0)
-        else
-            tab:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 12, 2)
-        end
+        local tab = sideTab(frame, index, key)
+        tab.tooltip = text("TAB_" .. string.upper(key))
+        tab:SetPoint("TOPLEFT", frame, "TOPRIGHT", -4, -40 - (index - 1) * TAB_STEP)
         tab:SetScript("OnClick", AR.Log:Wrap("UI:Tab", function() Main:SetTab(key) end))
-        previous = tab
         Main.tabButtons[key] = tab
     end
-    if PanelTemplates_SetNumTabs then pcall(PanelTemplates_SetNumTabs, frame, #Main.tabs) end
 end
 
 function Main:RefreshLanguage()
     if not self.tabButtons then return end
     for _, key in ipairs(self.tabs) do
-        local button = self.tabButtons[key]
-        local label = text("TAB_" .. string.upper(key))
-        if button.allrounderTemplate then
-            W.SetButtonText(button, label)
-            if PanelTemplates_TabResize then pcall(PanelTemplates_TabResize, button, 0) end
-        elseif button.label then
-            button.label:SetText(label)
-        end
+        self.tabButtons[key].tooltip = text("TAB_" .. string.upper(key))
     end
-    self:Refresh()
+    self:Refresh(true)
 end
 
 function Main:_create()
@@ -293,6 +391,18 @@ function Main:_create()
     frame:Hide()
     frame:SetSize(864, 572)
     frame:SetFrameStrata("HIGH")
+    -- Con otras ventanas en la misma capa (p. ej. WeHeal) sus hijos se intercalan: la que se
+    -- abre o se pulsa pasa entera por delante, y un fondo opaco evita que se vea la de detrás.
+    if frame.SetToplevel then frame:SetToplevel(true) end
+    frame:HookScript("OnShow", function(self) if self.Raise then self:Raise() end end)
+    if frame.CreateTexture then
+        local solid = frame:CreateTexture(nil, "BACKGROUND", nil, -8)
+        if solid and solid.SetColorTexture then
+            solid:SetColorTexture(0.05, 0.04, 0.03, 1)
+            solid:SetPoint("TOPLEFT", frame, "TOPLEFT", 2, -2)
+            solid:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 2)
+        end
+    end
     frame:SetClampedToScreen(true)
     frame:SetMovable(true)
     frame:EnableMouse(true)
@@ -303,6 +413,8 @@ function Main:_create()
     inset:ClearAllPoints()
     inset:SetPoint("TOPLEFT", frame, "TOPLEFT", 6, -60)
     inset:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -6, 6)
+    -- El interior lleva el fondo de la ventana de profesiones; los paneles van encima.
+    AR.UI.Skin.Background(inset)
     self.content = buildParchment(inset)
     self.empty = W.CreateEmptyState(self.content)
     self.empty:SetAllPoints(self.content)
@@ -322,8 +434,32 @@ function Main:_create()
     return frame
 end
 
+-- Añade una vista a una pestaña; la primera que se registra es la que sale por defecto.
+function Main:RegisterView(tab, view, module)
+    if type(tab) ~= "string" or type(view) ~= "string" or type(module) ~= "table" then return end
+    self.modules[view] = module
+    local views = self.views[tab] or {}
+    self.views[tab] = views
+    for _, known in ipairs(views) do
+        if known == view then return end
+    end
+    views[#views + 1] = view
+end
+
 function Main:RegisterTab(key, module)
-    if type(key) == "string" and type(module) == "table" then self.modules[key] = module end
+    self:RegisterView(key, key, module)
+end
+
+function Main:SetView(tab, view)
+    for _, known in ipairs(self.views[tab] or {}) do
+        if known == view then
+            local data = windowData()
+            data.views = type(data.views) == "table" and data.views or {}
+            data.views[tab] = view
+            return self:SetTab(tab)
+        end
+    end
+    return false
 end
 
 function Main:Open()
@@ -335,17 +471,16 @@ function Main:Open()
     self:_renderTab(self.selected)
 end
 
+-- Cerrar se permite en combate: la ventana es un marco propio sin partes protegidas.
 function Main:Close()
-    if inCombat() then self.pending = false; return end
+    self.pending = nil
     if self.frame then self.frame:Hide() end
 end
 
 function Main:Toggle()
-    if inCombat() then
-        self.pending = not (self.pending == nil and self:IsShown() or self.pending)
-        return
-    end
-    if self:IsShown() then self:Close() else self:Open() end
+    if self:IsShown() then self:Close(); return end
+    if inCombat() then self.pending = not self.pending; return end
+    self:Open()
 end
 
 function Main:IsShown()
@@ -364,9 +499,12 @@ function Main:SetTab(key)
     return false
 end
 
-function Main:Refresh()
+-- Las vistas con ownRefresh se repintan con sus propios eventos: sin `force` solo se pone al día la cabecera.
+function Main:Refresh(force)
     if not self:IsShown() or inCombat() then return end
     setupStatus(self.frame)
+    local module = self:ActiveModule()
+    if not force and module and module.ownRefresh then return end
     self:_renderTab(self.selected)
 end
 
@@ -397,7 +535,7 @@ AR.Events:On("PLAYER_REGEN_ENABLED", function()
         Main.pending = nil
         if pending then Main:Open() else Main:Close() end
     end
-    Main:Refresh()
+    Main:Refresh(true)
 end)
 AR.StateManager:OnChange(function()
     if Main:IsShown() and not inCombat() then Main:Refresh() end

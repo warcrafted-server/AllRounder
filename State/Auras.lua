@@ -22,11 +22,13 @@ local function collect(state)
             local spellId = field(aura, "spellId")
             local name = field(aura, "name")
             local expirationTime = field(aura, "expirationTime")
+            local applications = field(aura, "applications")
             if spellId ~= nil or name ~= nil or expirationTime ~= nil then
                 auras[#auras + 1] = {
                     spellId = spellId,
                     name = name,
                     expirationTime = expirationTime,
+                    applications = applications,
                 }
             end
         end

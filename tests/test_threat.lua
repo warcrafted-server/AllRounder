@@ -57,18 +57,17 @@ assert(threat.numberFrame.text.text == "90%" and threat.numberFrame.text.textCol
 present.pet=false; present.party1=false; AR.Settings:Set("threat.solo", false); threat:Refresh(); assert(not f:IsShown())
 AR.Settings:Set("threat.solo", true); threat:Refresh(); assert(f:IsShown())
 AR.Settings:Set("threat.enabled", false); assert(not f:IsShown() and not threat.numberFrame:IsShown())
--- Settings panel lifecycle drives the preview and restores real data on close.
-AR.Settings:Set("threat.enabled", true); local panel=AR.UI.SettingsPanel; panel:Open()
-assert(threat.frame:IsShown() and panel.frame:IsShown() and f.enemy.text == AR.L.THREAT_ENEMY_SAMPLE)
-assert(panel.rows["threat.enabled"] and panel.rows["threat.view"] and panel.rows["threat.scale"], "threat settings section")
-assert(panel.sections.threat and panel.sections.threat.header.text == AR.L.SETTINGS_SECTION_THREAT and panel.sections.general and panel.reposition, "Recolocar stays in General")
-local scaleRow = panel.rows["threat.scale"]; scaleRow.plus:RunScript("OnClick")
-assert(math.abs(AR.Settings:Get("threat.scale") - 1.05) < 0.001 and math.abs(f.scale - 1.05) < 0.001, "scale applies at once")
+-- La vista previa enseña datos de muestra y al quitarla vuelven los reales.
+AR.Settings:Set("threat.enabled", true); AR.Screen:SetPreview(true)
+assert(f:IsShown() and f.enemy.text == AR.L.THREAT_ENEMY_SAMPLE)
 assert(f.rows[1].percent.text == "100%" and f.rows[2].percent.text == "76%" and f.rows[3].percent.text == "42%", "preview rows")
-panel:Close(); assert(not panel.frame:IsShown() and f.enemy.text == "Enemy" and threat.rows == 1, "real data after preview")
-panel:Open(); AR.Settings:Set("threat.enabled", false); AR.Settings:Set("threat.enabled", true)
-assert(f:IsShown() and f.enemy.text == AR.L.THREAT_ENEMY_SAMPLE, "preview after enabling with settings open")
-panel:Close()
+AR.Settings:Set("threat.scale", 1.05); assert(math.abs(f.scale - 1.05) < 0.001, "scale applies at once")
+AR.Settings:Set("threat.enabled", false); AR.Settings:Set("threat.enabled", true)
+assert(f:IsShown() and f.enemy.text == AR.L.THREAT_ENEMY_SAMPLE, "la muestra sigue al volver a activarla")
+mock.event("PLAYER_REGEN_DISABLED"); assert(not AR.Screen.preview and f.enemy.text == "Enemy", "al entrar en combate, datos reales")
+mock.event("PLAYER_REGEN_ENABLED")
+AR.Screen:SetPreview(true); AR.Screen:SetPreview(false)
+assert(f.enemy.text == "Enemy" and threat.rows == 1, "real data after preview")
 -- Missing API: the module is unavailable and nothing is drawn.
 AR.Settings:Set("threat.enabled", false)
 local savedAPI = UnitDetailedThreatSituation
@@ -78,3 +77,44 @@ assert(AR.Modules:Status().threat.state == "unavailable" and not f:IsShown())
 UnitDetailedThreatSituation = savedAPI
 AR.Settings:Set("threat.enabled", false); AR.Settings:Set("threat.enabled", true)
 assert(AR.Modules:Status().threat.state == "enabled")
+
+-- Aviso de Desvanecer: solo sacerdote que lo conoce, con el aviso y fuera de reutilización.
+values = { player={false, 95}, pet={false, 50}, party1={true, 100} }
+present.pet=true; present.party1=true; present.target=true; present.targettarget=false
+function UnitCanAttack(_, unit) return unit == "target" end
+function issecretvalue() return false end
+mock.now = 123
+AR.State.char.class = "PRIEST"
+local fadeKnown = { [586] = true }
+AR.State.spells.isKnown = function(id) return fadeKnown[id] == true end
+C_Spell.GetSpellCooldown = function() return { startTime = 0, duration = 0 } end
+AR.Settings:Set("threat.view", "group"); AR.Settings:Set("threat.style", "both"); AR.Settings:Set("threat.warn", "70")
+threat:Refresh()
+assert(f:IsShown() and number:IsShown() and number.fade:IsShown() and number.fade.text == AR.L.THREAT_FADE and not f.fade:IsShown(), "con número, el texto sale a su lado")
+AR.Settings:Set("threat.style", "bars"); threat:Refresh()
+assert(f:IsShown() and not number:IsShown() and f.fade:IsShown() and f.fade.text == AR.L.THREAT_FADE and not number.fade:IsShown(), "con barras, el texto sale junto al marco")
+C_Spell.GetSpellCooldown = function() return { startTime = 100, duration = 30 } end
+threat:Refresh(); assert(not f.fade:IsShown() and not number.fade:IsShown(), "en reutilización no sale el texto")
+C_Spell.GetSpellCooldown = function() return { startTime = 122.9, duration = 1.2 } end
+threat:Refresh(); assert(f.fade:IsShown(), "la reutilización global no cuenta")
+local secretNumber = {}
+function issecretvalue(value) return rawequal(value, secretNumber) end
+C_Spell.GetSpellCooldown = function() return { startTime = secretNumber, duration = secretNumber } end
+threat:Refresh(); assert(not f.fade:IsShown(), "valores secretos: sin texto y sin error")
+C_Spell.GetSpellCooldown = function() error("no disponible") end
+threat:Refresh(); assert(not f.fade:IsShown(), "si la API falla no se muestra el texto")
+function issecretvalue() return false end
+C_Spell.GetSpellCooldown = function() return { startTime = 0, duration = 0 } end
+fadeKnown = {}
+AR.Settings:Set("threat.style", "both"); threat:Refresh()
+assert(not number.fade:IsShown() and not f.fade:IsShown(), "sin el hechizo no sale el texto")
+fadeKnown = { [586] = true }
+AR.State.char.class = "MAGE"; threat:Refresh()
+assert(number:IsShown() and not number.fade:IsShown(), "otra clase no ve el texto")
+AR.State.char.class = "PRIEST"
+AR.Settings:Set("threat.warn", "off"); threat:Refresh()
+assert(not number.fade:IsShown() and not f.fade:IsShown(), "sin aviso de amenaza no sale el texto")
+AR.Settings:Set("threat.warn", "70"); threat:Refresh()
+assert(number.fade:IsShown(), "el texto vuelve con el aviso")
+AR.Settings:Set("threat.enabled", false)
+assert(not number.fade:IsShown() and not f.fade:IsShown(), "al ocultarse el aviso se oculta el texto")

@@ -2,7 +2,6 @@ local ADDON, AR = ...
 
 AR.Waypoint = {}
 local Waypoint = AR.Waypoint
-local tomtomIDs = {}
 local nativeSet = false
 local nativePoint
 
@@ -76,36 +75,14 @@ local function groups(destino)
     return result
 end
 
-local function orderedGroups(destino, playerMap, px, py)
-    local result = groups(destino)
-    local close = tonumber(playerMap) == mapID(destino) and tonumber(px) and tonumber(py)
-    table.sort(result, function(a, b)
-        if close then
-            local da = (a.x - px) ^ 2 + (a.y - py) ^ 2
-            local db = (b.x - px) ^ 2 + (b.y - py) ^ 2
-            if da ~= db then
-                return da < db
-            end
-        end
-        if a.count ~= b.count then
-            return a.count > b.count
-        end
-        if a.cx ~= b.cx then
-            return a.cx < b.cx
-        end
-        return a.cy < b.cy
-    end)
-    return result
-end
-
-function Waypoint:Provider()
-    if AR.Compat:has("TomTom.AddWaypoint") then
-        return "tomtom"
+-- El grupo con más puntos; a igualdad, el de más arriba a la izquierda, para que no cambie.
+local function densest(destino)
+    local best
+    for _, group in ipairs(groups(destino)) do
+        if not best or group.count > best.count or (group.count == best.count
+            and (group.cx < best.cx or (group.cx == best.cx and group.cy < best.cy))) then best = group end
     end
-    if AR.Compat:has("C_Map.SetUserWaypoint") and AR.Compat:has("UiMapPoint.CreateFromCoordinates") then
-        return "native"
-    end
-    return nil
+    return best
 end
 
 function Waypoint:PickPoint(destino, playerMap, px, py)
@@ -124,27 +101,8 @@ function Waypoint:PickPoint(destino, playerMap, px, py)
         end
         return { mapID = map, x = best.x, y = best.y }
     end
-    local best = orderedGroups(destino)[1]
+    local best = densest(destino)
     return best and { mapID = map, x = best.x, y = best.y } or nil
-end
-
-function Waypoint:PickPoints(destino, n, playerMap, px, py)
-    local result = {}
-    local choices = orderedGroups(destino, playerMap, px, py)
-    n = math.max(1, math.floor(tonumber(n) or 1))
-    for i = 1, math.min(n, #choices) do
-        result[#result + 1] = { mapID = mapID(destino), x = choices[i].x, y = choices[i].y }
-    end
-    return result
-end
-
-local function clearTomTom()
-    if AR.Compat:has("TomTom.RemoveWaypoint") then
-        for _, id in ipairs(tomtomIDs) do
-            AR.Compat:call(TomTom.RemoveWaypoint, TomTom, id)
-        end
-    end
-    tomtomIDs = {}
 end
 
 local function clearNative()
@@ -154,10 +112,9 @@ local function clearNative()
             local ok, current = AR.Compat:call(C_Map.GetUserWaypoint)
             ownsWaypoint = false
             if ok and type(current) == "table" and type(nativePoint) == "table" then
-                local okMap, currentMap = AR.Compat:call(current.GetUiMapID, current)
-                local okXY, x, y = AR.Compat:call(current.GetXY, current)
-                x, y = tonumber(x), tonumber(y)
-                ownsWaypoint = okMap and okXY and x and y and currentMap == nativePoint.mapID
+                local position = type(current.position) == "table" and current.position or {}
+                local x, y = tonumber(position.x), tonumber(position.y)
+                ownsWaypoint = x and y and current.uiMapID == nativePoint.mapID
                     and math.abs(x - nativePoint.x) < 0.000001 and math.abs(y - nativePoint.y) < 0.000001
             end
         end
@@ -173,10 +130,40 @@ function Waypoint:Clear()
     if combat() then
         return false
     end
-    local had = #tomtomIDs > 0 or nativeSet
-    clearTomTom()
+    local had = nativeSet
     clearNative()
     return had
+end
+
+local FLASH = 6      -- segundos
+-- Un aro dorado que se cierra sobre el sitio varias veces: en un mapa lleno de marcas, la nueva no se encuentra sola.
+local ring
+local function flash(shown, x, y)
+    local world = _G.WorldMapFrame
+    local canvas = world and type(world.GetCanvas) == "function" and world:GetCanvas()
+    if not canvas or not world:IsShown() or world:GetMapID() ~= shown then return end
+    if not ring then
+        ring = CreateFrame("Frame", nil, canvas)
+        ring:SetFrameStrata("HIGH")
+        local art = ring:CreateTexture(nil, "OVERLAY")
+        art:SetAllPoints()
+        art:SetTexture("Interface\\Minimap\\Ping\\ping4")
+        art:SetBlendMode("ADD")
+        art:SetVertexColor(1, 0.82, 0)
+        ring:SetScript("OnUpdate", function(self, elapsed)
+            self.time = self.time + elapsed
+            if self.time > FLASH or world:GetMapID() ~= self.shown then return self:Hide() end
+            local beat = self.time % 1
+            local size = (150 - 105 * beat) * UIParent:GetEffectiveScale() / canvas:GetEffectiveScale()
+            self:SetSize(size, size)
+            self:SetAlpha(math.min(1, 0.35 + beat))
+        end)
+    end
+    ring.time, ring.shown = 0, shown
+    ring:SetSize(1, 1)
+    ring:ClearAllPoints()
+    ring:SetPoint("CENTER", canvas, "TOPLEFT", canvas:GetWidth() * x, -canvas:GetHeight() * y)
+    ring:Show()
 end
 
 local function openMap(map)
@@ -198,23 +185,6 @@ local function playerPosition()
     AR.StateManager:Refresh("loc")
     local loc = AR.State.loc
     return loc.mapID, loc.x, loc.y
-end
-
-local function setTomTom(destino, point, title)
-    if not AR.Compat:has("TomTom.AddWaypoint") then
-        return nil
-    end
-    local ok, id = AR.Compat:call(TomTom.AddWaypoint, TomTom, point.mapID, point.x, point.y, {
-        title = title,
-        from = "AllRounder",
-        persistent = false,
-        minimap = true,
-        world = true,
-    })
-    if ok and id ~= nil and id ~= false then
-        return id
-    end
-    return nil
 end
 
 local function setNative(point)
@@ -245,48 +215,19 @@ function Waypoint:Mark(destino, opts)
     end
     local title = type(destino.title) == "string" and destino.title or "AllRounder"
     self:Clear()
-    local provider
-    local id = setTomTom(destino, point, title)
-    if id then
-        tomtomIDs = { id }
-        provider = "tomtom"
-    elseif setNative(point) then
-        nativeSet = true
-        nativePoint = { mapID = point.mapID, x = point.x, y = point.y }
-        provider = "native"
+    if not setNative(point) then
+        AR.Say(AR.L.WAYPOINT_FAILED)
+        return nil, "map"
     end
+    nativeSet = true
+    nativePoint = { mapID = point.mapID, x = point.x, y = point.y }
+    AR.Say(string.format(AR.L.WAYPOINT_SET, title))
     if type(opts) == "table" and opts.openMap == true then
-        openMap(point.mapID)
-    end
-    return { provider = provider, mapID = point.mapID, x = point.x, y = point.y, title = title }
-end
-
-function Waypoint:MarkMany(destino, n)
-    if combat() then
-        return nil, "combat"
-    end
-    if not mapID(destino) then
-        return nil, "coordinates"
-    end
-    if not AR.Compat:has("TomTom.AddWaypoint") then
-        return self:Mark(destino)
-    end
-    local chosen = self:PickPoints(destino, n, playerPosition())
-    if #chosen == 0 then
-        return self:Mark(destino)
-    end
-    self:Clear()
-    local ids = {}
-    for i, point in ipairs(chosen) do
-        local title = tostring(destino.title or "AllRounder") .. " (" .. i .. "/" .. #chosen .. ")"
-        local id = setTomTom(destino, point, title)
-        if id then
-            ids[#ids + 1] = id
+        -- La ventana taparía el mapa.
+        if AR.UI.Main and AR.UI.Main:IsShown() then AR.UI.Main:Close() end
+        if openMap(point.mapID) and C_Timer then
+            C_Timer.After(0, function() flash(point.mapID, point.x, point.y) end)
         end
     end
-    if #ids == 0 then
-        return self:Mark(destino)
-    end
-    tomtomIDs = ids
-    return { provider = "tomtom", points = chosen }
+    return { mapID = point.mapID, x = point.x, y = point.y, title = title }
 end

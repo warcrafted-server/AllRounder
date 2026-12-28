@@ -5,6 +5,7 @@ local function say(message)
         DEFAULT_CHAT_FRAME:AddMessage("|cff80d0ffAllRounder:|r " .. tostring(message))
     elseif type(print) == "function" then print("AllRounder: " .. tostring(message)) end
 end
+AR.Say = say
 local L = AR.L
 function AR.SetLocale()
     local language = AR.Settings:Get("general.language")
@@ -13,11 +14,15 @@ function AR.SetLocale()
         language = (locale == "esES" or locale == "esMX") and "esES" or "enUS"
     end
     AR.L._active = language == "esES" and AR.L._esES or AR.L._enUS
+    AR.locale = language
+    if AR.Learn then AR.Learn.SetLocale() end
 end
 local function help() say(L.HELP) end
+
 local function command(input)
+    local text = tostring(input or "")
     local words = {}
-    for word in tostring(input or ""):gmatch("%S+") do words[#words + 1] = string.lower(word) end
+    for word in text:gmatch("%S+") do words[#words + 1] = string.lower(word) end
     local action = words[1]
     if action == "version" then
         local version = AR.version or "unknown"
@@ -31,22 +36,15 @@ local function command(input)
         elseif mode == "status" then say(string.format(L.LOG_STATUS, AR.Settings:Get("general.debug") and L.LOG_ENABLED or L.LOG_DISABLED))
         elseif mode == "clear" then AllRounderDB.log = {}; AR.Log.pending = {}; say(L.LOG_CLEAR)
         else help() end
-    elseif action == "diag" then AR.Diag:Run(); say(L.DIAG_SAVED)
-    elseif action == "minimap" then
-        local visible = not AR.Settings:Get("general.minimap")
-        AR.Settings:Set("general.minimap", visible)
-        say(visible and L.MINIMAP_ON or L.MINIMAP_OFF)
-    elseif action == "reset" then
-        if AR.MinimapButton then AR.MinimapButton:Reset() end
-        if AR.UI.Main then AR.UI.Main:ResetPosition() end
-        if AR.Screen then AR.Screen:ResetAll() end
-        say(L.MINIMAP_RESET)
+    elseif action == "diag" then AR.Diag:Run(); if AR.Learn then AR.Learn.Diag:Run() end; say(L.DIAG_SAVED)
+    elseif AR.Learn and AR.Learn.Command(action, words) then return
     elseif action == "help" then help()
     elseif action == nil then
         if type(AR.UI.Toggle) == "function" then AR.UI.Toggle() else help() end
     else help() end
 end
-SLASH_ALLROUNDER1, SLASH_ALLROUNDER2 = "/ar", "/allrounder"
+-- /al y /alllearn son las órdenes del addon AllLearn, que ahora forma parte de este.
+SLASH_ALLROUNDER1, SLASH_ALLROUNDER2, SLASH_ALLROUNDER3, SLASH_ALLROUNDER4 = "/ar", "/allrounder", "/al", "/alllearn"
 SlashCmdList = SlashCmdList or {}
 SlashCmdList.ALLROUNDER = AR.Log:Wrap("Commands", command)
 AllRounder_OnCompartmentClick = function()

@@ -33,6 +33,8 @@ local function raceAllowed(mask, raceID)
     return math.floor(mask / 2 ^ (raceID - 1)) % 2 == 1
 end
 
+Providers.RaceAllowed = raceAllowed
+
 -- Punto más útil de una lista de PNJ: primero en el mapa del jugador; si no, el primero de su facción.
 function Providers.NpcLocation(data, ids, state)
     local npcs = data.npcs or {}
@@ -58,13 +60,20 @@ local function npcName(data, location, ids)
     return npc and AR.Data:Name(npc) or nil
 end
 
+-- Regla de Forever: un rango mantiene todo su poder 17 niveles; después pierde un 5 % por nivel (mínimo 10 %).
+function Providers.RankBonus(rankLevel, level)
+    local extra = (tonumber(level) or 0) - (tonumber(rankLevel) or 0) - 17
+    if extra <= 0 then return 100 end
+    return math.max(10, 100 - 5 * extra)
+end
+
 function Providers.Money(copper)
     copper = tonumber(copper) or 0
     local gold, silver, rest = math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100
     local parts = {}
-    if gold > 0 then parts[#parts + 1] = gold .. "o" end
-    if silver > 0 then parts[#parts + 1] = silver .. "p" end
-    if rest > 0 or #parts == 0 then parts[#parts + 1] = rest .. "c" end
+    if gold > 0 then parts[#parts + 1] = string.format(AR.L.MONEY_GOLD, gold) end
+    if silver > 0 then parts[#parts + 1] = string.format(AR.L.MONEY_SILVER, silver) end
+    if rest > 0 or #parts == 0 then parts[#parts + 1] = string.format(AR.L.MONEY_COPPER, rest) end
     return table.concat(parts, " ")
 end
 
@@ -82,13 +91,20 @@ function Providers.TrainableSpells(data, state, level)
             best[name] = math.max(best[name] or 0, spell.rank or 1)
         end
     end
-    local result = {}
+    -- Los datos traen algún hechizo dos veces, con y sin precio: queda uno, el que lo tiene.
+    local result, seen = {}, {}
     for _, spell in ipairs(spells) do
         local name = AR.Data:Name(spell) or spell.id
         local matches = level and spell.lvl == level or (not level and spell.lvl <= (state.char.level or 0))
         if matches and isKnown(spell.id) == false and (spell.rank or 1) > (best[name] or 0)
             and raceAllowed(spell.races, state.char.raceID) then
-            result[#result + 1] = spell
+            local key = name .. "#" .. (spell.rank or 1)
+            if not seen[key] then
+                seen[key] = #result + 1
+                result[seen[key]] = spell
+            elseif spell.cost and not result[seen[key]].cost then
+                result[seen[key]] = spell
+            end
         end
     end
     return result
@@ -120,12 +136,22 @@ function Providers.Trainer(state, data)
         if cost > 0 then
             reasons[#reasons + 1] = { known and "NOW_TRAINER_COST" or "NOW_TRAINER_COST_PART", Providers.Money(cost) }
         end
+        -- Con guía de tu rama, lo primero es cuántos convienen y cuántos no; la lista la pinta la ficha.
+        local worth, skip, worthCost, skipCost = 0, 0, 0, 0
+        for _, spell in ipairs(now) do
+            local advice = AR.UI and AR.UI.TrainAdvice and AR.UI.TrainAdvice(spell.id)
+            if advice == "skip" then skip, skipCost = skip + 1, skipCost + (spell.cost or 0)
+            else worth, worthCost = worth + 1, worthCost + (spell.cost or 0) end
+        end
+        if skip > 0 then
+            reasons = { { "NOW_TRAINER_SKIP", worth, Providers.Money(worthCost), skip, Providers.Money(skipCost) } }
+        end
         local where = npcName(data, location, trainers)
         if where then reasons[#reasons + 1] = { "NOW_TRAINER_WHERE", where } end
         result[#result + 1] = {
             id = "trainer:" .. class .. ":" .. level, kind = "trainer", conf = "VC", category = "xp",
             titleText = string.format(AR.L.NOW_TRAINER, #now), reasons = reasons, location = location,
-            icon = TRAINER_ICON,
+            icon = TRAINER_ICON, spells = now,
         }
     end
     for upcoming = level + 1, math.min(level + 2, 60) do
@@ -135,6 +161,7 @@ function Providers.Trainer(state, data)
                 id = "trainer:" .. class .. ":" .. upcoming, kind = "trainer", conf = "VC", category = "xp",
                 titleText = string.format(AR.L.NOW_TRAINER_LATER, upcoming, #later),
                 reasons = { { "NOW_TRAINER_SPELLS", spellList(later) } }, level = { min = upcoming }, icon = TRAINER_ICON,
+                spells = later,
             }
             break
         end
@@ -147,7 +174,7 @@ local chainIndex, chainSource
 local function chainPrevious(quests)
     if chainSource ~= quests then
         chainIndex, chainSource = {}, quests
-        for id, quest in pairs(quests or {}) do
+        for id, quest in AR.DataPairs(quests or {}) do
             if quest.next then
                 chainIndex[quest.next] = chainIndex[quest.next] or {}
                 table.insert(chainIndex[quest.next], id)
@@ -186,7 +213,7 @@ end
 
 local function questOpportunities(state, data, kind, accept, reasonKey)
     local result = {}
-    for questID, quest in pairs(data.quests or {}) do
+    for questID, quest in AR.DataPairs(data.quests or {}) do
         if accept(quest) then
             local status = Providers.ClassQuestState(quest, questID, state, data.quests)
             if status then
@@ -197,7 +224,7 @@ local function questOpportunities(state, data, kind, accept, reasonKey)
                 result[#result + 1] = {
                     id = kind .. ":" .. questID, kind = kind, conf = "VC", category = "xp",
                     titleText = AR.Data:Name(quest) or tostring(questID), reasons = reasons, location = location,
-                    level = status == "blocked" and { min = quest.req or quest.lvl } or nil, icon = QUEST_ICON,
+                    level = status == "blocked" and { min = quest.req or quest.lvl } or nil, icon = QUEST_ICON, questID = questID,
                 }
             end
         end
@@ -250,9 +277,20 @@ local function placesOf(data, ids, negative, points)
     return points
 end
 
+-- Reutilizables por otros motores (fuentes, rutas): mismo comportamiento que aquí dentro.
+Providers.Nearest = nearest
+Providers.PlacesOf = placesOf
+
 local function placeName(data, id, negative)
     local entry = data.spots and data.spots[negative and -id or id] or (not negative and data.npcs and data.npcs[id])
-    return entry and AR.Data:Name(entry) or nil
+    if not entry then return nil end
+    if negative and AR.L._active == AR.L._esES and not (entry.name and entry.name.es) then
+        local pos = entry.pos and entry.pos[1]
+        local zone = pos and AR.Data.zones and AR.Data.zones[pos.m]
+        local zoneName = zone and AR.Data:Name(zone)
+        if zoneName then return zoneName end
+    end
+    return AR.Data:Name(entry) or nil
 end
 
 local function sourceNames(data, ids, pct, negative)
@@ -274,22 +312,30 @@ function Providers.QuestObjectives(state, data)
     for _, objective in ipairs(state.quests and state.quests.objectives or {}) do
         local known = data.objectives and data.objectives[objective.questID] or {}
         local reasons = {}
-        local points, title = {}, nil
+        local points, sources = {}, {}
+        local title, itemID
+        local function addSources(kind, ids, pct)
+            for _, id in ipairs(ids or {}) do sources[#sources + 1] = { kind = kind, id = id, pct = pct and pct[id] } end
+        end
         if objective.type == "item" then
             local item = known.i and known.i[objective.index] or {}
+            itemID = tonumber(item.id) or nil
             local missing = (objective.need or 1) - (objective.have or 0)
             title = string.format(AR.L.NOW_QUEST_ITEM, missing, objective.itemName or objective.text or "?")
             if item.drop and #item.drop > 0 then
                 reasons[#reasons + 1] = { "NOW_SOURCE_DROP", sourceNames(data, item.drop, item.pct) }
                 placesOf(data, item.drop, false, points)
+                addSources("kill", item.drop, item.pct)
             end
             if item.obj and #item.obj > 0 then
                 reasons[#reasons + 1] = { "NOW_SOURCE_OBJECT", sourceNames(data, item.obj, nil, true) }
                 placesOf(data, item.obj, true, points)
+                addSources("object", item.obj)
             end
             if item.vendor and #item.vendor > 0 then
                 reasons[#reasons + 1] = { "NOW_SOURCE_VENDOR", sourceNames(data, item.vendor) }
                 placesOf(data, item.vendor, false, points)
+                addSources("vendor", item.vendor)
             end
         else
             title = objective.text or "?"
@@ -300,6 +346,7 @@ function Providers.QuestObjectives(state, data)
                 local name = placeName(data, id, negative)
                 if name then reasons[#reasons + 1] = { "NOW_SOURCE_WHERE", name } end
                 placesOf(data, { id }, negative, points)
+                addSources(negative and "object" or "kill", { id })
             end
         end
         -- La fuente va primero: es lo que la lista muestra bajo el título.
@@ -309,7 +356,9 @@ function Providers.QuestObjectives(state, data)
         result[#result + 1] = {
             id = "objective:" .. objective.questID .. ":" .. objective.type .. ":" .. objective.index,
             kind = "objective", conf = "CJ", category = "xp", titleText = title, reasons = reasons,
-            location = nearest(points, state), icon = QUEST_ICON,
+            location = nearest(points, state), icon = QUEST_ICON, itemID = itemID,
+            questID = objective.questID, have = objective.have or 0, need = objective.need or 1,
+            sources = sources, points = points,
         }
     end
     return result
@@ -344,10 +393,8 @@ function Providers.Bonuses(state)
     return result
 end
 
--- Hitos del Legado: niveles 25, 45 y 60, y 150, 225 y 300 en profesiones de fabricación.
+-- Hitos del Legado por nivel; los de profesiones no son cosa de este addon.
 local LEGACY_LEVELS = { 25, 45, 60 }
-local LEGACY_SKILLS = { 150, 225, 300 }
-local CRAFTING = { [171] = true, [164] = true, [333] = true, [202] = true, [165] = true, [197] = true }
 
 function Providers.Legacy(state)
     local result, level = {}, tonumber(state.char and state.char.level) or 0
@@ -356,19 +403,6 @@ function Providers.Legacy(state)
             result[#result + 1] = { id = "legacy:level:" .. target, kind = "legacy", conf = "FF", category = "legacy",
                 titleText = string.format(AR.L.NOW_LEGACY_LEVEL, target),
                 reasons = { { "NOW_LEGACY_LEVELS_LEFT", target - level } } }
-        end
-    end
-    for _, profession in ipairs(state.professions or {}) do
-        local skill = tonumber(profession.rank)
-        if CRAFTING[profession.skillLine] and skill then
-            for _, target in ipairs(LEGACY_SKILLS) do
-                if skill >= target - 30 and skill < target then
-                    result[#result + 1] = { id = "legacy:" .. profession.skillLine .. ":" .. target, kind = "legacy",
-                        conf = "FF", category = "legacy",
-                        titleText = string.format(AR.L.NOW_LEGACY_SKILL, profession.name or "?", target),
-                        reasons = { { "NOW_LEGACY_SKILL_LEFT", target - skill } } }
-                end
-            end
         end
     end
     return result
@@ -385,7 +419,7 @@ function Providers.TurnIns(state, data)
                 id = "turnin:" .. questID, kind = "turnin", conf = "CJ", category = "xp",
                 titleText = entry.title or AR.Data:Name(quest) or tostring(questID),
                 reasons = { who and { "NOW_TURNIN", who } or { "NOW_TURNIN_ANY" } }, location = location,
-                icon = TURNIN_ICON,
+                icon = TURNIN_ICON, questID = questID,
             }
         end
     end

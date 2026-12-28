@@ -7,8 +7,8 @@ local function metadata(key)
 end
 function AR.Diag:Run()
     local version = metadata("Version") or "unknown"
-    local clientVersion, build, date, interface = "unknown", "unknown", "unknown", "unknown"
-    if type(GetBuildInfo) == "function" then clientVersion, build, date, interface = GetBuildInfo() end
+    local clientVersion, build, interface = "unknown", "unknown", "unknown"
+    if type(GetBuildInfo) == "function" then local _; clientVersion, build, _, interface = GetBuildInfo() end
     local locale = type(GetLocale) == "function" and GetLocale() or "unknown"
     local class, classFile = "unknown", "unknown"
     if type(UnitClass) == "function" then class, classFile = UnitClass("player") end
@@ -17,7 +17,7 @@ function AR.Diag:Run()
     local caps = {}
     for _, name in ipairs(AR.Compat.capabilities) do caps[name] = AR.Compat:has(name) end
     local addons = {}
-    for _, name in ipairs({ "TomTom", "QuestieDB", "Questie", "Lorewake", "FarmAdvisor", "ForeverDungeonJournal" }) do
+    for _, name in ipairs({ "Uniframe", "Trailwise", "ProfessionWise", "GoldPilot", "WeHeal" }) do
         local loaded = false
         if C_AddOns and type(C_AddOns.IsAddOnLoaded) == "function" then loaded = C_AddOns.IsAddOnLoaded(name)
         elseif type(IsAddOnLoaded) == "function" then loaded = IsAddOnLoaded(name) end
@@ -36,8 +36,8 @@ function AR.Diag:Run()
         character = { class = class or classFile or "unknown", level = level, faction = faction }, capabilities = caps, addons = addons, conflicts = conflicts, errors = errors, modules = AR.Modules:Status() }
     if AR.Engine then saved.engine = AR.Engine:Diagnostics() end
     if AR.Data and AR.Data.Info then saved.data = AR.Data:Info() end
-    if AR.Waypoint then saved.waypoint = AR.Waypoint:Provider() end
     if AR.Threat then saved.threat = AR.Threat:Diagnostics() end
+    if AR.Glow then saved.glow = AR.Glow:Diagnostics() end
     local state = AR.State
     if type(state) == "table" then
         local questCount, itemCount, auraCount = 0, 0, 0
@@ -46,17 +46,6 @@ function AR.Diag:Run()
             if (tonumber(item.missing) or 0) > 0 then itemCount = itemCount + 1 end
         end
         for _ in pairs(state.auras or {}) do auraCount = auraCount + 1 end
-        local professions = {}
-        for _, profession in ipairs(state.professions or {}) do
-            professions[#professions + 1] = string.format("%s %s/%s (%s)", profession.name,
-                tostring(profession.rank), tostring(profession.maximum), tostring(profession.skillLine))
-        end
-        local scannedRecipes = 0
-        for _, entry in pairs(AllRounderCharDB and AllRounderCharDB.recipes or {}) do
-            if type(entry) == "table" and type(entry.scanned) == "number" then
-                scannedRecipes = scannedRecipes + entry.scanned
-            end
-        end
         saved.state = {
             level = state.char and state.char.level,
             class = state.char and state.char.class,
@@ -64,9 +53,7 @@ function AR.Diag:Run()
             quests = questCount,
             missingItems = itemCount,
             auras = auraCount,
-            professions = professions,
             chest = AR.Gear and AR.Gear:Describe(5),
-            scannedRecipes = scannedRecipes,
             unspentTalents = state.talents and state.talents.unspent,
         }
     end
