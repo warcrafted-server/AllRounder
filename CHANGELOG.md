@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y versionado [SemVer](https://semver.org/lang/es/).
 
+## [0.69.0] - 2026-12-28
+
+Menor: diario del explorador, el mismo módulo que llevan otros addons de Campfire (el original, en `addon-kit`).
+
+### Añadido
+- **Diario del explorador.** Misiones, instructores, vendedores, hierbas, vetas, cofres y botín se apuntan solos mientras juegas y te dan medallas de bronce, plata y oro: una por cada oficio y otra por cada zona. Tiene su propia pestaña, debajo de las demás, a la derecha de la ventana.
+- **Rangos,** de Explorador a Leyenda de Azeroth. Los de tu hermandad y tu grupo que tengan el diario ven el tuyo al señalarte.
+- **Zonas de la semana.** Cada miércoles, dos zonas de las que sabemos poco valen el doble.
+- **Compártelo y sella tus medallas.** Copia el enlace, mira los datos en tu navegador, pulsa Enviar y pega en el diario el código que te da. En la web tienes tu puesto en el ranking y los sitios que encontraste antes que nadie.
+
+Nada sale de tu ordenador hasta que tú lo envías. Solo se apuntan sitios, misiones, precios y botín, nunca tu cuenta, reino, hermandad, chat ni otros jugadores. Se apaga en Opciones > AddOns > AllRounder.
+
 ## [0.68.0] - 2026-12-28
 
 Menor: AllRounder se queda con tu personaje. Reúne también lo preparado en las versiones 0.33.0 a 0.67.4, que no se publicaron.

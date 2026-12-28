@@ -34,6 +34,17 @@ Install it from CurseForge, or copy the `AllRounder` folder from the latest [rel
 
 Options are in Esc → Options → AddOns → AllRounder: choose the on-screen elements there and drag them where you like with Place the elements. In English and Spanish.
 
+## Explorer's Diary
+
+What you discover as you play is noted down on its own and earns you medals and a rank. Open it with the last tab of the window. If you like, you share it from your browser and seal your medals on the [website](https://campfire.techmarc.es/ranking). It is kept on your computer, in the addon's settings:
+
+- Vendors and trainers, with what they sell or teach and its price; where herbs, veins, chests and the objects you open are; who gives and takes each quest and where it is done; and what loot each enemy carries.
+- A random number, so that your data is not counted twice.
+
+It never notes down your account, realm, guild, chat or anything about other players. Nothing leaves your computer until you copy the link and press "Send" on the website, where you first see the data and choose whether your character's name appears. People in your guild and group who have the diary receive your rank and the website's latest summary, through the game's hidden messages.
+
+Turn it off in the options, "Note down what I discover". It applies to every Campfire addon that has the diary: they share what is noted and only one of them works.
+
 ## Development
 
 Needs Python 3.10 or later with `lupa` (`pip install lupa`). Tests: `python tests/run.py` and `luacheck .`. Package: `python tools/empaquetar.py`.

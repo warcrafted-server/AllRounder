@@ -3,7 +3,8 @@ Enum = { TooltipDataType = { Unit = 1 } }
 TooltipDataProcessor = { callbacks = {}, registrations = 0 }
 function TooltipDataProcessor.AddTooltipPostCall(kind, fn)
     TooltipDataProcessor.registrations = TooltipDataProcessor.registrations + 1
-    TooltipDataProcessor.callbacks[kind] = fn
+    -- El diario del explorador también añade su línea, después.
+    TooltipDataProcessor.callbacks[kind] = TooltipDataProcessor.callbacks[kind] or fn
 end
 function IsShiftKeyDown() return mock.shiftDown == true end
 mock.hooks = {}
@@ -175,6 +176,7 @@ function DEFAULT_CHAT_FRAME:AddMessage(message) self.messages[#self.messages + 1
 function ChatEdit_GetActiveWindow() return nil end
 SlashCmdList = {}
 function time() return 123 end
+date = os.date
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end
 function GetAddOnMetadata(_, key) if key == "Version" then return "0.1.0" end end

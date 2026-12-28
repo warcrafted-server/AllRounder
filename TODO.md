@@ -2,6 +2,7 @@
 
 ## Alta
 - Probar la 0.68.0 en el juego (`docs/COMPROBACIONES.md`).
+- Diario del explorador (0.69.0): probarlo en el juego, hasta sellar una medalla.
 - Talentos como árbol, con el siguiente punto resaltado y unidos al orden de puntos de Clase.
 - Consejos para los jefes que no los tienen, sobre todo de banda.
 - Equipo recomendado para tu clase, y comparar el botín por las estadísticas de la rama y no solo por nivel de objeto.

@@ -14,3 +14,12 @@ Necesita cerrar el juego y volver a abrirlo.
 - [ ] El botón del minimapa se quita y se pone igual desde AllRounder y desde Uniframe → Iconos.
 - [ ] «Lo que viene» abre la ventana con las dos direcciones.
 - [ ] Con LuaGuard activo, sin errores tras media hora de juego, también en combate.
+
+## 0.69.0
+
+Necesita cerrar el juego y volver a abrirlo.
+
+- [ ] La última pestaña de la ventana, separada de las demás, abre el diario del explorador; se ven las medallas y la insignia.
+- [ ] Al hablar con un instructor y con un vendedor suben sus cuentas.
+- [ ] Compartir: Ctrl+C, pegar en el navegador, Enviar, y el código de la web sella las medallas.
+- [ ] Opciones: las dos casillas del diario y «Abrir el diario».

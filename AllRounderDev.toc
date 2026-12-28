@@ -14,7 +14,7 @@
 ## Notes-zhTW: What to do now, what to train and what to skip, dungeons boss by boss, and every mount and pet: your character's guide for WoW Forever, in one window.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
 ## Category: Campfire Addons
 ## Author: WarCrafted
-## Version: 0.68.0-dev
+## Version: 0.69.0-dev
 ## X-Website: https://campfire.techmarc.es/allrounder
 ## SavedVariables: AllRounderDB
 ## SavedVariablesPerCharacter: AllRounderCharDB
@@ -27,6 +27,9 @@ Core/Compat.lua
 Core/Log.lua
 Core/Events.lua
 Core/Updates.lua
+Core/Campfire.lua
+Core/CampfireDiary.lua
+Core/CampfireNews.lua
 Core/Settings.lua
 Core/Modules.lua
 Core/Diag.lua

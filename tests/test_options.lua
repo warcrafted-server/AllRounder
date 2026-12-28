@@ -51,6 +51,12 @@ AR.UI.OpenSettings()
 assert(mock.options.opened == "AllRounder")
 for _, entry in ipairs(AllRounderDB.log) do assert(entry.lvl ~= "error", entry.msg) end
 
+-- El diario del explorador (sus pruebas están en addon-kit): en las opciones y en su pestaña de la ventana.
+local diary = AR.Campfire.Texts()
+assert(AllRounderDB.campfire and AR.Campfire.Options()[1][4]() == true)
+AR.UI.Main:Open()
+assert(AllRounderFrameTab5.tooltip == diary.title and not AllRounderFrameTab5.selected:IsShown())
+
 for _, lines in pairs(AR.Coming) do
     assert(#lines > 0 and #lines <= 5)
     for _, line in ipairs(lines) do

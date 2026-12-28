@@ -1,5 +1,15 @@
 # English
 
+## 0.69.0 (2026-12-28)
+
+### Added
+- **Explorer's Diary.** Quests, trainers, vendors, herbs, ore veins, chests and loot are noted down as you play, and they earn you bronze, silver and gold medals: one for each trade and one for each zone. It has its own tab, below the others, on the right of the window.
+- **Ranks,** from Explorer to Legend of Azeroth. Others in your guild and group who have the diary see yours when they point at you.
+- **Zones of the week.** Every Wednesday, two zones we know little about are worth double.
+- **Share it and seal your medals.** Copy the link, look at the data in your browser, press Send, and paste the code you get back into the diary. On the website you will find your ranking, and which places you were the first to find.
+
+Nothing leaves your computer until you send it. Only places, quests, prices and loot are noted, never your account, realm, guild, chat or other players. Turn it off in Options > AddOns > AllRounder.
+
 ## 0.68.0 (2026-12-28)
 
 ### Added
@@ -25,6 +35,16 @@
 - Quests that never made it into the game, and spells taught only to other races.
 
 # Español
+
+## 0.69.0 (2026-12-28)
+
+### Añadido
+- **Diario del explorador.** Misiones, instructores, vendedores, hierbas, vetas, cofres y botín se apuntan solos mientras juegas y te dan medallas de bronce, plata y oro: una por cada oficio y otra por cada zona. Tiene su propia pestaña, debajo de las demás, a la derecha de la ventana.
+- **Rangos,** de Explorador a Leyenda de Azeroth. Los de tu hermandad y tu grupo que tengan el diario ven el tuyo al señalarte.
+- **Zonas de la semana.** Cada miércoles, dos zonas de las que sabemos poco valen el doble.
+- **Compártelo y sella tus medallas.** Copia el enlace, mira los datos en tu navegador, pulsa Enviar y pega en el diario el código que te da. En la web tienes tu puesto en el ranking y los sitios que encontraste antes que nadie.
+
+Nada sale de tu ordenador hasta que tú lo envías. Solo se apuntan sitios, misiones, precios y botín, nunca tu cuenta, reino, hermandad, chat ni otros jugadores. Se apaga en Opciones > AddOns > AllRounder.
 
 ## 0.68.0 (2026-12-28)
 

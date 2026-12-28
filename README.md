@@ -34,7 +34,20 @@ Instálalo desde CurseForge, o copia la carpeta `AllRounder` de la última versi
 
 Las opciones están en Esc → Opciones → AddOns → AllRounder: ahí se eligen los elementos en pantalla y, con «Colocar los elementos», se arrastran a su sitio. En español e inglés.
 
+## Diario del explorador
+
+Lo que descubres mientras juegas se apunta solo y te da medallas y un rango. Se abre con la última pestaña de la ventana. Si quieres, lo compartes desde el navegador y sellas tus medallas en la [web](https://campfire.techmarc.es/es/ranking). Se guarda en tu ordenador, en los ajustes del addon:
+
+- Los vendedores y los instructores, con lo que venden o enseñan y su precio; dónde están las hierbas, las vetas, los cofres y los objetos que abres; quién da y recoge cada misión y dónde se hace; y qué botín lleva cada enemigo.
+- Un número al azar para no contar dos veces lo tuyo.
+
+Nunca se apunta tu cuenta, el reino, la hermandad, el chat ni nada de otros jugadores. Nada sale del ordenador hasta que copias el enlace y pulsas «Enviar» en la web, donde antes ves los datos y eliges si aparece el nombre de tu personaje. A los de tu hermandad y tu grupo que lleven el diario les llegan tu rango y el último resumen de la web, con los mensajes ocultos del juego.
+
+Se apaga en las opciones, «Apuntar lo que descubro». Vale para todos los addons de Campfire que tengan el diario: comparten lo apuntado y solo trabaja uno.
+
 ## Desarrollo
+
+`Core/Campfire.lua`, `Core/CampfireDiary.lua` y `Media/CampfireMedals.blp` son iguales en todos los addons que llevan el diario; el original está en `addon-kit`. `Core/CampfireNews.lua` lo genera `tools/diario.py` de Uniframe.
 
 Requiere Python 3.10 o superior con `lupa` (`pip install lupa`).
 

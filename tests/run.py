@@ -40,7 +40,7 @@ for path in list(root.rglob("*.lua")) + list(root.rglob("*.md")):
         continue
     texto = path.read_text(encoding="utf-8")
     assert "Ã" not in texto and "�" not in texto, f"Acentos mal codificados en {path.relative_to(root).as_posix()}"
-allowed = {"AllRounder", "AllRounderFrame", "AllRounderMovedFrame", "AllRounderMinimapButton", "AllRounderFrameTab1", "AllRounderFrameTab2", "AllRounderFrameTab3", "AllRounderFrameTab4", "AllRounderTrainAllDialog", "AllRounderTrainAllButton", "AllRounderDB", "AllRounderCharDB", "AllRounder_OnCompartmentClick", "SLASH_ALLROUNDER1", "SLASH_ALLROUNDER2", "SLASH_ALLROUNDER3", "SLASH_ALLROUNDER4", "SlashCmdList"}
+allowed = {"AllRounder", "AllRounderFrame", "AllRounderMovedFrame", "AllRounderMinimapButton", "AllRounderFrameTab1", "AllRounderFrameTab2", "AllRounderFrameTab3", "AllRounderFrameTab4", "AllRounderFrameTab5", "CampfireData", "CampfireDiaryFrame", "CampfireAsked", "StaticPopupDialogs", "AllRounderTrainAllDialog", "AllRounderTrainAllButton", "AllRounderDB", "AllRounderCharDB", "AllRounder_OnCompartmentClick", "SLASH_ALLROUNDER1", "SLASH_ALLROUNDER2", "SLASH_ALLROUNDER3", "SLASH_ALLROUNDER4", "SlashCmdList"}
 test_files = sorted((root / "tests").glob("test_*.lua"))
 assert test_files, "No hay tests/test_*.lua"
 for test_file in test_files if "lua" in partes_pedidas else ():

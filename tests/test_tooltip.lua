@@ -57,7 +57,7 @@ assert(#show("Creature-0-3-0-1-299-00001") == 0, "oculto en combate según el aj
 AR.Settings:Set("screen.tooltipCombat", true)
 assert(#show("Creature-0-3-0-1-299-00001") == 2, "visible en combate si se activa")
 AR.State.inCombat = false
-assert(TooltipDataProcessor.registrations == 2, "los dos hooks se registran una sola vez")
+assert(TooltipDataProcessor.registrations == 3, "los dos hooks y el del diario se registran una sola vez")
 
 local wasSecret = issecretvalue
 issecretvalue = function(value) return value == "secret" end

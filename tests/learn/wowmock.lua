@@ -171,6 +171,7 @@ C_Container = {
 function GetCoinTextureString(value) return tostring(value) end
 Minimap = nil
 mock.marks = {}
+date = os.date
 C_Map = {
     canSet = true,
     SetUserWaypoint = function(point) mock.marks[#mock.marks + 1] = point end,

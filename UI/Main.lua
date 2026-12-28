@@ -321,6 +321,7 @@ local TAB_ART = { now = true, dungeons = true, class = true }
 local TAB_FALLBACK = {
     now = "Interface\\Icons\\INV_Misc_PocketWatch_01", dungeons = "Interface\\Icons\\INV_Misc_Key_14",
     class = "Interface\\Icons\\INV_Misc_Book_11", collect = "Interface\\Icons\\Ability_Mount_RidingHorse",
+    diary = "Interface\\Icons\\INV_Misc_Map_01",
 }
 local function tabIcon(key)
     if TAB_ART[key] then return "Interface\\AddOns\\" .. ADDON .. "\\Media\\Tabs\\" .. key end
@@ -372,6 +373,11 @@ local function buildTabs(frame)
         tab:SetScript("OnClick", AR.Log:Wrap("UI:Tab", function() Main:SetTab(key) end))
         Main.tabButtons[key] = tab
     end
+    -- El diario del explorador es una ventana aparte: su pestaña va separada y nunca queda elegida.
+    local diary = sideTab(frame, #Main.tabs + 1, "diary")
+    diary.tooltip = AR.Campfire.Texts().title
+    diary:SetPoint("TOPLEFT", frame, "TOPRIGHT", -4, -60 - #Main.tabs * TAB_STEP)
+    diary:SetScript("OnClick", AR.Log:Wrap("UI:Diary", function() AR.CampfireDo.Open(1) end))
 end
 
 function Main:RefreshLanguage()

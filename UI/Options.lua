@@ -103,6 +103,13 @@ local function build()
         read = AR.Updates.IsEnabled, write = AR.Updates.SetEnabled })
     addButton(main, L.OPT_RESTORE, L.OPT_RESTORE_BUTTON, restoreDismissed, L.OPT_RESTORE_TIP)
     addButton(main, L.OPT_RESET, L.OPT_RESET_BUTTON, resetPositions, L.OPT_RESET_TIP)
+    local diary = AR.Campfire.Texts()
+    addHeader(main, diary.title)
+    addButton(main, diary.openRow, diary.openButton, function() AR.CampfireDo.Open(1) end, diary.openTip)
+    for _, option in ipairs(AR.Campfire.Options()) do
+        Settings.CreateCheckbox(main.category, Settings.RegisterProxySetting(main.category, "AllRounder_" .. option[1], "boolean", option[2], true,
+            option[4], function(first, value) if value == nil then value = first end option[5](value) end), option[3])
+    end
     addHeader(main, L.SETTINGS_SECTION_CLASS)
     addSection(main, "class")
     addSection(main, "learn")

@@ -8,6 +8,7 @@
 - **Class:** rotation, talents and stats for your specialization, which spells to train, and which you can skip to save gold.
 - **Dungeons:** how to fight the bosses, their abilities, the loot that suits you, and all the quests.
 - **Collection:** every mount and pet with how to get them, and the 40 library books marked on your map.
+- **An Explorer's Diary:** what you discover as you play earns you medals and a rank. Share it if you like, and the guide gets better for everyone.
 
 ![Class: what to train, what to skip and what it costs](https://campfire.techmarc.es/curseforge/allrounder-clase-en.jpg)
 
@@ -26,6 +27,8 @@
 
 It does not need any other addon. In English and Spanish.
 
+**Your data is yours.** Nothing leaves your computer until you send it: places, quests, prices and loot, never your account, guild or chat. You can turn it off in the options.
+
 **[Illustrated guide](https://campfire.techmarc.es/allrounder)** · Free software ([GPL-3.0](https://github.com/warcrafted-server/AllRounder/blob/master/LICENSE)). Not affiliated with Blizzard Entertainment.
 
 ---
@@ -42,6 +45,7 @@ It does not need any other addon. In English and Spanish.
 - **Clase:** la rotación, los talentos y las estadísticas de tu rama, qué hechizos aprender y cuáles puedes saltarte para ahorrar oro.
 - **Mazmorras:** cómo se luchan los jefes, sus habilidades, el botín que te conviene y todas las misiones.
 - **Colección:** todas las monturas y mascotas con cómo se consiguen, y los 40 libros de la biblioteca señalados en tu mapa.
+- **Un diario del explorador:** lo que descubres jugando te da medallas y un rango. Si quieres, lo compartes, y la guía mejora para todos.
 
 ![Clase: qué aprender, qué saltarte y cuánto cuesta](https://campfire.techmarc.es/curseforge/allrounder-clase-es.jpg)
 
@@ -59,5 +63,7 @@ It does not need any other addon. In English and Spanish.
 **Conviene saber:** las monturas y mascotas que nadie ha confirmado aún en Forever salen aparte. Las opciones están en Esc → Opciones → AddOns → AllRounder. ¿Buscas las profesiones? Tienen su propio addon, [ProfessionWise](https://www.curseforge.com/wow/addons/professionwise).
 
 No necesita ningún otro addon. En español e inglés.
+
+**Tus datos son tuyos.** Nada sale de tu ordenador hasta que tú lo envías: sitios, misiones, precios y botín, nunca tu cuenta, tu hermandad ni el chat. Se apaga en las opciones.
 
 **[Guía ilustrada](https://campfire.techmarc.es/es/allrounder)** · Software libre ([GPL-3.0](https://github.com/warcrafted-server/AllRounder/blob/master/LICENSE)). Sin relación con Blizzard Entertainment.
